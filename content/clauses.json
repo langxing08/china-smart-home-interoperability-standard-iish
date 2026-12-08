@@ -1,0 +1,165 @@
+{
+  "title": "Clause Library: China Smart Home Interoperability Standard Iish",
+  "description": "Search the clause library by clause number: short excerpts of the original Chinese text beside plain-English interpretation, with draft and official status marked on every entry. Free to read.",
+  "h1": "Clause Library: English Text & Interpretation",
+  "heroText": "Every clause of GB/T 46456 and the five mandatory draft parts, in English. Look up a clause by number, read a short excerpt of the original Chinese beside our interpretation, and see at a glance whether you are reading published text or a draft. Free to read, no sign-up needed for the library.",
+  "ctas": [
+    {
+      "label": "Find a clause in the library",
+      "href": "/standards/",
+      "primary": true
+    },
+    {
+      "label": "How the five parts fit together",
+      "href": "/timeline/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-read",
+      "title": "How each entry is structured",
+      "body": "A clause entry is built for checking, not reading cover to cover. It carries four things: the clause number so you can cite it, a short excerpt of the original Chinese so you can verify the reading, the English interpretation in plain terms, and a status mark saying whether the text is published or draft.",
+      "steps": [
+        {
+          "title": "Look up by clause number or topic",
+          "body": "Search the library the way a compliance team cites: a clause number such as 7.2, or a topic such as binding, gateways or scene management."
+        },
+        {
+          "title": "Read excerpt and interpretation side by side",
+          "body": "The Chinese excerpt and the English interpretation sit beside each other, so a disagreement between the two is visible immediately instead of hidden in a translation."
+        },
+        {
+          "title": "Check the status mark",
+          "body": "Every entry says whether it interprets published text or a draft. Draft entries change when the official text lands; official entries change only when the standard is amended."
+        },
+        {
+          "title": "Trace the source",
+          "body": "Each entry links the record it rests on, such as the official openstd entry for the published parts, so you can take the citation into your own compliance file."
+        }
+      ],
+      "table": {
+        "caption": "Sample clause entries from Part 1's table of contents",
+        "columns": [
+          "Clause",
+          "Subject",
+          "Status"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "7.2",
+              "Binding of control and execution devices",
+              "Published text"
+            ],
+            "status": "working",
+            "recordKey": "clause-7-2-binding",
+            "evidenceRefs": [
+              "ev_020"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "7.5",
+              "Scene management",
+              "Published text"
+            ],
+            "status": "working",
+            "recordKey": "clause-7-5-scene",
+            "evidenceRefs": [
+              "ev_020"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "8.2",
+              "Gateway protocol conversion",
+              "Published text"
+            ],
+            "status": "working",
+            "recordKey": "clause-8-2-protocol",
+            "evidenceRefs": [
+              "ev_020"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "9.1",
+              "Service platform interface management",
+              "Published text"
+            ],
+            "status": "working",
+            "recordKey": "clause-9-1-interface",
+            "evidenceRefs": [
+              "ev_020"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    },
+    {
+      "id": "draft-vs-official",
+      "title": "Draft text versus official text",
+      "body": "The draft material is the site's exclusive core, and it is marked as draft everywhere it appears. Draft clauses come from the five-part proposal in development; official clauses come from published parts such as GB/T 46456.1-2025, whose record sits in the [national standard disclosure system](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=B28B02D00D9658EC25B40CA8B98C66EC). Draft entries never state a legal obligation: a draft has no legal force until published with an effective date. When an official text supersedes a draft clause, we re-check the two side by side and record the difference on the entry before updating the interpretation, so you can see what changed and not just that it changed."
+    },
+    {
+      "id": "limitations",
+      "title": "What this library does not do",
+      "body": "The library is interpretation, not the standard itself. It does not host the full official text or any full unauthorized translation, because the Chinese and English texts are controlled publications; for a complete licensed English PDF, commercial stores such as [ChinaStandards.org](https://chinastandards.org/standards/gb-t-46456-1-2025) sell part-by-part translations. It is not legal advice: a certification or market-access decision needs your own counsel or a testing body. And draft interpretations are dated judgments, not final requirements; each entry carries its status mark and last-checked date so you know exactly how fresh you are reading."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I copy a clause entry into my compliance documentation?",
+      "answer": "You can cite the clause number and summarize or quote our interpretation with attribution to this site, the way you would cite any secondary source. The original standard text remains the property of its publisher, so for verbatim official text in your documentation, quote from your own licensed copy of the standard."
+    },
+    {
+      "question": "How current is the library?",
+      "answer": "Each entry carries a last-checked date and a status mark. Published-part entries are checked against the official record; draft entries are re-checked whenever a new draft stage or the official text appears, and the difference is recorded on the entry. If you rely on a dated draft entry for a live decision, check its date first."
+    },
+    {
+      "question": "Which parts of the standard does the library cover?",
+      "answer": "The published GB/T 46456 series, starting with Part 1's architecture, gateways, control and service-platform clauses, plus the five mandatory draft parts: LAN access requirements, test methods, the public instruction set, the thing model and security specifications. Coverage grows as each part moves from draft to published."
+    },
+    {
+      "question": "What if I disagree with an interpretation?",
+      "answer": "Write to us through the contact form with the clause number, the reading you question and what you expected it to mean. Every entry is one person's checked reading of the Chinese text, and corrections are re-verified against the source before the entry changes."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Clause Library: English Text & Interpretation",
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I copy a clause entry into my compliance documentation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cite the clause number and our interpretation with attribution; quote verbatim official text only from your own licensed copy."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

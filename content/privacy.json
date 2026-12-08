@@ -1,0 +1,28 @@
+{
+  "title": "Privacy Policy — China Smart Home Interoperability Standard Iish",
+  "description": "Privacy Policy for China Smart Home Interoperability Standard Iish: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for China Smart Home Interoperability Standard Iish. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-is-collected",
+      "title": "What is collected",
+      "body": "The message form stores what you type so the owner can read and answer it. Paid accounts store an email address and billing status so a subscription works. Analytics record anonymous usage patterns, such as which pages are read, and do not identify you by name."
+    },
+    {
+      "id": "what-is-not-done",
+      "title": "What is not done",
+      "body": "Nothing you read on the free pages is gated behind giving personal data. The site does not sell personal data, does not run advertising networks on the reading pages, and does not share form messages with anyone outside the owner."
+    },
+    {
+      "id": "deletion-requests",
+      "title": "Asking for deletion",
+      "body": "Write through the [contact page](/contact/) asking for deletion, naming the email address the data was tied to. Requests are actioned by the owner directly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
