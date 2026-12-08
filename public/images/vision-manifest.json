@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-08T10:02:05.077Z",
+  "assets": {
+    "/images/clause-reading-desk.png": {
+      "path": "/images/clause-reading-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#473c36",
+        "#281d16",
+        "#5a5555",
+        "#d5e1eb",
+        "#32221a"
+      ],
+      "contentDescription": "Two people seated on a couch reviewing printed documents; one holds a page of instructions with a signature while a pen, laptop, glasses and a plant sit on a wooden table.",
+      "subjectTags": [
+        "documents",
+        "reading",
+        "review",
+        "laptop",
+        "people",
+        "paperwork"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T10:02:05.077Z",
+      "sourceEtag": "06f3bde9b74349f240dd94a6c4aedb6c"
+    },
+    "/images/five-parts-devices.png": {
+      "path": "/images/five-parts-devices.png",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#ccd2db",
+        "#898b95",
+        "#151719",
+        "#d7dce2",
+        "#878689"
+      ],
+      "contentDescription": "A group of smart speakers and displays of various sizes and colors, including a purple mini speaker, a yellow speaker, and a dark smart display, arranged against a whitewashed wood wall with a branded",
+      "subjectTags": [
+        "smart speaker",
+        "smart display",
+        "smart home devices",
+        "product group",
+        "electronics"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T10:02:05.077Z",
+      "sourceEtag": "5e218d4045e2389d973ca361117a6b33"
+    },
+    "/images/hero-smarthome.png": {
+      "path": "/images/hero-smarthome.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c6bea4",
+        "#955925",
+        "#696c6b",
+        "#797f85",
+        "#25162c"
+      ],
+      "contentDescription": "A living room with a large TV on a white shelf, a smart speaker, remote control, smartphone, tablet and eyeglasses on a wooden table in the foreground.",
+      "subjectTags": [
+        "living room",
+        "television",
+        "smart speaker",
+        "remote control",
+        "smartphone",
+        "tablet"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T10:02:05.077Z",
+      "sourceEtag": "568dae82a73801818cfc16364e2a6e2b"
+    },
+    "/images/matter-compare-home.png": {
+      "path": "/images/matter-compare-home.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#fdd600",
+        "#f8ca01",
+        "#e9be09",
+        "#efc307",
+        "#ebd064"
+      ],
+      "contentDescription": "A white wireless router with three antennas and its power adapter placed diagonally on a solid bright yellow background, photographed from above.",
+      "subjectTags": [
+        "router",
+        "wireless",
+        "antennas",
+        "networking",
+        "flat lay",
+        "yellow background"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "section-media",
+        "entity-icon",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T10:02:05.077Z",
+      "sourceEtag": "355b46a260b0c6ff2999fc9e1225e2a0"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-08T10:02:05.077Z"
+  }
+}

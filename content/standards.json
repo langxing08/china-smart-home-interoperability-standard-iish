@@ -1,0 +1,342 @@
+{
+  "title": "GB/T 46456 Parts Explained | IISH Standard",
+  "description": "GB/T 46456 is China's smart home interoperability standard in five parts. Read what each part covers, its status and dates, and follow the draft-to-official differences in English.",
+  "h1": "GB/T 46456 Parts Explained in English",
+  "heroText": "GB/T 46456 is the national standard series for smart home interoperability in China: five parts that define how devices from different brands discover each other, connect, and exchange commands on one home network. This page maps all five parts in English, states which text is official and which comes from the draft, and links each part to a plain-language reading guide. It is written for standards-affairs, compliance, certification and product managers at appliance and IoT companies who need to know what the series requires before their China-bound products are tested against it.",
+  "ctas": [
+    {
+      "label": "Browse the clause library",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "See how it compares with Matter",
+      "href": "/vs-matter/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "What the series covers",
+      "body": "GB/T 46456 carries the English title Interconnection of information technology equipment - Interconnection and intercommunication of smart home. The series is organised in five parts, each covering one layer of the interoperability problem, from the overall architecture down to the management of a running home network. Read the parts in order if you are new to the series: Part 1 defines the vocabulary and the structure every other part builds on. Each part on this site is read against two texts, kept apart: the official published standard, and the working draft the site owner holds. Where a draft clause differs from the published text, the difference is marked, never blended.",
+      "items": [
+        {
+          "title": "One job per part",
+          "body": "Each part answers one question: how devices announce themselves, how they connect, how services are described, how data is exchanged, and how a running network is managed."
+        },
+        {
+          "title": "Draft and official, side by side",
+          "body": "Every clause page shows the original text and the interpretation together, and labels which text each passage comes from, so you always know what is binding and what is proposed."
+        },
+        {
+          "title": "Built for compliance readers",
+          "body": "The reading guides are written for standards-affairs, compliance, certification and product managers, not for protocol engineers alone."
+        }
+      ]
+    },
+    {
+      "id": "parts-table",
+      "title": "The five parts at a glance",
+      "body": "The table below lists each part with its subject and its current status. Part 1 is published and confirmed against official sources; the other parts are listed from the series structure and await their own official records; those rows carry no dates yet. Part 1 has its own reading guide at [GB/T 46456 Part 1: English text and interpretation](/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/). An overview of what the standard means for vendors sits on the [homepage](/).",
+      "table": {
+        "caption": "GB/T 46456 parts, subjects and status",
+        "columns": [
+          "Part",
+          "Subject",
+          "Status",
+          "Confirmed against"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "GB/T 46456.1-2025",
+              "Architecture and general requirements",
+              "Published and valid",
+              "openstd.samr.gov.cn, checked 2026-12-08"
+            ],
+            "status": "working",
+            "recordKey": "gbt-46456-part-1",
+            "evidenceRefs": [
+              "ev_005",
+              "ev_010"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://openstd.samr.gov.cn/"
+          },
+          {
+            "cells": [
+              "GB/T 46456.2",
+              "Subject not yet confirmed from an official record",
+              "Unconfirmed",
+              ""
+            ],
+            "status": "awaited",
+            "recordKey": "gbt-46456-part-2",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "GB/T 46456.3",
+              "Referenced normatively by Part 1; full subject not yet confirmed",
+              "Unconfirmed",
+              ""
+            ],
+            "status": "awaited",
+            "recordKey": "gbt-46456-part-3",
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "GB/T 46456.4",
+              "Subject not yet confirmed from an official record",
+              "Unconfirmed",
+              ""
+            ],
+            "status": "awaited",
+            "recordKey": "gbt-46456-part-4",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "GB/T 46456.5",
+              "Subject not yet confirmed from an official record",
+              "Unconfirmed",
+              ""
+            ],
+            "status": "awaited",
+            "recordKey": "gbt-46456-part-5",
+            "observedAt": "2026-12-08"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    },
+    {
+      "id": "status-and-dates",
+      "title": "Status and dates",
+      "body": "Part 1 was issued by the Standardization Administration of China under the national standards programme and is a recommended (GB/T) standard, not a mandatory one. What makes the series matter commercially is the separate work upstream of it: a mandatory national standard for smart home interoperability, led with the participation of the China Household Electric Appliance Research Institute under the Ministry of Industry and Information Technology, is in preparation. Until that mandatory standard is published, GB/T 46456 is the reference text engineers can already read and design against. Dates and status below are stated for Part 1 only.",
+      "items": [
+        {
+          "title": "Part 1 is valid today",
+          "body": "ChinaStandards.org lists GB/T 46456.1-2025 as Valid, a 12-page document defining the architecture and general requirements, with the English title Interconnection of information technology equipment."
+        },
+        {
+          "title": "A mandatory national standard is coming",
+          "body": "The companion mandatory standard on smart home interoperability, with its security specifications and conformity testing requirements, has not been published yet. This site tracks the path from draft to effective dates so you can plan testing before the deadline exists."
+        },
+        {
+          "title": "Plan conformity testing early",
+          "body": "Products bound by the mandatory national standard will need conformity testing once it takes effect. Reading Part 1 now, while the drafts are still open, is the cheapest time to find the clauses your product line will have to satisfy."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "Sources and how this page is written",
+      "body": "Every confirmed row on this page points at a source you can open. The official record for Part 1 sits on openstd.samr.gov.cn, the national standards disclosure system. The English-language description and commercial PDF listing for Part 1 sit on ChinaStandards.org, an independent standards store, which was read on 2026-12-08. This site is independent: it has no affiliation to any drafting body, government agency or standards store, and the draft Word documents it interprets are the site owner's own working materials, marked as drafts wherever they appear.",
+      "items": [
+        {
+          "title": "openstd.samr.gov.cn",
+          "body": "The official Chinese record for GB/T 46456.1-2025, carrying the Chinese title and the issuing authority. Used to confirm the part number, title and validity."
+        },
+        {
+          "title": "ChinaStandards.org",
+          "body": "An independent store selling English PDFs of Chinese standards. Used for the English title, page count and Valid status as of 8 December 2026."
+        },
+        {
+          "title": "The drafts",
+          "body": "The five draft documents behind the clause library are working drafts, not published text. Draft passages are always labelled, and differences from the official text are marked on the clause pages."
+        }
+      ]
+    },
+    {
+      "id": "standard-parts-directory",
+      "title": "Standards",
+      "body": "[Series of Mandatory National Standards for Smart Home Interconnection and Interoperability](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) · [Interconnection and intercommunication of smart home – Part 1: Requirements for LAN access](/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/) · [Interconnection and intercommunication of smart home – Part 4: Thing model](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/) · [Interconnection and intercommunication of smart home – Part 5: Security Specifications](/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/) · [Unified Smart Home Interconnection Series Standards (OneConnect)](/standards/unified-smart-home-interconnection-series-standards-oneconnect/) · [Smart Home Interconnection Standard](/standards/smart-home-interconnection-standard/)",
+      "table": {
+        "columns": [
+          "Name",
+          "standard-type",
+          "focus",
+          "draft-release",
+          "consultation-period"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Series of Mandatory National Standards for Smart Home Interconnection and Interoperability",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability",
+            "evidenceRefs": [
+              "ev_003"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Series%20of%20Mandatory%20National%20Standards%20for%20Smart%20Home%20Interconnection%20and%20Interoperability/8094185",
+            "observedAt": "2026-12-08T10:02:19.381Z"
+          },
+          {
+            "cells": [
+              "Interconnection and intercommunication of smart home – Part 1: Requirements for LAN access",
+              "mandatory national standard",
+              "how to connect",
+              "March 16, 2026",
+              "March 17 to March 23, 2026"
+            ],
+            "recordKey": "rec_interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access",
+            "evidenceRefs": [
+              "ev_004"
+            ],
+            "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/",
+            "observedAt": "2026-12-08T10:02:19.381Z"
+          },
+          {
+            "cells": [
+              "Interconnection and intercommunication of smart home – Part 2: Test method for LAN access",
+              "mandatory national standard",
+              "how to test",
+              "March 16, 2026",
+              "March 17 to March 23, 2026"
+            ],
+            "recordKey": "rec_interconnection-and-intercommunication-of-smart-home-part-2-test-method-for-lan-access",
+            "evidenceRefs": [
+              "ev_004"
+            ],
+            "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/",
+            "observedAt": "2026-12-08T10:02:19.381Z"
+          },
+          {
+            "cells": [
+              "Interconnection and intercommunication of smart home – Part 3: Public instruction set",
+              "mandatory national standard",
+              "what to say and how to be understood",
+              "March 16, 2026",
+              "March 17 to March 23, 2026"
+            ],
+            "recordKey": "rec_interconnection-and-intercommunication-of-smart-home-part-3-public-instruction-set",
+            "evidenceRefs": [
+              "ev_004"
+            ],
+            "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/",
+            "observedAt": "2026-12-08T10:02:19.381Z"
+          },
+          {
+            "cells": [
+              "Interconnection and intercommunication of smart home – Part 4: Thing model",
+              "mandatory national standard",
+              "how a device describes itself",
+              "March 16, 2026",
+              "March 17 to March 23, 2026"
+            ],
+            "recordKey": "rec_interconnection-and-intercommunication-of-smart-home-part-4-thing-model",
+            "evidenceRefs": [
+              "ev_004"
+            ],
+            "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/",
+            "observedAt": "2026-12-08T10:02:19.381Z"
+          },
+          {
+            "cells": [
+              "Interconnection and intercommunication of smart home – Part 5: Security Specifications",
+              "mandatory national standard",
+              "establishes the security baseline",
+              "March 16, 2026",
+              "March 17 to March 23, 2026"
+            ],
+            "recordKey": "rec_interconnection-and-intercommunication-of-smart-home-part-5-security-specifications",
+            "evidenceRefs": [
+              "ev_004"
+            ],
+            "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/",
+            "observedAt": "2026-12-08T10:02:19.381Z"
+          },
+          {
+            "cells": [
+              "Unified Smart Home Interconnection Series Standards (OneConnect)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_unified-smart-home-interconnection-series-standards-oneconnect",
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779",
+            "observedAt": "2026-12-08T10:02:19.381Z"
+          },
+          {
+            "cells": [
+              "T/CHEAA 0049—2025 Technical Requirements for Smart Home Local Interconnection",
+              "group standard",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_t-cheaa-0049-2025-technical-requirements-for-smart-home-local-interconnection",
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779",
+            "observedAt": "2026-12-08T10:02:19.381Z"
+          },
+          {
+            "cells": [
+              "Smart Home Interconnection Standard",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_smart-home-interconnection-standard",
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779",
+            "observedAt": "2026-12-08T10:02:19.381Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08T10:02:19.381Z"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this an official English translation of GB/T 46456?",
+      "answer": "No. The site is independent and not affiliated with any drafting body or government agency. Its English reading guides are the site owner's own interpretations, written alongside the original Chinese text so you can always check the source clause. For a commercial official-style translation, ChinaStandards.org sells an English PDF of Part 1."
+    },
+    {
+      "question": "How are differences between the draft and the official text handled?",
+      "answer": "Every clause page shows the original text and the interpretation side by side and labels which text each passage comes from. Where a draft clause differs from the published standard, the difference is marked explicitly rather than blended into one reading. The [clause library](/clauses/) indexes every clause this way."
+    },
+    {
+      "question": "When will Parts 2 to 5 be confirmed on this page?",
+      "answer": "When their official records are published and checked. Part 1 is confirmed against openstd.samr.gov.cn and ChinaStandards.org as of 8 December 2026; the other four parts are listed from the series structure and await the same official check. The timeline page tracks publication progress for the series."
+    },
+    {
+      "question": "Is GB/T 46456 the mandatory standard?",
+      "answer": "No. GB/T 46456 is a recommended national standard series. The mandatory national standard for smart home interoperability is a separate, still unpublished document. Reading GB/T 46456 now still pays off: it defines the architecture and vocabulary the ecosystem is converging on."
+    },
+    {
+      "question": "Where can I buy the full official text?",
+      "answer": "Part 1 is listed on ChinaStandards.org as an English PDF. This site sells reading guides and interpretation, not the standard documents themselves, so the two complement each other rather than compete."
+    },
+    {
+      "question": "Who is this site for?",
+      "answer": "Standards-affairs, compliance, certification and product managers at appliance and IoT companies whose China-bound products will face conformity testing once the mandatory national standard takes effect. The [pricing page](/pricing/) lists the free reading and the paid professional and team plans."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "GB/T 46456 Parts Explained in English",
+    "publisher": {
+      "@type": "Organization",
+      "name": "China Smart Home Interoperability Standard Iish"
+    }
+  }
+}

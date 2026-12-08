@@ -1,0 +1,136 @@
+{
+  "title": "China Smart Home Interoperability Standard Iish: GB translation price",
+  "description": "See what free reading covers and what a Professional or Team plan adds: English interpretation of all 5 draft parts, seats for your team, or a one-time draft series report.",
+  "h1": "Pricing: free reading, Professional and Team plans",
+  "heroText": "Reading China Smart Home Interoperability Standard Iish is free. Paying buys speed and depth for a team that has to act on the standards: interpretation of the clause library across all 5 draft parts, more seats, and a written report you can circulate. Prices are in US dollars, charged through Stripe, and you can cancel any time.",
+  "ctas": [
+    {
+      "label": "Start reading free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "See plans",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "One plan per reader. Most visitors need only the free site; the paid plans exist for a compliance team that needs every clause, not the highlights.",
+      "items": [
+        {
+          "title": "Free — read the site",
+          "body": "Every explainer page, the timeline, the GB/T vs Matter comparison and the clause library's public layer cost nothing, with no account. The free layer carries the site's core interpretation of what each standard requires and when."
+        },
+        {
+          "title": "Professional — $19 a month",
+          "body": "For one standards-affairs or compliance manager who needs the full clause-level English text and interpretation of all 5 draft parts. No waiting and no preview limits on the clause library. Also available yearly at $192 a year (two months free against monthly)."
+        },
+        {
+          "title": "Team — $79 a month",
+          "body": "The same full clause coverage for 5 seats, so a product, certification and legal group reads from one shared interpretation instead of five conflicting notes. Also available yearly at $792 a year (two months free against monthly)."
+        },
+        {
+          "title": "Draft Series Report — $149 once",
+          "body": "A one-time written report on the five mandatory standard drafts: what each draft requires, how the drafts differ from the issued parts, and what to watch next. Pay once, no subscription."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Only these differ between plans; everything else on the site is free for everyone.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Free",
+          "Professional",
+          "Team",
+          "Draft Series Report"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$19 a month or $192 a year",
+              "$79 a month or $792 a year"
+            ],
+            "status": "working",
+            "recordKey": "cmp-price",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Seats",
+              "1",
+              "1",
+              "5"
+            ],
+            "status": "working",
+            "recordKey": "cmp-seats",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Draft parts interpreted",
+              "Public layer only",
+              "All 5",
+              "All 5"
+            ],
+            "status": "working",
+            "recordKey": "cmp-parts",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Billing",
+              "None",
+              "Monthly or yearly",
+              "Monthly or yearly"
+            ],
+            "status": "working",
+            "recordKey": "cmp-billing",
+            "observedAt": "2026-12-08"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does the yearly price buy over monthly?",
+      "answer": "The same plan at two months free: Professional is $192 a year instead of $228 billed monthly, and Team is $792 a year instead of $948. Entitlements are identical; only the billing period and the price differ."
+    },
+    {
+      "question": "Can I cancel?",
+      "answer": "Yes, any time, from your account page. Cancelling stops the next charge and keeps your access until the end of the period you already paid for."
+    },
+    {
+      "question": "Do you refund?",
+      "answer": "The refund and cancellation terms are set out on the refund policy page, linked in the footer. In short: cancel any time and you keep access to the end of the paid period; the one-time Draft Series Report is delivered on purchase."
+    },
+    {
+      "question": "How do I pay?",
+      "answer": "Checkout runs through Stripe and takes the usual international cards. Prices are shown and charged in US dollars."
+    },
+    {
+      "question": "Is the official Chinese standard text behind the paywall?",
+      "answer": "No. SAMR publishes the Chinese text free on its open standards portal. What you pay for here is the English translation and clause-level interpretation, which no official body provides."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "China Smart Home Interoperability Standard Iish plans",
+    "description": "English interpretation plans for China's GB/T 46456 smart home interoperability standard and its five drafted mandatory parts.",
+    "brand": {
+      "@type": "Organization",
+      "name": "China Smart Home Interoperability Standard Iish"
+    }
+  }
+}

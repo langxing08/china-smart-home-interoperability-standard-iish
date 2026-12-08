@@ -1,0 +1,28 @@
+{
+  "title": "China Smart Home Interoperability Standard Iish — Terms of Service",
+  "description": "Terms for reading the site and for paid plans: what the content is, what it is not, and how subscriptions work.",
+  "h1": "Terms of service",
+  "heroText": "These terms cover reading the site and buying a plan. The short version: the content is interpretation, not legal advice, and the site is independent of every body behind the standard.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-the-content-is",
+      "title": "What the content is",
+      "body": "All English text and interpretation on this site is a working translation and reading prepared by the site. It is provided for information. It is not an official translation, not legal advice, and not a substitute for the published standard text or certified professional translation. Compliance decisions should rest on official sources and accredited testing."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "This site is independent and run by its owner. It has no affiliation with the China Household Electric Appliance Research Institute, the Ministry of Industry and Information Technology, any standards committee, or any standards store. Product and body names appear only to identify them factually."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions and purchases",
+      "body": "Paid plans grant reading access as described on the pricing page and can be cancelled at any time; the [refund and cancellation policy](/refund-policy/) states refund terms. Site content remains the site's; your right is to read it while your plan is active."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
