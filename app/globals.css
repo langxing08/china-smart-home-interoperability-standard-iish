@@ -159,6 +159,8 @@ a:hover { text-decoration-thickness: 2px; }
 .site-footer li { margin-bottom: 10px; }
 .site-footer .footer-note {
   margin-top: var(--space-5);
+  margin-left: 0;
+  margin-right: auto;
   font-size: 0.9rem;
   color: #9fb2ac;
   max-width: 70ch;
