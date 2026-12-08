@@ -7,10 +7,11 @@
 // several matches → list with a refine hint, no match → error. Everything the
 // component writes comes from lib/ui-strings.ts by key.
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { searchClauses, type ClauseEntry } from "@/lib/clauses";
 import { fill, uiStringsFor } from "@/lib/ui-strings";
+import { trackEvent } from "@/lib/events";
 
 type Props = { language?: string; id?: string };
 
@@ -56,6 +57,29 @@ export default function ClauseLookup({ language = "en", id = "lookup" }: Props) 
     () => (submitted ? searchClauses(submitted) : []),
     [submitted],
   );
+
+  // Measurement (owner-accounts.md, "Events"): the lookup's task events fire
+  // once per submitted query, in this effect that answers the completed
+  // submit — never on page load and never twice for one rendered result.
+  // attempt_id is in-memory only (aggregate privacy mode, nothing stored).
+  const attemptIdRef = useRef("");
+  const reportedRef = useRef("");
+  useEffect(() => {
+    if (!submitted || reportedRef.current === submitted) return;
+    reportedRef.current = submitted;
+    const attempt = `a_${Math.random().toString(16).slice(2, 10)}${Date.now().toString(16)}`;
+    attemptIdRef.current = attempt;
+    trackEvent("task_start", { tool: "clause_lookup", query: submitted, attempt_id: attempt });
+    if (matches.length >= 1) {
+      trackEvent("task_complete", { tool: "clause_lookup", query: submitted, matches: matches.length, attempt_id: attempt });
+      if (matches.length === 1) {
+        const c = matches[0];
+        trackEvent("clause_opened", { clause: c.number, part: c.part, status: c.status, attempt_id: attempt });
+      }
+    } else {
+      trackEvent("task_error", { tool: "clause_lookup", query: submitted, reason: "no_match", attempt_id: attempt });
+    }
+  }, [submitted, matches]);
 
   const ready = query.trim().length > 0;
   const formRef = (e: React.FormEvent) => {

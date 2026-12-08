@@ -176,6 +176,17 @@ export type SiteConfig = {
   toolSpecs?: ToolSpec[];
   /** Pricing release authority, separate from required product capabilities. */
   publicSalesAllowed?: boolean;
+  /** The analytics platforms the owner connected (owner-accounts.md,
+   *  "Analytics"): one key per platform, each present only when the owner has
+   *  it. components/site/Analytics.tsx reads this and loads each one's script
+   *  on the production site only; ids are never written into components. */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    cloudflare?: string;
+    gtm?: string;
+    plausible?: { src: string; domain: string };
+  } | null;
   runtimeRequirements?: {
     requiresCapability: boolean;
     requiredCapabilityOperations: string[];
