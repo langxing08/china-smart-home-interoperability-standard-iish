@@ -133,6 +133,42 @@ async function handleWebhook(request, env) {
   return json({ ok: true });
 }
 
+// The site's first-party event record (owner-accounts.md, "Events"): every
+// page event the helper reports lands in shipsite_events with an id of
+// "evt_" + 16 lowercase hex. purchase / refund / checkout_started /
+// checkout_completed are payment events only the Worker's own payment code
+// writes (with "evs_" ids), so the browser route refuses them: a page can
+// send anything, and a payment the page reported is no payment.
+const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+
+async function handleEvents(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const body = await readJson(request);
+  const name = String(body.name ?? "");
+  if (!EVENT_NAME_RE.test(name)) return json({ error: "invalid_event_name", ok: false }, 400);
+  if (WORKER_ONLY_EVENTS.has(name)) return json({ error: "worker_only_event", ok: false }, 400);
+  const path = String(body.path ?? "/");
+  if (!path.startsWith("/") || path.length > 256) return json({ error: "invalid_path", ok: false }, 400);
+  let props = body.props ?? {};
+  if (typeof props !== "object" || props === null || Array.isArray(props)) props = {};
+  const propsJson = JSON.stringify(props);
+  if (propsJson.length > 2048) return json({ error: "props_too_large", ok: false }, 400);
+  const sid = typeof body.sid === "string" ? body.sid.slice(0, 64) : "";
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const id = "evt_" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  // The Worker's own clock stamps the row, and rows past 90 days are swept
+  // on the way in, so the table never grows past what the funnel needs.
+  const occurredAt = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+  await env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+  ).bind(id, name, path, propsJson, occurredAt, sid).run();
+  await env.DB.prepare(
+    "DELETE FROM shipsite_events WHERE occurred_at < ?"
+  ).bind(new Date(Date.now() - 90 * 24 * 3600_000).toISOString().replace(/\.\d{3}Z$/, "Z")).run();
+  return json({ ok: true, id });
+}
+
 export async function handleApi(request, env) {
   const { pathname } = new URL(request.url);
   const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
@@ -177,6 +213,9 @@ export async function handleApi(request, env) {
 
   if (pathname === "/api/_site/contact") {
     return corsSameOrigin(await handleContact(request, env));
+  }
+  if (pathname === "/api/_site/events") {
+    return corsSameOrigin(await handleEvents(request, env));
   }
   if (pathname === "/api/alerts/subscribe") {
     return corsSameOrigin(await handleAlerts(request, env));
