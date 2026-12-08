@@ -173,6 +173,9 @@ export async function handleApi(request, env) {
   const { pathname } = new URL(request.url);
   const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
 
+  if (pathname === "/api/health") {
+    return json({ ok: true });
+  }
   if (pathname === "/api/auth/config") {
     return json({ sign_in_ready: authReady(env) });
   }
@@ -184,7 +187,13 @@ export async function handleApi(request, env) {
     return json({ error: "google_auth_not_configured" }, 409);
   }
   if (pathname === "/api/auth/google/callback") {
-    return new Response(null, { status: 302, headers: { Location: "/?sign_in=google_auth_not_configured" } });
+    // A visitor opening the callback directly gets sent home (there is no
+    // sign-in entry on the free-first site); a script gets an honest JSON
+    // answer, never a raw 5xx.
+    if (wantsHtml) {
+      return new Response(null, { status: 302, headers: { Location: "/?sign_in=google_auth_not_configured" } });
+    }
+    return json({ error: "google_auth_not_configured", ok: false }, 409);
   }
   if (pathname === "/api/auth/me") {
     return json({ signed_in: false, sign_in_ready: authReady(env) });
@@ -194,12 +203,20 @@ export async function handleApi(request, env) {
   }
 
   if (pathname === "/api/pay/checkout" || pathname === "/api/pay/portal") {
-    if (!paymentReady(env)) return json({ error: "payment_not_connected" }, 503);
-    // Selling is not enabled yet; the routes exist and answer honestly.
-    return json({ error: "payment_not_connected" }, 503);
+    // Selling is not enabled yet (free-first launch). A visitor who opens
+    // the route is sent to the pricing page, where the paid plan sits as
+    // "Coming soon"; a script gets 503 payments_not_ready — the honest
+    // waiting-for-the-owner answer, never a raw 5xx.
+    if (wantsHtml) {
+      return new Response(null, { status: 302, headers: { Location: "/pricing/?payment=not_connected" } });
+    }
+    return json({ error: "payments_not_ready" }, 503);
   }
   if (pathname === "/api/pay/return") {
-    return new Response(null, { status: 302, headers: { Location: "/pricing/?payment=returned" } });
+    if (wantsHtml) {
+      return new Response(null, { status: 302, headers: { Location: "/pricing/?payment=returned" } });
+    }
+    return json({ error: "payments_not_connected", ok: false }, 409);
   }
   if (pathname === "/api/pay/plan") {
     return corsSameOrigin(await handlePayPlan(request, env));
