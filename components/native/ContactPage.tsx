@@ -18,6 +18,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
             <RichText text={content.heroText} className="hero-text" />
           </div>
         </div>
+        <article>
         <section className="section" id="write-to-us">
           <div className="container contact-grid">
             <div>
@@ -27,6 +28,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
         </section>
         <PageSections sections={content.sections ?? []} />
         <PageFaq faq={content.faq ?? []} />
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

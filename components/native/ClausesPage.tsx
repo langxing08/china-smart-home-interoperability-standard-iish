@@ -13,6 +13,7 @@ export default function ClausesPage({ route, content, config }: NativeRouteProps
     <>
       <SiteHeader config={config} currentPath={currentPath} />
       <main id="main">
+        <article>
         <section className="page-head">
           <div className="container narrow">
             <h1>{content.h1}</h1>
@@ -39,6 +40,7 @@ export default function ClausesPage({ route, content, config }: NativeRouteProps
             </a>
           </div>
         </section>
+        </article>
       </main>
       <SiteFooter config={config} />
     </>

@@ -18,8 +18,10 @@ export default function PrivacyPage({ route, content, config }: NativeRouteProps
             <RichText text={content.heroText} className="hero-text" />
           </div>
         </div>
-        <PageSections sections={content.sections ?? []} />
-        {content.faq && content.faq.length > 0 ? <PageFaq faq={content.faq} /> : null}
+        <article>
+          <PageSections sections={content.sections ?? []} />
+          {content.faq && content.faq.length > 0 ? <PageFaq faq={content.faq} /> : null}
+        </article>
       </main>
       <SiteFooter config={config} />
     </>
