@@ -1,7 +1,7 @@
 {
-  "title": "GB Smart Home Interoperability Standard Part Series of Mandatory National Standards for Smart Home Interconnection and Interoperability in English",
-  "description": "English text and interpretation of GB smart home interoperability standard part Series of Mandatory National Standards for Smart Home Interconnection and Interoperability: scope, key clauses, current status and what changes for smart home products.",
-  "h1": "GB smart home interoperability standard part Series of Mandatory National Standards for Smart Home Interconnection and Interoperability: English text and interpretation",
+  "title": "IISH Mandatory Standards Series in English",
+  "description": "English text and interpretation of GB smart home interoperability standard part Series of Mandatory Standards: scope, key clauses, current status and what changes for smart home products.",
+  "h1": "Series of Mandatory Standards — English text and interpretation",
   "heroText": "You get the scope at a glance, the clauses that decide whether a product passes, and the dates that matter. The full series is indexed on the [standards hub](/standards/), and the clause-by-clause reading continues in the [clause library](/clauses/).",
   "ctas": [
     {
@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "What the text says",
-          "body": "The English text of Series of Mandatory National Standards for Smart Home Interconnection and Interoperability is a working translation prepared for this site. Each clause keeps its official numbering, so what you read here matches the structure a Chinese-language copy uses and a certification engineer can follow along without the Chinese original open."
+          "body": "The English text of Series of Mandatory Standards is a working translation prepared for this site. Each clause keeps its official numbering, so what you read here matches the structure a Chinese-language copy uses and a certification engineer can follow along without the Chinese original open."
         },
         {
           "title": "What it means",
@@ -38,7 +38,7 @@
     {
       "id": "status-and-dates",
       "title": "Status and dates",
-      "body": "This section tracks where Series of Mandatory National Standards for Smart Home Interconnection and Interoperability stands now: whether the part is at public consultation draft, approved but unpublished, or published with an effective date. Dates are checked against public sources and updated as the status moves.",
+      "body": "This section tracks where Series of Mandatory Standards stands now: whether the part is at public consultation draft, approved but unpublished, or published with an effective date. Dates are checked against public sources and updated as the status moves.",
       "items": [
         {
           "title": "Where to watch",
@@ -49,7 +49,7 @@
     {
       "id": "what-changes-for-products",
       "title": "What changes for products",
-      "body": "For a vendor selling connected home devices into China, Series of Mandatory National Standards for Smart Home Interconnection and Interoperability turns interoperability from a feature choice into a compliance condition. This section reads the part the way a product manager needs it: which product categories it reaches, what a device must implement, and how conformity is demonstrated.",
+      "body": "For a vendor selling connected home devices into China, Series of Mandatory Standards turns interoperability from a feature choice into a compliance condition. This section reads the part the way a product manager needs it: which product categories it reaches, what a device must implement, and how conformity is demonstrated.",
       "items": [
         {
           "title": "Who has to comply",
@@ -72,7 +72,7 @@
     },
     {
       "id": "record-data",
-      "title": "Series of Mandatory National Standards for Smart Home Interconnection and Interoperability",
+      "title": "Series of Mandatory Standards",
       "body": "",
       "table": {
         "columns": [
@@ -209,7 +209,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "GB smart home interoperability standard part Series of Mandatory National Standards for Smart Home Interconnection and Interoperability: English text and interpretation",
+    "headline": "GB smart home interoperability standard part Series of Mandatory Standards: English text and interpretation",
     "author": {
       "@type": "Organization",
       "name": "China Smart Home Interoperability Standard Iish"

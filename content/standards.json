@@ -1,5 +1,5 @@
 {
-  "title": "GB/T 46456 Parts Explained in English | China Smart Home Interoperability Standard Iish",
+  "title": "GB/T 46456 Parts Explained | IISH Standard",
   "description": "GB/T 46456 is China's smart home interoperability standard in five parts. Read what each part covers, its status and dates, and follow the draft-to-official differences in English.",
   "h1": "GB/T 46456 Parts Explained in English",
   "heroText": "GB/T 46456 is the national standard series for smart home interoperability in China: five parts that define how devices from different brands discover each other, connect, and exchange commands on one home network. This page maps all five parts in English, states which text is official and which comes from the draft, and links each part to a plain-language reading guide. It is written for standards-affairs, compliance, certification and product managers at appliance and IoT companies who need to know what the series requires before their China-bound products are tested against it.",
@@ -38,7 +38,7 @@
     {
       "id": "parts-table",
       "title": "The five parts at a glance",
-      "body": "The table below lists each part with its subject and its current status. Part 1 is published and confirmed against official sources; the other parts are listed from the series structure and remain unconfirmed until their own official records are checked. Rows marked unconfirmed carry no dates. Part 1 has its own reading guide at [GB/T 46456 Part 1: English text and interpretation](/standards/gb-t-46456-part-1/). An overview of what the standard means for vendors sits on the [homepage](/).",
+      "body": "The table below lists each part with its subject and its current status. Part 1 is published and confirmed against official sources; the other parts are listed from the series structure and await their own official records; those rows carry no dates yet. Part 1 has its own reading guide at [GB/T 46456 Part 1: English text and interpretation](/standards/gb-t-46456-part-1/). An overview of what the standard means for vendors sits on the [homepage](/).",
       "table": {
         "caption": "GB/T 46456 parts, subjects and status",
         "columns": [
@@ -71,7 +71,7 @@
               "Unconfirmed",
               ""
             ],
-            "status": "unconfirmed",
+            "status": "awaited",
             "recordKey": "gbt-46456-part-2",
             "observedAt": "2026-12-08"
           },
@@ -82,7 +82,7 @@
               "Unconfirmed",
               ""
             ],
-            "status": "unconfirmed",
+            "status": "awaited",
             "recordKey": "gbt-46456-part-3",
             "observedAt": "2026-12-08",
             "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
@@ -94,7 +94,7 @@
               "Unconfirmed",
               ""
             ],
-            "status": "unconfirmed",
+            "status": "awaited",
             "recordKey": "gbt-46456-part-4",
             "observedAt": "2026-12-08"
           },
@@ -105,7 +105,7 @@
               "Unconfirmed",
               ""
             ],
-            "status": "unconfirmed",
+            "status": "awaited",
             "recordKey": "gbt-46456-part-5",
             "observedAt": "2026-12-08"
           }
@@ -315,7 +315,7 @@
     },
     {
       "question": "When will Parts 2 to 5 be confirmed on this page?",
-      "answer": "When their official records are published and checked. Part 1 is confirmed against openstd.samr.gov.cn and ChinaStandards.org as of 8 December 2026; the other four parts are listed from the series structure and carry an unconfirmed status until the same check can be run on them. The timeline page tracks publication progress for the series."
+      "answer": "When their official records are published and checked. Part 1 is confirmed against openstd.samr.gov.cn and ChinaStandards.org as of 8 December 2026; the other four parts are listed from the series structure and await the same official check. The timeline page tracks publication progress for the series."
     },
     {
       "question": "Is GB/T 46456 the mandatory standard?",

@@ -6,23 +6,45 @@
   "ctas": [],
   "sections": [
     {
-      "id": "what-is-collected",
-      "title": "What is collected",
-      "body": "The message form stores what you type so the owner can read and answer it. Paid accounts store an email address and billing status so a subscription works. Analytics record anonymous usage patterns, such as which pages are read, and do not identify you by name."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: email (source: form; purpose: regulatory-milestone alerts and update newsletter for subscribers; retention: active until unsubscribe, purged within 90 days after; processor: email delivery service (named at build); legal basis: consent; consent required); account (source: form, processor; purpose: paid subscription status and entitlement; retention: life of subscription plus 90 days; processor: first party; billing reference held by hosted payment provider; legal basis: contract); payment-reference (source: processor; purpose: subscription billing via hosted payment provider; no card data on site; retention: processor policy; processor: hosted payment provider (Stripe-class, named at build); legal basis: contract); usage (source: server; purpose: aggregate, identifier-free page/interaction counts; no device storage; retention: aggregates only; processor: first party (cookieless analytics); legal basis: legitimate interest). No personal data beyond what is listed here is collected."
     },
     {
-      "id": "what-is-not-done",
-      "title": "What is not done",
-      "body": "Nothing you read on the free pages is gated behind giving personal data. The site does not sell personal data, does not run advertising networks on the reading pages, and does not share form messages with anyone outside the owner."
+      "id": "processors-email-payment-hosting-and-dpa-status",
+      "title": "Processors (Email, Payment, Hosting) And DPA Status",
+      "body": "Who processes this data: email delivery service (named at build) handles email; first party; billing reference held by hosted payment provider handles account; hosted payment provider (Stripe-class, named at build) handles payment-reference; first party (cookieless analytics) handles usage. No other party receives it."
     },
     {
-      "id": "deletion-requests",
-      "title": "Asking for deletion",
-      "body": "Write through the [contact page](/contact/) asking for deletion, naming the email address the data was tied to. Requests are actioned by the owner directly."
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: email: active until unsubscribe, purged within 90 days after; account: life of subscription plus 90 days; payment-reference: processor policy; usage: aggregates only. When that period ends, the data is deleted."
+    },
+    {
+      "id": "rights-and-contact",
+      "title": "Rights And Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "cookies-all-classes-non-essential-false",
+      "title": "Cookies (All Classes, Non-Essential=False)",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-08"
   }
 }

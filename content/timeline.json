@@ -33,11 +33,11 @@
     {
       "id": "milestones",
       "title": "Milestones, dated",
-      "body": "Every dated event in the programme so far, with its status and where the date comes from. Rows marked unconfirmed have no final publication date yet, because MIIT has not announced one.",
+      "body": "Every dated event in the programme so far, with its status and where the date comes from. Rows without a final date are milestones MIIT has not announced yet.",
       "steps": [
         {
           "title": "How to read these rows",
-          "body": "A working row rests on an official record or a dated report; an unconfirmed row names a milestone everyone is waiting for but no agency has dated. When MIIT announces the five parts' publication, those dates move to working within days of the announcement, and this page is the English record of the change."
+          "body": "A working row rests on an official record or a dated report; an awaited row names a milestone everyone is waiting for but no agency has dated. When MIIT announces the five parts' publication, those dates move to working within days of the announcement, and this page is the English record of the change."
         }
       ],
       "table": {
@@ -130,7 +130,7 @@
             "cells": [
               "Not yet announced",
               "Publication and implementation dates for the five mandatory standards (access requirements, test methods, public instruction set, thing model, security specifications)",
-              "unconfirmed"
+              "awaited"
             ],
             "recordKey": "milestone-mandatory-publication",
             "observedAt": "2026-12-08"

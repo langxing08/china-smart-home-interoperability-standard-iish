@@ -10,12 +10,9 @@
       "primary": false
     },
     {
-      "label": "Get Professional",
+      "label": "See plans",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "professional",
-      "provider": "stripe"
+      "primary": true
     }
   ],
   "sections": [
