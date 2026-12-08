@@ -380,7 +380,7 @@ footer, header, .section { border: none; }
 .hero-center { text-align: left; }
 .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: var(--space-5); align-items: start; }
 .hero-copy { max-width: 60ch; }
-.hero-directory { background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-4); }
+.hero-directory { background: var(--surface); padding: var(--space-5) 0; }
 .hero-directory-grid { display: grid; gap: 10px; }
 .page-head { padding: var(--space-5) 0 0; }
 .page-contents {
@@ -413,6 +413,10 @@ footer, header, .section { border: none; }
   padding: var(--space-5) 0;
 }
 .tool-band { background: var(--surface); padding: var(--space-5) 0; }
+/* the band itself is the tool's bounded surface: its text sits on the shared
+   content edge, so the card look is dropped here (the clause result keeps its
+   own card) */
+.tool-band .tool-card { background: none; border-radius: 0; padding: 0; }
 .lookup-row { display: grid; gap: 12px; }
 .lookup-hint { font-size: 0.9rem; color: var(--ink-quiet); margin: 0; }
 .lookup-count { font-size: 0.9rem; color: var(--ink-quiet); margin: 8px 0 0; }
