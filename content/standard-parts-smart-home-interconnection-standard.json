@@ -1,0 +1,233 @@
+{
+  "title": "IISH Interconnection Standard explained in English",
+  "description": "English text and interpretation of GB smart home interoperability standard part Smart Home Interconnection Standard: scope, key clauses, current status and what changes for smart home products.",
+  "h1": "The Interconnection Standard — English text and interpretation",
+  "heroText": "You get the scope at a glance, the clauses that decide whether a product passes, and the dates that matter. The full series is indexed on the [standards hub](/standards/), and the clause-by-clause reading continues in the [clause library](/clauses/).",
+  "ctas": [
+    {
+      "label": "Read the clause library",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "See the full timeline",
+      "href": "/timeline/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "original-vs-interpretation",
+      "title": "Original text vs interpretation",
+      "body": "Every clause page in this part is shown side by side: the English rendering of the clause on one side, and what it means for a product team on the other. Where the working draft differs from the wording later published through the national standards process, the difference is marked on the clause, so you never mistake draft language for binding text.",
+      "items": [
+        {
+          "title": "What the text says",
+          "body": "The English text of Smart Home Interconnection Standard is a working translation prepared for this site. Each clause keeps its official numbering, so what you read here matches the structure a Chinese-language copy uses and a certification engineer can follow along without the Chinese original open."
+        },
+        {
+          "title": "What it means",
+          "body": "The interpretation column states the requirement in engineering terms: what a device must support, what it must expose, and what a test would check. Clauses that define test methods are read as the procedure a laboratory would run, not as abstract requirements, because that is how a pass or fail is actually decided."
+        },
+        {
+          "title": "Draft vs official wording",
+          "body": "The owner of this site holds the public consultation draft of all five parts. Interpretation marks every place the draft text still needs checking against the final published version, and flags clauses that changed between drafts rather than presenting the last draft as final."
+        }
+      ]
+    },
+    {
+      "id": "status-and-dates",
+      "title": "Status and dates",
+      "body": "This section tracks where Smart Home Interconnection Standard stands now: whether the part is at public consultation draft, approved but unpublished, or published with an effective date. Dates are checked against public sources and updated as the status moves.",
+      "items": [
+        {
+          "title": "Where to watch",
+          "body": "The [timeline page](/timeline/) keeps every date for the whole series in one place, from the first public consultation draft to the implementation date. When the final text is released, each part page updates within days and marks what moved against the draft."
+        }
+      ]
+    },
+    {
+      "id": "what-changes-for-products",
+      "title": "What changes for products",
+      "body": "For a vendor selling connected home devices into China, Smart Home Interconnection Standard turns interoperability from a feature choice into a compliance condition. This section reads the part the way a product manager needs it: which product categories it reaches, what a device must implement, and how conformity is demonstrated.",
+      "items": [
+        {
+          "title": "Who has to comply",
+          "body": "The series is drafted as a mandatory national standard, so devices in its scope must meet it to be sold in China, whatever protocol stack they ship with elsewhere. The interpretation on each clause notes whether the requirement lands on the device, the companion app or the cloud service behind it."
+        },
+        {
+          "title": "How conformity is shown",
+          "body": "The draft's conformity chapters lean on defined test methods, and testing runs through accredited laboratories in China. The China Household Electric Appliance Research Institute, known as CHEARI, is the institute leading the standard's drafting, and its test infrastructure is the natural reference point when the conformity testing requirements take effect."
+        },
+        {
+          "title": "What to do before the effective date",
+          "body": "The practical move is a gap read: map your product's interfaces against the part's requirements while the draft is still open, and keep the open questions in a list. Teams that start this early file the gaps as feedback during consultation, which is cheaper than redesigning after publication."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "Sources and further reading",
+      "body": "This site is independent and reads the standard from public and purchased sources; it is not affiliated with any drafting body. The Chinese official text is published through China's national standards full-text disclosure system, and commercial English translations of the series, such as the [GB/T 46456-1-2025 listing at ChinaStandards.org](https://chinastandards.org/standards/gb-t-46456-1-2025) (read 2026-12-08), exist for buyers who need a certified translation. For how Chinese standardisation works from a European trade perspective, [SESEC](https://www.sesec-eu.org/) (read 2026-12-08) publishes background on the Chinese standardisation system. Questions or corrections go through the [contact page](/contact/), and the site's plan and pricing are on [the pricing page](/pricing/)."
+    },
+    {
+      "id": "record-data",
+      "title": "Smart Home Interconnection Standard",
+      "body": "",
+      "table": {
+        "columns": [
+          "Attribute",
+          "Value"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "definition",
+              "a technical standards system promoted by China addressing interoperability between smart home devices of different brands"
+            ],
+            "recordKey": "rec_smart-home-interconnection-standard",
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "problem-addressed",
+              "data silos among smart home devices from different brands"
+            ],
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "industry-transition",
+              "from Single Product Intelligence to Whole-House Active Intelligence"
+            ],
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "fundamental-problems",
+              "operating system fragmentation, non-unified connection protocols, lack of interconnection standards"
+            ],
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "user-pain-points",
+              "brand barriers and app silos causing fragmented user experience"
+            ],
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "national-standards-kick-off",
+              "August 12, 2024 in Beijing for three national standards including Information Technology Equipment Interconnection — Smart Home Interoperability"
+            ],
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "series-kick-off",
+              "December 9, 2025 in Shanghai for four standards in the Smart Home Interoperability series"
+            ],
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "mandatory-comments",
+              "April 2026, MIIT solicited comments on six mandatory national standard plan projects"
+            ],
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "drafting-stage",
+              "July 2026, moved from architecture design stage to substantive drafting stage"
+            ],
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "expected-implementation",
+              "mandatory national standard expected in the second half of 2027"
+            ],
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "state-support",
+              "cross-brand interoperability of smart home to be promoted during the 15th Five-Year Plan period"
+            ],
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779",
+            "observedAt": "2026-12-08"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the English text on this page an official translation?",
+      "answer": "No. The English text is a working translation prepared by this independent site for reading and interpretation. For a certified official translation used in legal or certification filings, buy a professionally translated edition from a standards store. The site marks where its working translation follows the draft rather than published text."
+    },
+    {
+      "question": "Does this part apply to products sold outside China?",
+      "answer": "Not directly. GB/T 46456 is a Chinese national standard, drafted as mandatory for products in its scope on the Chinese market. A global product line usually still reads it, because design choices made for China compliance affect the roadmap, and some requirements echo into international platform planning. The [comparison with Matter](/vs-matter/) covers that overlap."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "GB smart home interoperability standard part Smart Home Interconnection Standard: English text and interpretation",
+    "author": {
+      "@type": "Organization",
+      "name": "China Smart Home Interoperability Standard Iish"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "China Smart Home Interoperability Standard Iish"
+    }
+  }
+}

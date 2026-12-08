@@ -1,0 +1,70 @@
+{
+  "title": "China Smart Home IISH: Refund & Cancellation",
+  "description": "How to cancel a subscription on China Smart Home Interoperability Standard Iish, what cancellation covers, and how refund requests are handled.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "This page explains how to stop a paid subscription on China Smart Home Interoperability Standard Iish and how refund requests are handled. All cancellation and refund requests go through the contact form; include the email address you paid with and the plan name.",
+  "ctas": [
+    {
+      "label": "Go to the contact form",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-can-buy",
+      "title": "What you can buy",
+      "body": "This site sells three paid items: a Professional subscription, a Team subscription, and a one-time Draft Series Report. Each is described on its own page.",
+      "items": [
+        {
+          "title": "Professional and Team subscriptions",
+          "body": "Recurring plans that renew automatically at the end of each billing period. Prices and seat counts are listed on the pricing page."
+        },
+        {
+          "title": "Draft Series Report",
+          "body": "A one-time purchase of the five draft parts interpreted in English, delivered after payment. Nothing renews and nothing charges again."
+        }
+      ]
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel at any time from your account page or by writing through the contact form. Cancellation stops the next renewal charge. Your plan stays active until the end of the period you already paid for, and no further charge is made after that.",
+      "items": [
+        {
+          "title": "Keep your access to the end",
+          "body": "Cancelling does not end your access immediately. You keep reading until the paid period runs out."
+        },
+        {
+          "title": "Seats on the Team plan",
+          "body": "A cancelled Team plan keeps its five seats working until the paid period ends, then closes."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "Subscription refunds and one-time purchase refunds are handled case by case. Write through the contact form with the email you paid with, the plan or report name, the date of the charge, and what went wrong, so the request can be acted on. Because the paid material is delivered digitally at purchase, requests made after substantial use may not qualify.",
+      "items": [
+        {
+          "title": "What a refund request should include",
+          "body": "The paying email address, the charge date, the plan or report name, and the reason. A payment transaction reference helps when one is available."
+        }
+      ]
+    },
+    {
+      "id": "how-to-reach-us",
+      "title": "How to reach us",
+      "body": "This site is run independently by its owner, with no affiliation to any drafting body, government agency or standards store. Use the contact form for anything about a charge; that is the one channel, and it is read directly by the owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund & Cancellation Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "China Smart Home Interoperability Standard Iish"
+    }
+  }
+}
