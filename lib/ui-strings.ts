@@ -22,6 +22,8 @@ const primary = {
   statusOfficial: "Published text",
   statusDraft: "Draft",
   statusCheckLine: "Status checked {date}",
+  lookupExample: "Try an example: clause 7.2",
+  lookupExampleCredit: "Example excerpt from GB/T 46456.1-2025, the official published text.",
   zhLabel: "Original Chinese",
   enLabel: "English interpretation",
   contactName: "Contact form",

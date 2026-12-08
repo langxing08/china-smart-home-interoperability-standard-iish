@@ -10,7 +10,8 @@ import { VideoEmbed } from "@/components/VideoEmbed";
  *  literally loses them. */
 export function RichText({ text, className }: { text: string; className?: string }) {
   const nodes: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(((?:https?:\/\/[^)\s]+)|(?:\/[^)\s]+))\)/g;
+  const re =
+    /\[([^\]]+)\]\(((?:https?:\/\/|\/)(?:[^()]|\([^()]*\))*)\)/g;
   let last = 0;
   let match: RegExpExecArray | null;
   let key = 0;

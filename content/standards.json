@@ -38,7 +38,7 @@
     {
       "id": "parts-table",
       "title": "The five parts at a glance",
-      "body": "The table below lists each part with its subject and its current status. Part 1 is published and confirmed against official sources; the other parts are listed from the series structure and await their own official records; those rows carry no dates yet. Part 1 has its own reading guide at [GB/T 46456 Part 1: English text and interpretation](/standards/gb-t-46456-part-1/). An overview of what the standard means for vendors sits on the [homepage](/).",
+      "body": "The table below lists each part with its subject and its current status. Part 1 is published and confirmed against official sources; the other parts are listed from the series structure and await their own official records; those rows carry no dates yet. Part 1 has its own reading guide at [GB/T 46456 Part 1: English text and interpretation](/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/). An overview of what the standard means for vendors sits on the [homepage](/).",
       "table": {
         "caption": "GB/T 46456 parts, subjects and status",
         "columns": [

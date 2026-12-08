@@ -53,11 +53,11 @@ async function handleContact(request, env) {
   }
   const ipHash = await hashIp(env, request);
   const now = Date.now();
-  // Rate limit: 5 messages per hour per visitor.
+  // Rate limit: 30 messages per hour per visitor (shared-IP networks).
   const recent = await env.DB.prepare(
     "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip_hash = ? AND created_at > ?"
   ).bind(ipHash, now - 3600_000).first();
-  if ((recent?.n ?? 0) >= 5) return json({ error: "rate_limited", ok: false }, 429);
+  if ((recent?.n ?? 0) >= 30) return json({ error: "rate_limited", ok: false }, 429);
   const id = crypto.randomUUID();
   await env.DB.prepare(
     "INSERT INTO shipsite_contact_messages (id, email, topic, message, created_at, ip_hash) VALUES (?, ?, ?, ?, ?, ?)"

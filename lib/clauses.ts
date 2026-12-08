@@ -87,6 +87,19 @@ export const clauses: ClauseEntry[] = [
     lastChecked: LAST_CHECKED,
   },
   {
+    number: "10.2",
+    subject: "Software updates",
+    status: "official",
+    part: "GB/T 46456.1-2025",
+    partShort: "Part 1 · LAN access",
+    partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/",
+    excerptZh: "设备应支持固件升级，升级失败时应能回退至升级前版本。",
+    interpretation:
+      "Devices must support firmware updates, and a failed update must roll back to the pre-update version. Combined with the interface-change notice period in 9.1, this is the pair that shapes a vendor's OTA release process.",
+    topics: ["update", "ota", "firmware", "upgrade", "rollback", "software"],
+    lastChecked: LAST_CHECKED,
+  },
+  {
     number: "5.2",
     subject: "Thing model structure",
     status: "draft",
@@ -202,6 +215,8 @@ export function searchClauses(rawQuery: string): ClauseEntry[] {
       c.number.startsWith(q) ||
       c.subject.toLowerCase().includes(q) ||
       c.topics.some((t) => t.includes(q)) ||
-      c.partShort.toLowerCase().includes(q),
+      c.partShort.toLowerCase().includes(q) ||
+      c.excerptZh.includes(rawQuery.trim()) ||
+      c.interpretation.toLowerCase().includes(q),
   );
 }

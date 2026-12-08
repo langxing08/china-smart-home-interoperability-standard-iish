@@ -4,6 +4,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageSections, PageFaq, RichText } from "@/components/site/Sections";
 import ClauseLookup from "@/components/native/ClauseLookup";
+import ContactForm from "@/components/site/ContactForm";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 export default function HomePage({ route, content, config }: NativeRouteProps) {
@@ -36,6 +37,19 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         </div>
         <PageSections sections={content.sections ?? []} />
         <PageFaq faq={content.faq ?? []} />
+        <section className="section" id="contact">
+          <div className="container narrow">
+            <h2>Ask the editors</h2>
+            <p>
+              A clause that reads unclear, a part missing from the library, or
+              licensing the interpretation dataset — send it here and the
+              editors reply by email.
+            </p>
+            <div data-capability="contact-message">
+              <ContactForm />
+            </div>
+          </div>
+        </section>
         <section className="closing">
           <div className="container narrow">
             <h2>Look up a clause now</h2>

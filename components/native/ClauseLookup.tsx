@@ -133,6 +133,22 @@ export default function ClauseLookup({ language = "en", id = "lookup" }: Props) 
           </button>
         </div>
       </form>
+      <p className="lookup-example-row">
+        <button
+          type="button"
+          className="link-example"
+          data-shipsite-example
+          onClick={() => {
+            setQuery("7.2");
+            setSubmitted("7.2");
+          }}
+        >
+          {t.lookupExample}
+        </button>
+        <span className="lookup-example-credit" data-shipsite-example-credit>
+          {t.lookupExampleCredit}
+        </span>
+      </p>
       <div
         className="lookup-result"
         data-tool-output

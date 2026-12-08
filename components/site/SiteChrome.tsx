@@ -37,6 +37,7 @@ export function SiteHeader({
 
   return (
     <header className="site-header">
+      <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       <a className="skip-link" href="#main">
         {t.skipToContent}
       </a>

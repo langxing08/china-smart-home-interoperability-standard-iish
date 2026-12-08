@@ -73,7 +73,7 @@ a:hover { text-decoration-thickness: 2px; }
 .skip-link:focus-visible { left: 0; }
 
 .container {
-  max-width: 1120px;
+  max-width: 1168px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -254,6 +254,10 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- controls ---------- */
 button, .button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   background: var(--accent);
   color: #fff;
   border: none;
@@ -262,6 +266,7 @@ button, .button-primary {
   min-height: 44px;
   font-family: var(--font-body);
   font-size: 1rem;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -269,9 +274,20 @@ button:hover, .button-primary:hover { background: var(--accent-hover); }
 button:active, .button-primary:active { background: var(--accent-active); }
 button[aria-disabled="true"] { background: #9db8b1; cursor: not-allowed; }
 .button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   background: var(--surface);
   color: var(--accent);
   border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px 24px;
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 .button-secondary:hover { background: #e7efec; }
 
@@ -344,7 +360,13 @@ footer, header, .section { border: none; }
 .plan-price { font-size: 2.4rem; font-family: var(--font-heading); font-weight: 600; }
 
 /* ---------- reading layout helpers ---------- */
-.container.narrow { max-width: 780px; }
+/* The narrow reading column shares the header/hero box: its painted box is
+   1168px wide (780 + 48 padding), left-aligned with .container at every width. */
+.container.narrow {
+  max-width: 780px;
+  margin-left: max(0px, calc((100% - 1168px) / 2));
+  margin-right: auto;
+}
 .breadcrumb { font-size: 0.9rem; color: var(--ink-quiet); margin-bottom: var(--space-3); }
 .breadcrumb a { color: var(--ink-quiet); }
 .breadcrumb a:hover { color: var(--accent); }
@@ -354,6 +376,7 @@ footer, header, .section { border: none; }
   background: var(--surface);
 }
 .hero-legal .container { display: block; }
+.hero-center .container { display: block; max-width: 760px; }
 .hero-center { text-align: left; }
 .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: var(--space-5); align-items: start; }
 .hero-copy { max-width: 60ch; }
@@ -367,7 +390,15 @@ footer, header, .section { border: none; }
   font-size: 0.95rem;
 }
 .page-contents ul { margin: 0; padding-left: 18px; }
-.content-section { max-width: 780px; }
+.content-section {
+  max-width: 828px;
+  margin-left: max(0px, calc((100% - 1168px) / 2));
+  margin-right: auto;
+}
+/* a narrow container already inside the reading column must not re-apply
+   the page-level offset (its parent is only 780-828px wide, so the calc
+   clamps to 0 and pushes it to the screen edge) */
+.content-section .container.narrow { max-width: none; margin-left: 0; margin-right: 0; }
 .section-figure {
   margin: var(--space-4) 0;
   font-size: 0.9rem;
@@ -379,9 +410,7 @@ footer, header, .section { border: none; }
 .step-list li { margin-bottom: 12px; }
 .closing {
   background: var(--surface);
-  border-radius: var(--radius-lg);
-  padding: var(--space-5) var(--space-4);
-  max-width: 780px;
+  padding: var(--space-5) 0;
 }
 .tool-band { background: var(--surface); padding: var(--space-5) 0; }
 .lookup-row { display: grid; gap: 12px; }
@@ -407,7 +436,8 @@ footer, header, .section { border: none; }
   border-top: 2px solid var(--edge-soft);
 }
 .timeline-page .rail-section:first-child { border-top: none; }
-.timeline-page .rail-event { display: grid; grid-template-columns: 150px 1fr; gap: var(--space-4); padding: 10px 0; }
+.timeline-page .rail-event { display: block; padding: 0 0 var(--space-4) var(--space-4); border-left: 3px solid var(--edge-soft); margin-left: 6px; }
+.timeline-page .date-rail { border-left: none; }
 .timeline-page .rail-event time { font-weight: 700; color: var(--accent); }
 
 /* ---------- pricing ---------- */
@@ -428,7 +458,7 @@ footer, header, .section { border: none; }
 .plan-price { font-size: 2.4rem; font-family: var(--font-heading); font-weight: 600; margin: 8px 0 0; }
 .plan-unit { color: var(--ink-quiet); font-size: 0.95rem; margin: 0 0 var(--space-3); }
 .plan-terms { font-size: 0.85rem; color: var(--ink-quiet); margin-top: 10px; }
-.plan-card .button-primary, .plan-card .button-secondary { width: 100%; margin-top: auto; }
+.plan-card .button-primary, .plan-card .button-secondary { width: 100%; box-sizing: border-box; margin-top: auto; }
 .plans-smallprint { font-size: 0.9rem; color: var(--ink-quiet); max-width: 72ch; }
 .period-toggle {
   display: inline-flex;
@@ -470,8 +500,16 @@ footer, header, .section { border: none; }
   .main-nav { display: none; }
   .menu-button { display: inline-flex; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
+  .plan-grid { grid-template-columns: 1fr; }
+  .plan-card { min-width: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* Clause lookup example row */
+.lookup-example-row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:10px 0 0;}
+.link-example{background:none;border:none;padding:4px 0;font:inherit;font-size:0.9rem;color:var(--accent-ink,#1c6b5a);text-decoration:underline;cursor:pointer;min-height:24px;}
+.link-example:hover{color:var(--accent-ink-strong,#14544a);}
+.lookup-example-credit{font-size:0.8rem;color:var(--ink-soft,#4c5a56);}
