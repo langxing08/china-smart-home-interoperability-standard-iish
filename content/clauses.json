@@ -121,7 +121,7 @@
   "faq": [
     {
       "question": "Can I search in Chinese?",
-      "answer": "Yes. The search matches clause numbers, English subjects, topics and the Chinese excerpt text, so 7.2, 网关 and gateway all reach the same clause."
+      "answer": "Yes. The search matches clause numbers, English subjects, topics and the original Chinese excerpt text, so 7.2 and gateway all reach the same clause."
     },
     {
       "question": "What happens when several clauses match my search?",

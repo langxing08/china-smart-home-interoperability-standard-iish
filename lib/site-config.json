@@ -1164,13 +1164,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2838,5 +2831,12 @@
       ]
     }
   ],
-  "footerNote": "An independent site run by its owner, with no affiliation to any drafting body, government agency or standards store. Interpretation only — not legal advice; compliance decisions should rest on official sources and accredited testing."
+  "footerNote": "An independent site run by its owner, with no affiliation to any drafting body, government agency or standards store. Interpretation only — not legal advice; compliance decisions should rest on official sources and accredited testing.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }

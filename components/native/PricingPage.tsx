@@ -51,7 +51,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
       annual: "$792",
       lead: "Product, certification and legal together",
       points: [
-        "The same full clause coverage as Professional",
+        "The same full clause coverage as the single-seat plan",
         "5 seats, one shared interpretation",
       ],
       terms: {
