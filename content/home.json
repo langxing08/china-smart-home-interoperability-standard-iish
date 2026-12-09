@@ -1,8 +1,8 @@
 {
-  "title": "China Smart Home Interoperability Standard Iish Explained in English",
-  "description": "Independent English guide to China's smart home interoperability standard: GB/T 46456, the five mandatory parts in development, and clause-level interpretation. Free to read.",
-  "h1": "China Smart Home Interoperability Standard (IISH) Explained",
-  "heroText": "China is building a mandatory smart home interoperability standard. No official English version exists yet. This independent site explains GB/T 46456 and the five mandatory parts in development, clause by clause. Each clause entry shows a short excerpt of the original text beside our own interpretation. A compliance or standards-affairs team can see what China will require, without reading Chinese.",
+  "title": "Interconnection and Intercommunication of Smart Home (IISH) Explained in English",
+  "description": "Independent English guide to China's smart home interoperability standard: Interconnection and Intercommunication of Smart Home (IISH), GB/T 46456 and the five mandatory parts in development, with clause-level interpretation. Free to read.",
+  "h1": "Interconnection and Intercommunication of Smart Home (IISH): China's Smart Home Interoperability Standard Explained",
+  "heroText": "China is building a mandatory smart home interoperability standard, officially titled Interconnection and Intercommunication of Smart Home (IISH). No official English version exists yet. This independent site explains GB/T 46456 and the five mandatory parts in development, clause by clause. Each clause entry shows a short excerpt of the original text beside our own interpretation. A compliance or standards-affairs team can see what China will require, without reading Chinese.",
   "ctas": [
     {
       "label": "Browse the clause library",
@@ -19,7 +19,7 @@
     {
       "id": "direct-answer",
       "title": "What this site is",
-      "body": "This site explains China's smart home interconnection standard in English for engineers, product managers and compliance teams outside China. The series behind it is GB/T 46456 (published under the IISH banner) and the five proposed mandatory national standards that follow it. The core of the site is a clause lookup in the first screen: type a clause number such as 7.2 or a topic such as gateway, and the library answers in place — a single clause opens as a card with the original Chinese excerpt beside a plain-English interpretation and an Official/Draft mark; several clauses come back as a list you can click to open one; nothing matches and it says so, with the closest subjects suggested by the error. The search runs entirely in your browser over the site's clause dataset of thirteen interpreted clauses covering LAN access, binding, scenes, gateway conversion, platform interfaces, the thing model, local control, security and the series scope. There is no official English translation of these documents yet, so this site is built to be the systematic English reference while the texts land."
+      "body": "This site explains China's smart home interconnection standard in English for engineers, product managers and compliance teams outside China. The series behind it is GB/T 46456 (published under Interconnection and Intercommunication of Smart Home, whose short name is IISH) and the five proposed mandatory national standards that follow it. The core of the site is a clause lookup in the first screen: type a clause number such as 7.2 or a topic such as gateway, and the library answers in place — a single clause opens as a card with the original Chinese excerpt beside a plain-English interpretation and an Official/Draft mark; several clauses come back as a list you can click to open one; nothing matches and it says so, with the closest subjects suggested by the error. The search runs entirely in your browser over the site's clause dataset of thirteen interpreted clauses covering LAN access, binding, scenes, gateway conversion, platform interfaces, the thing model, local control, security and the series scope. There is no official English translation of these documents yet, so this site is built to be the systematic English reference while the texts land."
     },
     {
       "id": "status-now",
@@ -168,7 +168,7 @@
     },
     {
       "question": "What is IISH?",
-      "answer": "The English short name used for China's smart home interconnection standardisation work: the GB/T 46456 series plus the five proposed mandatory national standards, led by the China Household Electric Appliance Research Institute. This site treats IISH as the comparable to what Matter is internationally, and explains it clause by clause in English."
+      "answer": "It stands for Interconnection and Intercommunication of Smart Home — the official English title on the cover of the standard series. IISH is the short name taken from that full title, and it covers the GB/T 46456 series plus the five proposed mandatory national standards, led by the China Household Electric Appliance Research Institute. This site treats IISH as the comparable to what Matter is internationally, and explains it clause by clause in English."
     },
     {
       "question": "Is there an official English translation?",
@@ -188,7 +188,7 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "China Smart Home Interoperability Standard (IISH) Explained",
+        "name": "Interconnection and Intercommunication of Smart Home (IISH): China's Smart Home Interoperability Standard Explained",
         "inLanguage": "en",
         "publisher": {
           "@type": "Organization",

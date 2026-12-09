@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "China Smart Home Interoperability Standard Iish Explained in English",
-      "description": "Independent English guide to China's smart home interoperability standard: GB/T 46456, the five mandatory parts in development, and clause-level interpretation. Free to read.",
+      "title": "Interconnection and Intercommunication of Smart Home (IISH) Explained in English",
+      "description": "Independent English guide to China's smart home interoperability standard: Interconnection and Intercommunication of Smart Home (IISH), GB/T 46456 and the five mandatory parts in development, with clause-level interpretation. Free to read.",
       "index": true,
       "canonical": "/",
       "navLabel": "Home",
@@ -2832,6 +2832,7 @@
     }
   ],
   "footerNote": "An independent site run by its owner, with no affiliation to any drafting body, government agency or standards store. Interpretation only — not legal advice; compliance decisions should rest on official sources and accredited testing.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -2839,7 +2840,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-LHE8QLCFKD"
   }
