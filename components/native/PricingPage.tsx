@@ -1,14 +1,13 @@
 "use client";
-// Pricing: plan cards are the page's object. The paid cards carry the real
-// purchase buttons once the Worker's /api/pay/status reports the payment
-// platform connected for this environment; until then they carry the honest
-// "Checkout is being connected" state instead of a dead button. Monthly
-// billing only: the yearly SKUs and the one-time report were removed from
-// the catalog at the owner's request (Free / Professional / Team only).
-// The approved comparison table renders below the cards; plans section facts
-// are carried by the cards themselves.
+// Pricing: plan cards are the page's object. The site launches free first:
+// free use needs no account, so while it is free there is no checkout
+// control anywhere — the paid cards say "Coming soon" with nothing to buy
+// today. The Worker's /api/pay routes and the Waffo products stay in place;
+// the purchase buttons come back with the turn-on. Monthly billing only:
+// the yearly SKUs and the one-time report were removed from the catalog at
+// the owner's request (Free / Professional / Team only).
+// The approved comparison table renders below the cards.
 
-import { useEffect, useState } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/RichText";
 import { PageFaq } from "@/components/site/PageSections";
@@ -25,67 +24,6 @@ type PlanCard = Plan & {
 };
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
-  // Real checkout: the page asks the Worker's /api/pay/status whether the
-  // payment platform is connected for this environment. Until it answers,
-  // and whenever it answers "not connected", the paid cards carry the
-  // honest "Checkout is being connected" state — never a dead button.
-  const [payReady, setPayReady] = useState<boolean | null>(null);
-  const [opening, setOpening] = useState<string | null>(null);
-  const [openError, setOpenError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/pay/status")
-      .then((response) => (response.ok ? response.json() : { keysBound: false }))
-      .then((data: { keysBound?: boolean }) => {
-        if (!cancelled) setPayReady(Boolean(data?.keysBound));
-      })
-      .catch(() => {
-        if (!cancelled) setPayReady(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  function tierFor(plan: Plan): string {
-    if (plan.id === "professional") return "pro";
-    if (plan.id === "team") return "team";
-    return plan.id;
-  }
-
-  function buyLabel(plan: Plan): string {
-    return `Buy ${plan.name} — ${plan.price}/month`;
-  }
-
-  async function startCheckout(plan: Plan) {
-    const tier = tierFor(plan);
-    setOpening(tier);
-    setOpenError(null);
-    try {
-      const response = await fetch("/api/pay/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: plan.id, billingPeriod: "month" }),
-      });
-      const data = (await response.json().catch(() => ({}))) as { checkoutUrl?: string; error?: string };
-      if (response.ok && typeof data.checkoutUrl === "string" && data.checkoutUrl) {
-        window.location.assign(data.checkoutUrl);
-        return;
-      }
-      if (response.status === 503 || data.error === "payments_not_ready" || data.error === "payment_not_connected") {
-        setPayReady(false);
-      } else {
-        setOpenError(
-          `Checkout could not start (the site answered “${data.error ?? `status ${response.status}`}”). Please try again.`,
-        );
-      }
-    } catch {
-      setOpenError("Checkout could not start — please try again.");
-    }
-    setOpening(null);
-  }
-
   const plans: PlanCard[] = [
     {
       id: "free",
@@ -163,28 +101,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     >
                       {plan.cta?.label ?? "Open the clause library"}
                     </a>
-                  ) : payReady ? (
-                    <a
-                      data-shipsite-checkout
-                      data-product={tierFor(plan)}
-                      href={`/api/pay/checkout?plan=${plan.id}&billingPeriod=month`}
-                      className="button-primary"
-                      aria-busy={opening === tierFor(plan)}
-                      onClick={(event) => {
-                        event.preventDefault();
-                        void startCheckout(plan);
-                      }}
-                    >
-                      {opening === tierFor(plan) ? "Opening checkout…" : buyLabel(plan)}
-                    </a>
                   ) : (
                     <span className="button-primary button-soon" aria-disabled="true">
-                      Checkout is being connected
+                      Coming soon
                     </span>
                   )}
-                  {openError && plan.id !== "free" ? (
-                    <p className="plan-error" role="status">{openError}</p>
-                  ) : null}
                   {plan.terms ? (
                     <p className="plan-terms">{plan.terms}</p>
                   ) : null}
@@ -196,16 +117,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               speed and depth for a team that has to act on the standards. Prices in US
               dollars, charged through our payment provider, cancel any time.
             </p>
-            {payReady ? (
-              <p className="plans-restore">
-                Already paid?{" "}
-                <a data-shipsite-restore-purchase href="/contact/">
-                  Restore your purchase
-                </a>{" "}
-                — write from the address on your receipt and include the order id printed
-                on it; we look the purchase up on the payment platform for you.
-              </p>
-            ) : null}
           </div>
         </section>
         {(content.sections ?? [])
