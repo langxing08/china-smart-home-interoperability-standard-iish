@@ -33,6 +33,7 @@
 import { Children, isValidElement } from "react";
 import type { ReactNode } from "react";
 import { PageIndex } from "./PageIndex";
+import { InlineText } from "./InlineText";
 
 /**
  * A page that reads long: three or more titled reading sections side by side in one parent, no aside and no tool.
@@ -165,7 +166,7 @@ export function Section({ id, title, lead, aside, band, level = 2, className, ch
         {title || lead ? (
           <div className="ss-head">
             {title ? <Heading id={titleId}>{title}</Heading> : null}
-            {lead ? <p className="ss-lead lead">{lead}</p> : null}
+            {lead ? <p className="ss-lead lead">{typeof lead === "string" ? <InlineText text={lead} /> : lead}</p> : null}
           </div>
         ) : null}
         {body.length || aside ? (

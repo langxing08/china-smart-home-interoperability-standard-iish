@@ -8,7 +8,7 @@
     {
       "id": "why-mandatory",
       "title": "Why a mandatory layer",
-      "body": "The published GB/T 46456 editions describe the architecture and are recommended standards. The five drafts now moving through China's standardization process add the enforceable layer: exact LAN access behaviour, the test cases that prove it, a public instruction set devices must answer, the thing model that defines the data they exchange, and the security specification that binds it together. Their final mandatory numbering is not assigned yet, so this site refers to them as draft Parts 1 to 5, with GB XXXXX as the numbering placeholder."
+      "body": "The five drafts now moving through China's standardization process add the enforceable layer: exact LAN access behaviour, the test cases that prove it, a public instruction set devices must answer, the thing model that defines the data they exchange, and the security specification that binds it together. Their final mandatory numbering is not assigned yet, so this site refers to them as draft Parts 1 to 5, with GB XXXXX as the numbering placeholder. Based on draft texts; the officially published text prevails."
     },
     {
       "id": "the-five-parts",

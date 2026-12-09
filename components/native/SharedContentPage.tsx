@@ -1,0 +1,94 @@
+import { Section } from "@/components/Layout";
+import { InlineText } from "@/components/InlineText";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import type { NativeRouteProps } from "./registry";
+
+/** The placeholder renderer for pages composed later: it renders the page's
+ *  approved copy as-is (sections in content order, links live), in the
+ *  site's system. It renders no tool. */
+function rowCells(row: unknown): string[] {
+  if (Array.isArray(row)) return row.map(String);
+  const r = row as { cells?: string[] };
+  return (r.cells ?? []).map(String);
+}
+
+export default function SharedContentPage({ route, content, config }: NativeRouteProps) {
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main" data-route={route.path}>
+        <Section id="top" level={1}>
+          <h1>{content.h1}</h1>
+          {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
+          {content.ctas?.length ? (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+              {content.ctas.map((cta) => (
+                <a key={cta.href} className={cta.primary ? "btn" : "btn btn--ghost"} href={cta.href}>{cta.label}</a>
+              ))}
+            </div>
+          ) : null}
+        </Section>
+        {content.sections.map((section) => (
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            {section.steps?.length ? (
+              <ol className="ss-points">
+                {section.steps.map((step) => (
+                  <li key={step.title}>
+                    <div className="ss-point">
+                      <strong className="ss-point-title">{step.title}</strong>
+                      <span><InlineText text={step.body} /></span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+            {section.items?.length ? (
+              <ul className="ss-points">
+                {section.items.map((item) => (
+                  <li key={item.title}>
+                    <div className="ss-point">
+                      <strong className="ss-point-title">{item.title}</strong>
+                      <span><InlineText text={item.body} /></span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {section.table ? (
+              <div className="table-wrap">
+                <table className="data-table">
+                  <thead><tr>{section.table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                  <tbody>
+                    {section.table.rows.map((row, i) => (
+                      <tr key={i}>{rowCells(row).map((cell, j) => <td key={j}><InlineText text={cell} /></td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
+            {section.image ? (
+              <figure className="figure">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+                {section.image.caption ? <figcaption><InlineText text={section.image.caption} /></figcaption> : null}
+              </figure>
+            ) : null}
+          </Section>
+        ))}
+        {content.faq?.length ? (
+          <Section id="faq" title="Frequently asked questions">
+            <div className="faq">
+              {content.faq.map((qa) => (
+                <details key={qa.question}>
+                  <summary>{qa.question}</summary>
+                  <div><InlineText text={qa.answer} /></div>
+                </details>
+              ))}
+            </div>
+          </Section>
+        ) : null}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

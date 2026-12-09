@@ -1,1 +1,8 @@
-{}
+{
+  "/images/hero-smarthome.png": {
+    "src": "/images/derived/share/hero-smarthome.c37ec18a.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "c37ec18a9ae236cc205f14eb5138b873a96b3eb04b18b2c4e88bd90d96caba15"
+  }
+}

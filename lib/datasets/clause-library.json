@@ -1,274 +1,274 @@
 {
- "collection": "clause-library",
- "observedAt": "2026-12-09T13:11:02.139Z",
- "recordCount": 32,
- "records": [
-  {
-   "name": "Clause 1: Scope",
-   "fields": {
-    "standard": "GB/T 46456.1-2025",
-    "clause-number": "1",
-    "clause-title": "Scope",
-    "describes": "smart home interconnectivity architecture",
-    "specifies": "execution devices and control devices used to achieve smart home interconnectivity",
-    "general-requirements": "backup devices, gateways, and service platforms",
-    "applies-to": "design, research and development, and application of smart home interconnectivity"
-   },
-   "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-  },
-  {
-   "name": "Clause 2: Normative References",
-   "fields": {
-    "standard": "GB/T 46456.1-2025",
-    "clause-number": "2",
-    "clause-title": "Normative References",
-    "referenced-standard": "GB/T 46456.3 Interconnection of information technology equipment - Interconnection and intercommunication of smart home - Part 3: General requirements for local interconnection",
-    "dated-citations-rule": "dated citations are not included; for undated references the latest version applies"
-   },
-   "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-  },
-  {
-   "name": "Clause 3: Terms and Definitions",
-   "fields": {
-    "standard": "GB/T 46456.1-2025",
-    "clause-number": "3",
-    "clause-title": "Terms and Definitions",
-    "defined-term-smart-home": "connecting home products and integrating home services to provide a more convenient, comfortable, safe, efficient, and environmentally friendly living environment",
-    "defined-term-execution-device": "logical device that executes commands from a service platform or control device",
-    "defined-term-control-device": "logical device that manages or controls the execution of devices",
-    "defined-term-gateway": "logic device with network connectivity and protocol conversion capabilities that can communicate with service platforms, execution devices, and control devices",
-    "defined-term-service-platform": "platform providing access and management functions for devices, control devices, and gateways"
-   },
-   "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-  },
-  {
-   "name": "Clause 4: Abbreviations",
-   "fields": {
-    "standard": "GB/T 46456.1-2025",
-    "clause-number": "4",
-    "clause-title": "Abbreviations"
-   },
-   "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-  },
-  {
-   "name": "Clause 5: Smart Home Interconnectivity Architecture",
-   "fields": {
-    "standard": "GB/T 46456.1-2025",
-    "clause-number": "5",
-    "clause-title": "Smart Home Interconnectivity Architecture"
-   },
-   "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-  },
-  {
-   "name": "Clause 6: Actuating devices",
-   "fields": {
-    "standard": "GB/T 46456.1-2025",
-    "clause-number": "6",
-    "clause-title": "Actuating devices",
-    "device-examples": "smoke sensors, human body sensors, smart clothes racks, smart door locks, smart cameras",
-    "device-function": "execute commands from a service platform or control device; have data acquisition or sensing functions"
-   },
-   "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-  },
-  {
-   "name": "Clause 7: Control equipment",
-   "fields": {
-    "standard": "GB/T 46456.1-2025",
-    "clause-number": "7",
-    "clause-title": "Control equipment",
-    "subclauses": "General Rules; Binding; Unbinding; Control and execution equipment; Scene Management; Internet outage",
-    "device-function": "manages or controls the execution of devices",
-    "device-examples": "mobile devices with smart home applications installed, local hub gateways or smart speakers with control functions, home control panels"
-   },
-   "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-  },
-  {
-   "name": "Clause 8: Gateways",
-   "fields": {
-    "standard": "GB/T 46456.1-2025",
-    "clause-number": "8",
-    "clause-title": "Gateways",
-    "subclauses": "Connection Control; Protocol Conversion; Data Processing; Equipment Management; Identity Management; Scene Configuration",
-    "device-capabilities": "network connectivity and protocol conversion",
-    "communication-with": "service platforms, execution devices, and control devices"
-   },
-   "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-  },
-  {
-   "name": "Clause 9: Service Platforms",
-   "fields": {
-    "standard": "GB/T 46456.1-2025",
-    "clause-number": "9",
-    "clause-title": "Service Platforms",
-    "subclauses": "Interface Management; Equipment Management; User Management",
-    "function": "provides access and management functions for devices, control devices, and gateways",
-    "deployment": "generally deployed in the cloud; can also be deployed on a local home server, local gateway, or control device"
-   },
-   "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-  },
-  {
-   "name": ".github/ workflows",
-   "fields": {
-    "name": ".github/ workflows"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": ".shipsite",
-   "fields": {
-    "name": ".shipsite"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "app",
-   "fields": {
-    "name": "app"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "backend",
-   "fields": {
-    "name": "backend"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "checks",
-   "fields": {
-    "name": "checks"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "components",
-   "fields": {
-    "name": "components"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "content",
-   "fields": {
-    "name": "content"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "db",
-   "fields": {
-    "name": "db"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "lib",
-   "fields": {
-    "name": "lib"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "migrations",
-   "fields": {
-    "name": "migrations"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "public",
-   "fields": {
-    "name": "public"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "scripts",
-   "fields": {
-    "name": "scripts"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "asset-manifest.json",
-   "fields": {
-    "name": "asset-manifest.json"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "backend-manifest.json",
-   "fields": {
-    "name": "backend-manifest.json"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "next-env.d.ts",
-   "fields": {
-    "name": "next-env.d.ts"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "next.config.ts",
-   "fields": {
-    "name": "next.config.ts"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "package-lock.json",
-   "fields": {
-    "name": "package-lock.json"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "package.json",
-   "fields": {
-    "name": "package.json"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "postcss.config.mjs",
-   "fields": {
-    "name": "postcss.config.mjs"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "tsconfig.json",
-   "fields": {
-    "name": "tsconfig.json"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "worker.mjs",
-   "fields": {
-    "name": "worker.mjs"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "wrangler.toml",
-   "fields": {
-    "name": "wrangler.toml"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "Editions of GB/T 46456.1",
-   "fields": {
-    "edition": "GB/T 46456.1-2025",
-    "title": "Interconnection of information technology equipment - Interconnection and intercommunication of smart home - Part 1: Architecture and general requirements",
-    "revision": "current edition",
-    "status": "Current"
-   },
-   "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-  }
- ]
+  "collection": "clause-library",
+  "observedAt": "2026-12-09T13:11:02.139Z",
+  "recordCount": 32,
+  "records": [
+    {
+      "name": "Clause 1: Scope",
+      "fields": {
+        "standard": "Draft Part 1 (GB XXXXX, number to be confirmed)",
+        "clause-number": "1",
+        "clause-title": "Scope",
+        "describes": "smart home interconnectivity architecture",
+        "specifies": "execution devices and control devices used to achieve smart home interconnectivity",
+        "general-requirements": "backup devices, gateways, and service platforms",
+        "applies-to": "design, research and development, and application of smart home interconnectivity"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "Clause 2: Normative References",
+      "fields": {
+        "standard": "Draft Part 1 (GB XXXXX, number to be confirmed)",
+        "clause-number": "2",
+        "clause-title": "Normative References",
+        "referenced-standard": "Draft Part 3 (GB XXXXX, number to be confirmed) Interconnection of information technology equipment - Interconnection and intercommunication of smart home - Part 3: General requirements for local interconnection",
+        "dated-citations-rule": "dated citations are not included; for undated references the latest version applies"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "Clause 3: Terms and Definitions",
+      "fields": {
+        "standard": "Draft Part 1 (GB XXXXX, number to be confirmed)",
+        "clause-number": "3",
+        "clause-title": "Terms and Definitions",
+        "defined-term-smart-home": "connecting home products and integrating home services to provide a more convenient, comfortable, safe, efficient, and environmentally friendly living environment",
+        "defined-term-execution-device": "logical device that executes commands from a service platform or control device",
+        "defined-term-control-device": "logical device that manages or controls the execution of devices",
+        "defined-term-gateway": "logic device with network connectivity and protocol conversion capabilities that can communicate with service platforms, execution devices, and control devices",
+        "defined-term-service-platform": "platform providing access and management functions for devices, control devices, and gateways"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "Clause 4: Abbreviations",
+      "fields": {
+        "standard": "Draft Part 1 (GB XXXXX, number to be confirmed)",
+        "clause-number": "4",
+        "clause-title": "Abbreviations"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "Clause 5: Smart Home Interconnectivity Architecture",
+      "fields": {
+        "standard": "Draft Part 1 (GB XXXXX, number to be confirmed)",
+        "clause-number": "5",
+        "clause-title": "Smart Home Interconnectivity Architecture"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "Clause 6: Actuating devices",
+      "fields": {
+        "standard": "Draft Part 1 (GB XXXXX, number to be confirmed)",
+        "clause-number": "6",
+        "clause-title": "Actuating devices",
+        "device-examples": "smoke sensors, human body sensors, smart clothes racks, smart door locks, smart cameras",
+        "device-function": "execute commands from a service platform or control device; have data acquisition or sensing functions"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "Clause 7: Control equipment",
+      "fields": {
+        "standard": "Draft Part 1 (GB XXXXX, number to be confirmed)",
+        "clause-number": "7",
+        "clause-title": "Control equipment",
+        "subclauses": "General Rules; Binding; Unbinding; Control and execution equipment; Scene Management; Internet outage",
+        "device-function": "manages or controls the execution of devices",
+        "device-examples": "mobile devices with smart home applications installed, local hub gateways or smart speakers with control functions, home control panels"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "Clause 8: Gateways",
+      "fields": {
+        "standard": "Draft Part 1 (GB XXXXX, number to be confirmed)",
+        "clause-number": "8",
+        "clause-title": "Gateways",
+        "subclauses": "Connection Control; Protocol Conversion; Data Processing; Equipment Management; Identity Management; Scene Configuration",
+        "device-capabilities": "network connectivity and protocol conversion",
+        "communication-with": "service platforms, execution devices, and control devices"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "Clause 9: Service Platforms",
+      "fields": {
+        "standard": "Draft Part 1 (GB XXXXX, number to be confirmed)",
+        "clause-number": "9",
+        "clause-title": "Service Platforms",
+        "subclauses": "Interface Management; Equipment Management; User Management",
+        "function": "provides access and management functions for devices, control devices, and gateways",
+        "deployment": "generally deployed in the cloud; can also be deployed on a local home server, local gateway, or control device"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": ".github/ workflows",
+      "fields": {
+        "name": ".github/ workflows"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": ".shipsite",
+      "fields": {
+        "name": ".shipsite"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "app",
+      "fields": {
+        "name": "app"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "backend",
+      "fields": {
+        "name": "backend"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "checks",
+      "fields": {
+        "name": "checks"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "components",
+      "fields": {
+        "name": "components"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "content",
+      "fields": {
+        "name": "content"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "db",
+      "fields": {
+        "name": "db"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "lib",
+      "fields": {
+        "name": "lib"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "migrations",
+      "fields": {
+        "name": "migrations"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "public",
+      "fields": {
+        "name": "public"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "scripts",
+      "fields": {
+        "name": "scripts"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "asset-manifest.json",
+      "fields": {
+        "name": "asset-manifest.json"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "backend-manifest.json",
+      "fields": {
+        "name": "backend-manifest.json"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "next-env.d.ts",
+      "fields": {
+        "name": "next-env.d.ts"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "next.config.ts",
+      "fields": {
+        "name": "next.config.ts"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "package-lock.json",
+      "fields": {
+        "name": "package-lock.json"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "package.json",
+      "fields": {
+        "name": "package.json"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "postcss.config.mjs",
+      "fields": {
+        "name": "postcss.config.mjs"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "tsconfig.json",
+      "fields": {
+        "name": "tsconfig.json"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "worker.mjs",
+      "fields": {
+        "name": "worker.mjs"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "wrangler.toml",
+      "fields": {
+        "name": "wrangler.toml"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    },
+    {
+      "name": "Editions of the IISH draft series.1",
+      "fields": {
+        "edition": "Draft Part 1 (GB XXXXX, number to be confirmed)",
+        "title": "Interconnection of information technology equipment - Interconnection and intercommunication of smart home - Part 1: Architecture and general requirements",
+        "revision": "current edition",
+        "status": "Current"
+      },
+      "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+    }
+  ]
 }

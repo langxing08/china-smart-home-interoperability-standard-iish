@@ -1,8 +1,8 @@
 {
   "title": "China Smart Home Interoperability Standard IISH — English Guide",
-  "description": "Plain-English guide to China's smart home interoperability standard: the published GB/T 46456 series, the five mandatory drafts, and a clause library with English interpretations.",
+  "description": "Plain-English guide to China's smart home interoperability standard: the five mandatory national-standard drafts, and a clause library with English interpretations.",
   "h1": "China Smart Home Interoperability Standard (IISH) — English Guide",
-  "heroText": "China's smart home interoperability standard is landing in two waves: the GB/T 46456 series is already published, and five mandatory national-standard drafts are moving behind it. This site gives export-compliance engineers and product teams the map and a clause-by-clause library of English interpretations, so you can check what each part demands without reading the Chinese text. Interpretations of the published standards are free; the five drafts' clause interpretations and change alerts are covered on the plans page.",
+  "heroText": "China's smart home interoperability standard is being written as five mandatory national-standard drafts (互联互通, IISH). This site gives export-compliance engineers and product teams the map and a clause-by-clause library of English interpretations, so you can check what each part demands without reading the Chinese text. The clause library and its English interpretations are the heart of the site; plan coverage is described on the plans page.",
   "ctas": [
     {
       "label": "Browse the clause library",
@@ -19,12 +19,12 @@
     {
       "id": "answer",
       "title": "What this standard asks of your product",
-      "body": "The published standard, [GB/T 46456.1-2025](https://chinastandards.org/standards/gb-t-46456-1-2025), was issued by China's State Administration for Market Regulation and SAC on 5 October 2025 and takes effect on 1 February 2026. It defines the smart home interconnectivity architecture and general requirements for execution devices, control devices, gateways and service platforms. Behind it, a series of mandatory national standards is in draft. Type a keyword, a product category or a clause number into the search on the [clause library](/clauses/) page and you get the matching clauses with their part, status and free-or-paid coverage."
+      "body": "The five parts are drafted as mandatory national standards for smart home interconnection and interoperability (互联互通, IISH), developed under SAMR and SAC: requirements for LAN access, the supporting test and instruction parts, the thing model and the security specification. Nothing is published yet, and no official numbers or dates have been announced. Type a keyword, a product category or a clause number into the search on the [clause library](/clauses/) page and you get the matching clauses with their part, status and free-or-paid coverage."
     },
     {
       "id": "standards-map",
       "title": "The standards map",
-      "body": "One table, two layers. The GB/T 46456 series is published and citable. The five draft parts carry the clause-level requirements most device teams will build against, and their numbers stay placeholder until official numbers are announced. Based on draft texts; the officially published text prevails.",
+      "body": "One table, five parts. The five mandatory draft parts carry the clause-level requirements most device teams will build against, and their numbers stay placeholder until official numbers are announced. Based on draft texts; the officially published text prevails.",
       "table": {
         "caption": "China smart home interoperability standards, published and in draft",
         "columns": [
@@ -34,51 +34,6 @@
           "Coverage here"
         ],
         "rows": [
-          {
-            "cells": [
-              "GB/T 46456.1-2025",
-              "Architecture and general requirements; issued 2025-10-05, effective 2026-02-01",
-              "Published and in force",
-              "Free English interpretation"
-            ],
-            "status": "working",
-            "recordKey": "gb-t-46456-1-2025",
-            "evidenceRefs": [
-              "ev_019"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-          },
-          {
-            "cells": [
-              "GB/T 46456.2-2025",
-              "Test method for the series",
-              "Published",
-              "Free English interpretation"
-            ],
-            "status": "working",
-            "recordKey": "gb-t-46456-2-2025",
-            "evidenceRefs": [
-              "ev_019"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-          },
-          {
-            "cells": [
-              "GB/T 46456.3-2025",
-              "General requirements for local (LAN) interconnection",
-              "Published",
-              "Free English interpretation"
-            ],
-            "status": "working",
-            "recordKey": "gb-t-46456-3-2025",
-            "evidenceRefs": [
-              "ev_019"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-          },
           {
             "cells": [
               "GB/T 46455-2025",
@@ -92,7 +47,7 @@
               "ev_019"
             ],
             "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
           },
           {
             "cells": [
@@ -172,7 +127,7 @@
         },
         {
           "title": "Know the boundary",
-          "body": "Free: interpretations of the published GB/T 46456 series, the timeline and the comparison. Paid: clause interpretations of the five drafts, diff tracking and alerts within 48 hours of a draft change. Prices are on the [plans page](/pricing/)."
+          "body": "Free: the timeline, the comparison and sample clause entries. Paid: clause interpretations of the five drafts, diff tracking and alerts within 48 hours of a draft change. Prices are on the [plans page](/pricing/)."
         }
       ]
     },
@@ -184,12 +139,12 @@
   ],
   "faq": [
     {
-      "question": "What does IISH stand for, and is it the same as GB/T 46456?",
-      "answer": "IISH is how this site refers to China's smart home interoperability standard family as a whole: the published GB/T 46456 series plus the five mandatory national-standard drafts now in consultation. GB/T 46456.1-2025, the architecture and general requirements part, is already published and in force since 1 February 2026."
+      "question": "What does IISH stand for, and where does the name come from?",
+      "answer": "IISH is how this site refers to China's smart home interoperability standard family: the five mandatory national-standard drafts for interconnection and interoperability now in consultation, with official numbers (GB XXXXX) not yet assigned."
     },
     {
       "question": "Is certification against this standard mandatory for my product?",
-      "answer": "The published GB/T 46456 series is a recommended national standard. The five draft parts are drafted as mandatory national standards, which would make conformance compulsory for products sold in China once they are finalized and given official numbers. The drafts' final scope and dates are not yet published, so certification requirements follow the officially published text."
+      "answer": "The five draft parts are drafted as mandatory national standards, which would make conformance compulsory for products sold in China once they are finalized and given official numbers. The drafts' final scope and dates are not yet published, so certification requirements follow the officially published text once it exists."
     },
     {
       "question": "How does this compare with Matter interoperability?",
@@ -208,7 +163,7 @@
         "@id": "https://iish.homes/#webpage",
         "url": "https://iish.homes/",
         "name": "China Smart Home Interoperability Standard IISH — English Guide",
-        "description": "Plain-English guide to China's smart home interoperability standard: the published GB/T 46456 series, the five mandatory drafts, and a clause library with English interpretations.",
+        "description": "Plain-English guide to China's smart home interoperability standard: the five mandatory national-standard drafts, and a clause library with English interpretations.",
         "publisher": {
           "@type": "Organization",
           "name": "China Smart Home Interoperability Standard Iish",
@@ -221,10 +176,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What does IISH stand for, and is it the same as GB/T 46456?",
+            "name": "What does IISH stand for, and where does the name come from?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "IISH is how this site refers to China's smart home interoperability standard family as a whole: the published GB/T 46456 series plus the five mandatory national-standard drafts now in consultation. GB/T 46456.1-2025, the architecture and general requirements part, is already published and in force since 1 February 2026."
+              "text": "IISH is how this site refers to China's smart home interoperability standard family: the five mandatory national-standard drafts for interconnection and interoperability now in consultation, with official numbers (GB XXXXX) not yet assigned."
             }
           },
           {
@@ -232,7 +187,7 @@
             "name": "Is certification against this standard mandatory for my product?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The published GB/T 46456 series is a recommended national standard. The five draft parts are drafted as mandatory national standards, which would make conformance compulsory for products sold in China once they are finalized and given official numbers. The drafts' final scope and dates are not yet published, so certification requirements follow the officially published text."
+              "text": "The five draft parts are drafted as mandatory national standards, which would make conformance compulsory for products sold in China once they are finalized and given official numbers. The drafts' final scope and dates are not yet published, so certification requirements follow the officially published text once it exists."
             }
           },
           {

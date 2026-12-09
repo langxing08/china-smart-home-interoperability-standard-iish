@@ -1,8 +1,8 @@
 {
-  "title": "China Smart Home Interconnection Standard, Explained | China Smart Home Interoperability Standard Iish",
-  "description": "Understand China's smart home interconnection standard in plain English: what GB/T 46456 requires, how the five draft parts work, and how to check a clause before you ship a compliant device.",
+  "title": "China Smart Home Interconnection Standard, Explained | China Smart",
+  "description": "Understand China's smart home interconnection standard in plain English: what the five mandatory draft parts require, and how to check a clause before you ship a compliant device.",
   "h1": "China Smart Home Interconnection Standard, Explained",
-  "heroText": "China's smart home interconnection standard, GB/T 46456, tells device makers how products join a home network, describe themselves, talk to each other and stay secure — so any compliant app can run any compliant device. This guide explains the standard in plain English and shows how to check any clause before you design against it.",
+  "heroText": "China's smart home interconnection standard family (互联互通, IISH) — five mandatory national-standard drafts — tells device makers how products join a home network, describe themselves, talk to each other and stay secure — so any compliant app can run any compliant device. This guide explains the standard in plain English and shows how to check any clause before you design against it.",
   "ctas": [
     {
       "label": "Search a clause now",
@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Join the home network by the rules",
-          "body": "Part 1, GB/T 46456.1-2025, fixes local interconnection: how a device is discovered on the LAN, pairs, shares permissions and handles sessions and upgrades — no vendor cloud required in the path."
+          "body": "Draft Part 1 fixes local interconnection: how a device is discovered on the LAN, pairs, shares permissions and handles sessions and upgrades — no vendor cloud required in the path."
         },
         {
           "title": "Speak the shared commands",
@@ -82,11 +82,11 @@
   "faq": [
     {
       "question": "What is China's smart home interconnection standard?",
-      "answer": "GB/T 46456, developed as mandatory national standards. It defines how smart home devices join a home network, describe themselves, exchange commands and stay secure, so devices from different vendors interoperate locally without each vendor's cloud."
+      "answer": "China's smart home interconnection standard family (互联互通, IISH), developed as five mandatory national-standard drafts. It defines how smart home devices join a home network, describe themselves, exchange commands and stay secure, so devices from different vendors interoperate locally without each vendor's cloud."
     },
     {
-      "question": "Is GB/T 46456 the same as the OneConnect series?",
-      "answer": "Yes — OneConnect is the industry shorthand. GB/T 46456 is the published standard number; the five draft parts (access, testing, instructions, thing model, security) sit under that umbrella."
+      "question": "Is IISH the same as the OneConnect series?",
+      "answer": "OneConnect is the industry shorthand for the same family: the five mandatory draft parts (access, testing, instructions, thing model, security), whose official numbers (GB XXXXX) are not yet assigned."
     },
     {
       "question": "Do I need a gateway to comply?",
@@ -125,7 +125,7 @@
             "name": "What is China's smart home interconnection standard?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "GB/T 46456, developed as mandatory national standards. It defines how smart home devices join a home network, describe themselves, exchange commands and stay secure."
+              "text": "China's smart home interconnection standard family (互联互通, IISH), developed as five mandatory national-standard drafts. It defines how smart home devices join a home network, describe themselves, exchange commands and stay secure."
             }
           }
         ]

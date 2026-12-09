@@ -1,139 +1,139 @@
 {
- "collection": "standard-parts",
- "observedAt": "2026-12-08T10:02:19.381Z",
- "recordCount": 9,
- "records": [
-  {
-   "name": "Series of Mandatory National Standards for Smart Home Interconnection and Interoperability",
-   "fields": {
-    "organized-by": "Department of Consumer Goods Industry of the Ministry of Industry and Information Technology",
-    "number-of-parts": "five parts",
-    "parts": "Local Area Network Access Requirements, Local Area Network Access Test Methods, Common Command Set, Thing Model, Security Specifications",
-    "aim": "enable products from different brands to speak the same language",
-    "drafting-status": "drafting completed, joint debugging and verification advanced in parallel",
-    "implementation-stage": "officially entered the stage of industrial implementation",
-    "expected-implementation": "second half of 2027",
-    "public-comment": "MIIT publicly solicited comments on six mandatory national standard plan projects including Part 1: Local Area Network Access Requirements",
-    "related-policy": "Eight departments' Action Plan for Promoting Smart Home Consumption and the Outline of the 15th Five-Year Plan call for formulating these standards",
-    "guangdong-event": "Ecosystem Cultivation 'Ten Thousand Miles Journey' Guangdong First Stop Event held in Foshan"
-   },
-   "sourceUrl": "https://baike.baidu.com/en/item/Series%20of%20Mandatory%20National%20Standards%20for%20Smart%20Home%20Interconnection%20and%20Interoperability/8094185"
-  },
-  {
-   "name": "Interconnection and intercommunication of smart home – Part 1: Requirements for LAN access",
-   "fields": {
-    "standard-type": "mandatory national standard",
-    "focus": "how to connect",
-    "specifies": "general requirements, interface protocols, data formats, and security mechanisms for the full device lifecycle",
-    "lifecycle-coverage": "discovery, network configuration, authentication, control, status reporting, maintenance upgrades",
-    "framework": "open and compatible LAN communication framework",
-    "consistent-with": "T/CHEAA 0049—2025 and the GB/T 38052 series",
-    "scope": "covers a broader range of smart home products",
-    "draft-release": "March 16, 2026",
-    "consultation-period": "March 17 to March 23, 2026"
-   },
-   "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/"
-  },
-  {
-   "name": "Interconnection and intercommunication of smart home – Part 2: Test method for LAN access",
-   "fields": {
-    "standard-type": "mandatory national standard",
-    "focus": "how to test",
-    "defines": "test environments, test requirements, and corresponding test methods",
-    "purpose": "verify product compliance and interoperability in key processes like discovery",
-    "aligns-with": "GB/T 38052.7-2023 Interoperability of smart household appliances system – Part 7: Specification for conformance test",
-    "draft-release": "March 16, 2026",
-    "consultation-period": "March 17 to March 23, 2026"
-   },
-   "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/"
-  },
-  {
-   "name": "Interconnection and intercommunication of smart home – Part 3: Public instruction set",
-   "fields": {
-    "standard-type": "mandatory national standard",
-    "focus": "what to say and how to be understood",
-    "specifies": "types, data formats, and data encoding of public instruction sets for interoperability",
-    "consistent-with": "GB/T 36428-2018 Public instruction set of IoT household electrical appliance",
-    "scope": "covers a broader range of smart home products",
-    "draft-release": "March 16, 2026",
-    "consultation-period": "March 17 to March 23, 2026"
-   },
-   "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/"
-  },
-  {
-   "name": "Interconnection and intercommunication of smart home – Part 4: Thing model",
-   "fields": {
-    "standard-type": "mandatory national standard",
-    "focus": "how a device describes itself",
-    "specifies": "file naming rules, structural composition, and functional point parameter requirements for the thing model",
-    "purpose": "enabling automatic device recognition by platforms",
-    "compared-with": "YD/T 4915-2024 General technical requirement of IoT thing model",
-    "differentiation": "more focused on smart home products themselves",
-    "draft-release": "March 16, 2026",
-    "consultation-period": "March 17 to March 23, 2026"
-   },
-   "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/"
-  },
-  {
-   "name": "Interconnection and intercommunication of smart home – Part 5: Security Specifications",
-   "fields": {
-    "standard-type": "mandatory national standard",
-    "focus": "establishes the security baseline",
-    "specifies": "security baseline requirements and corresponding test methods for smart home interconnection",
-    "security-areas": "communication security, data security, application security, remote upgrade, privacy protection",
-    "exclusions": "does not cover functional safety requirements",
-    "gap-addressed": "a mandatory security baseline specifically for interconnected smart home products is currently lacking",
-    "existing-standards-referenced": "GB/T 37044-2018, GB/T 36951-2018, GB/T 37093-2018, GB/T 37024-2018, GB/T 37025-2018, GB/T 41387-2022",
-    "draft-release": "March 16, 2026",
-    "consultation-period": "March 17 to March 23, 2026"
-   },
-   "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/"
-  },
-  {
-   "name": "Unified Smart Home Interconnection Series Standards (OneConnect)",
-   "fields": {
-    "industry-name": "China Version of Matter",
-    "released": "March 2026",
-    "released-at": "AWE 2026",
-    "formulated-by": "Global Intelligent Internet of Things Consortium (GIIC) together with Haier, Midea, Huawei, and other companies",
-    "aims": "establish unified specifications for device discovery, network provisioning, access authentication, and control interfaces",
-    "supported-connections": "Wi-Fi, Bluetooth, Near Link",
-    "compatibility": "addresses compatibility of Bluetooth devices and non-IP devices in the Chinese market",
-    "re-release": "In June 2026, Haier together with Huawei and other industry partners released this standard",
-    "standard-nature": "industry and association recommended standard imposing no mandatory requirements",
-    "role": "provides an important reference for domestic mandatory national standards"
-   },
-   "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779"
-  },
-  {
-   "name": "T/CHEAA 0049—2025 Technical Requirements for Smart Home Local Interconnection",
-   "fields": {
-    "standard-type": "group standard",
-    "released": "July 18, 2025",
-    "released-by": "China Household Electrical Appliances Association",
-    "project-start": "September 2023",
-    "initiating-application": "submitted by Qingdao Haier Technology Co., Ltd., Midea Group (Shanghai) Co., Ltd., and Beijing Xiaomi Mobile Software Co., Ltd.",
-    "submitted-to": "China Household Electrical Appliances Association",
-    "project-name": "Smart Home Local Interconnection Standard Project"
-   },
-   "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779"
-  },
-  {
-   "name": "Smart Home Interconnection Standard",
-   "fields": {
-    "definition": "a technical standards system promoted by China addressing interoperability between smart home devices of different brands",
-    "problem-addressed": "data silos among smart home devices from different brands",
-    "industry-transition": "from Single Product Intelligence to Whole-House Active Intelligence",
-    "fundamental-problems": "operating system fragmentation, non-unified connection protocols, lack of interconnection standards",
-    "user-pain-points": "brand barriers and app silos causing fragmented user experience",
-    "national-standards-kick-off": "August 12, 2024 in Beijing for three national standards including Information Technology Equipment Interconnection — Smart Home Interoperability",
-    "series-kick-off": "December 9, 2025 in Shanghai for four standards in the Smart Home Interoperability series",
-    "mandatory-comments": "April 2026, MIIT solicited comments on six mandatory national standard plan projects",
-    "drafting-stage": "July 2026, moved from architecture design stage to substantive drafting stage",
-    "expected-implementation": "mandatory national standard expected in the second half of 2027",
-    "state-support": "cross-brand interoperability of smart home to be promoted during the 15th Five-Year Plan period"
-   },
-   "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779"
-  }
- ]
+  "collection": "standard-parts",
+  "observedAt": "2026-12-08T10:02:19.381Z",
+  "recordCount": 9,
+  "records": [
+    {
+      "name": "Series of Mandatory National Standards for Smart Home Interconnection and Interoperability",
+      "fields": {
+        "organized-by": "Department of Consumer Goods Industry of the Ministry of Industry and Information Technology",
+        "number-of-parts": "five parts",
+        "parts": "Local Area Network Access Requirements, Local Area Network Access Test Methods, Common Command Set, Thing Model, Security Specifications",
+        "aim": "enable products from different brands to speak the same language",
+        "drafting-status": "drafting completed, joint debugging and verification advanced in parallel",
+        "implementation-stage": "officially entered the stage of industrial implementation",
+        "expected-implementation": "second half of 2027",
+        "public-comment": "MIIT publicly solicited comments on six mandatory national standard plan projects including Part 1: Local Area Network Access Requirements",
+        "related-policy": "Eight departments' Action Plan for Promoting Smart Home Consumption and the Outline of the 15th Five-Year Plan call for formulating these standards",
+        "guangdong-event": "Ecosystem Cultivation 'Ten Thousand Miles Journey' Guangdong First Stop Event held in Foshan"
+      },
+      "sourceUrl": "https://baike.baidu.com/en/item/Series%20of%20Mandatory%20National%20Standards%20for%20Smart%20Home%20Interconnection%20and%20Interoperability/8094185"
+    },
+    {
+      "name": "Interconnection and intercommunication of smart home – Part 1: Requirements for LAN access",
+      "fields": {
+        "standard-type": "mandatory national standard",
+        "focus": "how to connect",
+        "specifies": "general requirements, interface protocols, data formats, and security mechanisms for the full device lifecycle",
+        "lifecycle-coverage": "discovery, network configuration, authentication, control, status reporting, maintenance upgrades",
+        "framework": "open and compatible LAN communication framework",
+        "consistent-with": "T/CHEAA 0049—2025 and the GB/T 38052 series",
+        "scope": "covers a broader range of smart home products",
+        "draft-release": "March 16, 2026",
+        "consultation-period": "March 17 to March 23, 2026"
+      },
+      "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/"
+    },
+    {
+      "name": "Interconnection and intercommunication of smart home – Part 2: Test method for LAN access",
+      "fields": {
+        "standard-type": "mandatory national standard",
+        "focus": "how to test",
+        "defines": "test environments, test requirements, and corresponding test methods",
+        "purpose": "verify product compliance and interoperability in key processes like discovery",
+        "aligns-with": "GB/T 38052.7-2023 Interoperability of smart household appliances system – Part 7: Specification for conformance test",
+        "draft-release": "March 16, 2026",
+        "consultation-period": "March 17 to March 23, 2026"
+      },
+      "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/"
+    },
+    {
+      "name": "Interconnection and intercommunication of smart home – Part 3: Public instruction set",
+      "fields": {
+        "standard-type": "mandatory national standard",
+        "focus": "what to say and how to be understood",
+        "specifies": "types, data formats, and data encoding of public instruction sets for interoperability",
+        "consistent-with": "GB/T 36428-2018 Public instruction set of IoT household electrical appliance",
+        "scope": "covers a broader range of smart home products",
+        "draft-release": "March 16, 2026",
+        "consultation-period": "March 17 to March 23, 2026"
+      },
+      "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/"
+    },
+    {
+      "name": "Interconnection and intercommunication of smart home – Part 4: Thing model",
+      "fields": {
+        "standard-type": "mandatory national standard",
+        "focus": "how a device describes itself",
+        "specifies": "file naming rules, structural composition, and functional point parameter requirements for the thing model",
+        "purpose": "enabling automatic device recognition by platforms",
+        "compared-with": "YD/T 4915-2024 General technical requirement of IoT thing model",
+        "differentiation": "more focused on smart home products themselves",
+        "draft-release": "March 16, 2026",
+        "consultation-period": "March 17 to March 23, 2026"
+      },
+      "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/"
+    },
+    {
+      "name": "Interconnection and intercommunication of smart home – Part 5: Security Specifications",
+      "fields": {
+        "standard-type": "mandatory national standard",
+        "focus": "establishes the security baseline",
+        "specifies": "security baseline requirements and corresponding test methods for smart home interconnection",
+        "security-areas": "communication security, data security, application security, remote upgrade, privacy protection",
+        "exclusions": "does not cover functional safety requirements",
+        "gap-addressed": "a mandatory security baseline specifically for interconnected smart home products is currently lacking",
+        "existing-standards-referenced": "GB/T 37044-2018, GB/T 36951-2018, GB/T 37093-2018, GB/T 37024-2018, GB/T 37025-2018, GB/T 41387-2022",
+        "draft-release": "March 16, 2026",
+        "consultation-period": "March 17 to March 23, 2026"
+      },
+      "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/"
+    },
+    {
+      "name": "Unified Smart Home Interconnection Series Standards (OneConnect)",
+      "fields": {
+        "industry-name": "China Version of Matter",
+        "released": "March 2026",
+        "released-at": "AWE 2026",
+        "formulated-by": "Global Intelligent Internet of Things Consortium (GIIC) together with Haier, Midea, Huawei, and other companies",
+        "aims": "establish unified specifications for device discovery, network provisioning, access authentication, and control interfaces",
+        "supported-connections": "Wi-Fi, Bluetooth, Near Link",
+        "compatibility": "addresses compatibility of Bluetooth devices and non-IP devices in the Chinese market",
+        "re-release": "In June 2026, Haier together with Huawei and other industry partners released this standard",
+        "standard-nature": "industry and association recommended standard imposing no mandatory requirements",
+        "role": "provides an important reference for domestic mandatory national standards"
+      },
+      "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779"
+    },
+    {
+      "name": "T/CHEAA 0049—2025 Technical Requirements for Smart Home Local Interconnection",
+      "fields": {
+        "standard-type": "group standard",
+        "released": "July 18, 2025",
+        "released-by": "China Household Electrical Appliances Association",
+        "project-start": "September 2023",
+        "initiating-application": "submitted by Qingdao Haier Technology Co., Ltd., Midea Group (Shanghai) Co., Ltd., and Beijing Xiaomi Mobile Software Co., Ltd.",
+        "submitted-to": "China Household Electrical Appliances Association",
+        "project-name": "Smart Home Local Interconnection Standard Project"
+      },
+      "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779"
+    },
+    {
+      "name": "Smart Home Interconnection Standard",
+      "fields": {
+        "definition": "a technical standards system promoted by China addressing interoperability between smart home devices of different brands",
+        "problem-addressed": "data silos among smart home devices from different brands",
+        "industry-transition": "from Single Product Intelligence to Whole-House Active Intelligence",
+        "fundamental-problems": "operating system fragmentation, non-unified connection protocols, lack of interconnection standards",
+        "user-pain-points": "brand barriers and app silos causing fragmented user experience",
+        "national-standards-kick-off": "August 12, 2024 in Beijing for three national standards including Information Technology Equipment Interconnection — Smart Home Interoperability",
+        "series-kick-off": "December 9, 2025 in Shanghai for four standards in the Smart Home Interoperability series",
+        "mandatory-comments": "April 2026, MIIT solicited comments on six mandatory national standard plan projects",
+        "drafting-stage": "July 2026, moved from architecture design stage to substantive drafting stage",
+        "expected-implementation": "mandatory national standard expected in the second half of 2027",
+        "state-support": "cross-brand interoperability of smart home to be promoted during the 15th Five-Year Plan period"
+      },
+      "sourceUrl": "https://baike.baidu.com/en/item/Smart%20Home%20Interconnection%20Standard/4218779"
+    }
+  ]
 }

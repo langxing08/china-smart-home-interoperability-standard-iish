@@ -8,7 +8,7 @@
     {
       "id": "what-part-1-covers",
       "title": "What Draft Part 1 covers",
-      "body": "Draft Part 1 defines how a smart home device joins and behaves on the local home network: how it is discovered, how it binds to a controller, how permissions are shared and revoked, and how sessions, updates and scenes work once it is connected. The published GB/T 46456.1-2025 covers the series' architecture at national level, while this draft specifies the LAN access behaviour devices must implement. Every clause entry below carries the site's standing note: draft basis — the official published text governs.",
+      "body": "Draft Part 1 defines how a smart home device joins and behaves on the local home network: how it is discovered, how it binds to a controller, how permissions are shared and revoked, and how sessions, updates and scenes work once it is connected. The official series numbering (GB XXXXX) is not assigned yet; this draft specifies the LAN access behaviour devices must implement. Based on draft texts; the officially published text prevails.",
       "image": {
         "src": "/images/clause-reading-desk.png",
         "alt": "A reader working through a standards document at a desk",

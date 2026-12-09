@@ -1,5 +1,5 @@
 {
-  "title": "Smart Home Security Specifications: Draft Part 5 (English) | China Smart Home Interoperability Standard Iish",
+  "title": "Smart Home Security Specifications: Draft Part 5 (English) | China",
   "description": "Draft Part 5 sets the security bar for compliant smart home devices: access, credentials, AES-128 CCM transport, micro-isolation and privacy. English clause interpretation, marked draft, old version reference only.",
   "h1": "Smart Home Security Specifications: Draft Part 5 (English)",
   "heroText": "Draft Part 5 is the security volume of China's smart home interconnection series. It sets requirements for access, credentials, transport encryption and privacy, plus a matching test method for each. The archived text is an older version kept for reference only — treat it as context, not the compliance bar. Draft basis, pending the officially published text.",
@@ -19,7 +19,7 @@
     {
       "id": "old-version-warning",
       "title": "Old version, reference only",
-      "body": "The archived Part 5 text is version 8.0 and superseded in the drafting process. The archive keeps it because its structure previews the published part's shape.",
+      "body": "The archived Part 5 text is version 8.0 and superseded in the drafting process. The archive keeps it because its structure previews the published part's shape. Based on draft texts; the officially published text prevails.",
       "items": [
         {
           "title": "What reference only means",

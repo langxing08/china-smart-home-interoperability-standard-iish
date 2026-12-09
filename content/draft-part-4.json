@@ -1,5 +1,5 @@
 {
-  "title": "Smart Home Thing Model: Draft Part 4 Explained | China Smart Home Interoperability Standard Iish",
+  "title": "Smart Home Thing Model: Draft Part 4 Explained | China Smart Home",
   "description": "Draft Part 4 defines the smart home thing model behind China's interoperability standard: identifier structure, data formats, function sets and CBOR encoding, explained clause by clause in English.",
   "h1": "Smart Home Thing Model: Draft Part 4 Explained",
   "heroText": "Draft Part 4 of China's smart home interconnection series defines the thing model: the shared data vocabulary every compliant device must publish. This page walks through its structure, data formats and function-set appendices in English, clause by clause. Draft basis, pending the officially published text. Search any clause number or category in the [clause library](/clauses/) to see where each clause sits and what covers it.",
@@ -19,7 +19,7 @@
     {
       "id": "what-it-defines",
       "title": "What the thing model is for",
-      "body": "A thing model is the machine-readable description of what a device can do: its properties, methods and events. Part 4 fixes how that description is written so that any compliant app can operate any compliant device without the vendor's own cloud.",
+      "body": "A thing model is the machine-readable description of what a device can do: its properties, methods and events. Part 4 fixes how that description is written so that any compliant app can operate any compliant device without the vendor's own cloud. Based on draft texts; the officially published text prevails.",
       "items": [
         {
           "title": "One identifier scheme",
@@ -151,7 +151,7 @@
   ],
   "faq": [
     {
-      "question": "What is the thing model in GB/T 46456.4?",
+      "question": "What is the thing model in IISH Draft Part 4?",
       "answer": "It is the standardised description of a device's properties, methods and events. Any compliant app can read that description and operate the device over the local network without the vendor's cloud, because both sides share the same identifier and data-format rules."
     },
     {
@@ -192,7 +192,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is the thing model in GB/T 46456.4?",
+            "name": "What is the thing model in IISH Draft Part 4?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "It is the standardised description of a device's properties, methods and events. Any compliant app can read that description and operate the device over the local network without the vendor's cloud."

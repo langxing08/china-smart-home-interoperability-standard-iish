@@ -32,6 +32,11 @@
       "id": "your-rights",
       "title": "Your choices",
       "body": "Ask through the contact form to see, correct or delete the data tied to your email, including your account and messages. We act on deletion requests promptly and confirm when done. Cookies are described on the cookie notice page."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ]
 }

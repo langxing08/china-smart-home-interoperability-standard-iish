@@ -1,11 +1,11 @@
 {
-  "title": "GB/T 46456 vs Matter: Differences That Matter for Export | China Smart Home Interoperability Standard Iish",
-  "description": "GB/T 46456 vs Matter compared for exporters: scope, network model, instruction sets, certification and market access. Decide where one standard covers you and where you still need the other.",
-  "h1": "GB/T 46456 vs Matter: Differences That Matter for Export",
-  "heroText": "If you export smart home devices you will hear one question from every market team: do we build for GB/T 46456, for Matter, or both? The honest answer starts with what each standard governs. They overlap on the goal — devices from different vendors working together — but differ in scope, network model and the market each one unlocks.",
+  "title": "IISH Drafts vs Matter: Differences That Matter for Export | China",
+  "description": "China's mandatory smart-home interconnection drafts (IISH) vs Matter compared for exporters: scope, network model, instruction sets, certification and market access. Decide where one standard covers you and where you still need the other.",
+  "h1": "IISH Drafts vs Matter: Differences That Matter for Export",
+  "heroText": "If you export smart home devices you will hear one question from every market team: do we build for the IISH draft series, for Matter, or both? The honest answer starts with what each standard governs. They overlap on the goal — devices from different vendors working together — but differ in scope, network model and the market each one unlocks.",
   "ctas": [
     {
-      "label": "Check a GB/T 46456 clause",
+      "label": "Check an IISH draft clause",
       "href": "/clauses/",
       "primary": true
     },
@@ -21,10 +21,10 @@
       "title": "Side by side",
       "body": "The rows below are the differences that change an exporter's roadmap.",
       "table": {
-        "caption": "GB/T 46456 vs Matter, the differences that decide it",
+        "caption": "the IISH draft series vs Matter, the differences that decide it",
         "columns": [
           "Dimension",
-          "GB/T 46456 (China)",
+          "IISH drafts (China)",
           "Matter (global)"
         ],
         "rows": [
@@ -110,12 +110,12 @@
     {
       "id": "decide",
       "title": "A decision rule for exporters",
-      "body": "Sell in China, or into channels that require it? GB/T 46456 is not optional once the parts publish as mandatory. Sell where Matter is the retail gate? That certification stays on the plan. Doing both? Design the data schema once, then implement each standard's framing on top."
+      "body": "Sell in China, or into channels that require it? the IISH draft series is not optional once the parts publish as mandatory. Sell where Matter is the retail gate? That certification stays on the plan. Doing both? Design the data schema once, then implement each standard's framing on top."
     },
     {
       "id": "draft-caveat",
       "title": "Status caveat",
-      "body": "GB/T 46456's parts beyond Part 1 (GB/T 46456.1-2025) still circulate as drafts; every clause interpretation on this site says draft basis, pending the officially published text. Plan against the published part, watch the drafts for direction."
+      "body": "IISH's parts beyond Part 1 (Draft Part 1 (GB XXXXX, number to be confirmed)) still circulate as drafts; every clause interpretation on this site says draft basis, pending the officially published text. Plan against the published part, watch the drafts for direction."
     },
     {
       "id": "closing",
@@ -125,11 +125,11 @@
   ],
   "faq": [
     {
-      "question": "Is GB/T 46456 China's version of Matter?",
-      "answer": "Loosely, in goal: both make devices from different vendors interoperate. In detail they differ in governing body, instruction model, pairing and certification, and GB/T 46456 is a mandatory national standard while Matter is an industry consortium specification."
+      "question": "Is the IISH draft series China's version of Matter?",
+      "answer": "Loosely, in goal: both make devices from different vendors interoperate. In detail they differ in governing body, instruction model, pairing and certification, and the IISH draft series is a mandatory national standard while Matter is an industry consortium specification."
     },
     {
-      "question": "Do I need both GB/T 46456 and Matter certification?",
+      "question": "Do I need both the IISH draft series and Matter certification?",
       "answer": "If you sell in China and in Matter-first retail markets, yes in practice: one is market access, the other a retail expectation. They do not substitute for each other and each carries its own conformance work."
     },
     {
@@ -137,8 +137,8 @@
       "answer": "Partly. Both use structured device descriptions over IP with local control, so a shared data layer saves work. Pairing, permission sharing, gateway bridging and security tests differ, so budget separate conformance passes."
     },
     {
-      "question": "Which GB/T 46456 parts are published?",
-      "answer": "Part 1, LAN access requirements, is published as GB/T 46456.1-2025. The other parts circulate as drafts; this site's clause library marks each clause's status and reads draft clauses as draft basis, pending the officially published text."
+      "question": "Which the IISH draft series parts are published?",
+      "answer": "Part 1, LAN access requirements, is published as Draft Part 1 (GB XXXXX, number to be confirmed). The other parts circulate as drafts; this site's clause library marks each clause's status and reads draft clauses as draft basis, pending the officially published text."
     },
     {
       "question": "Where do I track both standards' progress?",
@@ -150,7 +150,7 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "GB/T 46456 vs Matter: Differences That Matter for Export",
+        "headline": "the IISH draft series vs Matter: Differences That Matter for Export",
         "author": {
           "@type": "Organization",
           "name": "China Smart Home Interoperability Standard Iish"
@@ -166,7 +166,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is GB/T 46456 China's version of Matter?",
+            "name": "Is the IISH draft series China's version of Matter?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Loosely, in goal: both make devices from different vendors interoperate. In detail they differ in governing body, instruction model, pairing and certification."

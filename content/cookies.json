@@ -1,40 +1,25 @@
 {
-  "title": "Cookie Notice | China Smart Home Interoperability Standard Iish",
-  "description": "How iish.homes uses cookies and similar technologies, what stays on by default, and how to control them in your browser.",
-  "h1": "Cookie Notice",
-  "heroText": "This notice explains how China Smart Home Interoperability Standard Iish (iish.homes) uses cookies and similar technologies, and how you can control them.",
-  "ctas": [
-    {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — China Smart Home Interoperability Standard Iish",
+  "description": "Cookie Policy for China Smart Home Interoperability Standard Iish: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for China Smart Home Interoperability Standard Iish. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-use",
-      "title": "What we use",
-      "body": "The site sets only the cookies it needs to run: keeping searches and page preferences working during your visit, and privacy-respecting analytics that measure which pages are used so we can improve them."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "no-tracking-ads",
-      "title": "No advertising trackers",
-      "body": "We do not run advertising cookies and do not sell browsing data to anyone. Third-party services we link out to, such as payment processing on the plans page, set their own cookies under their own policies once you leave this site."
-    },
-    {
-      "id": "your-controls",
-      "title": "Your controls",
-      "body": "You can clear or block cookies in your browser settings at any time; the site keeps working with basic browsing cookies only. Questions about this notice go through the message form on the [contact page](/contact/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Notice",
-    "publisher": {
-      "@type": "Organization",
-      "name": "China Smart Home Interoperability Standard Iish",
-      "url": "https://iish.homes/"
-    }
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-09"
   }
 }

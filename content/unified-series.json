@@ -1,5 +1,5 @@
 {
-  "title": "Unified Smart Home Interconnection Series Standards | China Smart Home Interoperability Standard Iish",
+  "title": "Unified Smart Home Interconnection Series Standards | China Smart Home",
   "description": "The unified smart home interconnection series (OneConnect) bundles LAN access, testing, a public instruction set, the thing model and security into one rulebook. See what each part governs and how exporters read them.",
   "h1": "Unified Smart Home Interconnection Series Standards",
   "heroText": "China's unified smart home interconnection series — often shortened to OneConnect in industry discussion — is one rulebook in five parts: how devices join a home network, how that is tested, what they say to each other, how they describe themselves and how they stay secure. This page maps all five parts and the order exporters should read them.",
@@ -19,7 +19,7 @@
     {
       "id": "five-parts",
       "title": "The five parts at a glance",
-      "body": "Each part answers one question. Together they close the loop from plugging a device in to proving it is compliant.",
+      "body": "Each part answers one question. Together they close the loop from plugging a device in to proving it is compliant. Based on draft texts; the officially published text prevails.",
       "table": {
         "caption": "The unified smart home interconnection series, part by part",
         "columns": [
@@ -38,7 +38,7 @@
               "ev_001"
             ],
             "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
           },
           {
             "cells": [

@@ -66,7 +66,11 @@ function paymentClient(env) {
 function productTierMap(env) {
   return {
     pro: env.WAFFO_PRODUCT_PRO ?? "",
+    "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL ?? "",
     team: env.WAFFO_PRODUCT_TEAM ?? "",
+    "team-annual": env.WAFFO_PRODUCT_TEAM_ANNUAL ?? "",
+    "single-part": env.WAFFO_PRODUCT_SINGLE_PART ?? "",
+    "all-five-parts": env.WAFFO_PRODUCT_ALL_FIVE_PARTS ?? "",
   };
 }
 
@@ -77,6 +81,7 @@ function resolveTier(plan) {
   const id = String(plan ?? "").trim();
   if (id === "pro" || id === "professional") return "pro";
   if (id === "team") return "team";
+  if (id === "pro-annual" || id === "team-annual" || id === "single-part" || id === "all-five-parts") return id;
   return SUBSCRIPTION_TIERS.has(id) ? id : null;
 }
 

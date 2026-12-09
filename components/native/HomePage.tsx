@@ -1,0 +1,119 @@
+import { InlineText } from "@/components/InlineText";
+import { ClauseFinder, type ClauseRecord } from "./ClauseFinder";
+import { Cards, Closing, Section } from "@/components/Layout";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { UI_STRINGS } from "@/lib/ui-strings";
+import clauseLibrary from "@/lib/datasets/clause-library.json";
+import type { NativeRouteProps } from "./registry";
+
+/** The page's composed sections, in the content's order. The tool section is
+ *  the first screen; the others answer the visitor's questions below it. */
+function SectionBody({ section, records }: { section: NativeRouteProps["content"]["sections"][number]; records: ClauseRecord[] }) {
+  switch (section.id) {
+    case "answer":
+      return (
+        <Section id={section.id} title={section.title} lead={section.body} aside={
+          section.image ? (
+            <figure className="figure">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+              <figcaption>
+                {section.image.caption}
+                {section.image.credit ? <span> · {section.image.credit}</span> : null}
+              </figcaption>
+            </figure>
+          ) : undefined
+        }>
+          <p><InlineText text={section.items?.[0]?.body ?? ""} /></p>
+          <p><InlineText text={section.items?.[1]?.body ?? ""} /></p>
+          <p className="small">{UI_STRINGS.finder.draftNote}</p>
+        </Section>
+      );
+    case "standards-map":
+      return (
+        <Section id={section.id} title={section.title} lead={section.body} band>
+          {section.table ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead><tr>{section.table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                <tbody>
+                  {section.table.rows.map((row, i) => (
+                    <tr key={i}>{rowCells(row).map((cell, j) => <td key={j}><InlineText text={cell} /></td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </Section>
+      );
+    case "who-its-for":
+      return (
+        <Section id={section.id} title={section.title} lead={section.body}>
+          <Cards>
+            {(section.items ?? []).map((item) => (
+              <div className="card" key={item.title}>
+                <h3>{item.title}</h3>
+                <p><InlineText text={item.body} /></p>
+              </div>
+            ))}
+          </Cards>
+        </Section>
+      );
+    default:
+      return (
+        <Section id={section.id} title={section.title} lead={section.body} />
+      );
+  }
+}
+
+function rowCells(row: unknown): string[] {
+  if (Array.isArray(row)) return row.map(String);
+  const r = row as { cells?: string[] };
+  return (r.cells ?? []).map(String);
+}
+
+export default function HomePage({ content, config }: NativeRouteProps) {
+  const records = clauseLibrary.records as unknown as ClauseRecord[];
+  const ctas = content.ctas ?? [];
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <Section id="top" level={1}>
+          <h1>{content.h1}</h1>
+          {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
+          {ctas.length ? (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+              {ctas.map((cta) => (
+                <a key={cta.href} className={cta.primary ? "btn" : "btn btn--ghost"} href={cta.href}>{cta.label}</a>
+              ))}
+            </div>
+          ) : null}
+          <ClauseFinder records={records} strings={UI_STRINGS} />
+        </Section>
+        {content.sections.map((section) => (
+          <SectionBody key={section.id} section={section} records={records} />
+        ))}
+        <Closing
+          id="start-here"
+          title={content.sections.find((s) => s.id === "start-here")?.title ?? "Start with a clause"}
+          line={content.description}
+          action={<a className="btn" href="#clause-finder">{content.ctas?.find((c) => c.primary)?.label ?? "Search the clause library"}</a>}
+        />
+        {content.faq?.length ? (
+          <Section id="faq" title="Frequently asked questions">
+            <div className="faq">
+              {content.faq.map((qa) => (
+                <details key={qa.question}>
+                  <summary>{qa.question}</summary>
+                  <div><InlineText text={qa.answer} /></div>
+                </details>
+              ))}
+            </div>
+          </Section>
+        ) : null}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

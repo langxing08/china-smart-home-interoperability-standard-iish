@@ -1,8 +1,8 @@
 {
   "title": "China Smart Home Standard Timeline: Drafts, Dates, Watchlist | IISH",
-  "description": "Every dated milestone for China's smart home interoperability standard: the GB/T 46456 series in force, the five mandatory drafts, and what to watch next for export planning.",
+  "description": "Every dated milestone for China's smart home interoperability standard: the five mandatory draft parts (IISH), their working versions, and what to watch next for export planning.",
   "h1": "China Smart Home Standard Timeline: Drafts, Dates, Watchlist",
-  "heroText": "Two clocks run at once. The published GB/T 46456 series has fixed dates: Part 1 was issued on 5 October 2025 and took effect on 1 February 2026. The five mandatory draft standards have working versions but no official numbers or effective dates yet, so their rows below are marked as such. This page keeps every dated event in one table and states plainly what is confirmed and what is not.",
+  "heroText": "One clock runs, and it is still winding. The five mandatory draft parts of China's smart home interconnection standard have working versions but no official numbers or effective dates yet, so every row below is marked as a draft milestone. This page keeps every dated event in one table and states plainly what is confirmed and what is not.",
   "ctas": [
     {
       "label": "Check a clause now",
@@ -24,7 +24,7 @@
     {
       "id": "dated-events",
       "title": "Dated events",
-      "body": "Confirmed dates come from the [published standard record](https://chinastandards.org/standards/gb-t-46456-1-2025) for the GB/T 46456 series; draft milestones come from working versions archived for this site's clause interpretations ([view the archive](https://github.com/langxing08/china-smart-home-interoperability-standard-iish)).",
+      "body": "Confirmed dates come from official MIIT and SAMR publications; draft milestones come from working versions archived for this site's clause interpretations ([view the archive](https://github.com/langxing08/china-smart-home-interoperability-standard-iish)).",
       "table": {
         "caption": "Milestones for China's smart home interconnection standards",
         "columns": [
@@ -33,48 +33,6 @@
           "Status"
         ],
         "rows": [
-          {
-            "cells": [
-              "2025-10-05",
-              "GB/T 46456.1-2025 (architecture and general requirements) issued by SAMR and SAC",
-              "Confirmed"
-            ],
-            "status": "working",
-            "recordKey": "tl-46456-1-issued",
-            "evidenceRefs": [
-              "ev_019"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-          },
-          {
-            "cells": [
-              "2025 (same series)",
-              "GB/T 46456.2-2025 (test method) and GB/T 46456.3-2025 (local interconnection requirements) published as current editions",
-              "Confirmed as published; exact day not stated on the source"
-            ],
-            "status": "working",
-            "recordKey": "tl-46456-2-3-published",
-            "evidenceRefs": [
-              "ev_019"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-          },
-          {
-            "cells": [
-              "2026-02-01",
-              "GB/T 46456.1-2025 takes effect",
-              "Confirmed"
-            ],
-            "status": "working",
-            "recordKey": "tl-46456-1-effective",
-            "evidenceRefs": [
-              "ev_019"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-          },
           {
             "cells": [
               "2026-11-20",
@@ -130,7 +88,7 @@
       "answer": "No effective dates exist yet. The drafts are consultation texts without official GB numbers, so any date attached to them today is a working assumption, not a published milestone. This page marks every draft row unconfirmed and updates it when SAMR announces numbers and dates. Based on draft texts; the officially published text prevails."
     },
     {
-      "question": "Is GB/T 46456.1 binding on my product today?",
+      "question": "Is IISH Draft Part 1 binding on my product today?",
       "answer": "It is a recommended national standard, so conformance is not compulsory by law the way a mandatory standard is. It matters commercially anyway: it defines the architecture and general requirements the mandatory draft parts build on, and buyers and platforms in China increasingly reference it in procurement."
     },
     {
@@ -145,7 +103,7 @@
         "@type": "Article",
         "@id": "https://iish.homes/timeline/#article",
         "headline": "China Smart Home Standard Timeline: Drafts, Dates, Watchlist",
-        "description": "Every dated milestone for China's smart home interoperability standard: the GB/T 46456 series in force, the five mandatory drafts, and what to watch next.",
+        "description": "Every dated milestone for China's smart home interoperability standard: the mandatory draft series in force, the five mandatory drafts, and what to watch next.",
         "author": {
           "@type": "Organization",
           "name": "China Smart Home Interoperability Standard Iish"

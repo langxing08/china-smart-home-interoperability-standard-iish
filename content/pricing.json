@@ -123,29 +123,6 @@
         ],
         "lastCheckedAt": "2026-12-09"
       }
-    },
-    {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "The questions buyers ask most are answered in the FAQ below: what the free plan includes, how renewals and cancellations work, whether one-time purchases last, and how refunds are handled. The refund policy page, linked from every checkout, carries the full refund terms; the contact form handles anything they do not cover.",
-      "items": [
-        {
-          "title": "What does the free plan include?",
-          "body": "Searching and browsing the clause library, including each clause's standard part, draft status and whether its full interpretation is paid. Full interpretations of paid coverage need a Pro, Team or one-time part purchase."
-        },
-        {
-          "title": "How do subscriptions renew and how do I cancel?",
-          "body": "Pro and Team renew each month, or once a year on the yearly tiers, until you cancel. Cancel any time; access runs to the end of the period you paid for."
-        },
-        {
-          "title": "Are one-time purchases really permanent?",
-          "body": "Yes. Single Part and All Five Parts are one-time purchases that keep access to the parts they name. They do not include diff tracking or update alerts; subscriptions carry those."
-        },
-        {
-          "title": "Can I get a refund?",
-          "body": "Refund terms are stated on the refund policy page. Write through the contact form with your purchase email and the plan or part you bought."
-        }
-      ]
     }
   ],
   "faq": [
