@@ -1270,12 +1270,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2377,5 +2371,18 @@
       ]
     }
   ],
-  "footerNote": "iish.homes is an independent site run by its owner and is not affiliated with MIIT, CHEARI, CESI, CAICT, the Connectivity Standards Alliance or any standards body. Interpretations of unpublished standards are based on draft texts; the officially published text prevails."
+  "footerNote": "iish.homes is an independent site run by its owner and is not affiliated with MIIT, CHEARI, CESI, CAICT, the Connectivity Standards Alliance or any standards body. Interpretations of unpublished standards are based on draft texts; the officially published text prevails.",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
+  "analyticsTags": {
+    "ga4": "G-LHE8QLCFKD",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "iish.homes"
+    }
+  }
 }

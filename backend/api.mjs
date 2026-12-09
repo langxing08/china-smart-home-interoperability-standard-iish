@@ -235,7 +235,13 @@ async function handlePayCheckout(request, env) {
 // visitor lands back on the pricing page with a quiet marker.
 async function handlePayReturn(request, env) {
   if ((request.headers.get("Accept") ?? "").includes("text/html")) {
-    return new Response(null, { status: 302, headers: { Location: "/pricing/?payment=returned" } });
+    // Free-first launch: checkout is not connected, so this branch only runs
+    // once payments go live. The cookie is what lets a clause page report
+    // first_paid_use (selling-funnel.v1) on the visitor's first look back.
+    return new Response(null, { status: 302, headers: {
+      Location: "/pricing/?payment=returned",
+      "Set-Cookie": "shipsite_paid=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure",
+    } });
   }
   return json({ error: "payments_not_connected", ok: false }, 409);
 }

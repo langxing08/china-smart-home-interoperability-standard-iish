@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
+import { onceInSession, sendFunnelEvent } from "@/lib/funnel";
 
 export type ClauseRecord = {
   name: string;
@@ -14,6 +15,32 @@ type Row = {
   part: string;
   paid: boolean;
 };
+
+/** The free preview's length: 3 clause interpretations per browser, then the
+ *  upgrade card shows at the result moment; the free allowance itself (which
+ *  also covers the Part 4 Appendix A feature-set records) runs to 10, where
+ *  the limit card shows. The free/paid split of the records is untouched. */
+const FREE_PREVIEW_LIMIT = 3;
+const FREE_ALLOWANCE_LIMIT = 10;
+const READ_KEY = "shipsite_free_read";
+
+function loadReadIds(): string[] {
+  try {
+    const raw = window.localStorage.getItem(READ_KEY);
+    const list: unknown = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list.filter((item): item is string => typeof item === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveReadIds(ids: string[]): void {
+  try {
+    window.localStorage.setItem(READ_KEY, JSON.stringify(ids.slice(-100)));
+  } catch {
+    // Storage closed: the preview counts this visit only, and never errors.
+  }
+}
 
 function partLabel(standard: string): string {
   const m = standard.match(/^([^(]+)/);
@@ -37,7 +64,14 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
   const [submitted, setSubmitted] = useState<string | null>(null);
   const [searching, setSearching] = useState(false);
   const [hint, setHint] = useState(false);
+  const [readIds, setReadIds] = useState<string[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // The free-preview counter lives in localStorage; loaded after mount so the
+  // server render and the first client render agree.
+  useEffect(() => {
+    setReadIds(loadReadIds());
+  }, []);
 
   const rows: Row[] = useMemo(() => {
     if (!submitted) return [];
@@ -47,6 +81,40 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
       .slice(0, 30)
       .map((record) => ({ record, part: partLabel(record.fields.part ?? record.fields.standard ?? ""), paid: isPaid(record) }));
   }, [records, submitted]);
+
+  const showResults = submitted !== null && !searching && rows.length > 0;
+  const previewExhausted = readIds.length >= FREE_PREVIEW_LIMIT;
+  const allowanceReached = readIds.length >= FREE_ALLOWANCE_LIMIT;
+  const showResultCard = showResults && previewExhausted;
+  const showLimitCard = showResults && allowanceReached;
+
+  // Count the free-preview clauses this search put in front of the visitor
+  // (each distinct free record once, whatever search surfaced it).
+  useEffect(() => {
+    if (!showResults) return;
+    const fresh = rows.filter((row) => !row.paid && !readIds.includes(row.record.name)).map((row) => row.record.name);
+    if (!fresh.length) return;
+    const next = [...readIds, ...fresh];
+    setReadIds(next);
+    saveReadIds(next);
+  }, [rows, readIds, showResults]);
+
+  // Selling funnel (selling-funnel.v1): when the third free preview clause has
+  // been read and the upgrade card shows, the result and paywall_shown events
+  // fire; when the free allowance runs out, the limit moment fires its own
+  // paywall_shown. Once per tab, so a repeat search does not inflate them.
+  useEffect(() => {
+    // At the limit moment the limit card replaces the upgrade card, so the
+    // result moment only fires while the upgrade card is the one on show.
+    if (!showResultCard || showLimitCard || !onceInSession("paywall_result")) return;
+    sendFunnelEvent("result", { tool: "clause-finder", free_preview: FREE_PREVIEW_LIMIT });
+    sendFunnelEvent("paywall_shown", { moment: "result", offer: "pro" });
+  }, [showResultCard, showLimitCard]);
+
+  useEffect(() => {
+    if (!showLimitCard || !onceInSession("paywall_limit")) return;
+    sendFunnelEvent("paywall_shown", { moment: "limit", offer: "pro" });
+  }, [showLimitCard]);
 
   function runSearch(q: string) {
     if (timer.current) clearTimeout(timer.current);
@@ -150,6 +218,21 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
         </ol>
       ) : submitted && !searching ? (
         <p className="tool__empty" role="status" data-tool-output="empty">{strings.finder.empty}</p>
+      ) : null}
+      {showLimitCard ? (
+        <aside className="paywall-card" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="pro" data-shipsite-variant="a">
+          <p className="paywall-card__title">{strings.finder.limitTitle}</p>
+          <p className="paywall-card__body">{strings.finder.limitBody.replace("{n}", String(FREE_ALLOWANCE_LIMIT))}</p>
+          <a className="btn" href="/pricing/" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="pro" data-shipsite-variant="a">{strings.finder.limitCta}</a>
+          <p className="small paywall-card__note">{strings.finder.comingSoonNote}</p>
+        </aside>
+      ) : showResultCard ? (
+        <aside className="paywall-card" data-shipsite-paywall data-shipsite-moment="result" data-shipsite-offer="pro" data-shipsite-variant="a">
+          <p className="paywall-card__title">{strings.finder.paywallTitle}</p>
+          <p className="paywall-card__body">{strings.finder.paywallBody.replace("{n}", String(FREE_PREVIEW_LIMIT))}</p>
+          <a className="btn" href="/pricing/" data-shipsite-cta data-shipsite-moment="result" data-shipsite-offer="pro" data-shipsite-variant="a">{strings.finder.paywallCta}</a>
+          <p className="small paywall-card__note">{strings.finder.comingSoonNote}</p>
+        </aside>
       ) : null}
     </div>
   );

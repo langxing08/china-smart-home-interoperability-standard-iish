@@ -18,6 +18,13 @@ export const UI_STRINGS = {
     tryExample: "Try:",
     needQuery: "Type what to look for first — a clause number (IF-07), a product (gateway) or a topic (security).",
     exampleCredit: "Example terms are drawn from this site's own clause library of the five IISH draft parts (draft basis — the officially published text prevails).",
+    paywallTitle: "That's the end of the free preview",
+    paywallBody: "You've read the {n} free preview clause interpretations. The Pro plan opens the numbered clauses (IF-07, GM-02, …) across all five draft parts.",
+    paywallCta: "See the Pro plan",
+    limitTitle: "You've used this browser's free allowance",
+    limitBody: "The free layer covers {n} clause interpretations per browser, including the Part 4 Appendix A feature-set records. The Pro plan removes the limit.",
+    limitCta: "See plan options",
+    comingSoonNote: "Paid plans are coming soon — checkout is not open yet. Free reading stays free.",
   },
 } as const;
 

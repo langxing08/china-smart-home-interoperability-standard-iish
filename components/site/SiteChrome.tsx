@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Footer, Header, type HeaderGroup } from "@/components/Layout";
 import { NavLink } from "@/components/NavLink";
+import { FunnelTracker } from "@/components/site/FunnelTracker";
 import type { SiteConfig } from "@/lib/site-config";
 
 /**
@@ -63,6 +64,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
 
   return (
     <Footer smallprint={<>{config.footerNote}<br />© {new Date().getFullYear()} iish.homes</>}>
+      <FunnelTracker />
       {columns}
     </Footer>
   );

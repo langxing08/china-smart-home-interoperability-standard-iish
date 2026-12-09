@@ -97,6 +97,11 @@ small, .small { font-size: .875rem; color: var(--text-muted); }
 .result-row__head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
 .result-row__title { font-weight: 700; }
 .result-row__body { margin: 0; color: var(--text-muted); font-size: .95rem; }
+.paywall-card { margin-top: 16px; padding: 16px 18px; border: 2px solid var(--secondary, currentColor); border-radius: var(--radius, 12px); display: grid; gap: 8px; }
+.paywall-card__title { margin: 0; font-weight: 700; }
+.paywall-card__body { margin: 0; color: var(--text-muted); }
+.paywall-card__note { margin: 0; color: var(--text-muted); }
+.paywall-card .btn { justify-self: start; }
 .tool__empty { padding: 20px; border: 1px dashed var(--line-strong); border-radius: var(--radius-s); color: var(--text-muted); }
 
 /* ---------- forms (contact, refund) ---------- */
