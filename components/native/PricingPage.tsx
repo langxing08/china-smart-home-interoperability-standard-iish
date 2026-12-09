@@ -1,18 +1,86 @@
 "use client";
-// Pricing: plan cards are the page's object. The site launches free first, so
-// the paid plans are announced as coming soon and carry no checkout control;
-// the monthly/yearly toggle still switches the prices shown.
+// Pricing: plan cards are the page's object. The paid cards carry the real
+// purchase buttons once the Worker's /api/pay/status reports the payment
+// platform connected for this environment; until then they carry the honest
+// "Checkout is being connected" state instead of a dead button. The
+// monthly/yearly toggle still switches the prices shown.
 // The approved comparison table renders below the cards; plans section facts
 // are carried by the cards themselves.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText, PageFaq } from "@/components/site/Sections";
 import type { PageSection } from "@/lib/content";
+import { trackEvent } from "@/lib/events";
 import type { NativeRouteProps } from "@/components/native/registry";
+
+type Plan = { id: string; name: string; monthly: string; annual: string };
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const [period, setPeriod] = useState<"monthly" | "annual">("monthly");
+  // Real checkout: the page asks the Worker's /api/pay/status whether the
+  // payment platform is connected for this environment. Until it answers,
+  // and whenever it answers "not connected", the paid cards carry the
+  // honest "Checkout is being connected" state — never a dead button.
+  const [payReady, setPayReady] = useState<boolean | null>(null);
+  const [opening, setOpening] = useState<string | null>(null);
+  const [openError, setOpenError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/pay/status")
+      .then((response) => (response.ok ? response.json() : { keysBound: false }))
+      .then((data: { keysBound?: boolean }) => {
+        if (!cancelled) setPayReady(Boolean(data?.keysBound));
+      })
+      .catch(() => {
+        if (!cancelled) setPayReady(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  function tierFor(plan: Plan): string {
+    if (plan.id === "professional") return period === "annual" ? "pro-annual" : "pro";
+    if (plan.id === "team") return period === "annual" ? "team-annual" : "team";
+    return plan.id;
+  }
+
+  function buyLabel(plan: Plan): string {
+    const price = plan.id === "draft-series-report" ? plan.monthly : period === "monthly" ? plan.monthly : plan.annual;
+    const unit = plan.id === "draft-series-report" ? " once" : period === "monthly" ? "/month" : "/year";
+    return `Buy ${plan.name} — ${price}${unit}`;
+  }
+
+  async function startCheckout(plan: Plan) {
+    const tier = tierFor(plan);
+    trackEvent("checkout_click", { plan: tier, period });
+    setOpening(tier);
+    setOpenError(null);
+    try {
+      const response = await fetch("/api/pay/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan: plan.id, billingPeriod: period === "annual" ? "year" : "month" }),
+      });
+      const data = (await response.json().catch(() => ({}))) as { checkoutUrl?: string; error?: string };
+      if (response.ok && typeof data.checkoutUrl === "string" && data.checkoutUrl) {
+        window.location.assign(data.checkoutUrl);
+        return;
+      }
+      if (response.status === 503 || data.error === "payments_not_ready" || data.error === "payment_not_connected") {
+        setPayReady(false);
+      } else {
+        setOpenError(
+          `Checkout could not start (the site answered “${data.error ?? `status ${response.status}`}”). Please try again.`,
+        );
+      }
+    } catch {
+      setOpenError("Checkout could not start — please try again.");
+    }
+    setOpening(null);
+  }
 
   const plans = [
     {
@@ -132,11 +200,28 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     >
                       {plan.cta?.label ?? "Open the clause library"}
                     </a>
+                  ) : payReady ? (
+                    <a
+                      data-shipsite-checkout
+                      data-product={tierFor(plan)}
+                      href={`/api/pay/checkout?plan=${plan.id}&billingPeriod=${period === "annual" ? "year" : "month"}`}
+                      className="button-primary"
+                      aria-busy={opening === tierFor(plan)}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        void startCheckout(plan);
+                      }}
+                    >
+                      {opening === tierFor(plan) ? "Opening checkout…" : buyLabel(plan)}
+                    </a>
                   ) : (
                     <span className="button-primary button-soon" aria-disabled="true">
-                      Coming soon
+                      Checkout is being connected
                     </span>
                   )}
+                  {openError && plan.id !== "free" ? (
+                    <p className="plan-error" role="status">{openError}</p>
+                  ) : null}
                   {plan.terms ? (
                     <p className="plan-terms">
                       {period === "monthly" ? plan.terms.monthly : plan.terms.annual}
@@ -148,8 +233,18 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             <p className="plans-smallprint">
               Reading China Smart Home Interoperability Standard Iish is free; paying buys
               speed and depth for a team that has to act on the standards. Prices in US
-              dollars, charged through Stripe, cancel any time.
+              dollars, charged through our payment provider, cancel any time.
             </p>
+            {payReady ? (
+              <p className="plans-restore">
+                Already paid?{" "}
+                <a data-shipsite-restore-purchase href="/contact/">
+                  Restore your purchase
+                </a>{" "}
+                — write from the address on your receipt and include the order id printed
+                on it; we look the purchase up on the payment platform for you.
+              </p>
+            ) : null}
           </div>
         </section>
         {(content.sections ?? [])

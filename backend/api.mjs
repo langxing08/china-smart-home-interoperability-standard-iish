@@ -1,9 +1,14 @@
 // This site's Worker API, per .shipsite/plan/backend-contract.md.
-// The site launches free first: no Google sign-in client and no payment
-// platform are connected, so the auth routes answer their honest
-// not-configured states (never 503 for auth) and the pay routes answer
-// 503 payment_not_connected. Contact and change-alert signups are stored in
-// the site's own D1 database (binding DB).
+// The site sells its paid plans (pricing contract monetization/1.3) through
+// its own /api/pay routes on the owner's Waffo account: until the payment
+// keys for this environment are bound the pay routes answer their honest
+// payments_not_ready state, and once they are bound checkout opens the
+// provider's hosted page. Google sign-in is not connected (free-first
+// launch): the auth routes answer their honest not-configured states.
+// Contact and change-alert signups are stored in the site's own D1
+// database (binding DB).
+
+import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
 
@@ -38,8 +43,59 @@ function authReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
-function paymentReady(env) {
-  return Boolean(env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY) || Boolean(env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY);
+// The paid plans sell through the owner's Waffo account. The Worker picks
+// its keys and product ids by the environment it runs in — test keys and
+// test products on the preview, live keys and live products in production —
+// never by which keys it happens to find (owner-accounts.md, "Payments").
+// Product ids are created once by scripts/waffo-setup.mjs (each tagged with
+// this project's and the tier's id) and carried to the Worker as
+// WAFFO_PRODUCT_* vars in wrangler.toml.
+const SUBSCRIPTION_TIERS = new Set(["pro", "pro-annual", "team", "team-annual"]);
+const REPORT_TIER = "draft-series-report";
+
+function paymentClient(env) {
+  const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+  const merchantId = preview ? env.PAYMENT_TEST_MERCHANT_ID : env.PAYMENT_MERCHANT_ID;
+  const privateKey = preview ? env.PAYMENT_TEST_PRIVATE_KEY : env.PAYMENT_PRIVATE_KEY;
+  if (!merchantId || !privateKey) return null;
+  return new WaffoPancake({ merchantId, privateKey });
+}
+
+function productTierMap(env) {
+  return {
+    pro: env.WAFFO_PRODUCT_PRO ?? "",
+    "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL ?? "",
+    team: env.WAFFO_PRODUCT_TEAM ?? "",
+    "team-annual": env.WAFFO_PRODUCT_TEAM_ANNUAL ?? "",
+    "draft-series-report": env.WAFFO_PRODUCT_REPORT ?? "",
+  };
+}
+
+// plan id + billing period -> the tier (and so the product) being bought.
+function resolveTier(plan, billingPeriod) {
+  const id = String(plan ?? "").trim();
+  const period = String(billingPeriod ?? "month").trim();
+  if (id === "pro" || id === "professional") return period === "year" ? "pro-annual" : "pro";
+  if (id === "team") return period === "year" ? "team-annual" : "team";
+  if (id === REPORT_TIER) return REPORT_TIER;
+  return SUBSCRIPTION_TIERS.has(id) ? id : null;
+}
+
+// Payment-funnel events are written by the Worker only ("evs_" ids); the
+// checkout handler starts them, the webhook completes them. A delivery that
+// carries an event id writes under that id, so a redelivery is a no-op.
+async function recordWorkerEvent(env, name, path, props) {
+  try {
+    const id = props.event_id
+      ? `evs_${name}_${String(props.event_id).slice(0, 40)}`
+      : "evs_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const occurredAt = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+    ).bind(id, name, path, JSON.stringify(props), occurredAt, "").run();
+  } catch (error) {
+    console.warn(`event-write-failed:${name}: ${error?.message ?? error}`);
+  }
 }
 
 async function handleContact(request, env) {
@@ -89,46 +145,165 @@ async function handlePayPlan(request, env) {
     try { entitlements = JSON.parse(row.entitlements); } catch { entitlements = {}; }
     plans[row.id] = { name: row.name, priceCents: row.price_cents, billingPeriod: row.billing_period ?? null, entitlements };
   }
-  // A signed-out visitor reads free (buying needs sign-in, which is not
-  // connected yet, so no session lookup exists to consult).
+  // Free reading needs no account: a signed-out visitor (there is no
+  // sign-in on this site) reads on the free tier. The answer keeps the
+  // contract's response schema (tier, entitlements, plans, sign_in_ready);
+  // the free tier's own entitlements carry what reading allows.
   const tier = "free";
-  return json({ tier, entitlements: plans[tier]?.entitlements ?? {}, plans, sign_in_ready: authReady(env) });
+  const entitlements = plans[tier]?.entitlements ?? {};
+  return json({
+    tier,
+    entitlements,
+    plans,
+    sign_in_ready: authReady(env),
+  });
 }
 
 async function handlePayStatus(env) {
-  const mode = env.SHIPSITE_ENVIRONMENT === "preview" ? "test" : "live";
-  const liveBound = Boolean(env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY);
-  const testBound = Boolean(env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY);
-  const chargingKeyBound = mode === "preview" ? testBound : liveBound;
-  return json({ keysBound: chargingKeyBound, mode, project: env.SHIPSITE_PROJECT_ID ?? null, products: {} });
+  const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+  const mode = preview ? "test" : "live";
+  const keysBound = preview
+    ? Boolean(env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY)
+    : Boolean(env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY);
+  const products = {};
+  for (const [tier, id] of Object.entries(productTierMap(env))) {
+    if (id) products[tier] = id;
+  }
+  return json({ keysBound, mode, project: env.SHIPSITE_PROJECT_ID ?? null, products });
 }
 
-// Waffo signs webhooks with its own per-environment key pair. The official
-// SDK verifies without a stored key; when it is unavailable every event is
-// treated as invalid (401) and no order row changes.
-async function verifyWebhook(request) {
-  const signature = request.headers.get("X-Waffo-Signature") ?? "";
-  const m = /^t=(\d+),v1=([a-f0-9]+)$/i.exec(signature.trim());
-  return Boolean(m);
+// The checkout route the pricing page's purchase buttons POST to. While the
+// payment platform is not connected for this environment it answers 503
+// payments_not_ready (the honest waiting-for-the-owner answer, never a raw
+// 5xx); a browser that lands on it directly is sent back to the pricing
+// page. Once connected, it opens the provider's hosted checkout for the
+// tier the visitor picked.
+async function handlePayCheckout(request, env) {
+  const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
+  if (request.method !== "POST" && !(request.method === "GET" && wantsHtml)) {
+    return json({ error: "method_not_allowed" }, 405);
+  }
+  const pay = paymentClient(env);
+  if (!pay) {
+    if (request.method === "GET" && wantsHtml) {
+      return new Response(null, { status: 302, headers: { Location: "/pricing/?payment=not_connected" } });
+    }
+    return json({ error: "payments_not_ready" }, 503);
+  }
+  const body = request.method === "POST"
+    ? await readJson(request)
+    : Object.fromEntries(new URL(request.url).searchParams);
+  const tier = resolveTier(body.plan ?? body.tier, body.billingPeriod ?? body.period);
+  if (!tier) return json({ error: "invalid_plan", ok: false }, 400);
+  const productId = productTierMap(env)[tier];
+  if (!productId) return json({ error: "payments_not_ready" }, 503);
+  const origin = env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
+  const ref = {};
+  for (const key of ["sfr", "offer", "variant", "moment"]) {
+    const value = String(body[key] ?? "").trim().slice(0, 64);
+    if (value) ref[key] = value;
+  }
+  try {
+    const session = await pay.checkout.anonymous.create({
+      productId,
+      currency: "USD",
+      successUrl: `${origin}/api/pay/return`,
+      metadata: {
+        shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
+        shipsite_tier_id: tier,
+        shipsite_plan: tier,
+        ...ref,
+      },
+    });
+    const checkoutUrl = session?.checkoutUrl ?? session?.checkout_url ?? "";
+    const sessionId = session?.sessionId ?? session?.session_id ?? "";
+    if (!checkoutUrl) throw new Error("no checkout url in provider answer");
+    await recordWorkerEvent(env, "checkout_started", "/pricing", { plan: tier, session_id: sessionId });
+    return json({ ok: true, checkoutUrl, sessionId });
+  } catch (error) {
+    console.warn(`checkout-failed:${tier}: ${error?.message ?? error}`);
+    return json({ error: "checkout_failed", ok: false }, 502);
+  }
 }
+
+// Back from the provider's hosted checkout. There is no entitlement to
+// grant here (reading stays free; the webhook records the purchase), so the
+// visitor lands back on the pricing page with a quiet marker.
+async function handlePayReturn(request, env) {
+  if ((request.headers.get("Accept") ?? "").includes("text/html")) {
+    return new Response(null, { status: 302, headers: { Location: "/pricing/?payment=returned" } });
+  }
+  return json({ error: "payments_not_connected", ok: false }, 409);
+}
+
+// Billing management for a past purchase. There is no sign-in on this site
+// (free-first launch), so recovery and cancellation go through the contact
+// form with the order id on the receipt — a page that says how, never an
+// error.
+async function handlePayPortal(request, env) {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage your purchase — China Smart Home Interoperability Standard IISH</title><style>body{font-family:system-ui,sans-serif;max-width:38rem;margin:4rem auto;padding:0 1rem;line-height:1.6;color:#1c2624}a{color:#0d6f64}</style></head><body><h1>Manage your purchase</h1><p>Use the order id printed on your receipt and write to us from the address the receipt was sent to, and we look the purchase up on the payment platform for you — to restore access, change or cancel a subscription, or refund it.</p><p><a href="/contact/">Open the contact form</a></p></body></html>`;
+  if ((request.headers.get("Accept") ?? "").includes("text/html")) {
+    return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
+  }
+  return json({ ok: true, how: "contact", contact: "/contact/" });
+}
+
+// Waffo signs each webhook delivery with its own RSA key pair; the SDK's
+// verifyWebhook checks the X-Waffo-Signature header against the built-in
+// public key, so no secret of ours is stored. A delivery whose signature
+// does not verify is answered 400 and changes nothing (owner-accounts.md).
+const PURCHASE_EVENT_TYPES = new Set([
+  "order.completed",
+  "subscription.activated",
+  "subscription.payment_succeeded",
+  "subscription.renewed",
+  "subscription.recovered",
+]);
+const RENEWAL_EVENT_TYPES = new Set(["subscription.renewed", "subscription.recovered"]);
 
 async function handleWebhook(request, env) {
-  if (!(await verifyWebhook(request))) return json({ error: "invalid_signature" }, 401);
-  const event = await readJson(request);
-  const orderId = String(event.order_id ?? event.id ?? "");
-  const type = String(event.type ?? "");
-  if (!orderId) return json({ error: "invalid_signature" }, 401);
+  const pay = paymentClient(env);
+  if (!pay) return json({ error: "payments_not_ready" }, 503);
+  const raw = await request.text();
+  const signature = request.headers.get("X-Waffo-Signature") ?? "";
+  let event;
+  try {
+    event = verifyWebhook(raw, signature);
+  } catch (error) {
+    console.warn(`webhook-signature-invalid: ${error?.message ?? error}`);
+    return json({ error: "invalid_signature" }, 400);
+  }
+  const type = String(event?.eventType ?? event?.type ?? "");
+  const data = event?.data ?? {};
+  const orderId = String(data.orderId ?? "");
+  if (!type || !orderId) return json({ error: "invalid_signature" }, 400);
   const now = Date.now();
-  const tierId = String(event.metadata?.shipsite_plan ?? event.plan_id ?? "unknown");
-  const amountCents = Math.round(Number(event.amount_usd ?? 0) * 100);
-  if (type.includes("refund")) {
+  const tierId = String(data.orderMetadata?.shipsite_tier_id ?? data.orderMetadata?.planId ?? "unknown");
+  const amount = Number(data.amount ?? 0);
+  const amountCents = Math.round(amount * 100);
+  const eventId = String(event?.eventId ?? "");
+  const test = event?.mode === "test";
+  if (type === "refund.succeeded") {
     await env.DB.prepare("UPDATE orders SET status = 'refunded', updated_at = ? WHERE provider_order_id = ?").bind(now, orderId).run();
-  } else {
+    await recordWorkerEvent(env, "refund", "/api/pay/webhook", { plan: tierId, order_id: orderId, event_id: eventId, test });
+    return json({ ok: true });
+  }
+  if (type === "subscription.canceled" || type === "subscription.canceling") {
+    await env.DB.prepare("UPDATE orders SET status = 'canceled', updated_at = ? WHERE provider_order_id = ?").bind(now, orderId).run();
+    return json({ ok: true });
+  }
+  if (PURCHASE_EVENT_TYPES.has(type)) {
     await env.DB.prepare(
-      `INSERT INTO orders (id, tier_id, status, amount_usd_cents, provider, provider_order_id, created_at, updated_at)
-       VALUES (?, ?, ?, ?, 'waffo', ?, ?, ?)
-       ON CONFLICT (provider_order_id) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at`
-    ).bind(crypto.randomUUID(), tierId, "paid", amountCents, orderId, now, now).run();
+      `INSERT INTO orders (id, email, tier_id, status, amount_usd_cents, provider, provider_order_id, created_at, updated_at)
+       VALUES (?, ?, ?, 'paid', ?, 'waffo', ?, ?, ?)
+       ON CONFLICT (provider_order_id) DO UPDATE SET status = 'paid', updated_at = excluded.updated_at`
+    ).bind(crypto.randomUUID(), String(data.buyerEmail ?? ""), tierId, amountCents, orderId, now, now).run();
+    // purchase is the money event; checkout_completed is the funnel step
+    // that closes the checkout the pricing page started.
+    await recordWorkerEvent(env, "purchase", "/pricing", { plan: tierId, amount_usd: amount, test, event_id: eventId });
+    if (!RENEWAL_EVENT_TYPES.has(type)) {
+      await recordWorkerEvent(env, "checkout_completed", "/pricing", { plan: tierId, amount_usd: amount, test, event_id: eventId });
+    }
   }
   return json({ ok: true });
 }
@@ -202,22 +377,9 @@ export async function handleApi(request, env) {
     return json({ ok: true, signed_in: false });
   }
 
-  if (pathname === "/api/pay/checkout" || pathname === "/api/pay/portal") {
-    // Selling is not enabled yet (free-first launch). A visitor who opens
-    // the route is sent to the pricing page, where the paid plan sits as
-    // "Coming soon"; a script gets 503 payments_not_ready — the honest
-    // waiting-for-the-owner answer, never a raw 5xx.
-    if (wantsHtml) {
-      return new Response(null, { status: 302, headers: { Location: "/pricing/?payment=not_connected" } });
-    }
-    return json({ error: "payments_not_ready" }, 503);
-  }
-  if (pathname === "/api/pay/return") {
-    if (wantsHtml) {
-      return new Response(null, { status: 302, headers: { Location: "/pricing/?payment=returned" } });
-    }
-    return json({ error: "payments_not_connected", ok: false }, 409);
-  }
+  if (pathname === "/api/pay/checkout") return await handlePayCheckout(request, env);
+  if (pathname === "/api/pay/return") return handlePayReturn(request, env);
+  if (pathname === "/api/pay/portal") return handlePayPortal(request, env);
   if (pathname === "/api/pay/plan") {
     return corsSameOrigin(await handlePayPlan(request, env));
   }
