@@ -24,7 +24,7 @@
     {
       "id": "status-now",
       "title": "Where the standard stands now",
-      "body": "The series has started to land. The mandatory set is still in development. The table below shows the state of play as of our last check. The [timeline page](/timeline/) tracks each date in detail.",
+      "body": "The series has started to land. The mandatory set is still in development. The five mandatory parts have no national standard numbers yet: \"GB XXXXX\" is our placeholder until SAMR assigns each number. The table below shows the state of play as of our last check. The [timeline page](/timeline/) tracks each date in detail.",
       "items": [],
       "table": {
         "caption": "Status of the GB/T 46456 series and the five proposed mandatory standards",
@@ -79,7 +79,7 @@
           },
           {
             "cells": [
-              "Mandatory Part 1: LAN access requirements",
+              "Mandatory Part 1 (GB XXXXX, number pending): LAN access requirements",
               "How devices connect on the local network",
               "Draft plan released March 16, 2026; consultation March 17-23, 2026"
             ],
@@ -93,7 +93,7 @@
           },
           {
             "cells": [
-              "Mandatory Parts 2-5",
+              "Mandatory Parts 2-5 (GB XXXXX, numbers pending)",
               "Testing, public instruction set, thing model, security",
               "In development, not yet published"
             ],
@@ -120,8 +120,7 @@
             "observedAt": "2026-12-08",
             "sourceUrl": "https://sesec.eu/2026/04/20/china-proposes-five-mandatory-national-standards-for-smart-home-interconnection/"
           }
-        ],
-        "lastCheckedAt": "2026-12-08"
+        ]
       }
     },
     {
@@ -176,7 +175,7 @@
     },
     {
       "question": "How current is the content?",
-      "answer": "Each clause entry and each status row carries the date it was last checked against its source — the same date (2026-12-08) the library's dataset records. Draft entries are re-checked when a new draft or the published text lands; published entries when an amendment is issued."
+      "answer": "Each clause entry carries the date it was last checked against its source, and every status row in the table names the source it rests on. Draft entries are re-checked when a new draft or the published text lands; published entries when an amendment is issued."
     },
     {
       "question": "Do I need an account?",

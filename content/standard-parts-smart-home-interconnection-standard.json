@@ -214,7 +214,7 @@
     },
     {
       "question": "Does this part apply to products sold outside China?",
-      "answer": "Not directly. GB/T 46456 is a Chinese national standard, drafted as mandatory for products in its scope on the Chinese market. A global product line usually still reads it, because design choices made for China compliance affect the roadmap, and some requirements echo into international platform planning. The [comparison with Matter](/vs-matter/) covers that overlap."
+      "answer": "Not directly. GB/T 46456 is a recommended (GB/T) national standard, not a mandatory one; the compulsory requirements for products on the Chinese market come from the separate five-part mandatory set, whose national standard numbers have not been assigned yet. A global product line usually still reads it, because design choices made for China compliance affect the roadmap, and some requirements echo into international platform planning. The [comparison with Matter](/vs-matter/) covers that overlap."
     }
   ],
   "schema": {
