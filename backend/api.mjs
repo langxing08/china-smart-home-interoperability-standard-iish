@@ -9,7 +9,6 @@
 // database (binding DB).
 
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
-import clauseLibrary from "../lib/datasets/clause-library.json" with { type: "json" };
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
 
@@ -51,10 +50,10 @@ function authReady(env) {
 // Product ids are created once by scripts/waffo-setup.mjs (each tagged with
 // this project's and the tier's id) and carried to the Worker as
 // WAFFO_PRODUCT_* vars in wrangler.toml.
-// The catalog the pricing contract sells: Free $0; Pro $79/mo (+$790/yr);
-// Team $199/mo (+$1990/yr); Single Part $99 once; All Five Parts $395 once.
+// Monthly billing only: the yearly SKUs (pro-annual, team-annual) and the
+// one-time draft-series-report were removed from the catalog at the owner's
+// request — pricing carries Free / Professional / Team only.
 const SUBSCRIPTION_TIERS = new Set(["pro", "team"]);
-const ONE_TIME_TIERS = new Set(["single-part", "all-five-parts"]);
 
 function paymentClient(env) {
   const preview = env.SHIPSITE_ENVIRONMENT === "preview";
@@ -67,20 +66,18 @@ function paymentClient(env) {
 function productTierMap(env) {
   return {
     pro: env.WAFFO_PRODUCT_PRO ?? "",
-    "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL ?? "",
     team: env.WAFFO_PRODUCT_TEAM ?? "",
-    "team-annual": env.WAFFO_PRODUCT_TEAM_ANNUAL ?? "",
-    "single-part": env.WAFFO_PRODUCT_SINGLE_PART ?? "",
-    "all-five-parts": env.WAFFO_PRODUCT_ALL_FIVE_PARTS ?? "",
   };
 }
 
-// plan id -> the tier (and so the product) being bought.
+// plan id -> the tier (and so the product) being bought. Only monthly
+// billing exists now: a checkout that still asks for a yearly period
+// resolves to the plan's monthly product, which is what the page sells.
 function resolveTier(plan) {
   const id = String(plan ?? "").trim();
-  if (id === "professional") return "pro";
-  if (SUBSCRIPTION_TIERS.has(id) || ONE_TIME_TIERS.has(id) || id.endsWith("-annual")) return id;
-  return null;
+  if (id === "pro" || id === "professional") return "pro";
+  if (id === "team") return "team";
+  return SUBSCRIPTION_TIERS.has(id) ? id : null;
 }
 
 // Payment-funnel events are written by the Worker only ("evs_" ids); the
@@ -174,15 +171,15 @@ async function handlePayStatus(env) {
   return json({ keysBound, mode, project: env.SHIPSITE_PROJECT_ID ?? null, products });
 }
 
-// The checkout route the pricing page's purchase buttons use (POST from the
-// page's own script, GET from the anchor). While the payment platform is not
-// connected for this environment it answers 503 payments_not_ready (the
-// honest waiting-for-the-owner answer, never a raw 5xx); a browser that
-// lands on it directly is sent back to the pricing page. Once connected, it
-// opens the provider's hosted checkout for the tier the visitor picked.
+// The checkout route the pricing page's purchase buttons POST to. While the
+// payment platform is not connected for this environment it answers 503
+// payments_not_ready (the honest waiting-for-the-owner answer, never a raw
+// 5xx); a browser that lands on it directly is sent back to the pricing
+// page. Once connected, it opens the provider's hosted checkout for the
+// tier the visitor picked.
 async function handlePayCheckout(request, env) {
   const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
-  if (request.method !== "POST" && request.method !== "GET") {
+  if (request.method !== "POST" && !(request.method === "GET" && wantsHtml)) {
     return json({ error: "method_not_allowed" }, 405);
   }
   const pay = paymentClient(env);
@@ -221,17 +218,9 @@ async function handlePayCheckout(request, env) {
     const sessionId = session?.sessionId ?? session?.session_id ?? "";
     if (!checkoutUrl) throw new Error("no checkout url in provider answer");
     await recordWorkerEvent(env, "checkout_started", "/pricing", { plan: tier, session_id: sessionId });
-    // A browser that followed the pricing page's checkout link lands on the
-    // provider's hosted page; a script gets the checkout URL as JSON.
-    if (request.method === "GET" && wantsHtml) {
-      return new Response(null, { status: 302, headers: { Location: checkoutUrl } });
-    }
     return json({ ok: true, checkoutUrl, sessionId });
   } catch (error) {
     console.warn(`checkout-failed:${tier}: ${error?.message ?? error}`);
-    if (request.method === "GET" && wantsHtml) {
-      return new Response(null, { status: 302, headers: { Location: "/pricing/?payment=checkout_failed" } });
-    }
     return json({ error: "checkout_failed", ok: false }, 502);
   }
 }
@@ -354,80 +343,6 @@ async function handleEvents(request, env) {
   return json({ ok: true, id });
 }
 
-// A signed-in visitor's entitlements live in the entitlements table (a
-// subscription seat). The
-// session cookie is the same one the auth routes would set once Google
-// sign-in is configured; with no session the draft interpretations are
-// simply locked, which is the honest free-layer answer.
-async function sessionAccountId(env, request) {
-  const cookie = request.headers.get("Cookie") ?? "";
-  const match = cookie.match(/(?:^|;\s*)shipsite_session=([A-Za-z0-9_-]{8,128})/);
-  if (!match) return null;
-  try {
-    const row = await env.DB.prepare("SELECT account_id, expires_at FROM sessions WHERE id = ?").bind(match[1]).first();
-    if (!row?.account_id) return null;
-    if (row.expires_at && Number(row.expires_at) < Date.now()) return null;
-    return row.account_id;
-  } catch {
-    return null;
-  }
-}
-
-const WHOLE_LIBRARY_PRODUCTS = new Set(["pro", "team"]);
-
-async function draftPartUnlocked(env, accountId, part) {
-  if (!accountId) return false;
-  try {
-    const rows = await env.DB.prepare("SELECT product, active_until FROM entitlements WHERE account_id = ?").bind(accountId).all();
-    const nowIso = new Date().toISOString();
-    for (const row of rows.results ?? []) {
-      if (row.active_until && String(row.active_until) < nowIso) continue;
-      const product = String(row.product ?? "");
-      if (WHOLE_LIBRARY_PRODUCTS.has(product)) return true;
-      if (product === part) return true;
-    }
-  } catch {}
-  return false;
-}
-
-// Draft clause detail (backend-contract.md, 付费内容交付). The published
-// series' interpretations are pre-rendered into the static pages; this route
-// delivers the five mandatory drafts' full English interpretation and diff
-// notes when the visitor's entitlement covers that part, and a locked
-// payload (the LimitCard exit points at Pro)
-// otherwise. An unknown clause id answers 404 clause_not_found.
-async function handleClause(request, env, clauseId) {
-  const records = clauseLibrary.records ?? [];
-  const record = records.find((r) => r.clauseId === clauseId || r.recordKey === clauseId);
-  if (!record) return json({ error: "clause_not_found" }, 404);
-  const base = {
-    clause_id: record.clauseId,
-    part: record.part,
-    status: record.status,
-    title: record.title,
-    excerpt_zh: record.excerptZh,
-    checked_date: record.checkedDate,
-  };
-  const full = { interpretation_en: record.interpretationEn, diff_notes: record.diffNotes, locked: false };
-  if (record.status !== "draft") return json({ ...base, ...full });
-  const accountId = await sessionAccountId(env, request);
-  if (await draftPartUnlocked(env, accountId, record.part)) return json({ ...base, ...full });
-  return json({ ...base, interpretation_en: "", diff_notes: null, locked: true });
-}
-
-// The in-site draft-change alert feed for a signed-in visitor (contract:
-// email delivery for 48-hour alerts is a later version; this ships in-site
-// notifications only). Without a session the answer is 401 not_signed_in.
-async function handleAlertsList(request, env) {
-  if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
-  const accountId = await sessionAccountId(env, request);
-  if (!accountId) return json({ error: "not_signed_in" }, 401);
-  const rows = await env.DB.prepare(
-    "SELECT id, clause_id, part, summary, noticed_at FROM shipsite_change_alerts ORDER BY noticed_at DESC LIMIT 100"
-  ).all();
-  return json({ alerts: rows.results ?? [] });
-}
-
 export async function handleApi(request, env) {
   const { pathname } = new URL(request.url);
   const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
@@ -479,13 +394,6 @@ export async function handleApi(request, env) {
   }
   if (pathname === "/api/_site/events") {
     return corsSameOrigin(await handleEvents(request, env));
-  }
-  if (pathname.startsWith("/api/clauses/") && request.method === "GET") {
-    const clauseId = decodeURIComponent(pathname.slice("/api/clauses/".length));
-    return await handleClause(request, env, clauseId);
-  }
-  if (pathname === "/api/alerts" && request.method === "GET") {
-    return await handleAlertsList(request, env);
   }
   if (pathname === "/api/alerts/subscribe") {
     return corsSameOrigin(await handleAlerts(request, env));

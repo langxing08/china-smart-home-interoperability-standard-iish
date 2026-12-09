@@ -1,0 +1,14 @@
+{
+  "testStoreId": "STO_6ac6GWkZ2GL6ycqUNKUxas",
+  "liveStoreId": "STO_1cE9kXsoh435EQfLR76IgE",
+  "testProducts": {
+    "pro": "PROD_5wYtAvJbhzD1nOt1WBi6Dr",
+    "team": "PROD_3tJdQuhpbuN6yoG2pIoZvP"
+  },
+  "products": {
+    "testStoreId": "STO_4OpvvwnvaPn51AKMb5MsR2",
+    "pro": "PROD_5pnrJSlpuNJikZOmGgszjw",
+    "team": "PROD_4hfgJQxkg9wJw0wBv6VtnG",
+    "liveStoreId": "STO_5O4nauY2OPtYQ4RiXXobRI"
+  }
+}
