@@ -13,6 +13,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-09 · 强制标准国标号未定：站点中五个强制部分一律用 "GB XXXXX" 占位并注明编号待定，不得安任何具体国标号。（2026-12-09 后续纠正：IISH 与 GB/T 46456 完全无关，GB/T 46456 的编号、链接与状态节点一律不得出现在站点。） — owner's words: "强制标准的国标号还没定下来，站点里凡是把具体国标号当「强制标准编号」展示的地方，请改用 ”GB XXXXX” 占位（并注明编号待定）……五个强制性部分（含强制 Part 1）的编号都未定，不要给它们安任何具体编号。" (from dijiang:turn_9673914068dd4a90826d)
 
 ## Never do
+- 2026-12-09 · IISH (互联互通) and GB/T 46456 are unrelated — never use GB/T 46456 anywhere on this site (no numbers, links, status nodes, research conclusions); the five mandatory parts use the "GB XXXXX" placeholder with "number to be co — why: Owner correction 2026-12-09: earlier research wrongly treated GB/T 46456.1-2025 as part of the IISH system; owner directed full-site removal. Supersedes the earlier decision line saying published GB/T 46456 recommended-series numbers may be kept — that line is (from run_26771368-eab)
 - 2026-12-09 · IISH（互联互通）与 GB/T 46456 完全无关，全站和研究结论不得出现 GB/T 46456 及其编号、链接、状态节点；五个强制部分一律用 GB XXXXX 占位（编号待定），条款来源标注写对应草案部分 — why: 站长明确纠正：此前调研把 GB/T 46456.1-2025 误当作 IISH 体系的已发布推荐性标准，是错误关联 (from dijiang:turn_b53bf0c62e054979be52)
 
 ## Product decisions

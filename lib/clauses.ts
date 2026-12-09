@@ -178,6 +178,32 @@ export const clauses: ClauseEntry[] = [
     lastChecked: LAST_CHECKED,
   },
   {
+    number: "3",
+    subject: "Terms: management-layer and execution-layer products",
+    status: "draft",
+    part: "Draft Part 5 · Security specifications (GB XXXXX, number to be confirmed)",
+    partShort: "Part 5 · Security",
+    partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/",
+    excerptZh: "管理层产品 management-layer products；执行层产品 execution-layer products。",
+    interpretation:
+      "The draft's terminology chapter pairs two roles. Management-layer products are the hubs, central controllers and companion apps that initiate control over the interconnection channel; execution-layer products receive instructions, report status and faults, and hold the user's data. Most data-handling obligations fall on the management-layer product, with the execution-layer product owing disclosure of what it lets the management layer collect.",
+    topics: ["management layer", "execution layer", "terms", "definitions", "roles", "hierarchy"],
+    lastChecked: LAST_CHECKED,
+  },
+  {
+    number: "3",
+    subject: "Sensitive data",
+    status: "draft",
+    part: "Draft Part 5 · Security specifications (GB XXXXX, number to be confirmed)",
+    partShort: "Part 5 · Security",
+    partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/",
+    excerptZh: "敏感数据是指一旦泄露或非法使用，容易导致用户人身、财产安全受到危害的数据，如用户个人生物识别信息、个人健康生理信息、个人财产信息、身份鉴别信息，以及涉及高敏感功能的执行层产品数据，例如门锁密码/开锁记录等。",
+    interpretation:
+      "Sensitive data is data whose leak or unlawful use could easily endanger a user's personal or property safety: biometric, health and physiological, financial and identity-authentication information, plus execution-layer product data tied to high-sensitivity functions — the draft names a door lock's password and unlock records. Devices in those categories inherit the strictest handling rules in the draft's data chapters.",
+    topics: ["sensitive data", "privacy", "data", "door lock", "biometric", "unlock"],
+    lastChecked: LAST_CHECKED,
+  },
+  {
     number: "4.1",
     subject: "Scope of the mandatory series",
     status: "draft",
