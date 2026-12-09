@@ -109,8 +109,7 @@
             "recordKey": "gbt-46456-part-5",
             "observedAt": "2026-12-08"
           }
-        ],
-        "lastCheckedAt": "2026-12-08"
+        ]
       }
     },
     {
@@ -181,7 +180,7 @@
           },
           {
             "cells": [
-              "Interconnection and intercommunication of smart home – Part 1: Requirements for LAN access",
+              "Interconnection and intercommunication of smart home – Part 1: Requirements for LAN access (GB XXXXX, number pending)",
               "mandatory national standard",
               "how to connect",
               "March 16, 2026",
@@ -196,7 +195,7 @@
           },
           {
             "cells": [
-              "Interconnection and intercommunication of smart home – Part 2: Test method for LAN access",
+              "Interconnection and intercommunication of smart home – Part 2: Test method for LAN access (GB XXXXX, number pending)",
               "mandatory national standard",
               "how to test",
               "March 16, 2026",
@@ -211,7 +210,7 @@
           },
           {
             "cells": [
-              "Interconnection and intercommunication of smart home – Part 3: Public instruction set",
+              "Interconnection and intercommunication of smart home – Part 3: Public instruction set (GB XXXXX, number pending)",
               "mandatory national standard",
               "what to say and how to be understood",
               "March 16, 2026",
@@ -226,7 +225,7 @@
           },
           {
             "cells": [
-              "Interconnection and intercommunication of smart home – Part 4: Thing model",
+              "Interconnection and intercommunication of smart home – Part 4: Thing model (GB XXXXX, number pending)",
               "mandatory national standard",
               "how a device describes itself",
               "March 16, 2026",
@@ -241,7 +240,7 @@
           },
           {
             "cells": [
-              "Interconnection and intercommunication of smart home – Part 5: Security Specifications",
+              "Interconnection and intercommunication of smart home – Part 5: Security Specifications (GB XXXXX, number pending)",
               "mandatory national standard",
               "establishes the security baseline",
               "March 16, 2026",
