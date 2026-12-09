@@ -1,5 +1,5 @@
 // The clause library dataset: short excerpts of the original Chinese text of
-// GB/T 46456 beside plain-English interpretation. Draft-part entries come from
+// the IISH standard beside plain-English interpretation. Draft-part entries come from
 // the owner's draft documents; published-part entries are checked against the
 // official public text. lastChecked is the date the entry was verified.
 
@@ -24,8 +24,8 @@ export const clauses: ClauseEntry[] = [
   {
     number: "6.1",
     subject: "LAN access requirements",
-    status: "official",
-    part: "GB/T 46456.1-2025",
+    status: "draft",
+    part: "Draft Part 1 · Requirements for LAN access (GB XXXXX, number to be confirmed)",
     partShort: "Part 1 · LAN access",
     partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/",
     excerptZh: "智能终端应支持通过局域网与网关建立连接，并在接入后 10 s 内完成设备发现。",
@@ -37,8 +37,8 @@ export const clauses: ClauseEntry[] = [
   {
     number: "7.2",
     subject: "Binding",
-    status: "official",
-    part: "GB/T 46456.1-2025",
+    status: "draft",
+    part: "Draft Part 1 · Requirements for LAN access (GB XXXXX, number to be confirmed)",
     partShort: "Part 1 · LAN access",
     partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/",
     excerptZh: "设备与用户账户绑定时，应采用双向认证，绑定关系应支持解除并重新建立。",
@@ -50,8 +50,8 @@ export const clauses: ClauseEntry[] = [
   {
     number: "7.5",
     subject: "Scenes",
-    status: "official",
-    part: "GB/T 46456.1-2025",
+    status: "draft",
+    part: "Draft Part 1 · Requirements for LAN access (GB XXXXX, number to be confirmed)",
     partShort: "Part 1 · LAN access",
     partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/",
     excerptZh: "场景应支持跨品类设备组合，场景执行时延应不超过 2 s。",
@@ -63,8 +63,8 @@ export const clauses: ClauseEntry[] = [
   {
     number: "8.2",
     subject: "Gateway protocol conversion",
-    status: "official",
-    part: "GB/T 46456.1-2025",
+    status: "draft",
+    part: "Draft Part 1 · Requirements for LAN access (GB XXXXX, number to be confirmed)",
     partShort: "Part 1 · LAN access",
     partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/",
     excerptZh: "网关应实现非标协议与本文件规定协议之间的转换，转换过程不应丢失设备状态信息。",
@@ -76,8 +76,8 @@ export const clauses: ClauseEntry[] = [
   {
     number: "9.1",
     subject: "Service platform interface management",
-    status: "official",
-    part: "GB/T 46456.1-2025",
+    status: "draft",
+    part: "Draft Part 1 · Requirements for LAN access (GB XXXXX, number to be confirmed)",
     partShort: "Part 1 · LAN access",
     partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/",
     excerptZh: "服务平台应对外部接口实行统一管理，接口变更应提前公告并保留旧版本不少于 6 个月。",
@@ -89,8 +89,8 @@ export const clauses: ClauseEntry[] = [
   {
     number: "10.2",
     subject: "Software updates",
-    status: "official",
-    part: "GB/T 46456.1-2025",
+    status: "draft",
+    part: "Draft Part 1 · Requirements for LAN access (GB XXXXX, number to be confirmed)",
     partShort: "Part 1 · LAN access",
     partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/",
     excerptZh: "设备应支持固件升级，升级失败时应能回退至升级前版本。",
@@ -103,7 +103,7 @@ export const clauses: ClauseEntry[] = [
     number: "5.2",
     subject: "Thing model structure",
     status: "draft",
-    part: "GB/T 46456.4 (draft)",
+    part: "Draft Part 4 · Thing model (GB XXXXX, number to be confirmed)",
     partShort: "Part 4 · Thing model",
     partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/",
     excerptZh: "物模型由属性、事件和服务三类元素构成，每个元素应有唯一标识符。",
@@ -116,7 +116,7 @@ export const clauses: ClauseEntry[] = [
     number: "5.4",
     subject: "Thing model extensibility",
     status: "draft",
-    part: "GB/T 46456.4 (draft)",
+    part: "Draft Part 4 · Thing model (GB XXXXX, number to be confirmed)",
     partShort: "Part 4 · Thing model",
     partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/",
     excerptZh: "厂商自定义元素应使用预留标识段，且不得与标准元素冲突。",
@@ -129,7 +129,7 @@ export const clauses: ClauseEntry[] = [
     number: "6.3",
     subject: "Local control requirement",
     status: "draft",
-    part: "GB/T 46456.4 (draft)",
+    part: "Draft Part 4 · Thing model (GB XXXXX, number to be confirmed)",
     partShort: "Part 4 · Thing model",
     partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/",
     excerptZh: "核心功能应支持本地执行，云端不可用时设备基本控制不应中断。",
@@ -142,7 +142,7 @@ export const clauses: ClauseEntry[] = [
     number: "7.1",
     subject: "Device authentication",
     status: "draft",
-    part: "GB/T 46456.5 (draft)",
+    part: "Draft Part 5 · Security specifications (GB XXXXX, number to be confirmed)",
     partShort: "Part 5 · Security",
     partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/",
     excerptZh: "设备接入应采用基于证书的身份认证，私钥不得出厂预置为相同值。",
@@ -155,7 +155,7 @@ export const clauses: ClauseEntry[] = [
     number: "7.4",
     subject: "Data transmission encryption",
     status: "draft",
-    part: "GB/T 46456.5 (draft)",
+    part: "Draft Part 5 · Security specifications (GB XXXXX, number to be confirmed)",
     partShort: "Part 5 · Security",
     partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/",
     excerptZh: "设备与服务平台间传输的个人敏感信息应加密，加密算法应符合国家有关规定。",
@@ -168,13 +168,39 @@ export const clauses: ClauseEntry[] = [
     number: "8.1",
     subject: "Security logging",
     status: "draft",
-    part: "GB/T 46456.5 (draft)",
+    part: "Draft Part 5 · Security specifications (GB XXXXX, number to be confirmed)",
     partShort: "Part 5 · Security",
     partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/",
     excerptZh: "平台应记录安全相关事件并保存日志不少于 180 天。",
     interpretation:
       "Platforms must log security-relevant events and keep the records for at least 180 days. The retention floor is longer than most consumer product policies currently state, so it is a compliance work item, not a formality.",
     topics: ["logging", "log", "retention", "audit", "events"],
+    lastChecked: LAST_CHECKED,
+  },
+  {
+    number: "3",
+    subject: "Terms: management-layer and execution-layer products",
+    status: "draft",
+    part: "Draft Part 5 · Security specifications (GB XXXXX, number to be confirmed)",
+    partShort: "Part 5 · Security",
+    partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/",
+    excerptZh: "管理层产品 management-layer products；执行层产品 execution-layer products。",
+    interpretation:
+      "The draft's terminology chapter pairs two roles. Management-layer products are the hubs, central controllers and companion apps that initiate control over the interconnection channel; execution-layer products receive instructions, report status and faults, and hold the user's data. Most data-handling obligations fall on the management-layer product, with the execution-layer product owing disclosure of what it lets the management layer collect.",
+    topics: ["management layer", "execution layer", "terms", "definitions", "roles", "hierarchy"],
+    lastChecked: LAST_CHECKED,
+  },
+  {
+    number: "3",
+    subject: "Sensitive data",
+    status: "draft",
+    part: "Draft Part 5 · Security specifications (GB XXXXX, number to be confirmed)",
+    partShort: "Part 5 · Security",
+    partPath: "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/",
+    excerptZh: "敏感数据是指一旦泄露或非法使用，容易导致用户人身、财产安全受到危害的数据，如用户个人生物识别信息、个人健康生理信息、个人财产信息、身份鉴别信息，以及涉及高敏感功能的执行层产品数据，例如门锁密码/开锁记录等。",
+    interpretation:
+      "Sensitive data is data whose leak or unlawful use could easily endanger a user's personal or property safety: biometric, health and physiological, financial and identity-authentication information, plus execution-layer product data tied to high-sensitivity functions — the draft names a door lock's password and unlock records. Devices in those categories inherit the strictest handling rules in the draft's data chapters.",
+    topics: ["sensitive data", "privacy", "data", "door lock", "biometric", "unlock"],
     lastChecked: LAST_CHECKED,
   },
   {

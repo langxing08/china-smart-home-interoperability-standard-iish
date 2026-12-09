@@ -1,8 +1,8 @@
 {
   "title": "Interconnection and Intercommunication of Smart Home (IISH) Explained in English",
-  "description": "Independent English guide to China's smart home interoperability standard: Interconnection and Intercommunication of Smart Home (IISH), GB/T 46456 and the five mandatory parts in development, with clause-level interpretation. Free to read.",
+  "description": "Independent English guide to China's smart home interoperability standard: Interconnection and Intercommunication of Smart Home (IISH) and the five mandatory parts in development — national standard numbers still to be confirmed — with clause-level interpretation. Free to read.",
   "h1": "Interconnection and Intercommunication of Smart Home (IISH): China's Smart Home Interoperability Standard Explained",
-  "heroText": "China is building a mandatory smart home interoperability standard, officially titled Interconnection and Intercommunication of Smart Home (IISH). No official English version exists yet. This independent site explains GB/T 46456 and the five mandatory parts in development, clause by clause. Each clause entry shows a short excerpt of the original text beside our own interpretation. A compliance or standards-affairs team can see what China will require, without reading Chinese.",
+  "heroText": "China is building a mandatory smart home interoperability standard, officially titled Interconnection and Intercommunication of Smart Home (IISH). No official English version exists yet. This independent site explains the five mandatory draft parts in development, clause by clause. Each clause entry shows a short excerpt of the original text beside our own interpretation. A compliance or standards-affairs team can see what China will require, without reading Chinese.",
   "ctas": [
     {
       "label": "Browse the clause library",
@@ -19,64 +19,21 @@
     {
       "id": "direct-answer",
       "title": "What this site is",
-      "body": "This site explains China's smart home interconnection standard in English for engineers, product managers and compliance teams outside China. The series behind it is GB/T 46456 (published under Interconnection and Intercommunication of Smart Home, whose short name is IISH) and the five proposed mandatory national standards that follow it. The core of the site is a clause lookup in the first screen: type a clause number such as 7.2 or a topic such as gateway, and the library answers in place — a single clause opens as a card with the original Chinese excerpt beside a plain-English interpretation and an Official/Draft mark; several clauses come back as a list you can click to open one; nothing matches and it says so, with the closest subjects suggested by the error. The search runs entirely in your browser over the site's clause dataset of thirteen interpreted clauses covering LAN access, binding, scenes, gateway conversion, platform interfaces, the thing model, local control, security and the series scope. There is no official English translation of these documents yet, so this site is built to be the systematic English reference while the texts land."
+      "body": "This site explains China's smart home interconnection standard in English for engineers, product managers and compliance teams outside China. The standard is officially titled Interconnection and Intercommunication of Smart Home, short name IISH, and the five proposed mandatory national standards in development make up its requirements. The core of the site is a clause lookup in the first screen: type a clause number such as 7.2 or a topic such as gateway, and the library answers in place — a single clause opens as a card with the original Chinese excerpt beside a plain-English interpretation and an Official/Draft mark; several clauses come back as a list you can click to open one; nothing matches and it says so, with the closest subjects suggested by the error. The search runs entirely in your browser over the site's clause dataset of thirteen interpreted clauses covering LAN access, binding, scenes, gateway conversion, platform interfaces, the thing model, local control, security and the series scope. There is no official English translation of these documents yet, so this site is built to be the systematic English reference while the texts land."
     },
     {
       "id": "status-now",
       "title": "Where the standard stands now",
-      "body": "The series has started to land. The mandatory set is still in development. The five mandatory parts have no national standard numbers yet: \"GB XXXXX\" is our placeholder until SAMR assigns each number. The table below shows the state of play as of our last check. The [timeline page](/timeline/) tracks each date in detail.",
+      "body": "The mandatory set is still in development: no part has been published yet. The five mandatory parts have no national standard numbers yet: \"GB XXXXX\" is our placeholder until SAMR assigns each number. The table below shows the state of play as of our last check. The [timeline page](/timeline/) tracks each date in detail.",
       "items": [],
       "table": {
-        "caption": "Status of the GB/T 46456 series and the five proposed mandatory standards",
+        "caption": "Status of the five proposed mandatory standards (IISH); \"GB XXXXX\" marks numbers not yet assigned",
         "columns": [
           "Standard",
           "What it covers",
           "Status"
         ],
         "rows": [
-          {
-            "cells": [
-              "GB/T 46456.1-2025",
-              "Architecture and general requirements of smart home interconnectivity",
-              "Issued October 5, 2025; in force February 1, 2026"
-            ],
-            "status": "working",
-            "recordKey": "gbt-46456-1-2025",
-            "evidenceRefs": [
-              "ev_020",
-              "ev_010"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-          },
-          {
-            "cells": [
-              "GB/T 46456 Part 2",
-              "Test methods for LAN access compliance",
-              "Published in the series"
-            ],
-            "status": "working",
-            "recordKey": "gbt-46456-2",
-            "evidenceRefs": [
-              "ev_020"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-          },
-          {
-            "cells": [
-              "GB/T 46456 Part 3",
-              "Public instruction set for interoperability",
-              "Published in the series"
-            ],
-            "status": "working",
-            "recordKey": "gbt-46456-3",
-            "evidenceRefs": [
-              "ev_020"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-          },
           {
             "cells": [
               "Mandatory Part 1 (GB XXXXX, number pending): LAN access requirements",
@@ -167,7 +124,7 @@
     },
     {
       "question": "What is IISH?",
-      "answer": "It stands for Interconnection and Intercommunication of Smart Home — the official English title on the cover of the standard series. IISH is the short name taken from that full title, and it covers the GB/T 46456 series plus the five proposed mandatory national standards, led by the China Household Electric Appliance Research Institute. This site treats IISH as the comparable to what Matter is internationally, and explains it clause by clause in English."
+      "answer": "It stands for Interconnection and Intercommunication of Smart Home — the official English title on the cover of the standard series. IISH is the short name taken from that full title, and it covers the five proposed mandatory national standards — their national standard numbers are not yet assigned — led by the China Household Electric Appliance Research Institute. This site treats IISH as the comparable to what Matter is internationally, and explains it clause by clause in English."
     },
     {
       "question": "Is there an official English translation?",
@@ -199,10 +156,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is GB/T 46456 mandatory?",
+            "name": "When will the mandatory standard be published?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not yet. GB/T 46456.1-2025 is in force, but the mandatory regime is the separate five-part set still in development."
+              "text": "No publication or implementation date has been announced yet. The five mandatory parts are still drafts: they went through public consultation in March 2026, and their national standard numbers — shown on this site as \"GB XXXXX\" — are also still pending."
             }
           },
           {

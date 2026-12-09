@@ -66,9 +66,40 @@
       ]
     },
     {
+      "id": "data-protection-and-authorization",
+      "title": "Data handling, authorization and user notification (draft)",
+      "body": "Alongside device-level controls, the circulated draft sets rules for how the products in an interconnection relationship handle user data and how the user stays in command of it. It works with two roles from the draft's terminology: management-layer products — the hubs, central controllers and companion apps that initiate control — and execution-layer products — the devices that receive instructions, report status and faults, and hold the data a user cares about, such as a lock or a sensor. The obligations below are read from the draft's data security and privacy protection coverage; all of them are draft text and subject to the officially published version.",
+      "items": [
+        {
+          "title": "Data deletion must report back",
+          "body": "When a management-layer product deletes data held in an execution-layer product under the user's authorization, it must push the deletion result to the user — and when a deletion fails, it must surface an alert. A silent failure is a draft violation, not a corner case: the notification obligation applies whether the deletion succeeded or not."
+        },
+        {
+          "title": "Unlinking asks about leftover data",
+          "body": "Before a management-layer product releases its association with an execution-layer product, it must ask the user whether to keep the data stored in the execution-layer product. Deleting on unlink is the user's explicit choice in the draft, not a default behaviour."
+        },
+        {
+          "title": "Authorization has to be explicit",
+          "body": "Authorization obtained through the associated control unit includes, but is not limited to, an authorization option, an application pop-up, or a hardware button confirmation. The draft also accepts an equivalent-safe near-field interaction: a close-range trigger or confirmation that has the same safety effect as direct contact and effectively prevents remote attack — confirming with an infrared remote control is the example it names."
+        },
+        {
+          "title": "Users must be told what is collected",
+          "body": "Notification forms include, but are not limited to, the device manual, the privacy policy and application pop-ups. Where data may need to be uploaded to a cloud platform, a management-layer product must tell the user what it collects through the interconnection channel and state the collection purpose, how far the data flows, how long it is stored and how it is protected; an execution-layer product must tell the user that it can be collected from through the management layer."
+        },
+        {
+          "title": "What counts as sensitive data",
+          "body": "The draft defines sensitive data as data whose leak or unlawful use could easily endanger a user's personal or property safety: personal biometric information, health and physiological information, financial information, identity-authentication information, and execution-layer product data tied to high-sensitivity functions — a door lock's password and unlock records are the named examples. Devices in those categories inherit the strictest handling rules in the data chapters."
+        },
+        {
+          "title": "Written as process steps",
+          "body": "The draft states association, authorization and deletion as numbered process step descriptions rather than prose, so each obligation maps to a step an implementer can turn into a state machine and a tester can walk in order. The notification and confirmation obligations are sequenced against those steps, which is why interpretation keeps the order intact."
+        }
+      ]
+    },
+    {
       "id": "sources",
       "title": "Sources and further reading",
-      "body": "This site is independent and reads the standard from public and purchased sources; it is not affiliated with any drafting body. The Chinese official text is published through China's national standards full-text disclosure system, and commercial English translations of the series, such as the [GB/T 46456-1-2025 listing at ChinaStandards.org](https://chinastandards.org/standards/gb-t-46456-1-2025) (read 2026-12-08), exist for buyers who need a certified translation. For how Chinese standardisation works from a European trade perspective, [SESEC](https://www.sesec-eu.org/) (read 2026-12-08) publishes background on the Chinese standardisation system. Questions or corrections go through the [contact page](/contact/), and the site's plan and pricing are on [the pricing page](/pricing/)."
+      "body": "This site is independent and reads the standard from public and purchased sources; it is not affiliated with any drafting body. No part of the five-part mandatory series has official published text yet — the national standard numbers are still to be confirmed, shown here as GB XXXXX — so every excerpt on this site comes from circulated working drafts and is subject to the officially published text once it appears. For how Chinese standardisation works from a European trade perspective, [SESEC](https://www.sesec-eu.org/) (read 2026-12-08) publishes background on the Chinese standardisation system. Questions or corrections go through the [contact page](/contact/), and the site's plan and pricing are on [the pricing page](/pricing/)."
     },
     {
       "id": "record-data",
@@ -192,7 +223,7 @@
     },
     {
       "question": "Does this part apply to products sold outside China?",
-      "answer": "Not directly. GB/T 46456 is a recommended (GB/T) national standard, not a mandatory one; the compulsory requirements for products on the Chinese market come from the separate five-part mandatory set, whose national standard numbers have not been assigned yet. A global product line usually still reads it, because design choices made for China compliance affect the roadmap, and some requirements echo into international platform planning. The [comparison with Matter](/vs-matter/) covers that overlap."
+      "answer": "The compulsory requirements for products on the Chinese market come from the five mandatory IISH parts — the national standard numbers are still to be confirmed and are shown here as GB XXXXX. A global product line usually reads them early, because design choices made for China compliance affect the roadmap, and some requirements echo into international platform planning. The [comparison with Matter](/vs-matter/) covers that overlap."
     }
   ],
   "schema": {
