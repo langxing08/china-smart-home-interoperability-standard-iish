@@ -37,7 +37,7 @@ export default function ClauseLookup() {
   };
 
   return (
-    <div className="tool-card surface-card" id="lookup" data-tool="clause-lookup" role="region" aria-label="Clause lookup">
+    <div className="tool-card surface-card" id="lookup" data-tool="clause-lookup" data-capability="clause-lookup" role="region" aria-label="Clause lookup">
       <form
         className="tool-form"
         onSubmit={(e) => {

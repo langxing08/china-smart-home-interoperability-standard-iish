@@ -174,15 +174,15 @@ async function handlePayStatus(env) {
   return json({ keysBound, mode, project: env.SHIPSITE_PROJECT_ID ?? null, products });
 }
 
-// The checkout route the pricing page's purchase buttons POST to. While the
-// payment platform is not connected for this environment it answers 503
-// payments_not_ready (the honest waiting-for-the-owner answer, never a raw
-// 5xx); a browser that lands on it directly is sent back to the pricing
-// page. Once connected, it opens the provider's hosted checkout for the
-// tier the visitor picked.
+// The checkout route the pricing page's purchase buttons use (POST from the
+// page's own script, GET from the anchor). While the payment platform is not
+// connected for this environment it answers 503 payments_not_ready (the
+// honest waiting-for-the-owner answer, never a raw 5xx); a browser that
+// lands on it directly is sent back to the pricing page. Once connected, it
+// opens the provider's hosted checkout for the tier the visitor picked.
 async function handlePayCheckout(request, env) {
   const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
-  if (request.method !== "POST" && !(request.method === "GET" && wantsHtml)) {
+  if (request.method !== "POST" && request.method !== "GET") {
     return json({ error: "method_not_allowed" }, 405);
   }
   const pay = paymentClient(env);
@@ -221,9 +221,17 @@ async function handlePayCheckout(request, env) {
     const sessionId = session?.sessionId ?? session?.session_id ?? "";
     if (!checkoutUrl) throw new Error("no checkout url in provider answer");
     await recordWorkerEvent(env, "checkout_started", "/pricing", { plan: tier, session_id: sessionId });
+    // A browser that followed the pricing page's checkout link lands on the
+    // provider's hosted page; a script gets the checkout URL as JSON.
+    if (request.method === "GET" && wantsHtml) {
+      return new Response(null, { status: 302, headers: { Location: checkoutUrl } });
+    }
     return json({ ok: true, checkoutUrl, sessionId });
   } catch (error) {
     console.warn(`checkout-failed:${tier}: ${error?.message ?? error}`);
+    if (request.method === "GET" && wantsHtml) {
+      return new Response(null, { status: 302, headers: { Location: "/pricing/?payment=checkout_failed" } });
+    }
     return json({ error: "checkout_failed", ok: false }, 502);
   }
 }

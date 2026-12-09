@@ -116,7 +116,11 @@ export default {
   async fetch(request, env) {
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) {
+      const redirectHeaders = { Location: secureUrl, "Cache-Control": "public, max-age=3600" };
+      if (preview) redirectHeaders["X-Robots-Tag"] = "noindex, nofollow";
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
+    }
     const { pathname } = new URL(request.url);
     // API routes answer as themselves: never slash-redirected, never the
     // 404 page (backend/api.mjs, per the backend contract).
@@ -145,6 +149,12 @@ export default {
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
+    // preview_noindex: any host that is not the production domain keeps every
+    // page (and redirect) out of search with an X-Robots-Tag header; the
+    // production domain says neither this nor a robots meta.
+    if (preview && ((response.status >= 300 && response.status < 400) || (headers.get("Content-Type") ?? "").includes("text/html"))) {
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
