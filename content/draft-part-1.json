@@ -1,0 +1,103 @@
+{
+  "title": "Smart Home Interconnection Draft Part 1: LAN Access Requirements",
+  "description": "Read Draft Part 1 clause by clause in English: what the LAN access requirements demand of a smart home device, and how Part 2 tests them.",
+  "h1": "Draft Part 1: LAN Access Requirements, Clause by Clause",
+  "heroText": "Part 1 of the mandatory draft series defines what a smart home device must do to join and operate on a home local network. This page walks its structure clause by clause in English and shows how each requirement pairs with a test method. Draft basis: the published standard text prevails.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "scope-and-role",
+      "title": "Scope and role in the series",
+      "body": "Part 1 is the spine of the five-draft series: it states the LAN access requirements, and the other four parts exist to test, command, model or secure what it defines. Its draft number is a GB XXXXX placeholder, so cite it by part and clause until publication gives it a final number.",
+      "items": [
+        {
+          "title": "Who it binds",
+          "body": "Once mandatory, it applies to any connected home device that communicates on the home local network, regardless of brand or ecosystem."
+        },
+        {
+          "title": "What it governs",
+          "body": "Access to the local network: how a device announces itself, what it must support to interoperate, and the duties that make cross-brand control work."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-clauses",
+      "title": "Reading the requirements clause by clause",
+      "body": "Work through Part 1 in four passes, and each clause lands as a testable statement.",
+      "steps": [
+        {
+          "title": "Locate your device class",
+          "body": "Read the scope clause first. It decides whether the requirements bind your product category at all, before any technical clause matters."
+        },
+        {
+          "title": "Extract the duties",
+          "body": "For each clause that applies, write the requirement as one sentence with a subject and an observable behaviour — that sentence becomes a test plan line."
+        },
+        {
+          "title": "Pair with the test method",
+          "body": "Open the matching procedure in Part 2's conformance test methods. A requirement without its method is half a requirement."
+        },
+        {
+          "title": "Record the revision",
+          "body": "Note which draft revision you read. The [timeline of updates](/timeline/) and the paid difference tracking report when a clause moves."
+        }
+      ]
+    },
+    {
+      "id": "lan-access-in-practice",
+      "title": "What LAN access requirements mean in practice",
+      "body": "The requirements push interoperability down to the local network itself, so devices work together without depending on one vendor's cloud.",
+      "items": [
+        {
+          "title": "One way onto the network",
+          "body": "A compliant device follows the draft's access procedure rather than a proprietary join flow, which is what lets a controller from another brand operate it."
+        },
+        {
+          "title": "Commands come from Part 3",
+          "body": "Part 1 defines access and behaviour on the network; the commands the device answers with come from the common command set in Part 3."
+        },
+        {
+          "title": "Security sits in Part 5",
+          "body": "The security specifications in Part 5 impose the protection duties that ride on the access behaviour Part 1 defines."
+        }
+      ]
+    },
+    {
+      "id": "clause-level-interpretation",
+      "title": "Getting every clause interpreted",
+      "body": "This page gives the structure free. The paid plans carry clause-level English interpretation of all five draft parts, difference tracking when a revision moves a clause, and alerts within 48 hours — see [plans and pricing](/pricing/). To find an individual clause, start at the [clause library](/clauses/); for how the readings are produced, see the [methodology](/methodology/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does Draft Part 1 require?",
+      "answer": "It sets the requirements a smart home device must meet to access and operate on a home local network: the access procedure, the interoperability duties and the behaviour that lets cross-brand control work. The full clause text stays a draft until publication, and the published standard text prevails."
+    },
+    {
+      "question": "How is Part 1 tested?",
+      "answer": "Part 2 of the draft series carries the LAN access test methods — the conformance test procedures that verify each Part 1 requirement. Reading the two parts together is how a requirement becomes a test plan line."
+    },
+    {
+      "question": "Is Part 1 mandatory already?",
+      "answer": "Not yet. Its number is a GB XXXXX placeholder while the text is a draft. It becomes binding when published as a mandatory national standard with a final number and effective date."
+    },
+    {
+      "question": "Where do I get the English clause readings?",
+      "answer": "Clause-level interpretation of Part 1 and the other four drafts ships with the paid plans, alongside revision difference tracking and 48-hour change alerts."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Draft Part 1: LAN Access Requirements, clause by clause",
+    "author": {
+      "@type": "Organization",
+      "name": "China Smart Home Interoperability Standard Iish"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "China Smart Home Interoperability Standard Iish"
+    },
+    "url": "https://iish.homes/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+  }
+}

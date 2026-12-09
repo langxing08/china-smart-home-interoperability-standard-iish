@@ -1,7 +1,7 @@
 {
   "name": "China Smart Home Interoperability Standard Iish",
   "short_name": "China Smart Home Interop",
-  "description": "Independent English interpretation of China's smart home interoperability standard GB/T 46456: clause analysis, Matter comparison, timeline and change tracking.",
+  "description": "Clause-level English interpretation of China's smart home interoperability standards: GB/T 46456, the five mandatory draft parts, and a Matter comparison.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#f2f4f1",

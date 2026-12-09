@@ -119,13 +119,10 @@ function destutterHeading(value: string): string {
   for (let n = Math.min(4, Math.floor(words.length / 2)); n >= 2; n -= 1) {
     for (let i = 0; i + n < words.length; i += 1) {
       const phrase = words.slice(i, i + n).map((word) => word.toLowerCase()).join(" ");
-      // Collapse only an immediate stutter ("Shanghai Shanghai events"). A
-      // heading that legitimately repeats one of its own words later on —
-      // e.g. "…of Smart Home (IISH): China's Smart Home Interoperability
-      // Standard Explained" — keeps it, so this sanitizer stays idempotent
-      // and approved headings survive it word for word.
-      if (words.slice(i + n, i + 2 * n).map((word) => word.toLowerCase()).join(" ") === phrase) {
-        return [...words.slice(0, i + n), ...words.slice(i + 2 * n)].join(" ");
+      for (let j = i + n; j + n <= words.length; j += 1) {
+        if (words.slice(j, j + n).map((word) => word.toLowerCase()).join(" ") === phrase) {
+          return [...words.slice(0, j), ...words.slice(j + n)].join(" ");
+        }
       }
     }
   }

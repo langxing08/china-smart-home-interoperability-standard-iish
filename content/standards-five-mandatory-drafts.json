@@ -1,0 +1,206 @@
+{
+  "title": "China Smart Home Interoperability Standard Iish: Five Mandatory Drafts",
+  "description": "The five mandatory smart home interconnection standard drafts from MIIT: LAN access, test method, public instruction set, thing model and security, explained part by part in English. Based on draft texts; the officially published text prevails.",
+  "h1": "Five Mandatory Smart Home Interconnection Standard Drafts (China)",
+  "heroText": "On 16 March 2026, China's Ministry of Industry and Information Technology released a draft plan for five mandatory national standards on smart home interconnection and intercommunication, with public consultation from 17 to 23 March. Unlike the recommended GB/T 46456 series, mandatory standards carry compliance force once published: a device that fails them cannot lawfully be sold into the Chinese market. This page explains what each draft requires, who is drafting it, and where each stands now.",
+  "ctas": [
+    {
+      "label": "Read the clause library",
+      "href": "/clause-library/",
+      "primary": true
+    },
+    {
+      "label": "Track draft changes: see plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "What the five drafts are",
+      "body": "Each draft covers one link in the chain a device must pass to interconnect in a Chinese smart home. The drafting organisations include the China Household Electric Appliance Research Institute (CHEARI), the China Electronics Standardization Institute (CESI) and the China Academy of Information and Communications Technology (CAICT), and the draft plan says foreign-language versions will be developed in parallel once the drafts are relatively complete. The part numbers below are placeholders — GB XXXXX — until official numbers are assigned.",
+      "items": [
+        {
+          "title": "Part 1: Requirements for LAN access — how to connect",
+          "body": "General requirements, interface protocols, data formats and security mechanisms for the full device lifecycle, from discovery and network configuration through authentication, control, status reporting and maintenance upgrades. It stays consistent with T/CHEAA 0049-2025 and the GB/T 38051 series but covers a broader range of smart home products."
+        },
+        {
+          "title": "Part 2: Test method for LAN access — how to test",
+          "body": "Test environments, test requirements and test methods that verify a product's compliance and interoperability in the key processes, aligned with the GB/T 38051 series on smart home appliance system interoperability."
+        },
+        {
+          "title": "Part 3: Public instruction set — what to say and how to be understood",
+          "body": "The types, data formats and data encoding of public instruction sets, so one brand's controller can command another brand's device and be understood."
+        },
+        {
+          "title": "Part 4: Thing model — how devices describe themselves",
+          "body": "A common device model: the capabilities, properties and events every device publishes, so platforms and controllers can work with any compliant device without per-brand integrations."
+        },
+        {
+          "title": "Part 5: Security specifications — how to stay safe",
+          "body": "Security requirements for the interconnection chain, from device identity and authentication to data protection across local communication."
+        }
+      ],
+      "image": {
+        "src": "/images/five-parts-devices.png",
+        "alt": "Modern smart home devices on a wooden surface, the device categories the five mandatory draft standards cover",
+        "credit": "Andrey Matveev via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/modern-smart-home-devices-on-wooden-surface-34241691/"
+      }
+    },
+    {
+      "id": "status-timeline",
+      "title": "Where each part stands",
+      "body": "MIIT released the draft plan of all five projects on 16 March 2026 and took public comments from 17 to 23 March 2026. In a published response dated 12 July and released on 23 October 2026, the ministry confirmed it has put forward plans for a series of standards on access requirements, testing methods, common command sets, device models and security specifications, and that it intends to organise development of SDKs for communication modules, control-terminal components, testing suites and device-model design software to help smaller manufacturers comply. Final texts and official standard numbers have not been published yet, so the status of each part below reflects the latest confirmed step.",
+      "steps": [
+        {
+          "title": "16 March 2026: draft plan released",
+          "body": "MIIT releases the draft plan for all five mandatory national standard projects on smart home interconnection and intercommunication."
+        },
+        {
+          "title": "17–23 March 2026: public consultation",
+          "body": "A one-week consultation window on the draft plan runs nationally."
+        },
+        {
+          "title": "23 October 2026: MIIT response published",
+          "body": "The ministry's response to a National People's Congress representative's proposal confirms the five-part series plan and the planned support tools for smaller manufacturers."
+        },
+        {
+          "title": "Next: finalisation and numbering",
+          "body": "Each part moves from draft to final text and receives its official GB XXXXX number. This site's [timeline](/timeline/) records every dated step as it lands, and subscription members are alerted within 48 hours of a change in any draft."
+        }
+      ]
+    },
+    {
+      "id": "disclaimer",
+      "title": "Draft basis and scope of these interpretations",
+      "body": "Based on draft texts; the officially published text prevails. Every interpretation on this site is written in English from the draft texts and confirmed public sources; when a part is officially published, its final text replaces the draft here, and the change is recorded. Draft content can and does change before publication, so plan compliance decisions against the published text when one exists. Clause-level interpretation of all five parts, difference tracking between draft versions and 48-hour change alerts are part of the [paid plans](/pricing/); the free pages cover the published standards and the [comparison with Matter interoperability](/vs-matter/). For a question about a specific part, [write to the site](/contact/) with the part and clause number."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these five standards mandatory right now?",
+      "answer": "Not yet. They exist as a draft plan released by MIIT on 16 March 2026 and were open for consultation from 17 to 23 March 2026. They become binding only when each is published as a final mandatory national standard with an official GB number and an effective date. What is already in force is GB/T 46456.1-2025, a recommended national standard, effective 1 February 2026."
+    },
+    {
+      "question": "Why are the standard numbers shown as GB XXXXX?",
+      "answer": "Mandatory national standards receive their official numbers when they are published, not when the draft plan is announced. Until each part is published, any specific number would be invented, so this site uses the GB XXXXX placeholder and updates every page the day an official number is assigned."
+    },
+    {
+      "question": "Do the drafts apply to my product category?",
+      "answer": "Draft Part 1 covers a broader range of smart home products than the earlier GB/T 38051 appliance series, across discovery, configuration, authentication, control, status reporting and maintenance upgrades. Clause-level interpretation by part is the subscription's core content; the free pages give the part-level scope shown above."
+    },
+    {
+      "question": "How will I know when a draft changes or is published?",
+      "answer": "The subscription tracks all five draft parts and sends an alert within 48 hours of a detected change, including publication of a final text. The free timeline records the same milestones, without clause-level detail or alerts."
+    },
+    {
+      "question": "How do these drafts relate to Matter interoperability?",
+      "answer": "The drafts define China's own required chain of access, testing, commands, device models and security, which overlaps with what Matter interoperability covers but does not copy it: a Matter-certified device is not automatically compliant, and the draft LAN access requirements set their own interface protocols and data formats. The [comparison page](/vs-matter/) maps the two side by side."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are these five standards mandatory right now?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not yet. They exist as a draft plan released by MIIT on 16 March 2026 and were open for consultation from 17 to 23 March 2026. What is already in force is GB/T 46456.1-2025, a recommended national standard, effective 1 February 2026."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why are the standard numbers shown as GB XXXXX?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mandatory national standards receive their official numbers when they are published. Until then this site uses the GB XXXXX placeholder."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do the drafts apply to my product category?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Draft Part 1 covers a broader range of smart home products than the earlier GB/T 38051 appliance series, across discovery, configuration, authentication, control, status reporting and maintenance upgrades. Clause-level interpretation by part is the subscription's core content; the free pages give the part-level scope shown above."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How will I know when a draft changes or is published?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The subscription tracks all five draft parts and sends an alert within 48 hours of a detected change. The free timeline records the same milestones."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do these drafts relate to Matter interoperability?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The drafts define China's own required chain of access, testing, commands, device models and security. A Matter-certified device is not automatically compliant."
+        }
+      }
+    ],
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Five Mandatory Smart Home Interconnection Standard Drafts (China)",
+        "description": "The five mandatory smart home interconnection standard drafts from MIIT: LAN access, test method, public instruction set, thing model and security, explained part by part in English.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish",
+          "url": "https://iish.homes/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are these five standards mandatory right now?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not yet. They exist as a draft plan released by MIIT on 16 March 2026 and were open for consultation from 17 to 23 March 2026. What is already in force is GB/T 46456.1-2025, a recommended national standard, effective 1 February 2026."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are the standard numbers shown as GB XXXXX?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mandatory national standards receive their official numbers when they are published. Until then this site uses the GB XXXXX placeholder."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the drafts apply to my product category?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Draft Part 1 covers a broader range of smart home products than the earlier GB/T 38051 appliance series, across discovery, configuration, authentication, control, status reporting and maintenance upgrades. Clause-level interpretation by part is the subscription's core content; the free pages give the part-level scope shown above."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How will I know when a draft changes or is published?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The subscription tracks all five draft parts and sends an alert within 48 hours of a detected change. The free timeline records the same milestones."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do these drafts relate to Matter interoperability?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The drafts define China's own required chain of access, testing, commands, device models and security. A Matter-certified device is not automatically compliant."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

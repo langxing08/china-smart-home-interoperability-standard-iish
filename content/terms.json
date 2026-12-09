@@ -1,28 +1,48 @@
 {
-  "title": "China Smart Home Interoperability Standard Iish — Terms of Service",
-  "description": "Terms for reading the site and for paid plans: what the content is, what it is not, and how subscriptions work.",
-  "h1": "Terms of service",
-  "heroText": "These terms cover reading the site and buying a plan. The short version: the content is interpretation, not legal advice, and the site is independent of every body behind the standard.",
-  "ctas": [],
+  "title": "Terms of Use — iish.homes",
+  "description": "Terms for using iish.homes: interpretations are informational, not official translations or conformance advice; paid access is per seat; refunds follow the refund policy.",
+  "h1": "Terms of Use",
+  "heroText": "By using iish.homes you accept these terms. In short: the interpretations are informational, paid access is per seat, and the site is independent of any standards body.",
+  "ctas": [
+    {
+      "label": "Read the refund policy",
+      "href": "/refund-policy/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "what-the-content-is",
-      "title": "What the content is",
-      "body": "All English text and interpretation on this site is a working translation and reading prepared by the site. It is provided for information. It is not an official translation, not legal advice, and not a substitute for the published standard text or certified professional translation. Compliance decisions should rest on official sources and accredited testing."
+      "id": "informational-only",
+      "title": "The content is informational",
+      "body": "All interpretations are written in the site's own words and are based on draft texts where a part is still a draft; the officially published text prevails. They are not official translations, not legal advice, and not proof of conformance. Decisions about product compliance belong to you and your test lab."
+    },
+    {
+      "id": "paid-access",
+      "title": "Paid access",
+      "body": "Paid plans grant one seat per seat purchased, for your own use; sharing access outside your seat is not allowed. Billing, cancelling and refunds follow the [refund policy](/refund-policy/). The site does not distribute standard or draft text; your subscription buys interpretation and change alerts, not copies."
     },
     {
       "id": "independence",
-      "title": "Independence",
-      "body": "This site is independent and run by its owner. It has no affiliation with the China Household Electric Appliance Research Institute, the Ministry of Industry and Information Technology, any standards committee, or any standards store. Product and body names appear only to identify them factually."
-    },
-    {
-      "id": "subscriptions",
-      "title": "Subscriptions and purchases",
-      "body": "Paid plans grant reading access as described on the pricing page and can be cancelled at any time; the [refund and cancellation policy](/refund-policy/) states refund terms. Site content remains the site's; your right is to read it while your plan is active."
+      "title": "Independence and liability",
+      "body": "iish.homes is independent and not affiliated with SAC, MIIT, or any other standards body or certification scheme. The site is provided as-is: it is not liable for losses arising from reliance on an interpretation instead of the official text."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Terms of Use",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "url": "https://iish.homes/terms/"
+      }
+    ]
   }
 }

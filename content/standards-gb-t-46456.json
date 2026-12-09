@@ -1,0 +1,281 @@
+{
+  "title": "China Smart Home Interoperability Standard Iish: GB/T 46456 Series",
+  "description": "GB/T 46456 explained in English: the smart home interconnection standard series, its parts, its device architecture, key dates, and how the draft mandatory standards differ.",
+  "h1": "GB/T 46456: China's Smart Home Interconnection Standard Series",
+  "heroText": "GB/T 46456 is China's national standard series for smart home interconnection and intercommunication. This page explains in English what the series covers, how its parts fit together, and where the draft mandatory standards stand, with clause numbers given against the published text.",
+  "ctas": [
+    {
+      "label": "Browse the clause library",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "See the five draft parts",
+      "href": "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "What GB/T 46456 is",
+      "body": "GB/T 46456 is the smart home interconnection standard series issued by China's State Administration for Market Regulation and the Standardization Administration of China (SAMR and SAC). It is a recommended national standard (the GB/T prefix), not a mandatory one, and it defines how smart home devices, gateways and service platforms interconnect and exchange commands.",
+      "items": [
+        {
+          "title": "Official title",
+          "body": "Interconnection of information technology equipment: interconnection and intercommunication of smart home. The series title is published in Chinese; the English name above is the standard's own scope in plain words."
+        },
+        {
+          "title": "Scope",
+          "body": "Part 1 describes the smart home interconnectivity architecture and specifies execution devices and control devices, with general requirements for gateways and service platforms. It applies to the design, research and development, and application of smart home interconnectivity."
+        },
+        {
+          "title": "Status",
+          "body": "Recommended, national level, issued by SAMR and SAC. Part 1 is in force since early 2026, so products designed today are already being built against it."
+        },
+        {
+          "title": "Why an English guide exists",
+          "body": "The official text is published in Chinese. [chinastandards.org sells English translations of the series](https://chinastandards.org/standards/gb-t-46456-1-2025), read 8 Dec 2026; this site explains the requirements in plain English and links to the publisher for the authoritative text."
+        }
+      ]
+    },
+    {
+      "id": "series-structure",
+      "title": "Parts of the series",
+      "body": "The published series numbers three parts so far, and a separate set of five mandatory draft standards extends it. Dates and titles below come from the publisher's pages for the series.",
+      "items": [
+        {
+          "title": "Part 1: architecture",
+          "body": "Sets the interconnectivity architecture and the general requirements each device role must meet. Its chapters cover terms and definitions, actuating devices, control equipment, gateways, and service platforms."
+        },
+        {
+          "title": "Part 2: test method",
+          "body": "Defines how conformance to the series is tested. Our [Mandatory Drafts page](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) tracks how the draft parts extend this testing basis."
+        },
+        {
+          "title": "Part 3: local interconnection",
+          "body": "Covers general requirements for local area interconnection, the path devices use to work together inside the home without depending on a cloud round trip."
+        },
+        {
+          "title": "The five draft parts",
+          "body": "China is also drafting five mandatory national standards for smart home interconnection and interoperability. They carry placeholder numbers (GB XXXXX) until publication, and their clause-level interpretation is what the paid part of this site covers."
+        }
+      ],
+      "table": {
+        "caption": "Published parts of GB/T 46456",
+        "columns": [
+          "Part",
+          "Title",
+          "Issued",
+          "In force",
+          "Status"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "GB/T 46456.1-2025",
+              "Architecture and general requirements",
+              "2025-10-05",
+              "2026-02-01",
+              "working"
+            ],
+            "status": "working",
+            "recordKey": "gb-t-46456-1-2025",
+            "evidenceRefs": [
+              "ev_019"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "GB/T 46456.2-2025",
+              "Test method",
+              "—",
+              "—",
+              "working"
+            ],
+            "status": "working",
+            "recordKey": "gb-t-46456-2-2025",
+            "evidenceRefs": [
+              "ev_019"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "GB/T 46456.3-2025",
+              "General requirements for local interconnection",
+              "—",
+              "—",
+              "working"
+            ],
+            "status": "working",
+            "recordKey": "gb-t-46456-3-2025",
+            "evidenceRefs": [
+              "ev_019"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "GB XXXXX (drafts)",
+              "Five mandatory draft parts on interconnection and interoperability",
+              "—",
+              "—",
+              "unconfirmed"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "five-mandatory-drafts",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "architecture-devices",
+      "title": "Architecture and device roles",
+      "body": "Part 1 splits every participant in a smart home into one of four roles. Knowing which role a product plays tells a compliance team which chapters of the standard apply to it.",
+      "items": [
+        {
+          "title": "Execution (actuating) devices",
+          "body": "Logical devices that carry out commands from a service platform or a control device: smoke sensors, body sensors, smart door locks, smart cameras, and devices with data acquisition or sensing functions."
+        },
+        {
+          "title": "Control devices",
+          "body": "Logical devices that manage or control execution devices: phones with a smart home app, local hub gateways, smart speakers with control functions, and home control panels."
+        },
+        {
+          "title": "Gateways",
+          "body": "Devices with network connectivity and protocol conversion that talk to service platforms, execution devices and control devices. Part 1 assigns them connection control, protocol conversion, data processing, equipment management, identity management, and scene configuration duties."
+        },
+        {
+          "title": "Service platforms",
+          "body": "Platforms that provide access and management for devices, control devices and gateways, generally deployed in the cloud but allowed on a local home server or gateway, where the standard calls them local service platforms."
+        },
+        {
+          "title": "Scenes and outages",
+          "body": "The control equipment chapter adds binding, unbinding, scene management, and behaviour requirements for internet outage cases, which matter for products sold as working without a cloud connection."
+        }
+      ],
+      "image": {
+        "src": "/images/five-parts-devices.png",
+        "alt": "Smart home devices on a wooden surface, illustrating the device roles defined in GB/T 46456",
+        "credit": "Andrey Matveev via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/modern-smart-home-devices-on-wooden-surface-34241691/"
+      }
+    },
+    {
+      "id": "how-to-read-free",
+      "title": "How to read this standard here",
+      "body": "Everything about the published GB/T 46456 series on this site is free: the series guide, the timeline of dates, and the comparison with Matter. Interpretation of the five draft mandatory parts at clause level is the paid tier, because that is the material compliance teams cannot get anywhere else in English.",
+      "items": [
+        {
+          "title": "Draft basis notice",
+          "body": "The five mandatory parts on this site are interpreted from draft texts. Until each part is officially published, the officially published text prevails, and we flag every clause where a draft could still change."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Start with the series map",
+          "body": "The [standards hub](/standards/) lists every page in this set, from the architecture overview to the per-draft-part pages."
+        },
+        {
+          "title": "Check the dates you care about",
+          "body": "The [timeline page](/timeline/) keeps issuance and implementation dates in one place, including draft milestones as they are announced."
+        },
+        {
+          "title": "Compare with Matter",
+          "body": "If your product line also ships to Matter ecosystems, the [GB/T 46456 vs Matter page](/standards/gb-t-46456-vs-matter/) sets the two frameworks side by side."
+        },
+        {
+          "title": "Go clause by clause when it counts",
+          "body": "The [clause library](/clauses/) gives English interpretation clause by clause; the paid plans add difference tracking across draft revisions with alerts inside 48 hours of a change."
+        }
+      ],
+      "image": {
+        "src": "/images/clause-reading-desk.png",
+        "alt": "A reader working through a standards document at a desk",
+        "credit": "Alexander Suhorucov via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/black-woman-reading-information-of-important-document-6457522/"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is GB/T 46456 mandatory?",
+      "answer": "No. GB/T 46456 is a recommended national standard (GB/T). Mandatory requirements come from the separate set of five draft national standards for smart home interconnection and interoperability, which carry placeholder numbers until publication. Products can treat GB/T 46456 as the reference architecture while watching the drafts for obligations."
+    },
+    {
+      "question": "Where can I get the official text of GB/T 46456?",
+      "answer": "The official Chinese text is published through SAMR and SAC channels. English translations are sold by chinastandards.org, for example the 12-page English PDF of GB/T 46456.1-2025. This site explains the requirements and links to the publisher rather than reproducing the standard."
+    },
+    {
+      "question": "What are the five draft parts about?",
+      "answer": "They extend the series toward mandatory status: LAN access requirements, LAN access test methods, a common command set, a thing model, and security specifications. Each carries placeholder numbering (GB XXXXX) and is interpreted clause by clause in the paid tier, with change alerts when a draft is revised."
+    },
+    {
+      "question": "What is T/CHEAA 0049-2025?",
+      "answer": "T/CHEAA 0049-2025 is an association standard from the China Household Electrical Appliances Association in the same field of smart home interconnection. It sits alongside the national series rather than replacing it; our page on it explains what it covers and how it relates to GB/T 46456."
+    },
+    {
+      "question": "How does this series compare with Matter?",
+      "answer": "Both aim at devices from different vendors working together, but they differ in governance, certification path and technical scope. The dedicated comparison page sets them side by side for compliance teams, including where a product may need to satisfy both."
+    },
+    {
+      "question": "Who runs this site?",
+      "answer": "An independent site run by its owner. It is not affiliated with SAMR, SAC, CHEAA, the CSA or any device vendor. Interpretations are written from the published and draft texts, and every page carries the draft-basis notice where drafts are involved."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "GB/T 46456: China's Smart Home Interconnection Standard Series",
+        "description": "What the GB/T 46456 smart home interconnection standard series covers, its parts, architecture and device roles.",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "url": "https://iish.homes/standards/gb-t-46456/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is GB/T 46456 mandatory?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. GB/T 46456 is a recommended national standard (GB/T). Mandatory requirements come from the separate set of five draft national standards for smart home interconnection and interoperability, which carry placeholder numbers until publication."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I get the official text of GB/T 46456?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The official Chinese text is published through SAMR and SAC channels. English translations are sold by chinastandards.org, for example the 12-page English PDF of GB/T 46456.1-2025."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this series compare with Matter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both aim at devices from different vendors working together, but they differ in governance, certification path and technical scope. The dedicated comparison page sets them side by side for compliance teams."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

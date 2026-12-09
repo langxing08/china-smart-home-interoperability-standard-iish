@@ -1,0 +1,199 @@
+{
+  "title": "Unified Smart Home Interconnection Series Standards (OneConnect)",
+  "description": "The structure of China's unified smart home interconnection series standards: five parts covering LAN access, test methods, commands, the thing model and security.",
+  "h1": "Unified Smart Home Interconnection Series Standards (OneConnect)",
+  "heroText": "China's unified smart home interconnection series standards — the programme often shortened to OneConnect — split one goal across five parts: any compliant device joins a home network, describes itself the same way, accepts the same commands, and proves it is secure. This page maps the structure so you know which part answers which question. The drafts are the working basis; the officially published text governs.",
+  "ctas": [
+    {
+      "label": "Browse all standards pages",
+      "href": "/standards/",
+      "primary": true
+    },
+    {
+      "label": "See the clause library",
+      "href": "/clauses/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "series-structure",
+      "title": "The five parts at a glance",
+      "body": "Each part owns one slice of the interconnection problem. Start with the part that matches your current task.",
+      "table": {
+        "caption": "The five mandatory draft parts and what each one covers",
+        "columns": [
+          "Part",
+          "Focus",
+          "Read it when you need to"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Part 1",
+              "LAN access requirements",
+              "Check what a device must satisfy to join a local network"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "oneconnect-part-1",
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "Part 2",
+              "LAN access test methods",
+              "Plan how conformance of LAN access is verified"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "oneconnect-part-2",
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "Part 3",
+              "Common command set (public instruction set)",
+              "Look up the shared commands apps send to devices"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "oneconnect-part-3",
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "Part 4",
+              "Thing model",
+              "Describe a device's capabilities the standard way"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "oneconnect-part-4",
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "Part 5",
+              "Security specifications",
+              "Meet the security bar before joining local interconnection"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "oneconnect-part-5",
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "one-naming",
+      "title": "One programme, several names",
+      "body": "Vendors and press call the programme OneConnect; the standards themselves are the interconnection series drafted as mandatory national standards, with GB/T 46456 as the published entry of the series. This site uses OneConnect for the programme and the part names for the documents.",
+      "image": {
+        "src": "/images/five-parts-devices.png",
+        "alt": "Smart home devices of several kinds, the products the unified series covers",
+        "credit": "Andrey Matveev via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/modern-smart-home-devices-on-wooden-surface-34241691/"
+      }
+    },
+    {
+      "id": "how-to-work-the-series",
+      "title": "How to work the series",
+      "body": "Reading order depends on your role, but the same three moves cover most teams.",
+      "steps": [
+        {
+          "title": "Find your part",
+          "body": "Match your task to the table above: firmware teams start at Parts 1, 4 and 5; app teams at Parts 3 and 4; test teams at Part 2 with the others in reach."
+        },
+        {
+          "title": "Read the free explainers",
+          "body": "Every part has a plain-English overview page on this site, free to read, so the whole team shares one understanding before the detailed work starts."
+        },
+        {
+          "title": "Go clause by clause where it counts",
+          "body": "When a requirement will shape your product, the clause-level interpretation with difference tracking shows exactly what the draft says and what changed between versions."
+        }
+      ]
+    },
+    {
+      "id": "why-mandatory-matters",
+      "title": "Why these are mandatory national standards",
+      "body": "Drafted as mandatory national standards, the series is not an optional alliance spec: compliance becomes a market-access question in China rather than a feature choice. That is why the drafts draw attention from vendors well outside the Chinese market, since products sold there will need to pass."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is OneConnect the official name of the standards?",
+      "answer": "OneConnect is the shorthand the industry uses for the unified smart home interconnection series. The documents themselves are the series of interconnection standards for smart home devices, drafted as mandatory national standards, with GB/T 46456 as the first published part."
+    },
+    {
+      "question": "Are all five parts published yet?",
+      "answer": "Parts are at different stages: the series drafts circulate while GB/T 46456.1-2025 is the published current edition of Part 1. Part numbers on the unpublished drafts appear as GB XXXXX placeholders until assigned."
+    },
+    {
+      "question": "Do I need all five parts for my product?",
+      "answer": "Mostly yes: a device joining a home network touches LAN access (Part 1), commands (Part 3), its thing model (Part 4) and security (Part 5). Part 2 matters mainly when you plan or sit a conformance test."
+    },
+    {
+      "question": "Where do I start reading?",
+      "answer": "Start with the part that matches your next decision — the table above maps tasks to parts — then follow the links to each part's overview. The clause library goes deeper where you need the actual requirement wording."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Unified Smart Home Interconnection Series Standards (OneConnect)",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish",
+          "url": "https://iish.homes/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is OneConnect the official name of the standards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OneConnect is the shorthand the industry uses for the unified smart home interconnection series. The documents themselves are the series of interconnection standards for smart home devices, drafted as mandatory national standards, with GB/T 46456 as the first published part."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are all five parts published yet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Parts are at different stages: the series drafts circulate while GB/T 46456.1-2025 is the published current edition of Part 1. Part numbers on the unpublished drafts appear as GB XXXXX placeholders until assigned."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need all five parts for my product?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mostly yes: a device joining a home network touches LAN access (Part 1), commands (Part 3), its thing model (Part 4) and security (Part 5). Part 2 matters mainly when you plan or sit a conformance test."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do I start reading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start with the part that matches your next decision — the table above maps tasks to parts — then follow the links to each part's overview. The clause library goes deeper where you need the actual requirement wording."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

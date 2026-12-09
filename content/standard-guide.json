@@ -1,0 +1,146 @@
+{
+  "title": "China Smart Home Interconnection Standard: What It Requires",
+  "description": "What China's smart home interconnection standard requires of devices, apps and test labs, in English: LAN access, a public instruction set, one thing model, security.",
+  "h1": "China Smart Home Interconnection Standard: What It Requires",
+  "heroText": "China's smart home interconnection standard answers one question: what must a device do so any compliant app can control it over the home network, without vendor-specific glue? The requirement splits across five parts, and this page gives you the whole picture in English, with a link to the detail of each. It is a draft-basis reading; the officially published text governs.",
+  "ctas": [
+    {
+      "label": "Read the standards map",
+      "href": "/standards/",
+      "primary": true
+    },
+    {
+      "label": "See the timeline",
+      "href": "/timeline/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-four-requirements",
+      "title": "The four requirements, in plain words",
+      "body": "Behind the five documents sit four requirements every compliant product meets.",
+      "items": [
+        {
+          "title": "Join the local network under the LAN access requirements",
+          "body": "A device must be able to connect and operate on the home's local network under the conditions Part 1 and its gateway requirements set, not only through a vendor cloud."
+        },
+        {
+          "title": "Speak the public instruction set",
+          "body": "Commands an app sends use the shared command vocabulary of Part 3, so one app controls devices from many vendors with the same verbs."
+        },
+        {
+          "title": "Describe itself with the thing model",
+          "body": "Every device publishes its capabilities in the common thing model format of Part 4, which is what makes discovery and control uniform."
+        },
+        {
+          "title": "Clear the security specifications",
+          "body": "Before and while it participates, a device meets the security requirements of Part 5, checked by the test methods of Part 2."
+        }
+      ]
+    },
+    {
+      "id": "who-must-comply",
+      "title": "Who has to comply",
+      "body": "Drafted as mandatory national standards, the series makes compliance a condition of selling into the Chinese market, not a certification badge to opt into. Device makers, app and platform vendors, and the labs running conformance tests all read the same documents, which is what makes the pieces fit.",
+      "image": {
+        "src": "/images/hero-smarthome.png",
+        "alt": "A living room with connected smart devices controlled through one standard",
+        "credit": "Jakub Zerdzicki via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/modern-home-living-room-with-smart-devices-28549934/"
+      }
+    },
+    {
+      "id": "reading-paths",
+      "title": "Where to read next",
+      "body": "Each requirement has its own page with the structure of the draft that carries it.",
+      "items": [
+        {
+          "title": "Part overviews",
+          "body": "The standards map lists every part with its focus, including the published GB/T 46456.1-2025 and the five mandatory drafts."
+        },
+        {
+          "title": "Clause depth",
+          "body": "When a requirement shapes your design, the clause library gives the English reading clause by clause; difference tracking and 48-hour alerts are in the paid plans."
+        },
+        {
+          "title": "Context",
+          "body": "The timeline page puts the drafts and publications in order, and the comparison with Matter shows where the Chinese series and the global standard overlap and diverge."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this one standard or several?",
+      "answer": "A series. One goal — devices from different vendors working together locally — is split into five parts covering LAN access, its test methods, a common command set, the thing model and security specifications, with GB/T 46456 as the published entry so far."
+    },
+    {
+      "question": "Does compliance apply outside China?",
+      "answer": "The standard is Chinese law once mandatory parts are published, so it binds products sold in China. Vendors elsewhere track it because a product line sold in China must pass, and the requirements shape engineering decisions made far earlier."
+    },
+    {
+      "question": "Is the text final?",
+      "answer": "The series is partly draft: part numbers on unpublished drafts appear as GB XXXXX until assigned. This site's readings are draft-basis, and the officially published text governs as parts become final."
+    },
+    {
+      "question": "What does local interconnection mean here?",
+      "answer": "Devices controlling and being controlled directly over the home's local network, without every command round-tripping through a vendor cloud. LAN access requirements, the public instruction set and the thing model all serve that goal."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "China Smart Home Interconnection Standard: What It Requires",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish",
+          "url": "https://iish.homes/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this one standard or several?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A series. One goal — devices from different vendors working together locally — is split into five parts covering LAN access, its test methods, a common command set, the thing model and security specifications, with GB/T 46456 as the published entry so far."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does compliance apply outside China?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The standard is Chinese law once mandatory parts are published, so it binds products sold in China. Vendors elsewhere track it because a product line sold in China must pass, and the requirements shape engineering decisions made far earlier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the text final?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The series is partly draft: part numbers on unpublished drafts appear as GB XXXXX until assigned. This site's readings are draft-basis, and the officially published text governs as parts become final."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does local interconnection mean here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Devices controlling and being controlled directly over the home's local network, without every command round-tripping through a vendor cloud. LAN access requirements, the public instruction set and the thing model all serve that goal."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

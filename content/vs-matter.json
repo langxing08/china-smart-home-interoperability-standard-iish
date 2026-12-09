@@ -1,319 +1,150 @@
 {
-  "title": "China Smart Home Standard vs Matter: GB/T 46456 Differences",
-  "description": "China smart home standard vs Matter: GB/T 46456 is China's national interconnection standard, Matter is the CSA's global one. See scope, governance and dates compared.",
-  "h1": "GB/T vs Matter: China's Smart Home Standard Compared",
-  "heroText": "China Smart Home Interoperability Standard Iish compares GB/T 46456 with the Matter standard so you can decide what to build for each ecosystem. Comparing the China smart home standard vs Matter comes down to three questions: who sets each standard, what each one covers, and which dates bind you. GB/T 46456.1-2025, China's national interconnection standard, was [published in English translation by ChinaStandards.org](https://chinastandards.org/standards/gb-t-46456-1-2025) after taking effect on 1 February 2026, while five draft mandatory standards built on it are still working through public consultation. The [main guide](/) explains the standard itself; this page is where the two ecosystems get weighed.",
+  "title": "GB/T 46456 vs Matter: What Compliance Teams Need to Know",
+  "description": "GB/T 46456 and Matter compared in plain terms: scope, governance, network model, device description and certification — and what a vendor selling into China should do.",
+  "h1": "GB/T 46456 vs Matter: What Compliance Teams Need to Know",
+  "heroText": "If you build smart home devices, you will likely meet both GB/T 46456 and Matter. They solve the same problem — devices from different vendors working together — but they answer to different regulators, run on different assumptions, and certify through different bodies. This page compares them where the difference changes your decisions. The Chinese series is read on a draft basis; the officially published text governs.",
   "ctas": [
     {
-      "label": "Compare the clause detail",
-      "href": "/clauses/",
+      "label": "See the full comparison page",
+      "href": "/standards/gb-t-46456-vs-matter/",
       "primary": true
+    },
+    {
+      "label": "Browse the standards",
+      "href": "/standards/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "where-matter-stronger",
-      "title": "Where Matter Is Stronger",
-      "body": "Matter's advantages come from scale and ecosystem, not from Chinese regulatory force. [Wikipedia's Matter overview](https://en.wikipedia.org/wiki/Matter_(standard)) documents how the CSA built it with the largest consumer-technology companies.",
-      "items": [
-        {
-          "title": "Global membership",
-          "body": "Amazon, Apple, Google and Samsung are CSA members and ship certified devices, so one product reaches users across many ecosystems and regions."
-        },
-        {
-          "title": "IP at the application layer",
-          "body": "The specification runs over Thread, Wi-Fi and Ethernet on Internet Protocol, which lets a device talk to any compliant controller without a proprietary bridge."
-        },
-        {
-          "title": "Fast version cycle",
-          "body": "Version 1.0 arrived in October 2022, and 1.6.1 was published on 16 September 2026 — steady updates, each widening the device categories a certified product can cover."
-        },
-        {
-          "title": "Mature certification",
-          "body": "A certification program with public product listings has run since 2022, so buyers can check compatibility before they purchase."
-        },
-        {
-          "title": "No China-specific dependency",
-          "body": "Nothing in the specification ties a product to Chinese service platforms or gateways, so a global product line can ship it unchanged."
-        }
-      ]
-    },
-    {
-      "id": "matter-pain-points",
-      "title": "What Real-World Matter Users Complain About — and Where IISH Takes a Different Path",
-      "body": "The complaints below are documented, recurring reports from Matter users — in CSA survey commentary, Home Assistant community threads and press coverage — not predictions about GB/T 46456. For each one, we set out how GB/T 46456.1-2025 and the five draft mandatory standards built on it — the basis of the IISH certification the drafts foresee, IISH being short for Interconnection and Intercommunication of Smart Home — approach the same concern. The drafts are still under consultation, so every contrast below is a design intention, not a tested outcome.",
-      "items": [
-        {
-          "title": "The feature-subset problem",
-          "body": "Users repeatedly report that a Matter-exposed device does less than the same device on its brand's native integration: the Matter side carries a stripped-down subset of functions. The draft series attacks this from the definition side — the draft thing model (Part 4) and the unified device model of GB/T 46456 require a certified device to declare its capabilities in one national model, so the certificate describes the functions the product exposes. Whether that closes the gap depends on the certification tests, which are not published yet."
-        },
-        {
-          "title": "Hype versus reality after pairing",
-          "body": "Community reports describe devices that pair half-way and expose little more than on/off and battery after the marketing promised room-level control. The drafts answer with uniform, testable conformance: because every certified device must implement the same interface clauses of GB/T 46456.1-2025 and the mandatory parts, a national certification body checks advertised behaviour against one model rather than each vendor's private interpretation. The structural comparison is real; the enforcement record does not exist yet."
-        },
-        {
-          "title": "Certified devices that lose advertised features",
-          "body": "The clearest documented case is locks: users report hundreds of passcodes promised on the box, one delivered over Matter. The draft series ties the certificate to the thing model, so a feature would have to be in the model to be sold as certified — and once the mandatory standards take effect, a device sold in China that fails to expose what its model declares would sit outside a market-access requirement. That is a stronger structural lever than voluntary certification, though it is an expectation from the draft texts, not a proven one."
-        },
-        {
-          "title": "Opaque debugging",
-          "body": "Matter and Thread failures are famously hard to diagnose: when pairing or control breaks, users report no usable diagnostics anywhere in the stack. The GB/T series does not ship a debugging tool either, but its Part 1 LAN access requirements put a certified device's control traffic on the local network against published interfaces, so behaviour is observable and testable with ordinary network tooling instead of hidden inside a vendor stack. Published clause text is at least a fixed reference when something breaks."
-        },
-        {
-          "title": "Distrust of built-in controls",
-          "body": "Some Matter users read the specification's device attestation as a potential kill switch — a mechanism that could shut a device out of local control. The draft series takes the opposite stance: Part 1 requires LAN access, so local control is an obligation the standard imposes rather than a privilege a trust list grants. The security part (Part 5) governs how that access is authenticated. As with everything here, the final text is not yet published."
-        },
-        {
-          "title": "Cloud, app and account still required",
-          "body": "Users document Matter-certified devices that still demand the vendor's cloud, app and account before they work. The consulted drafts differ by requirement: the LAN access clause of Part 1 is written so a device must be controllable on the local network, and nothing in them obliges a vendor cloud account as a condition of basic control. Whether real products ship that way is exactly the draft-to-device gap this site tracks."
-        },
-        {
-          "title": "Setup complexity and hardware cost",
-          "body": "Reports of Matter setup describe border routers, USB dongles and IPv6 requirements as a hidden tax on a smart home. GB/T 46456's architecture routes interconnection through the devices, gateways and service platforms already common in Chinese homes, and the consulted drafts introduce no new radio technology and mandate no dedicated in-home hardware of their own. The final hardware bill will not be known until the mandatory parts are published and products are certified against them."
-        }
-      ]
-    },
-    {
-      "id": "scope-comparison",
-      "title": "Scope: GB/T 46456 vs the Matter Standard",
-      "body": "The clearest difference is what each standard claims to cover. The table compares the two on the dimensions a product planner actually decides with.",
-      "items": [
-        {
-          "title": "Reading the interfaces",
-          "body": "The national standard's Part 1 sets out how devices, gateways and service platforms interconnect. The [clause library](/clauses/) shows the translated text clause by clause."
-        },
-        {
-          "title": "Where they overlap",
-          "body": "Both define how a device connects to a platform. Neither replaces the other in its home market, so most vendors plan for both rather than choosing one."
-        },
-        {
-          "title": "Translation caveat",
-          "body": "The published Chinese text is official; English wording elsewhere is translation. We mark where a public consultation draft differs from the published text so you never comply to outdated wording."
-        }
-      ],
+      "id": "side-by-side",
+      "title": "The two standards side by side",
+      "body": "Six dimensions decide most compliance questions. Read the row that matches your next decision first.",
       "table": {
-        "caption": "Two smart home interconnection standards, side by side (checked 2026-12-08)",
+        "caption": "GB/T 46456 series and Matter, compared on the dimensions that change decisions",
         "columns": [
           "Dimension",
-          "GB/T 46456",
+          "GB/T 46456 series",
           "Matter"
         ],
         "rows": [
           {
             "cells": [
-              "Publishing body",
-              "SAMR and SAC, China's national standards bodies",
-              "Connectivity Standards Alliance (CSA), a member consortium"
+              "Scope",
+              "Devices sold in China; drafted as mandatory national standards",
+              "Global ecosystem spec maintained by the Connectivity Standards Alliance"
             ],
-            "status": "working",
-            "recordKey": "scope-body",
-            "evidenceRefs": [
-              "ev_005",
-              "ev_026"
-            ],
-            "observedAt": "2026-12-08",
+            "status": "unconfirmed",
+            "recordKey": "vs-matter-scope",
+            "observedAt": "2026-12-09",
             "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
           },
           {
             "cells": [
-              "Legal force",
-              "Recommended (voluntary) national standard; mandatory requirements arrive through five draft standards under consultation",
-              "Voluntary certification; compliance is enforced by ecosystem vendors, not by law"
+              "Governance",
+              "China's national standards bodies; parts become law when published",
+              "A member-driven alliance programme, adopted voluntarily by vendors"
             ],
-            "status": "working",
-            "recordKey": "scope-force",
-            "evidenceRefs": [
-              "ev_005",
-              "ev_010"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=B28B02D00D9658EC25B40CA8B98C66EC"
-          },
-          {
-            "cells": [
-              "Geographic reach",
-              "China's smart home market and China-bound products",
-              "Global consumer device ecosystem"
-            ],
-            "status": "working",
-            "recordKey": "scope-reach",
-            "evidenceRefs": [
-              "ev_005",
-              "ev_026"
-            ],
-            "observedAt": "2026-12-08",
+            "status": "unconfirmed",
+            "recordKey": "vs-matter-governance",
+            "observedAt": "2026-12-09",
             "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
           },
           {
             "cells": [
-              "Technical basis",
-              "Defines the architecture, device, gateway and service-platform interfaces for interconnection inside Chinese homes",
-              "IP-based application layer that runs over Thread, Wi-Fi and Ethernet"
+              "Network model",
+              "Local interconnection over the home network, with LAN access requirements and gateway requirements in Part 1",
+              "IP-based device-to-ecosystem connectivity, typically brokered through a hub or border router"
             ],
-            "status": "working",
-            "recordKey": "scope-tech",
-            "evidenceRefs": [
-              "ev_005",
-              "ev_026"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Matter_(standard)"
+            "status": "unconfirmed",
+            "recordKey": "vs-matter-network",
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
           },
           {
             "cells": [
-              "Version history",
-              "Part 1 published 5 October 2025, effective 1 February 2026; further parts referenced in the series",
-              "Specification 1.0 released 4 October 2022; latest version 1.6.1 published 16 September 2026"
+              "Device description",
+              "A thing model defined in Part 4, shared across all compliant devices",
+              "An application data model with device types and clusters defined in the specification"
             ],
-            "status": "working",
-            "recordKey": "scope-versions",
-            "evidenceRefs": [
-              "ev_005",
-              "ev_020",
-              "ev_026"
+            "status": "unconfirmed",
+            "recordKey": "vs-matter-model",
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "Commands",
+              "A public instruction set in Part 3",
+              "Clusters and commands inside the specification, versioned by the alliance"
             ],
-            "observedAt": "2026-12-08",
+            "status": "unconfirmed",
+            "recordKey": "vs-matter-commands",
+            "observedAt": "2026-12-09",
             "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
           },
           {
             "cells": [
               "Certification",
-              "China's interoperability certification had issued 300+ certificates to 100+ companies, including Haier, Midea and Hisense",
-              "CSA certification with a public certified-product listing"
+              "Conformance test per Part 2, feeding China's interoperability certification",
+              "Alliance-run certification and the certification mark"
             ],
-            "status": "working",
-            "recordKey": "scope-cert",
-            "evidenceRefs": [
-              "ev_024"
-            ],
-            "observedAt": "2026-12-08",
+            "status": "unconfirmed",
+            "recordKey": "vs-matter-cert",
+            "observedAt": "2026-12-09",
             "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-          },
-          {
-            "cells": [
-              "Document set",
-              "Part 1 published in Chinese and in paid English translation; draft texts on SAMR's open portal",
-              "One specification, updated in numbered versions"
-            ],
-            "status": "working",
-            "recordKey": "scope-docs",
-            "evidenceRefs": [
-              "ev_005",
-              "ev_010"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=B28B02D00D9658EC25B40CA8B98C66EC"
           }
         ],
-        "lastCheckedAt": "2026-12-08"
+        "lastCheckedAt": "2026-12-09"
       }
     },
     {
-      "id": "governance",
-      "title": "Governance: Who Sets Each Standard",
-      "body": "Each standard answers to a different authority, and that decides how binding it is.",
+      "id": "what-changes-for-vendors",
+      "title": "What actually changes for a vendor",
+      "body": "The practical consequences are narrower than the table suggests, and they land in three places.",
       "items": [
         {
-          "title": "GB/T 46456: national",
-          "body": "SAMR and SAC issued it as a recommended national standard. [The official record on SAMR's open portal](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=B28B02D00D9658EC25B40CA8B98C66EC) carries the full Chinese text of Part 1."
+          "title": "Market access in China",
+          "body": "Matter certification does not satisfy a mandatory Chinese requirement. A product line sold in China needs to pass the GB/T 46456 series on top of whatever else it already carries."
         },
         {
-          "title": "The mandatory drafts",
-          "body": "Five draft mandatory standards covering smart home interconnection went into public consultation from 17 to 23 March 2026. Track every confirmed date on the [timeline](/timeline/)."
+          "title": "Engineering overlap, not reuse",
+          "body": "Both standards describe devices and their commands, so analysis done for one helps the other — but the models are defined separately, and one does not automatically satisfy the other's conformance test."
         },
         {
-          "title": "Matter: a consortium",
-          "body": "The CSA is a member-funded consortium. No government enforces its specification; ecosystem vendors do, by requiring certification before a device joins their platforms."
-        },
-        {
-          "title": "Drafting lead in China",
-          "body": "The national series was drafted with the China Household Electric Appliance Research Institute leading the work under MIIT. This site is not affiliated with any drafting body."
-        },
-        {
-          "title": "What mandatory means",
-          "body": "A mandatory GB standard becomes a market-access requirement for products sold in China once effective. Skipping it is not a commercial choice the way skipping certification is."
+          "title": "Security review twice",
+          "body": "A device in both programmes meets two security regimes. Teams budget for two test cycles rather than one shared one."
         }
       ]
     },
     {
-      "id": "what-it-means-for-vendors",
-      "title": "What GB/T 46456 vs Matter Means for Vendors",
-      "body": "For a vendor the choice is rarely either-or. Work these steps to place each standard in your line.",
-      "steps": [
-        {
-          "title": "Map your markets",
-          "body": "Products sold only outside China can follow the CSA specification alone. Any device that must interconnect with Chinese service platforms or gateways will meet GB/T 46456 interfaces, and the five mandatory drafts will make parts of that binding."
-        },
-        {
-          "title": "Plan for dual stacks",
-          "body": "The two define different interfaces, so supporting both is engineering for each. Budget certification separately: CSA certification on one side, China's interoperability certification on the other — the latter had already reached 300+ certificates across 100+ companies."
-        },
-        {
-          "title": "Track the dates",
-          "body": "Mandatory requirements bind only from each standard's effective date, none of which is final for the five drafts. The [timeline page](/timeline/) lists every date confirmed so far."
-        },
-        {
-          "title": "Read the clauses before you commit",
-          "body": "Interface obligations live in clause text, not in summaries. Start with the [Part 1 explanations](/standards/) and the clause library, then map clauses to your product's components."
-        },
-        {
-          "title": "Watch the draft-to-final gap",
-          "body": "A public consultation draft can change before publication. We mark draft-vs-official differences in the clause library, so a design decision made today is checked against the wording that actually takes effect."
-        },
-        {
-          "title": "Escalate what stays open",
-          "body": "If a clause reading or a compliance question is still unresolved, write through the [contact page](/contact/) with the clause number and the reading you expected."
-        }
-      ]
-    },
-    {
-      "id": "giic-distinction",
-      "title": "The GIIC Standard Is Not GB/T 46456",
-      "body": "A separate instrument is easy to confuse with the national series: an industry-level interconnection standard published on 13 March 2026 under the GIIC banner. It is a different document with different force.",
-      "items": [
-        {
-          "title": "Different level",
-          "body": "GB/T 46456 is a national standard issued by SAMR and SAC. The GIIC document is an industry-level standard with a narrower, membership-driven scope."
-        },
-        {
-          "title": "Different force",
-          "body": "Only the national series feeds the mandatory standards now under consultation. The GIIC document creates no market-access obligations in China."
-        },
-        {
-          "title": "Cite by number",
-          "body": "Compliance plans and procurement specifications should cite GB/T 46456 by its number. A paraphrased name can pull the wrong document into a contract."
-        }
-      ]
+      "id": "when-to-track-which",
+      "title": "When to track which",
+      "body": "Track the Chinese series if you sell, plan to sell, or supply components into China: the mandatory drafts set the compliance clock. Track Matter where your customers expect the certification mark or ecosystem membership. Teams doing both usually assign one owner per standard, because the drafts move on independent schedules — which is what the 48-hour change alerts are for.",
+      "image": {
+        "src": "/images/matter-compare-home.png",
+        "alt": "A router on a yellow background, standing in for the home networks both standards govern",
+        "credit": "Aditya Singh via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/wifi-router-on-yellow-background-4218546/"
+      }
     }
   ],
   "faq": [
     {
-      "question": "Is GB/T 46456 mandatory for devices sold in China?",
-      "answer": "Not yet as a national standard: GB/T 46456.1-2025 is recommended, so compliance is voluntary for now. The mandatory requirements sit in five draft standards that went through public consultation in March 2026, and no final mandatory text has been published yet. Once a mandatory standard is published with an effective date, it becomes a market-access requirement. Every confirmed date is on the [timeline page](/timeline/)."
+      "question": "Can one device be certified for both?",
+      "answer": "Yes, and many global products will be. Certification is separate: passing the Chinese series' conformance test does not grant the alliance mark, and the reverse. Budget the two as independent workstreams sharing engineering analysis."
     },
     {
-      "question": "Does Matter certification count toward GB/T 46456 compliance?",
-      "answer": "No. No mutual recognition between the CSA's program and China's interoperability certification has been announced. The two define different interfaces and are run by different bodies, so a certified device still needs China-side testing if it must interconnect on Chinese platforms. Treat the two certifications as separate line items in your launch budget."
+      "question": "Which one wins in China?",
+      "answer": "For devices sold in China, the mandatory national standards decide market access once published. Matter remains a feature vendors may offer, but it does not substitute for GB/T 46456 series compliance."
     },
     {
-      "question": "Where can I read GB/T 46456 clauses in English?",
-      "answer": "The [clause library](/clauses/) carries English text and interpretation side by side for each clause, with draft-vs-official differences marked. The published Part 1 also exists as a paid English PDF from ChinaStandards.org. Start with the [standards guide](/standards/) for part-by-part context."
+      "question": "Is GB/T 46456 derived from Matter?",
+      "answer": "No evidence supports that. The two were developed separately by different bodies, and their device models, command vocabularies and certification routes are defined independently."
     },
     {
-      "question": "Does GB/T 46456 fix Matter's feature-subset problem?",
-      "answer": "Not automatically, and no final text proves it yet. The published GB/T 46456.1-2025 and the draft thing-model part require a certified device to declare its functions in one unified model, which is designed to make the certified feature set the exposed feature set. Whether the gap actually closes depends on how China's certification body tests that model, and the test requirements are not public while the drafts remain under consultation. Treat it as a structural difference in intent, not a demonstrated fix."
-    },
-    {
-      "question": "Will IISH certification force a Chinese cloud account like Matter devices often do?",
-      "answer": "The consulted drafts point the other way, but nothing is final. The draft Part 1 (LAN access requirements) is written so a device must be controllable on the local network, and the drafts do not condition basic control on a vendor cloud account. Interconnection with Chinese service platforms is part of the architecture, though, so a platform account could still enter the picture for remote or cross-ecosystem features — the same distinction the [clause library](/clauses/) tracks in draft-versus-official form. Until the mandatory text is published, no certified product exists to test this against."
-    },
-    {
-      "question": "How much does full access to this site cost?",
-      "answer": "Reading the core explanations is free. Full clause access and team seats are paid plans. Current prices, what each plan includes, and the points where readers usually upgrade are listed on the [pricing page](/pricing/). No plan is required to read this comparison."
-    },
-    {
-      "question": "Who runs this comparison?",
-      "answer": "China Smart Home Interoperability Standard Iish is an independent site run by its owner, with no affiliation to any drafting body, government agency or standards store. Corrections and questions go through the [contact page](/contact/) — include the clause number if you are disputing a reading."
+      "question": "Where can I compare them clause by clause?",
+      "answer": "The dedicated GB/T 46456 vs Matter comparison goes deeper, and paid plans add clause-level interpretation with difference tracking, so a change in either draft reaches you within 48 hours."
     }
   ],
   "schema": {
@@ -321,75 +152,50 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "GB/T vs Matter: China's Smart Home Standard Compared",
-        "description": "China smart home standard vs Matter: GB/T 46456 is China's national interconnection standard, Matter is the CSA's global one. See scope, governance and dates compared.",
+        "headline": "GB/T 46456 vs Matter: What Compliance Teams Need to Know",
         "author": {
           "@type": "Organization",
           "name": "China Smart Home Interoperability Standard Iish"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "China Smart Home Interoperability Standard Iish"
-        },
-        "mainEntityOfPage": "https://site.example/vs-matter/"
+          "name": "China Smart Home Interoperability Standard Iish",
+          "url": "https://iish.homes/"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is GB/T 46456 mandatory for devices sold in China?",
+            "name": "Can one device be certified for both?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not yet as a national standard: GB/T 46456.1-2025 is recommended, so compliance is voluntary for now. The mandatory requirements sit in five draft standards that went through public consultation in March 2026, and no final mandatory text has been published yet."
+              "text": "Yes, and many global products will be. Certification is separate: passing the Chinese series' conformance test does not grant the alliance mark, and the reverse. Budget the two as independent workstreams sharing engineering analysis."
             }
           },
           {
             "@type": "Question",
-            "name": "Does Matter certification count toward GB/T 46456 compliance?",
+            "name": "Which one wins in China?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. No mutual recognition between the CSA's program and China's interoperability certification has been announced. A certified device still needs China-side testing if it must interconnect on Chinese platforms."
+              "text": "For devices sold in China, the mandatory national standards decide market access once published. Matter remains a feature vendors may offer, but it does not substitute for GB/T 46456 series compliance."
             }
           },
           {
             "@type": "Question",
-            "name": "Where can I read GB/T 46456 clauses in English?",
+            "name": "Is GB/T 46456 derived from Matter?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The clause library carries English text and interpretation side by side for each clause, with draft-vs-official differences marked. The published Part 1 also exists as a paid English PDF from ChinaStandards.org."
+              "text": "No evidence supports that. The two were developed separately by different bodies, and their device models, command vocabularies and certification routes are defined independently."
             }
           },
           {
             "@type": "Question",
-            "name": "Does GB/T 46456 fix Matter's feature-subset problem?",
+            "name": "Where can I compare them clause by clause?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not automatically, and no final text proves it yet. The published GB/T 46456.1-2025 and the draft thing-model part require a certified device to declare its functions in one unified model, which is designed to make the certified feature set the exposed feature set. Whether the gap closes depends on the certification tests, which are not public while the drafts remain under consultation."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will IISH certification force a Chinese cloud account like Matter devices often do?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The consulted drafts point the other way, but nothing is final. Draft Part 1's LAN access requirements are written so a device must be controllable on the local network, and the drafts do not condition basic control on a vendor cloud account. Until the mandatory text is published, no certified product exists to test this against."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How much does full access to this site cost?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Reading the core explanations is free. Full clause access and team seats are paid plans; prices are listed on the pricing page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Who runs this comparison?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "China Smart Home Interoperability Standard Iish is an independent site run by its owner, with no affiliation to any drafting body, government agency or standards store."
+              "text": "The dedicated GB/T 46456 vs Matter comparison goes deeper, and paid plans add clause-level interpretation with difference tracking, so a change in either draft reaches you within 48 hours."
             }
           }
         ]

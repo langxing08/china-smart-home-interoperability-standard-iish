@@ -1,0 +1,53 @@
+{
+  "title": "About iish.homes: Who Writes These Interpretations",
+  "description": "iish.homes is an independent site run by its owner, explaining China's smart home interconnection standards in English. What it does, what it charges, and how to reach it.",
+  "h1": "About iish.homes",
+  "heroText": "iish.homes is an independent site run by its owner. It explains China's smart home interconnection standards in English: the published GB/T 46456 series, the five mandatory national standard drafts, and what each part requires from device makers and compliance teams.",
+  "ctas": [
+    {
+      "label": "Read the methodology",
+      "href": "/methodology/",
+      "primary": false
+    },
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-site-does",
+      "title": "What the site does",
+      "body": "Published-standard explainers, the timeline and the GB/T 46456 comparison are free for everyone. Clause-level interpretation of the five draft parts, difference tracking between revisions, and 48-hour change alerts are paid. The [pricing page](/pricing/) lists the plans; the [methodology](/methodology/) explains how entries are written. Interpretations are based on draft texts where a part is still a draft; the officially published text prevails."
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it leaves out",
+      "body": "The site does not test devices, does not issue interoperability certification, and does not sell or review products. It has no relationship with SAC, MIIT, or any standards body, and it is not an official translation service. Nothing on the site reproduces standard or draft text."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "The site is run by its owner as an independent project, with no company name or team behind it. Corrections and questions go through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "About iish.homes",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "url": "https://iish.homes/about/"
+      }
+    ]
+  }
+}

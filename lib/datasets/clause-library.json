@@ -1,0 +1,171 @@
+{
+ "collection": "clause-library",
+ "observedAt": "2026-12-09T07:06:50.302Z",
+ "recordCount": 23,
+ "records": [
+  {
+   "name": ".github/ workflows",
+   "fields": {
+    "name": ".github/ workflows"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": ".shipsite",
+   "fields": {
+    "name": ".shipsite"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "app",
+   "fields": {
+    "name": "app"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "backend",
+   "fields": {
+    "name": "backend"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "checks",
+   "fields": {
+    "name": "checks"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "components",
+   "fields": {
+    "name": "components"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "content",
+   "fields": {
+    "name": "content"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "db",
+   "fields": {
+    "name": "db"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "lib",
+   "fields": {
+    "name": "lib"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "migrations",
+   "fields": {
+    "name": "migrations"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "public",
+   "fields": {
+    "name": "public"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "scripts",
+   "fields": {
+    "name": "scripts"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "asset-manifest.json",
+   "fields": {
+    "name": "asset-manifest.json"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "backend-manifest.json",
+   "fields": {
+    "name": "backend-manifest.json"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "next-env.d.ts",
+   "fields": {
+    "name": "next-env.d.ts"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "next.config.ts",
+   "fields": {
+    "name": "next.config.ts"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "package-lock.json",
+   "fields": {
+    "name": "package-lock.json"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "package.json",
+   "fields": {
+    "name": "package.json"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "postcss.config.mjs",
+   "fields": {
+    "name": "postcss.config.mjs"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "tsconfig.json",
+   "fields": {
+    "name": "tsconfig.json"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "worker.mjs",
+   "fields": {
+    "name": "worker.mjs"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "wrangler.toml",
+   "fields": {
+    "name": "wrangler.toml"
+   },
+   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+  },
+  {
+   "name": "Editions of GB/T 46456.1",
+   "fields": {
+    "edition": "GB/T 46456.1-2025",
+    "title": "Interconnection of information technology equipment - Interconnection and intercommunication of smart home - Part 1: Architecture and general requirements",
+    "revision": "current edition",
+    "status": "Current"
+   },
+   "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+  }
+ ]
+}

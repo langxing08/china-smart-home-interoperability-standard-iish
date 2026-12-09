@@ -1,0 +1,70 @@
+{
+  "title": "Refund & Cancellation Policy - China Smart Home Interoperability Standard Iish",
+  "description": "How refunds and cancellations work on iish.homes: monthly and yearly plans, one-time draft-part purchases, and how to request a refund through the contact form.",
+  "h1": "Refunds and Cancellations",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans and pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-refunds-work",
+      "title": "How refunds work",
+      "body": "China Smart Home Interoperability Standard Iish sells monthly and yearly plans plus one-time purchases, and every payment runs through Stripe. This page states what you can expect back and when, in plain terms."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "You can cancel a subscription at any time, and cancelling stops the next charge immediately.",
+      "items": [
+        {
+          "title": "Access after cancelling",
+          "body": "Your access to the clause-level interpretation and 48-hour change alerts keeps running until the end of the period you already paid for."
+        },
+        {
+          "title": "If something went wrong",
+          "body": "If a charge went out in error, or the service was unavailable for an extended stretch during a period you paid for, write to us and we will refund that period in full."
+        },
+        {
+          "title": "How the money comes back",
+          "body": "Refunds go back to the original payment method through Stripe."
+        }
+      ]
+    },
+    {
+      "id": "one-time-purchases",
+      "title": "One-time purchases",
+      "body": "Single Part ($99) and All Five Parts ($395) are one-time purchases of clause-level English interpretation for the five mandatory draft parts, including the Part 5 security specifications.",
+      "items": [
+        {
+          "title": "If a file fails",
+          "body": "If a file fails to open or a part is materially incomplete as delivered, tell us and we will fix it or refund it."
+        },
+        {
+          "title": "What is not refundable",
+          "body": "A purchase you have downloaded and used as intended is not refundable, because the content is delivered in full at once."
+        }
+      ]
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Refunds are handled by a person, not a form button. Use the message form on the contact page and include the email address you paid with, the plan or purchase, the date of the charge, and one line on what went wrong. We read every message, and an approved refund is issued to your original payment method through Stripe."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and Cancellations",
+    "url": "https://iish.homes/refund/"
+  }
+}

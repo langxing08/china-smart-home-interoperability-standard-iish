@@ -1,0 +1,176 @@
+{
+  "title": "Smart Home Security Specifications: Draft Part 5 Explained",
+  "description": "What draft Part 5 of China's smart home interconnection standard requires on security, explained in English clause by clause. Draft-basis reading, published text governs.",
+  "h1": "Smart Home Interconnection Draft Part 5: Security Specifications",
+  "heroText": "Draft Part 5 is the security backbone of China's smart home interconnection series: the requirements a device must meet before it can prove it is safe to put on a home network. This page explains what the draft covers, in English, and how to read it. The interpretation follows the draft; the officially published text governs.",
+  "ctas": [
+    {
+      "label": "Open the clause library",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "Compare plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-part-5-exists",
+      "title": "Why Part 5 exists",
+      "body": "Local interconnection only works if every device on the network can be trusted with it. Part 5 turns that trust into testable security requirements, so a conformance test can check them clause by clause.",
+      "items": [
+        {
+          "title": "A device joining the network",
+          "body": "The security specifications govern how a device authenticates before it takes part in local interconnection, so an unknown gadget cannot silently join a home network."
+        },
+        {
+          "title": "Data moving between devices",
+          "body": "Commands and state travel over the local network. Part 5 sets the requirements that keep that traffic readable only by the devices meant to read it."
+        },
+        {
+          "title": "The audit trail a tester needs",
+          "body": "A conformance test needs to verify security the same way it verifies the thing model or the common command set: named requirements, checkable on a real device."
+        }
+      ]
+    },
+    {
+      "id": "how-to-read-part-5",
+      "title": "How to read Part 5",
+      "body": "Security clauses are dense, and teams that read them in order spend less time re-reading.",
+      "steps": [
+        {
+          "title": "Read the scope first",
+          "body": "The scope tells you which devices and which network stages the security specifications apply to. Everything after it is interpreted against that scope."
+        },
+        {
+          "title": "Map the requirement clauses to your product",
+          "body": "Go clause by clause and mark each requirement as met, partially met or not applicable to your device type. The gaps become your engineering list."
+        },
+        {
+          "title": "Check the security clauses against Parts 1 and 4",
+          "body": "Security requirements interact with LAN access and the thing model. Where a clause references another part, read the two together before you decide it is satisfied."
+        },
+        {
+          "title": "Track the draft as it moves",
+          "body": "Draft security text is the most likely to change before publication. Difference tracking shows which clauses moved between versions so you re-read only what changed."
+        }
+      ],
+      "image": {
+        "src": "/images/matter-compare-home.png",
+        "alt": "A network router on a yellow background, the home network the security specifications govern",
+        "credit": "Aditya Singh via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/wifi-router-on-yellow-background-4218546/"
+      }
+    },
+    {
+      "id": "who-uses-part-5",
+      "title": "Who uses Part 5",
+      "body": "Security is read hardest by the people who sign off a product.",
+      "items": [
+        {
+          "title": "Security engineers",
+          "body": "They turn each requirement into a design decision or a test case before firmware freezes."
+        },
+        {
+          "title": "Test and certification teams",
+          "body": "They build the conformance test plan from the requirement clauses, so nothing in the security specifications is left unchecked at certification."
+        },
+        {
+          "title": "Procurement and vendor management",
+          "body": "Buyers assembling a smart home product line use the requirements as the security bar a supplier must clear."
+        }
+      ]
+    },
+    {
+      "id": "draft-status",
+      "title": "Draft status and the official text",
+      "body": "Part 5 is a draft, with its part number shown as GB XXXXX pending assignment. This page's reading is draft-basis throughout; when the standard is officially published, that text governs and the interpretation is revised to match.",
+      "image": {
+        "src": "/images/hero-smarthome.png",
+        "alt": "A modern living room with smart devices, protected by the security specifications",
+        "credit": "Jakub Zerdzicki via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/modern-home-living-room-with-smart-devices-28549934/"
+      }
+    },
+    {
+      "id": "get-the-full-interpretation",
+      "title": "Read Part 5 clause by clause",
+      "body": "The paid plans carry the full English clause-level interpretation of the security specifications, plus difference tracking and 48-hour alerts when the draft moves."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Part 5 replace a device's own security work?",
+      "answer": "No. The security specifications set the minimum a device must meet to join local interconnection. Your own threat model, key management and update process still have to cover everything the draft does not reach."
+    },
+    {
+      "question": "Is the security draft final?",
+      "answer": "It is a draft, with the part number shown as GB XXXXX until the final number is assigned. The interpretation here is draft-basis, and the officially published text governs once released."
+    },
+    {
+      "question": "How does Part 5 connect to LAN access?",
+      "answer": "Part 1 defines the LAN access requirements a device must meet to join the network; Part 5 defines the security those connections must hold. Read the two together, because requirement clauses in one reference the other."
+    },
+    {
+      "question": "What happens when the security draft changes?",
+      "answer": "Paid plans include difference tracking and alerts within 48 hours of a change. Free pages such as this one are updated to the current draft as revisions land, without the clause-level diff."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Smart Home Interconnection Draft Part 5: Security Specifications",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish",
+          "url": "https://iish.homes/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Part 5 replace a device's own security work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The security specifications set the minimum a device must meet to join local interconnection. Your own threat model, key management and update process still have to cover everything the draft does not reach."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the security draft final?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is a draft, with the part number shown as GB XXXXX until the final number is assigned. The interpretation here is draft-basis, and the officially published text governs once released."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Part 5 connect to LAN access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Part 1 defines the LAN access requirements a device must meet to join the network; Part 5 defines the security those connections must hold. Read the two together, because requirement clauses in one reference the other."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when the security draft changes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paid plans include difference tracking and alerts within 48 hours of a change. Free pages such as this one are updated to the current draft as revisions land, without the clause-level diff."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

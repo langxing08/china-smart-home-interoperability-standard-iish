@@ -1,0 +1,189 @@
+{
+  "title": "Smart Home Thing Model: Draft Part 4 Requirements Explained",
+  "description": "What draft Part 4 of China's smart home interconnection standard asks of the thing model, explained clause by clause in English. Draft-basis notes throughout.",
+  "h1": "Smart Home Interconnection Draft Part 4: Thing Model Requirements",
+  "heroText": "Draft Part 4 of China's smart home interconnection standard defines the thing model: the shared description every device, app and cloud uses to talk about what a device can do. This page walks through what the draft asks, in English, clause group by clause group. The interpretation is based on the draft text, and the officially published text governs.",
+  "ctas": [
+    {
+      "label": "Read the Part 4 clause guide",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "See pricing for clause-level interpretation",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-thing-model-does",
+      "title": "What the thing model does",
+      "body": "A thing model is a common vocabulary for devices. Instead of every vendor inventing its own names for what a device can do, Part 4 gives the series one way to describe it.",
+      "items": [
+        {
+          "title": "State you can read",
+          "body": "Properties describe the values an app or gateway can read from a device: whether a light is on, what temperature a room is at, how much battery a lock has left."
+        },
+        {
+          "title": "Events a device reports",
+          "body": "Events are the things a device announces on its own: a motion sensor triggered, a water leak detected, a door left open longer than the limit."
+        },
+        {
+          "title": "Actions an app can send",
+          "body": "Actions are the commands going the other way: dim a light to a level, set a thermostat point, run a scene. One action name, one meaning, on every certified device."
+        }
+      ],
+      "image": {
+        "src": "/images/clause-reading-desk.png",
+        "alt": "An engineer reading a standards document clause by clause at a desk",
+        "credit": "Alexander Suhorucov via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/black-woman-reading-information-of-important-document-6457522/"
+      }
+    },
+    {
+      "id": "how-to-read-part-4",
+      "title": "How to read Part 4 clause by clause",
+      "body": "Most teams read the draft in the same order, and the order matters because later clauses reuse terms the earlier ones define.",
+      "steps": [
+        {
+          "title": "Start with the definitions and terms",
+          "body": "Part 4 defines its own vocabulary before it sets requirements. Reading the definitions first stops misreads later, because requirement clauses lean on them."
+        },
+        {
+          "title": "Read the thing model structure next",
+          "body": "The structure part explains how a device's capabilities are organised and referenced. Map each device you ship against it before you touch the detailed clauses."
+        },
+        {
+          "title": "Work through the requirement clauses",
+          "body": "This is where the draft says what a compliant thing model must contain. Note each clause number with what it requires, so a change in a later draft can be traced back."
+        },
+        {
+          "title": "Finish with the examples and mappings",
+          "body": "Examples show the requirements applied to real device types. Use them as a checklist: any device type you ship should look like one of them."
+        }
+      ]
+    },
+    {
+      "id": "who-uses-this-part",
+      "title": "Who uses this part",
+      "body": "Three roles touch Part 4, and each reads it for a different reason.",
+      "items": [
+        {
+          "title": "Device firmware teams",
+          "body": "They model their product's capabilities against the draft so a third-party app can control the device without vendor-specific code."
+        },
+        {
+          "title": "App and platform engineers",
+          "body": "They build against the thing model instead of per-device integrations, which is the whole point of the series: one integration, many devices."
+        },
+        {
+          "title": "Compliance and certification staff",
+          "body": "They check that the shipped thing model matches what the draft requires before a conformance test is booked."
+        }
+      ]
+    },
+    {
+      "id": "draft-status",
+      "title": "Draft status and the official text",
+      "body": "This part circulates as a draft with the part number shown as GB XXXXX, a placeholder until China's standards body assigns the final number. Everything on this page interprets the draft; once the standard is officially published, that text governs and the interpretation will be revised to match it.",
+      "image": {
+        "src": "/images/five-parts-devices.png",
+        "alt": "Smart home devices on a wooden surface, the product categories the thing model describes",
+        "credit": "Andrey Matveev via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/modern-smart-home-devices-on-wooden-surface-34241691/"
+      }
+    },
+    {
+      "id": "get-the-full-interpretation",
+      "title": "Read Part 4 clause by clause",
+      "body": "The full English clause-level interpretation of draft Part 4, with difference tracking between draft versions, is part of the paid plans."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is draft Part 4 the final standard?",
+      "answer": "No. Part 4 circulates as a draft, and its part number appears as GB XXXXX until the standards body assigns the final number. Treat every clause summary here as draft-basis reading; the officially published text governs once it is released."
+    },
+    {
+      "question": "What is a thing model in plain words?",
+      "answer": "A shared description of what a device can do: the values you can read from it, the events it announces, and the commands it accepts. With one thing model, one app controls devices from many vendors without custom integrations."
+    },
+    {
+      "question": "Where is the English clause-level interpretation?",
+      "answer": "Published-standard explainers are free on this site. The clause-by-clause English interpretation of the five drafts, with difference tracking and 48-hour change alerts, is in the paid plans."
+    },
+    {
+      "question": "Which draft versions does the interpretation follow?",
+      "answer": "The five drafts delivered so far: Part 1 LAN access requirements, Part 2 LAN access test methods, Part 3 common command set, Part 4 thing model, and Part 5 security specifications. When a draft is revised, the difference tracking shows what moved."
+    },
+    {
+      "question": "How does Part 4 relate to the other parts?",
+      "answer": "Part 4 describes the capabilities; Part 1 sets the LAN access requirements a device must meet to join a local network, and Part 3's common command set carries the actions. The security side is Part 5's job."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Smart Home Interconnection Draft Part 4: Thing Model Requirements",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish",
+          "url": "https://iish.homes/"
+        },
+        "about": "Draft Part 4 thing model requirements of China's smart home interconnection standard"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is draft Part 4 the final standard?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Part 4 circulates as a draft, and its part number appears as GB XXXXX until the standards body assigns the final number. Treat every clause summary here as draft-basis reading; the officially published text governs once it is released."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a thing model in plain words?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A shared description of what a device can do: the values you can read from it, the events it announces, and the commands it accepts. With one thing model, one app controls devices from many vendors without custom integrations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is the English clause-level interpretation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Published-standard explainers are free on this site. The clause-by-clause English interpretation of the five drafts, with difference tracking and 48-hour change alerts, is in the paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which draft versions does the interpretation follow?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The five drafts delivered so far: Part 1 LAN access requirements, Part 2 LAN access test methods, Part 3 common command set, Part 4 thing model, and Part 5 security specifications. When a draft is revised, the difference tracking shows what moved."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Part 4 relate to the other parts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Part 4 describes the capabilities; Part 1 sets the LAN access requirements a device must meet to join a local network, and Part 3's common command set carries the actions. The security side is Part 5's job."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

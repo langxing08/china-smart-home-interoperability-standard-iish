@@ -1,0 +1,157 @@
+{
+  "title": "Five Mandatory Smart Home Interconnection Standard Drafts (China)",
+  "description": "The five mandatory national standard drafts for smart home interconnection, part by part: LAN access, test methods, common command set, thing model and security.",
+  "h1": "Five Mandatory Smart Home Interconnection Standard Drafts",
+  "heroText": "China is moving smart home interconnection from recommended standards to mandatory national standards through a five-part draft series. This page maps all five parts, what each one governs, and how a compliance team should read them while the texts are still drafts. Draft basis: the published standard text prevails.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "why-mandatory",
+      "title": "From recommended to mandatory",
+      "body": "The GB/T prefix marks a recommended standard; a mandatory national standard carries obligations that apply regardless of whether a maker opts in. That shift is the reason these drafts matter to every vendor shipping connected home devices into China: the requirements move from a choice to a condition of the market.",
+      "items": [
+        {
+          "title": "What stays the same",
+          "body": "The draft series keeps the architecture the GB/T 46456 series established: requirements, test methods, commands, the thing model, security."
+        },
+        {
+          "title": "What changes",
+          "body": "Part numbers carry GB XXXXX placeholders until publication, and draft wording can move between revisions."
+        }
+      ]
+    },
+    {
+      "id": "the-five-parts",
+      "title": "The five parts",
+      "body": "Each part owns one subject. Read them in this order when building a conformance plan.",
+      "table": {
+        "caption": "Five mandatory draft parts at a glance",
+        "columns": [
+          "Draft part",
+          "Subject",
+          "Draft state",
+          "Reading"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Part 1",
+              "Requirements for LAN access",
+              "Draft, number GB XXXXX",
+              "How a device joins and behaves on the home local network"
+            ],
+            "status": "working",
+            "recordKey": "draft-part-1",
+            "observedAt": "2026-11-20",
+            "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+          },
+          {
+            "cells": [
+              "Part 2",
+              "LAN access test methods",
+              "Draft, number GB XXXXX",
+              "The conformance test procedures that verify Part 1"
+            ],
+            "status": "working",
+            "recordKey": "draft-part-2",
+            "observedAt": "2026-11-20",
+            "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+          },
+          {
+            "cells": [
+              "Part 3",
+              "Common command set",
+              "Draft, number GB XXXXX",
+              "The public instruction set devices expose for control"
+            ],
+            "status": "working",
+            "recordKey": "draft-part-3",
+            "observedAt": "2026-11-20",
+            "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+          },
+          {
+            "cells": [
+              "Part 4",
+              "Thing model",
+              "Draft, number GB XXXXX, version 5.0",
+              "The data model describing every device's capabilities"
+            ],
+            "status": "working",
+            "recordKey": "draft-part-4",
+            "observedAt": "2026-11-20",
+            "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+          },
+          {
+            "cells": [
+              "Part 5",
+              "Security specifications",
+              "Draft, number GB XXXXX, version 8.0",
+              "Security duties for local interconnection and data"
+            ],
+            "status": "working",
+            "recordKey": "draft-part-5",
+            "observedAt": "2026-11-20",
+            "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "how-to-read",
+      "title": "How to read the drafts now",
+      "body": "A draft rewards a different reading discipline than a published standard.",
+      "steps": [
+        {
+          "title": "Read Part 1 as the spine",
+          "body": "Start with the [Part 1 LAN access requirements](/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/): everything else tests, describes or secures what it defines."
+        },
+        {
+          "title": "Pair each requirement with its test",
+          "body": "Read every Part 1 requirement next to the Part 2 conformance test method that checks it, so your test plan matches the draft clause for clause."
+        },
+        {
+          "title": "Treat versions as revisions",
+          "body": "Part 4 at version 5.0 and Part 5 at version 8.0 are working drafts that have already moved. Record which revision you read; difference tracking on the paid plans reports what changed."
+        }
+      ]
+    },
+    {
+      "id": "getting-interpretations",
+      "title": "Getting the clause-level readings",
+      "body": "This overview is free. Clause-level English interpretation of all five drafts, difference tracking across revisions and alerts within 48 hours of a change are the paid plans' work — see [plans and pricing](/pricing/). For how the drafts arrived and where the series stands overall, the [standards series guide](/standards/) and the [milestone timeline](/timeline/) give the context."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these five standards mandatory today?",
+      "answer": "No. They are drafts with GB XXXXX placeholder numbers. They become mandatory obligations when published with final numbers and dates; until then, the published GB/T 46456 parts are the standards that apply."
+    },
+    {
+      "question": "Why do the drafts carry version numbers like 5.0 and 8.0?",
+      "answer": "Parts 4 and 5 have been revised internally several times before publication, so their working drafts carry version 5.0 and 8.0. Each revision can move requirements, which is why the paid plans track differences between revisions."
+    },
+    {
+      "question": "What is the common command set for?",
+      "answer": "Part 3 defines the public instruction set — the commands any compliant device exposes so controllers and other devices can operate it on the local network without proprietary extensions."
+    },
+    {
+      "question": "Do the drafts replace GB/T 46456?",
+      "answer": "They build on the same architecture and subjects, but until publication both exist: GB/T 46456 as the recommended series in force, the five drafts as the coming mandatory series. Plan against both."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Five Mandatory Smart Home Interconnection Standard Drafts",
+    "author": {
+      "@type": "Organization",
+      "name": "China Smart Home Interoperability Standard Iish"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "China Smart Home Interoperability Standard Iish"
+    },
+    "url": "https://iish.homes/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/"
+  }
+}

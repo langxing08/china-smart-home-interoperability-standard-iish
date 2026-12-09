@@ -1,0 +1,93 @@
+{
+  "title": "How iish.homes Interprets China's Smart Home Standards",
+  "description": "How iish.homes reads China's smart home interconnection standards: clause-level English interpretation, sources, checks and the limits of draft-based work.",
+  "h1": "How iish.homes Interprets China's Smart Home Standards",
+  "heroText": "This page explains how iish.homes turns Chinese-language standards into clause-level English interpretation, where every statement comes from, and what the method cannot do. Interpretations are based on draft texts; the officially published text prevails.",
+  "ctas": [
+    {
+      "label": "Browse the clause library",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "Ask a method question",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "What this method produces",
+      "body": "Every interpretation on iish.homes works at the clause level. A clause entry names the part of the standard series it belongs to, quotes the clause number, and explains in plain English what that clause requires, whom it binds, and what evidence a maker would need to satisfy it. The [clause library](/clauses/) holds the published-standard entries; the five mandatory draft parts carry their own clause-level interpretation pages for paying readers. Nothing on the site reproduces draft or standard text: each page explains the requirement in its own words and points you back to the clause number so you can check it against the official text you already hold.",
+      "items": [
+        {
+          "title": "Clause first",
+          "body": "Interpretation is anchored to a clause number, not a summary topic, so a compliance engineer can trace every claim to its place in the standard."
+        },
+        {
+          "title": "Plain English",
+          "body": "Chinese technical wording is explained in ordinary English sentences. Where the standard uses a defined term such as thing model or local interconnection, the entry uses that term and defines it once."
+        }
+      ]
+    },
+    {
+      "id": "sources-and-method",
+      "title": "Sources and how entries are written",
+      "body": "Three inputs feed every entry. First, the standard series itself: GB/T 46456 and the five mandatory national standard drafts for smart home interconnection and interoperability, kept as structured chapter and clause summaries in the site's records — never as full-text copies. Second, public catalog data for published editions, such as the GB/T 46456.1-2025 listing on [chinastandards.org](https://chinastandards.org/standards/gb-t-46456-1-2025), read 8 Dec 2026, which confirms edition numbers and titles. Third, the site's own change notes on the [timeline](/timeline/). Coverage follows the series scope clause by clause: LAN access requirements in Part 1, test methods in Part 2, the common command set in Part 3, the thing model in Part 4, and security in Part 5. The writing pass follows one fixed order per clause: read the clause summary, state what the clause requires in one sentence, list the terms it defines, then write the English explanation and, for draft clauses, note how the requirement differs from the neighbouring clause in the published edition where one exists. A second pass checks each entry against the clause number and the part's scope, and drops any sentence the summary does not support. Draft clauses carry the line \"based on the draft text; the officially published text prevails\". Difference tracking and 48-hour change alerts on paid plans run on this same clause record set: when a draft revision changes a clause, the entry is rewritten and subscribers see the before-and-after within 48 hours.",
+      "items": [
+        {
+          "title": "Merge and dedupe",
+          "body": "The five draft parts were merged into one chapter-and-clause structure, so duplicate clauses across parts appear once and every entry names the single part and clause it interprets."
+        },
+        {
+          "title": "Archive by clause",
+          "body": "Superseded clause interpretations are archived, not deleted, so a reader comparing revisions can see what changed and when."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What this method cannot tell you",
+      "body": "The interpretations are not official translations and carry no legal standing; only SAC and MIIT publications do. Draft-based entries describe text that can still change before publication, which is why every draft page repeats the draft-text line. The site does not test products, does not issue [interoperability certification](/certification/), and does not write conformance test plans; the [certification overview](/certification/) explains the public certification path instead. No interpretation replaces reading the official text you are actually certifying against.",
+      "items": [
+        {
+          "title": "Not legal or conformance advice",
+          "body": "An entry explains a requirement. It does not certify a product, and it is not a substitute for the formal conformance test a lab runs."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why do draft pages say the published text prevails?",
+      "answer": "Because drafts change. The five mandatory parts circulated as drafts and may be revised before official publication. When a revision lands, the clause entries are rewritten and paid subscribers get the diff within 48 hours. Until then, the draft page's wording describes the draft, not a finished national standard."
+    },
+    {
+      "question": "Can I cite an iish.homes interpretation in a certification submission?",
+      "answer": "No. Certification submissions need the official standard text and lab test results. An interpretation here helps you understand what a clause asks for before you read or submit the official text; it has no formal status with any certification body."
+    },
+    {
+      "question": "How do you handle two parts that cover the same clause?",
+      "answer": "The five draft parts were merged into one clause structure first. Where parts overlap, one entry covers the clause and names every part it appears in, so there is never a second entry saying the same thing differently."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How iish.homes Interprets China's Smart Home Standards",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "url": "https://iish.homes/methodology/"
+      }
+    ]
+  }
+}

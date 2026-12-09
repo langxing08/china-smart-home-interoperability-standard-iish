@@ -1,0 +1,35 @@
+{
+  "title": "Cookie Notice",
+  "description": "What cookies iish.homes sets, why, and how to control them in your browser.",
+  "h1": "Cookie Notice",
+  "heroText": "This site sets a small number of cookies: ones that keep your session working if you sign in, and privacy-friendly analytics that tell us which pages are read. No advertising cookies are used.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What we set",
+      "body": "Session cookies keep you signed in. Analytics cookies measure page views without identifying you. Nothing on this site tracks you across other websites."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Your browser's settings let you block or delete cookies at any time. Blocking them may sign you out, but the free pages of the site remain fully readable without cookies."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Notice",
+    "publisher": {
+      "@type": "Organization",
+      "name": "China Smart Home Interoperability Standard Iish",
+      "url": "https://iish.homes/"
+    }
+  }
+}

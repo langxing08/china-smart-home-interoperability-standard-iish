@@ -1,52 +1,43 @@
 {
-  "title": "China Smart Home Interoperability Standard Iish — Contact",
-  "description": "Write to the site about a correction, a clause question, missing coverage or a billing question. Independent site, run by its owner, answered by the person who runs it.",
-  "h1": "Contact",
-  "heroText": "This site is run by one person, and messages go to that person. Use the message form on this page and expect a reply from the owner directly. There is no office, phone line or ticket system: the form is the way in, and messages are read in the order they arrive.",
+  "title": "Contact iish.homes",
+  "description": "Write to iish.homes through the message form: wrong results, missing clauses, billing questions, or privacy requests. No email address or phone needed.",
+  "h1": "Contact iish.homes",
+  "heroText": "The message form below reaches the site's owner directly. Tell us what you need and include enough detail to act on it; a reply usually goes out within a few days.",
   "ctas": [
     {
-      "label": "Back to the standards hub",
-      "href": "/standards/",
+      "label": "Back to the clause library",
+      "href": "/clauses/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "what-to-write-about",
-      "title": "What to write about",
-      "body": "Four kinds of message are useful, and each has a home here.",
-      "items": [
-        {
-          "title": "Corrections",
-          "body": "If a translation, date or interpretation looks wrong, say which page and which clause. Corrections get priority because the whole site leans on the text being read accurately."
-        },
-        {
-          "title": "Clause questions",
-          "body": "Ask about what a requirement means for your product. Questions that need the final published text are answered with what the draft says today and marked as such."
-        },
-        {
-          "title": "Coverage requests",
-          "body": "Ask for a part, clause or comparison not covered yet. Requests shape what gets interpreted next."
-        },
-        {
-          "title": "Plans and billing",
-          "body": "Questions about the Professional or Team plans are handled here. For refund terms, the [refund and cancellation policy](/refund-policy/) states them in full first."
-        }
-      ]
+      "title": "What visitors write about",
+      "body": "Most messages fall into four kinds. A result that looks wrong: include the clause number, the page you read, and the wording you expected. A missing clause or feature: name the standard part and clause you need interpreted. A plan or billing question: name the plan and the email you paid with. A privacy or deletion request: say what data to delete and the account it belongs to."
     },
     {
-      "id": "what-to-include",
-      "title": "What to include",
-      "body": "A message that can be acted on carries three things: the page address you were reading, the clause number in question, and what you expected instead of what the page says. For a billing question, include the plan name and roughly when you subscribed. Without these, a reply takes longer because the question has to be reconstructed first."
-    },
-    {
-      "id": "what-the-site-cannot-help-with",
+      "id": "what-we-cannot-help-with",
       "title": "What the site cannot help with",
-      "body": "This site is independent and is not affiliated with the drafting institute, the standards committee or any government agency, so it cannot issue compliance certificates, give legally binding rulings on the standard's text, or supply official Chinese or certified English copies of the standard. Those come from the official disclosure channels and accredited certification bodies. What the site can do is explain the text as read, which is what the [clause library](/clauses/) is for."
+      "body": "The site cannot certify a product, give conformance or legal advice, or provide standard or draft text itself. For those, use the official SAC and MIIT channels and an accredited test lab."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Contact iish.homes",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "url": "https://iish.homes/contact/"
+      }
+    ]
   }
 }
