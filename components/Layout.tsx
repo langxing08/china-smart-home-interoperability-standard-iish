@@ -75,7 +75,7 @@ ol.ss-points>li::before{content:counter(ss-point) "."}
 .ss-index-list a[aria-current]{border-inline-start-color:var(--accent,currentColor);color:var(--text,inherit);font-weight:600}
 .ss-header{position:relative;z-index:20}
 .ss-header-row{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-group,24px);min-height:64px}
-.ss-header-row>*{flex:none}
+.ss-header-row>*{flex:0 1 auto;min-width:0}
 .ss-header-nav{display:flex;align-items:center;gap:clamp(16px,2vw,28px);margin-inline-start:auto;min-width:0;white-space:nowrap}
 .ss-header-actions{display:flex;align-items:center;gap:var(--space-related,12px);white-space:nowrap}
 .ss-header-group,.ss-header-menu{position:relative}

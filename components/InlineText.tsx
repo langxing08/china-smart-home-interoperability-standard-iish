@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
  *  links into real anchors — no dangerouslySetInnerHTML, no bare brackets. */
 export function InlineText({ text }: { text: string }) {
   const parts: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^()\s]+)\)/g;
+  const re = /\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let key = 0;

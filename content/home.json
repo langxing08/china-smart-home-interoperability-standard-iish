@@ -19,7 +19,7 @@
     {
       "id": "answer",
       "title": "What this standard asks of your product",
-      "body": "The five parts are drafted as mandatory national standards for smart home interconnection and interoperability (互联互通, IISH), developed under SAMR and SAC: requirements for LAN access, the supporting test and instruction parts, the thing model and the security specification. Nothing is published yet, and no official numbers or dates have been announced. Type a keyword, a product category or a clause number into the search on the [clause library](/clauses/) page and you get the matching clauses with their part, status and free-or-paid coverage."
+      "body": "The five parts are drafted as mandatory national standards for smart home interconnection and interoperability (互联互通, IISH), developed under SAMR and SAC: requirements for LAN access, the supporting test and instruction parts, the thing model and the security specification. Nothing is published yet, and no official numbers or dates have been announced. The search box above is live: type a clause number such as IF-07, a product category such as lighting or a topic such as security, press Search clauses and the matching rows appear below it, each marked with its part and whether its interpretation is free or paid."
     },
     {
       "id": "standards-map",
@@ -134,7 +134,7 @@
     {
       "id": "start-here",
       "title": "Start with a clause",
-      "body": "The library is open now. [Browse the clause library](/clauses/)."
+      "body": "The search box at the top of this page is live — try IF-07, gateway or sensitive data and read the interpretation in the rows it returns. The full library with more ways in is on the [clause library](/clauses/) page."
     }
   ],
   "faq": [

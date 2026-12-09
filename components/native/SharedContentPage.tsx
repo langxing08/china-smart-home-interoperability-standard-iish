@@ -1,18 +1,22 @@
 import { Section } from "@/components/Layout";
 import { InlineText } from "@/components/InlineText";
+import { UI_STRINGS } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 
 /** The placeholder renderer for pages composed later: it renders the page's
  *  approved copy as-is (sections in content order, links live), in the
  *  site's system. It renders no tool. */
-function rowCells(row: unknown): string[] {
-  if (Array.isArray(row)) return row.map(String);
+function rowCells(row: unknown): string[] {  if (Array.isArray(row)) return row.map(String);
   const r = row as { cells?: string[] };
   return (r.cells ?? []).map(String);
 }
 
 export default function SharedContentPage({ route, content, config }: NativeRouteProps) {
+  const draftBasis =
+    route.path.startsWith("/standards/") ||
+    route.path === "/timeline/" ||
+    route.path === "/vs-matter/";
   return (
     <>
       <SiteHeader config={config} />
@@ -20,6 +24,7 @@ export default function SharedContentPage({ route, content, config }: NativeRout
         <Section id="top" level={1}>
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
+          {draftBasis ? <p className="small"><InlineText text={UI_STRINGS.finder.draftNote} /></p> : null}
           {content.ctas?.length ? (
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
               {content.ctas.map((cta) => (

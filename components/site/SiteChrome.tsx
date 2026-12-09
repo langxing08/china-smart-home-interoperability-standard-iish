@@ -16,7 +16,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
 
   const brand = (
     <NavLink href="/">
-      <span style={{ display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 700, fontSize: "1.05rem", fontFamily: "'Source Serif 4', Georgia, serif" }}>
+      <span style={{ display: "inline-flex", alignItems: "center", flexWrap: "wrap", whiteSpace: "normal", minWidth: 0, gap: 10, fontWeight: 700, fontSize: "1.05rem", fontFamily: "'Source Serif 4', Georgia, serif" }}>
         {config.brandLogo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={config.brandLogo} alt="" width={28} height={28} />

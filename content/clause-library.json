@@ -27,11 +27,11 @@
         },
         {
           "title": "Read the row",
-          "body": "Each matching clause shows its standard part, its status — published or draft — and free-or-paid coverage, so you know before you click."
+          "body": "Each matching clause shows its clause number, its standard part, and a Free or Paid chip, so you know the coverage before you read. A search returns up to 30 rows, with the count shown above the list."
         },
         {
           "title": "Open the interpretation",
-          "body": "Free clauses open on the spot. Plan-covered clauses open for subscribers; see the plans for what each tier includes."
+          "body": "Every row opens with the English interpretation's first lines in place. Rows also carry the standing note — draft basis, the officially published text prevails — and a link to the draft record where one exists."
         }
       ]
     },
@@ -122,12 +122,12 @@
     {
       "id": "who-it-serves",
       "title": "Who the library is for",
-      "body": "Export product managers scoping a China launch, firmware engineers locking a data schema, and test teams preparing conformance runs. If you need one clause answered today, start free; if you live in these documents, the plans cover all five parts. Questions about access go through the [contact page](/contact/)."
+      "body": "Export product managers scoping a China launch, firmware engineers locking a data schema, and test teams preparing conformance runs. Start with the search box at the top of this page: try IF-07, lighting or security and read what comes back. If you live in these documents day to day, the plans cover all five parts. Questions about access go through the [contact page](/contact/)."
     },
     {
       "id": "closing",
       "title": "Search now",
-      "body": "One line: the search box at the top of this page is the fastest route in."
+      "body": "Scroll back to the search box at the top of this page — try a clause number, a product or a topic, and the rows appear in place."
     }
   ],
   "faq": [
