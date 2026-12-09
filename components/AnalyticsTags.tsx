@@ -22,7 +22,8 @@ declare global {
 
 // Every address in this file is one of the vendors' own endpoints; ids and
 // the Plausible src/domain come from the config.
-const GOOGLE_TAG_MANAGER = "https://www.googletagmanager.com";
+const GA4_SCRIPT = "https://www.googletagmanager.com/gtag/js";
+const GTM_SCRIPT = "https://www.googletagmanager.com/gtm.js";
 const CLARITY_TAG = "https://www.clarity.ms/tag/";
 const CLOUDFLARE_BEACON = "https://static.cloudflareinsights.com/beacon.min.js";
 
@@ -45,22 +46,22 @@ export default function AnalyticsTags() {
     // Google Analytics 4: the gtag.js bootstrap, then its loader.
     if (tags.ga4) {
       window.dataLayer = window.dataLayer || [];
-      window.gtag = function gtag(...args: unknown[]) {
-        window.dataLayer?.push(args);
+      window.gtag = function gtag() {
+        window.dataLayer?.push(arguments);
       };
       window.gtag("js", new Date());
       window.gtag("config", tags.ga4);
-      appendScript(`${GOOGLE_TAG_MANAGER}/gtag/js?id=${encodeURIComponent(tags.ga4)}`);
+      appendScript(`${GA4_SCRIPT}?id=${encodeURIComponent(tags.ga4)}`);
     }
 
     // Microsoft Clarity: the clarity shim, then its tag loader.
     if (tags.clarity) {
       window.clarity =
         window.clarity ||
-        function clarity(...args: unknown[]) {
+        function clarity() {
           const fn = window.clarity as ((...args: unknown[]) => void) & { q?: unknown[] };
           fn.q = fn.q || [];
-          fn.q.push(args);
+          fn.q.push(arguments);
         };
       appendScript(`${CLARITY_TAG}${encodeURIComponent(tags.clarity)}`);
     }
@@ -69,7 +70,7 @@ export default function AnalyticsTags() {
     if (tags.gtm) {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-      appendScript(`${GOOGLE_TAG_MANAGER}/gtm.js?id=${encodeURIComponent(tags.gtm)}`);
+      appendScript(`${GTM_SCRIPT}?id=${encodeURIComponent(tags.gtm)}`);
     }
 
     // Cloudflare Web Analytics: the beacon with its token attribute.
