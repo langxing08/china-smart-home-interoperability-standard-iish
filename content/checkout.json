@@ -1,0 +1,65 @@
+{
+  "title": "Checkout — China Smart Home Interoperability Standard Iish",
+  "description": "Finish your subscription or one-time purchase on iish.homes. Secure checkout through Stripe, instant access to the clause library after payment.",
+  "h1": "Checkout",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Back to the plans",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Something went wrong? Contact us",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How checkout works",
+      "body": "Pick a plan on the pricing page and checkout opens here. Payment runs on Stripe's secure page, so your card details never touch this site. The moment the payment confirms, your plan is active and the full clause interpretation library for your tier unlocks."
+    },
+    {
+      "id": "after-payment",
+      "title": "What you get right away",
+      "body": "A subscription unlocks clause interpretations across all five draft parts, diff tracking between draft versions and alerts when a part changes, within the limits of your plan. A one-time purchase delivers the English readings of the parts you bought, including the security specifications part, with no renewal to watch."
+    },
+    {
+      "id": "problems",
+      "title": "If checkout does not go through",
+      "body": "A declined card, a cancelled redirect or a double charge all have the same answer: write to us with the email you used and roughly when you tried. If a payment left your account and no plan opened, we either activate the plan manually or refund the charge in full."
+    },
+    {
+      "id": "before-you-pay",
+      "title": "Before you pay",
+      "body": "The prices, seats and limits of every plan are listed on the pricing page, and the refund terms are on the refund policy page. Both are short; reading them takes a minute and there are no hidden terms behind the checkout button."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which cards and wallets can I pay with?",
+      "answer": "Whatever Stripe accepts in your country: major credit and debit cards, plus local wallet methods where available. The Stripe page shows the options before you confirm."
+    },
+    {
+      "question": "Do I need an account before I pay?",
+      "answer": "You need an account signed in so the plan attaches to you. If checkout asks you to sign in first, that is the only step; no other information is collected."
+    },
+    {
+      "question": "Is my payment information stored on this site?",
+      "answer": "No. The checkout is a Stripe-hosted page and this site only receives a confirmation that the payment succeeded. Card numbers and wallet credentials stay with Stripe."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Checkout",
+    "url": "https://iish.homes/checkout/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "China Smart Home Interoperability Standard Iish",
+      "url": "https://iish.homes/"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T10:02:05.077Z",
+  "updatedAt": "2026-12-09T13:10:50.445Z",
   "assets": {
     "/images/clause-reading-desk.png": {
       "path": "/images/clause-reading-desk.png",
@@ -103,6 +103,108 @@
       "annotatedAt": "2026-12-08T10:02:05.077Z",
       "sourceEtag": "568dae82a73801818cfc16364e2a6e2b"
     },
+    "/images/home-answer-desk.png": {
+      "path": "/images/home-answer-desk.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#bbc3cb",
+        "#c4cdd5",
+        "#adb5bb",
+        "#b2bbc2",
+        "#a6adb3"
+      ],
+      "contentDescription": "Overhead view of a desk with hands reviewing a technical blueprint document, holding a pencil. A keyboard, mouse, monitors, ruler, pens, pencil and binder clips are visible on the white desk.",
+      "subjectTags": [
+        "desk",
+        "blueprint",
+        "hands",
+        "keyboard",
+        "engineering",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T13:10:50.445Z",
+      "sourceEtag": "aa1b4f430fa2eb0298dc110ce3aa4ad6"
+    },
+    "/images/home-map-network.png": {
+      "path": "/images/home-map-network.png",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#ccd2db",
+        "#898b95",
+        "#151719",
+        "#d7dce2",
+        "#878689"
+      ],
+      "contentDescription": "A group of smart-home devices on a wooden surface against a whitewashed wood wall, including smart speakers of various sizes and colors, a smart display, a small round device and a black instruction c",
+      "subjectTags": [
+        "smart-home",
+        "speaker",
+        "devices",
+        "gadgets",
+        "technology",
+        "products"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T13:10:50.445Z",
+      "sourceEtag": "5e218d4045e2389d973ca361117a6b33"
+    },
+    "/images/home-who-team.png": {
+      "path": "/images/home-who-team.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#a9a9a7",
+        "#c5bcb7",
+        "#d8d7db",
+        "#979998",
+        "#272927"
+      ],
+      "contentDescription": "Two men in an office examining printed documents together; one in glasses and one in a gray suit look at papers with charts, with a third person's hand partially visible in the foreground.",
+      "subjectTags": [
+        "team",
+        "office",
+        "documents",
+        "meeting",
+        "engineers",
+        "collaboration"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T13:10:50.445Z",
+      "sourceEtag": "7c52c025b31e27c2d784380257905024"
+    },
     "/images/matter-compare-home.png": {
       "path": "/images/matter-compare-home.png",
       "width": 867,
@@ -139,6 +241,6 @@
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-12-08T10:02:05.077Z"
+    "lastVlmSuccessAt": "2026-12-09T13:10:50.445Z"
   }
 }

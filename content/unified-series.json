@@ -1,0 +1,171 @@
+{
+  "title": "Unified Smart Home Interconnection Series Standards | China Smart Home Interoperability Standard Iish",
+  "description": "The unified smart home interconnection series (OneConnect) bundles LAN access, testing, a public instruction set, the thing model and security into one rulebook. See what each part governs and how exporters read them.",
+  "h1": "Unified Smart Home Interconnection Series Standards",
+  "heroText": "China's unified smart home interconnection series — often shortened to OneConnect in industry discussion — is one rulebook in five parts: how devices join a home network, how that is tested, what they say to each other, how they describe themselves and how they stay secure. This page maps all five parts and the order exporters should read them.",
+  "ctas": [
+    {
+      "label": "Search the clause library",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "See the draft timeline",
+      "href": "/timeline/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "five-parts",
+      "title": "The five parts at a glance",
+      "body": "Each part answers one question. Together they close the loop from plugging a device in to proving it is compliant.",
+      "table": {
+        "caption": "The unified smart home interconnection series, part by part",
+        "columns": [
+          "Part",
+          "Question it answers"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Part 1: LAN access requirements",
+              "How a device joins and behaves on the home network"
+            ],
+            "status": "working",
+            "recordKey": "series-p1",
+            "evidenceRefs": [
+              "ev_001"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "Part 2: LAN access test methods",
+              "How conformance to Part 1 is proven, test case by test case"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "series-p2",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Part 3: public instruction set",
+              "The shared commands devices send each other"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "series-p3",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Part 4: thing model",
+              "The data vocabulary devices describe themselves with"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "series-p4",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Part 5: security specifications",
+              "The security bar every part assumes"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "series-p5",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "how-they-fit",
+      "title": "How the parts fit together",
+      "body": "Part 1's access rules depend on Part 4's thing model for self-description and on Part 5 for the security floor. Part 3's instructions ride on all three.",
+      "steps": [
+        {
+          "title": "Design against Part 4 and Part 3",
+          "body": "Firmware teams lock the data schema and command set first, since both shape code most."
+        },
+        {
+          "title": "Verify with Part 2",
+          "body": "Run the test-method part's cases, over a hundred for permission sharing alone, before a lab does."
+        },
+        {
+          "title": "Cross-check Part 5",
+          "body": "Confirm the security requirements and their matching tests are covered by your design."
+        }
+      ]
+    },
+    {
+      "id": "oneconnect-name",
+      "title": "OneConnect, the industry shorthand",
+      "body": "Vendors and trade press call the series OneConnect because its goal is one connection standard for the whole home. The official documents do not carry that name; use it in conversation, cite the part numbers in writing."
+    },
+    {
+      "id": "mandatory-context",
+      "title": "Mandatory status",
+      "body": "The series is being developed as mandatory national standards for smart home interconnection and interoperability. Mandatory changes the stakes: conformance stops being a marketing choice. The dedicated [draft guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) tracks that process."
+    },
+    {
+      "id": "closing",
+      "title": "Start with a part",
+      "body": "One line: pick your part, then open it in the library."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the unified smart home interconnection series?",
+      "answer": "It is China's five-part rulebook for smart home interoperability, known informally as OneConnect. It covers LAN access, its test methods, a public instruction set, the thing model and security specifications."
+    },
+    {
+      "question": "Why is it called OneConnect?",
+      "answer": "That is the industry shorthand for the series' goal: one connection standard so any compliant device works with any compliant app. The official standards carry part numbers, not that name."
+    },
+    {
+      "question": "Are all five parts mandatory?",
+      "answer": "The series is being developed as mandatory national standards. Parts currently circulate as drafts, so the mandatory requirement takes effect part by part as each is officially published."
+    },
+    {
+      "question": "Which part should a firmware team read first?",
+      "answer": "Part 4, the thing model, and Part 3, the public instruction set. Both shape code directly. Then verify the design against Part 2's test methods and Part 5's security bar."
+    },
+    {
+      "question": "Where are the parts explained in English?",
+      "answer": "Each part has a page on this site, and the [clause library](/clauses/) holds clause-level English interpretations with free-or-paid coverage marked."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Unified Smart Home Interconnection Series Standards",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish",
+          "url": "https://iish.homes/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the unified smart home interconnection series?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is China's five-part rulebook for smart home interoperability, known informally as OneConnect. It covers LAN access, its test methods, a public instruction set, the thing model and security specifications."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

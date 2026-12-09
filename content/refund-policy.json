@@ -1,66 +1,70 @@
 {
-  "title": "China Smart Home IISH: Refund & Cancellation",
-  "description": "How to cancel a subscription on China Smart Home Interoperability Standard Iish, what cancellation covers, and how refund requests are handled.",
-  "h1": "Refund & Cancellation Policy",
-  "heroText": "This page explains how to stop a paid subscription on China Smart Home Interoperability Standard Iish and how refund requests are handled. All cancellation and refund requests go through the contact form; include the email address you paid with and the plan name.",
+  "title": "Refund Policy — China Smart Home Interoperability Standard Iish",
+  "description": "How refunds work on iish.homes: cancel a subscription anytime, request a refund for a one-time purchase within 14 days, and how to reach us.",
+  "h1": "Refund Policy",
+  "heroText": "",
   "ctas": [
     {
-      "label": "Go to the contact form",
+      "label": "Read the plans",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Contact the owner",
       "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-you-can-buy",
-      "title": "What you can buy",
-      "body": "This site sells two paid items: a Professional subscription and a Team subscription. Each is described on its own page.",
-      "items": [
-        {
-          "title": "Professional and Team subscriptions",
-          "body": "Recurring plans that renew automatically at the end of each billing period. Prices and seat counts are listed on the pricing page."
-        }
-      ]
+      "id": "scope",
+      "title": "What this policy covers",
+      "body": "This policy covers every paid plan on iish.homes: monthly and yearly subscriptions, and one-time purchases of a single draft part or all five parts of the mandatory national standards series. It applies from the day of purchase."
     },
     {
-      "id": "cancelling",
-      "title": "Cancelling a subscription",
-      "body": "You can cancel at any time from your account page or by writing through the contact form. Cancellation stops the next renewal charge. Your plan stays active until the end of the period you already paid for, and no further charge is made after that.",
-      "items": [
-        {
-          "title": "Keep your access to the end",
-          "body": "Cancelling does not end your access immediately. You keep reading until the paid period runs out."
-        },
-        {
-          "title": "Seats on the Team plan",
-          "body": "A cancelled Team plan keeps its five seats working until the paid period ends, then closes."
-        }
-      ]
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "You can cancel a subscription at any time from your account page. Cancelling stops the next charge, and your plan stays active until the end of the period you already paid for. A cancelled month is not refunded by default, because the clause interpretation library, diff tracking and the 48-hour alert window are available for the whole period you paid for. If something did not work as this site promised, that is a different case: write to us and we will make it right, including a refund."
     },
     {
-      "id": "refunds",
-      "title": "Refunds",
-      "body": "Subscription refunds are handled case by case. Write through the contact form with the email you paid with, the plan name, the date of the charge, and what went wrong, so the request can be acted on. Because the paid material is delivered digitally at purchase, requests made after substantial use may not qualify.",
-      "items": [
-        {
-          "title": "What a refund request should include",
-          "body": "The paying email address, the charge date, the plan name, and the reason. A payment transaction reference helps when one is available."
-        }
-      ]
+      "id": "one-time",
+      "title": "One-time purchases",
+      "body": "A single Part or the All Five Parts bundle is a one-time purchase of English clause interpretations with no recurring charge. You read everything you bought on the site the moment the payment confirms. If a purchase does not fit your work, you can request a refund within 14 days of buying it. After 14 days we treat the purchase as final, since the content is delivered in full the moment you buy it."
     },
     {
-      "id": "how-to-reach-us",
-      "title": "How to reach us",
-      "body": "This site is run independently by its owner, with no affiliation to any drafting body, government agency or standards store. Use the contact form for anything about a charge; that is the one channel, and it is read directly by the owner."
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Write through the form on the contact page. Include the email you paid with, the plan or part you bought, the date of the purchase, and one line on what fell short. Refunds go back to the original payment method. We answer every request within two business days and complete approved refunds within five."
+    },
+    {
+      "id": "edge-cases",
+      "title": "Duplicate or mistaken charges",
+      "body": "A duplicate charge or a purchase made in error is refunded in full whenever you report it, regardless of the 14-day window. If a charge on your statement says iish.homes and you do not recognise it, tell us the amount and the date and we will trace it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need a reason to cancel my subscription?",
+      "answer": "No. Cancel from your account page in two clicks, any time. The plan stays active until the end of the period you paid for, and no further charge happens."
+    },
+    {
+      "question": "Can I switch from a monthly plan to a one-time purchase?",
+      "answer": "Yes. Cancel the subscription first, then buy the Single Part or All Five Parts bundle if you only need the clause interpretations once. Your subscription refund follows the policy above."
+    },
+    {
+      "question": "Who processes the payment and the refund?",
+      "answer": "Payments run through Stripe, and a refund is issued to the same card or wallet the purchase came from. Stripe never shares your full card details with this site."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund & Cancellation Policy",
+    "name": "Refund Policy",
+    "url": "https://iish.homes/refund-policy/",
     "publisher": {
       "@type": "Organization",
-      "name": "China Smart Home Interoperability Standard Iish"
+      "name": "China Smart Home Interoperability Standard Iish",
+      "url": "https://iish.homes/"
     }
   }
 }

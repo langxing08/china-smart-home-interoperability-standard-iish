@@ -1,0 +1,61 @@
+{
+  "title": "Request a Refund — China Smart Home Interoperability Standard Iish",
+  "description": "Start a refund request for an iish.homes purchase: what to include, how fast we answer, and where the full refund terms live.",
+  "h1": "Request a Refund",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Read the full refund policy",
+      "href": "/refund-policy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "start-here",
+      "title": "Start here",
+      "body": "Every refund starts with a short message through the contact form. You do not need a ticket number or an account step first: describe the purchase, and the owner reads and answers it."
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "Four lines are enough: the email you paid with, the plan or part you bought, the date of the charge, and one sentence on what you are asking for. A request with those four lines is answered within two business days; without them we write back once to ask."
+    },
+    {
+      "id": "what-happens-next",
+      "title": "What happens next",
+      "body": "Approved refunds go back to the original payment method through Stripe, usually within five business days of approval. Subscriptions cancelled by request keep their access to the end of the paid period; one-time purchases of the draft clause readings are refunded in line with the 14-day policy."
+    },
+    {
+      "id": "not-a-refund-case",
+      "title": "When this is not the right page",
+      "body": "A result that looks wrong, a missing clause interpretation or a feature question is a support message, not a refund: write to us the same way and describe the clause number or part you were reading, and you will get an answer rather than a charge reversal."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I get a refund after cancelling a subscription?",
+      "answer": "Cancelling itself is not a refund case: it simply stops the next charge. A refund for a period already paid is granted when the site did not deliver what it promised during that period."
+    },
+    {
+      "question": "What if I was charged twice?",
+      "answer": "Tell us both charge dates and amounts. A duplicate charge is refunded in full as soon as it is confirmed, with no time window attached."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Request a Refund",
+    "url": "https://iish.homes/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "China Smart Home Interoperability Standard Iish",
+      "url": "https://iish.homes/"
+    }
+  }
+}

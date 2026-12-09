@@ -1,0 +1,133 @@
+{
+  "title": "GB/T 46456: China's Smart Home Interoperability Standard Series",
+  "description": "The GB/T 46456 smart home interconnection series explained in English: which parts are published, which drafts are still in progress, and what each part covers.",
+  "h1": "GB/T 46456: China's Smart Home Interoperability Standard",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "series-overview",
+      "title": "One series, two layers",
+      "body": "GB/T 46456 is China's national standard series for smart home interconnection and intercommunication, issued by SAMR and SAC. It now exists in two layers: three published 2025 editions covering architecture, testing and local connection, and a set of five mandatory draft parts that extend the series and are being finalized. This site tracks both, clause by clause, in English.",
+      "table": {
+        "caption": "GB/T 46456 series at a glance",
+        "columns": [
+          "Standard",
+          "What it covers",
+          "Status"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "GB/T 46456.1-2025",
+              "Architecture and general requirements: execution devices, control devices, gateways, service platforms",
+              "Published, in force since 1 Feb 2026"
+            ],
+            "status": "working",
+            "recordKey": "gb46456-p1",
+            "evidenceRefs": [
+              "ev_019"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "GB/T 46456.2-2025",
+              "Test method for the series' requirements",
+              "Published, in force since 1 Feb 2026"
+            ],
+            "status": "working",
+            "recordKey": "gb46456-p2",
+            "evidenceRefs": [
+              "ev_019"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "GB/T 46456.3-2025",
+              "General requirements for local (LAN) interconnection",
+              "Published, in force since 1 Feb 2026"
+            ],
+            "status": "working",
+            "recordKey": "gb46456-p3",
+            "evidenceRefs": [
+              "ev_019"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+          },
+          {
+            "cells": [
+              "Draft Part 1: LAN access requirements",
+              "Device discovery, binding, sharing and session behaviour on the home network",
+              "Draft"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "draft-p1",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Draft Part 2: LAN access test methods",
+              "The conformance test cases behind the LAN requirements",
+              "Draft"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "draft-p2",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Draft Part 3: public instruction set",
+              "Common commands shared across device categories",
+              "Draft"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "draft-p3",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Draft Part 4: thing model",
+              "The data model devices exchange, including JSON and CBOR encodings",
+              "Draft"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "draft-p4",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Draft Part 5: security specifications",
+              "Security requirements and their matching test methods",
+              "Draft"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "draft-p5",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      },
+      "image": {
+        "src": "/images/five-parts-devices.png",
+        "alt": "Smart home devices on a wooden surface, the product categories the GB/T 46456 series covers",
+        "credit": "Andrey Matveev via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/modern-smart-home-devices-on-wooden-surface-34241691/"
+      }
+    },
+    {
+      "id": "published-parts",
+      "title": "The published 2025 editions",
+      "body": "GB/T 46456.1-2025 was issued on 5 October 2025 and takes effect on 1 February 2026. Its scope describes the smart home interconnection architecture and specifies requirements for execution devices, control devices, gateways and service platforms, covering binding and unbinding, scene management, gateway protocol conversion and identity management, and platform interface, equipment and user management. Part 2 carries the series' test method, and Part 3 sets the general requirements for local interconnection that the LAN draft parts build on."
+    },
+    {
+      "id": "draft-parts",
+      "title": "The five draft parts",
+      "body": "The mandatory drafts under development carry placeholder numbering (GB XXXXX) until officially assigned. They go beyond the published editions: a public instruction set shared across ten device categories, a versioned thing model with roughly 129 function-set entries, and a security specification with requirements and matching test methods. Each draft part has its own page here, and every clause entry in the clause library says which part it comes from and whether it is free or paid."
+    }
+  ]
+}

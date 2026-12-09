@@ -1,128 +1,173 @@
 {
-  "title": "China Smart Home Interoperability Standard Iish: GB translation price",
-  "description": "See what free reading covers and what a Professional or Team plan adds: English interpretation of all 5 draft parts and seats for your team.",
-  "h1": "Pricing: free reading, Professional and Team plans",
-  "heroText": "Reading China Smart Home Interoperability Standard Iish is free. Paying buys speed and depth for a team that has to act on the standards: interpretation of the clause library across all 5 draft parts and more seats for a team that reads together. Prices are in US dollars, charged through Stripe, and you can cancel any time.",
-  "ctas": [
-    {
-      "label": "Start reading free",
-      "href": "/",
-      "primary": false
-    },
-    {
-      "label": "See plans",
-      "href": "/pricing/",
-      "primary": true
-    }
-  ],
+  "title": "Plans & Pricing — China Smart Home Interoperability Standard IISH",
+  "description": "Compare Free, Pro and Team plans for the IISH clause library: English interpretations of China's smart home interconnection drafts, diff tracking and draft-part alerts.",
+  "h1": "Plans & Pricing",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "One plan per reader. Most visitors need only the free site; the paid plans exist for a compliance team that needs every clause, not the highlights.",
+      "body": "These plans are for engineers and product managers who need English clause-level interpretations of China's smart home interconnection draft series while it is being finalized. Every plan reads the same clause library; they differ in how much you automate and how many seats you need.",
       "items": [
         {
-          "title": "Free — read the site",
-          "body": "Every explainer page, the timeline, the GB/T vs Matter comparison and the clause library's public layer cost nothing, with no account. The free layer carries the site's core interpretation of what each standard requires and when."
+          "title": "Free",
+          "body": "Search the clause library by keyword, product category or clause number. Each result shows the standard part, its draft status, and whether the full interpretation sits behind a paid plan."
         },
         {
-          "title": "Professional — $19 a month",
-          "body": "For one standards-affairs or compliance manager who needs the full clause-level English text and interpretation of all 5 draft parts. No waiting and no preview limits on the clause library."
+          "title": "Pro",
+          "body": "$79 a month. One seat, all five draft parts covered, diff tracking on changed clauses, and an email alert within 48 hours of a draft update."
         },
         {
-          "title": "Team — $79 a month",
-          "body": "The same full clause coverage for 5 seats, so a product, certification and legal group reads from one shared interpretation instead of five conflicting notes."
+          "title": "Pro (Yearly)",
+          "body": "$790 a year, about $66 a month. Same as Pro on one seat; the yearly price saves two months against monthly billing."
+        },
+        {
+          "title": "Team",
+          "body": "$199 a month. Five seats, all five draft parts, diff tracking and the 48-hour update alert, for a compliance or firmware team."
+        },
+        {
+          "title": "Team (Yearly)",
+          "body": "$1990 a year, about $166 a month. Same as Team with five seats, billed once and saving two months against monthly billing."
+        },
+        {
+          "title": "Single Part",
+          "body": "$99 once. Permanent access to one draft part of your choice, one seat. No diff tracking, no alerts."
+        },
+        {
+          "title": "All Five Parts",
+          "body": "$395 once. Permanent access to all five draft parts, one seat. No diff tracking, no alerts."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "Only these differ between plans; everything else on the site is free for everyone.",
+      "body": "One line per difference; the cards above carry the numbers.",
       "table": {
-        "caption": "Plan comparison",
+        "caption": "Plan differences",
         "columns": [
-          "Plan",
+          "What differs",
           "Free",
-          "Professional",
-          "Team"
+          "Pro",
+          "Team",
+          "Single Part",
+          "All Five Parts"
         ],
         "rows": [
-          {
-            "cells": [
-              "Price",
-              "$0",
-              "$19 a month",
-              "$79 a month"
-            ],
-            "status": "working",
-            "recordKey": "cmp-price",
-            "observedAt": "2026-12-08"
-          },
           {
             "cells": [
               "Seats",
               "1",
               "1",
+              "5",
+              "1",
+              "1"
+            ],
+            "status": "working",
+            "recordKey": "plan-seats",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Draft parts covered",
+              "browse only",
+              "all 5",
+              "all 5",
+              "1",
               "5"
             ],
             "status": "working",
-            "recordKey": "cmp-seats",
-            "observedAt": "2026-12-08"
+            "recordKey": "plan-parts",
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
-              "Draft parts interpreted",
-              "Public layer only",
-              "All 5",
-              "All 5"
+              "Diff tracking",
+              "no",
+              "yes",
+              "yes",
+              "no",
+              "no"
             ],
             "status": "working",
-            "recordKey": "cmp-parts",
-            "observedAt": "2026-12-08"
+            "recordKey": "plan-diff",
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
-              "Billing",
-              "None",
-              "Monthly",
-              "Monthly"
+              "Update alert window",
+              "none",
+              "48 hours",
+              "48 hours",
+              "none",
+              "none"
             ],
             "status": "working",
-            "recordKey": "cmp-billing",
-            "observedAt": "2026-12-08"
+            "recordKey": "plan-alerts",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Access length",
+              "ongoing",
+              "monthly or yearly",
+              "monthly or yearly",
+              "one-time",
+              "one-time"
+            ],
+            "status": "working",
+            "recordKey": "plan-length",
+            "observedAt": "2026-12-09"
           }
         ],
-        "lastCheckedAt": "2026-12-08"
+        "lastCheckedAt": "2026-12-09"
       }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The questions buyers ask most are answered in the FAQ below: what the free plan includes, how renewals and cancellations work, whether one-time purchases last, and how refunds are handled. The refund policy page, linked from every checkout, carries the full refund terms; the contact form handles anything they do not cover.",
+      "items": [
+        {
+          "title": "What does the free plan include?",
+          "body": "Searching and browsing the clause library, including each clause's standard part, draft status and whether its full interpretation is paid. Full interpretations of paid coverage need a Pro, Team or one-time part purchase."
+        },
+        {
+          "title": "How do subscriptions renew and how do I cancel?",
+          "body": "Pro and Team renew each month, or once a year on the yearly tiers, until you cancel. Cancel any time; access runs to the end of the period you paid for."
+        },
+        {
+          "title": "Are one-time purchases really permanent?",
+          "body": "Yes. Single Part and All Five Parts are one-time purchases that keep access to the parts they name. They do not include diff tracking or update alerts; subscriptions carry those."
+        },
+        {
+          "title": "Can I get a refund?",
+          "body": "Refund terms are stated on the refund policy page. Write through the contact form with your purchase email and the plan or part you bought."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Can I cancel?",
-      "answer": "Yes, any time, from your account page. Cancelling stops the next charge and keeps your access until the end of the period you already paid for."
+      "question": "What does the free plan include?",
+      "answer": "Searching and browsing the clause library, including each clause's standard part, draft status and whether its full interpretation is paid. Full interpretations of paid coverage need a Pro, Team or one-time part purchase."
     },
     {
-      "question": "Do you refund?",
-      "answer": "The refund and cancellation terms are set out on the refund policy page, linked in the footer. In short: cancel any time and you keep access to the end of the paid period."
+      "question": "How do subscriptions renew and how do I cancel?",
+      "answer": "Pro and Team renew each month, or once a year on the yearly tiers, until you cancel. Cancel any time; access runs to the end of the period you paid for."
     },
     {
-      "question": "How do I pay?",
-      "answer": "Checkout runs through Stripe and takes the usual international cards. Prices are shown and charged in US dollars."
+      "question": "Are one-time purchases really permanent?",
+      "answer": "Yes. Single Part and All Five Parts are one-time purchases that keep access to the parts they name. They do not include diff tracking or update alerts; subscriptions carry those."
     },
     {
-      "question": "Is the official Chinese standard text behind the paywall?",
-      "answer": "No. SAMR publishes the Chinese text free on its open standards portal. What you pay for here is the English translation and clause-level interpretation, which no official body provides."
+      "question": "Can I get a refund?",
+      "answer": "Refund terms are stated on the refund policy page, linked from every checkout. Write through the contact form with your purchase email and the plan or part you bought."
+    },
+    {
+      "question": "Do yearly plans save money?",
+      "answer": "Pro yearly is $790 a year against $79 a month, and Team yearly is $1990 against $199 a month; both save two months of billing."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "China Smart Home Interoperability Standard Iish plans",
-    "description": "English interpretation plans for the IISH smart home interoperability standard — five mandatory parts, numbers to be confirmed.",
-    "brand": {
-      "@type": "Organization",
-      "name": "China Smart Home Interoperability Standard Iish"
-    }
-  }
+  ]
 }

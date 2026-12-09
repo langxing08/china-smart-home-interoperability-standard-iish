@@ -1,0 +1,213 @@
+{
+  "title": "Smart Home Thing Model: Draft Part 4 Explained | China Smart Home Interoperability Standard Iish",
+  "description": "Draft Part 4 defines the smart home thing model behind China's interoperability standard: identifier structure, data formats, function sets and CBOR encoding, explained clause by clause in English.",
+  "h1": "Smart Home Thing Model: Draft Part 4 Explained",
+  "heroText": "Draft Part 4 of China's smart home interconnection series defines the thing model: the shared data vocabulary every compliant device must publish. This page walks through its structure, data formats and function-set appendices in English, clause by clause. Draft basis, pending the officially published text. Search any clause number or category in the [clause library](/clauses/) to see where each clause sits and what covers it.",
+  "ctas": [
+    {
+      "label": "Look up a Part 4 clause",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "See all five draft parts",
+      "href": "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-defines",
+      "title": "What the thing model is for",
+      "body": "A thing model is the machine-readable description of what a device can do: its properties, methods and events. Part 4 fixes how that description is written so that any compliant app can operate any compliant device without the vendor's own cloud.",
+      "items": [
+        {
+          "title": "One identifier scheme",
+          "body": "A clause identifier combines version, vendor, major category, subcategory and a custom segment, so two vendors can never collide on the same property name."
+        },
+        {
+          "title": "Ten product categories",
+          "body": "The category appendices cover home appliances, furniture, lighting, hardware, security and monitoring, environment sensing, audio-video, health services, controllers and related types."
+        },
+        {
+          "title": "Compact wire format",
+          "body": "Payloads may be carried as JSON or CBOR, the binary encoding specified in RFC 8949, chosen for low-power devices on a local network."
+        }
+      ]
+    },
+    {
+      "id": "structure-table",
+      "title": "Part 4 chapter map",
+      "body": "Six chapter groups make up the draft. Each row below states what the group governs and where exporters meet it first.",
+      "table": {
+        "caption": "Draft Part 4 (thing model) chapter groups, per the owner's clause archive",
+        "columns": [
+          "Chapter group",
+          "What it governs"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Scope, terms and abbreviations",
+              "Definitions the rest of the part relies on"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-scope",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Thing model structure",
+              "Identifier = version + vendor + major category + subcategory + custom segment"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-structure",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Data formats and access modes",
+              "Read, write and report semantics for each property"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-data",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Function-set and dataset requirements",
+              "How capabilities are grouped and published"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-functionsets",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Appendix A: function-set entries",
+              "About 129 entries across the ten categories"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-appendixa",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Appendices B–E",
+              "JSON examples, CBOR rules per RFC 8949, extension data formats"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-appendices",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "why-exporters-care",
+      "title": "Why exporters care about this part",
+      "body": "A device that speaks the thing model can be operated by any compliant Chinese app over local interconnection, with no vendor cloud in the path. That is the layer where most integration work lands.",
+      "items": [
+        {
+          "title": "Design input, not marketing copy",
+          "body": "The model decides which properties your product must expose, so firmware teams need the exact clause text, not a summary."
+        },
+        {
+          "title": "Pairs with the instruction set",
+          "body": "Part 3's public instruction set calls the same properties; read the two together before locking a data schema."
+        }
+      ]
+    },
+    {
+      "id": "how-to-read-it",
+      "title": "How to read Part 4 efficiently",
+      "body": "Start with the identifier rule, then your category's appendix rows, then the encoding rules. The library mirrors this order.",
+      "steps": [
+        {
+          "title": "Find your category",
+          "body": "Locate your product type among the ten category appendices and list the function-set entries that apply."
+        },
+        {
+          "title": "Map your properties",
+          "body": "Compare each required property's data format and access mode with what your firmware exposes today."
+        },
+        {
+          "title": "Check the encoding",
+          "body": "Decide JSON or CBOR per device class and confirm the payload examples match your schema."
+        }
+      ]
+    },
+    {
+      "id": "draft-status",
+      "title": "Draft status",
+      "body": "This part circulates as a draft in the owner's clause archive. Every interpretation here carries the note: draft basis, pending the officially published text. Standard numbers appear as GB XXXXX placeholders until publication."
+    },
+    {
+      "id": "closing",
+      "title": "Read the clauses",
+      "body": "One line: the library holds Part 4 clause by clause in English."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the thing model in GB/T 46456.4?",
+      "answer": "It is the standardised description of a device's properties, methods and events. Any compliant app can read that description and operate the device over the local network without the vendor's cloud, because both sides share the same identifier and data-format rules."
+    },
+    {
+      "question": "How many function-set entries does Draft Part 4 define?",
+      "answer": "Appendix A carries roughly 129 function-set entries spread across ten product categories, from lighting and appliances to security, environment sensing and health services. Count it as about 129: the draft text governs."
+    },
+    {
+      "question": "Does Part 4 require CBOR?",
+      "answer": "No. The draft allows payloads as JSON or CBOR, the binary format specified in RFC 8949. CBOR suits battery and low-power devices; JSON is easier to debug. Your device class decides which makes sense."
+    },
+    {
+      "question": "Is this the officially published standard?",
+      "answer": "No. Part 4 circulates as a draft. Every clause interpretation on this page says so and reads: draft basis, pending the officially published text. Clause numbers stay as GB XXXXX placeholders until publication."
+    },
+    {
+      "question": "Where do I get clause-level English text for Part 4?",
+      "answer": "The [clause library](/clauses/) lists each clause with its part, status and free-or-paid coverage. Search a clause number or product category and open the interpretation you need."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Smart Home Thing Model: Draft Part 4 Explained",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish",
+          "url": "https://iish.homes/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the thing model in GB/T 46456.4?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is the standardised description of a device's properties, methods and events. Any compliant app can read that description and operate the device over the local network without the vendor's cloud."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many function-set entries does Draft Part 4 define?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Appendix A carries roughly 129 function-set entries across ten product categories. Count it as about 129: the draft text governs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

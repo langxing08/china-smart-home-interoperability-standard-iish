@@ -1,0 +1,40 @@
+{
+  "title": "Cookie Notice | China Smart Home Interoperability Standard Iish",
+  "description": "How iish.homes uses cookies and similar technologies, what stays on by default, and how to control them in your browser.",
+  "h1": "Cookie Notice",
+  "heroText": "This notice explains how China Smart Home Interoperability Standard Iish (iish.homes) uses cookies and similar technologies, and how you can control them.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-use",
+      "title": "What we use",
+      "body": "The site sets only the cookies it needs to run: keeping searches and page preferences working during your visit, and privacy-respecting analytics that measure which pages are used so we can improve them."
+    },
+    {
+      "id": "no-tracking-ads",
+      "title": "No advertising trackers",
+      "body": "We do not run advertising cookies and do not sell browsing data to anyone. Third-party services we link out to, such as payment processing on the plans page, set their own cookies under their own policies once you leave this site."
+    },
+    {
+      "id": "your-controls",
+      "title": "Your controls",
+      "body": "You can clear or block cookies in your browser settings at any time; the site keeps working with basic browsing cookies only. Questions about this notice go through the message form on the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Notice",
+    "publisher": {
+      "@type": "Organization",
+      "name": "China Smart Home Interoperability Standard Iish",
+      "url": "https://iish.homes/"
+    }
+  }
+}

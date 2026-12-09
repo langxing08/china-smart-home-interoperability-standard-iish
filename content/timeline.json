@@ -1,172 +1,169 @@
 {
-  "title": "China smart home standard timeline | IISH mandatory standard dates",
-  "description": "Every dated milestone for China's IISH smart home interoperability programme (Interconnection and Intercommunication of Smart Home): the five mandatory drafts' consultation window, MIIT's formal response, and what is still pending.",
-  "h1": "China smart home standard timeline: draft to effective dates",
-  "heroText": "This page tracks every dated milestone in the IISH programme — Interconnection and Intercommunication of Smart Home, China's smart home interoperability work — in English, from the five mandatory standards' public consultation window in March 2026 to MIIT's formal response that keeps the programme officially on record. No part of the five mandatory standards has been published yet, so no implementation date exists today. Each entry carries its source and a status, so a compliance team can see at a glance what is settled and what is not. The clause-level English text lives in the [clause library](/clauses/).",
+  "title": "China Smart Home Standard Timeline: Drafts, Dates, Watchlist | IISH",
+  "description": "Every dated milestone for China's smart home interoperability standard: the GB/T 46456 series in force, the five mandatory drafts, and what to watch next for export planning.",
+  "h1": "China Smart Home Standard Timeline: Drafts, Dates, Watchlist",
+  "heroText": "Two clocks run at once. The published GB/T 46456 series has fixed dates: Part 1 was issued on 5 October 2025 and took effect on 1 February 2026. The five mandatory draft standards have working versions but no official numbers or effective dates yet, so their rows below are marked as such. This page keeps every dated event in one table and states plainly what is confirmed and what is not.",
   "ctas": [
     {
-      "label": "Read the clause library",
+      "label": "Check a clause now",
       "href": "/clauses/",
       "primary": true
+    },
+    {
+      "label": "Read the draft parts explained",
+      "href": "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "current-status",
-      "title": "Where the programme stands now",
-      "body": "One thing is settled and one is not. The five mandatory IISH standards — access requirements, testing methods, a public instruction set, thing models and security specifications — exist as circulated drafts and went to public consultation in March 2026; none has been published as final text yet, so no implementation date exists today. What is settled is that the programme is officially on record: MIIT has confirmed the compulsory-standards work and published its formal response to an NPC proposal. Draft clauses are readable in the [clause library](/clauses/).",
-      "items": [
-        {
-          "title": "No part is published yet",
-          "body": "The five drafts' public consultation window ran from 17 to 23 March 2026, but no publication date or national standard number has been announced — this site shows the five parts as GB XXXXX with numbers to be confirmed. Until a part is published, its requirements are not settled."
-        },
-        {
-          "title": "Drafting: five mandatory standards",
-          "body": "MIIT has drafted five compulsory national standards covering access requirements, testing methods, a public instruction set, thing models and security specifications. The drafts went to public consultation on 17 March 2026 and closed on 23 March 2026. None has been published as final text yet, so their requirements are not settled."
-        },
-        {
-          "title": "Certification is already running",
-          "body": "Even before the mandatory parts land, SAMR-certified interoperability certification has issued more than 300 certificates to over 100 home-appliance companies, including Haier, Midea and Hisense. That track shows the market is already being asked to prove interconnection."
-        }
-      ]
+      "id": "answer",
+      "title": "How to read this timeline",
+      "body": "Each row is one dated event, marked confirmed when a published source backs the date and unconfirmed when it comes from a draft working version or is still open. The standing rule for everything draft-based on this site: based on draft texts; the officially published text prevails. Draft standards keep the placeholder GB XXXXX until an official number is announced, so a date you may have seen attached to a GB-numbered mandatory standard does not exist yet."
     },
     {
-      "id": "milestones",
-      "title": "Milestones, dated",
-      "body": "Every dated event in the programme so far, with its status and where the date comes from. Rows without a final date are milestones MIIT has not announced yet.",
-      "steps": [
-        {
-          "title": "How to read these rows",
-          "body": "A working row rests on an official record or a dated report; an awaited row names a milestone everyone is waiting for but no agency has dated. When MIIT announces the five parts' publication, those dates move to working within days of the announcement, and this page is the English record of the change."
-        }
-      ],
+      "id": "dated-events",
+      "title": "Dated events",
+      "body": "Confirmed dates come from the [published standard record](https://chinastandards.org/standards/gb-t-46456-1-2025) for the GB/T 46456 series; draft milestones come from working versions archived for this site's clause interpretations ([view the archive](https://github.com/langxing08/china-smart-home-interoperability-standard-iish)).",
       "table": {
-        "caption": "Dated milestones of China's smart home interoperability standard programme",
+        "caption": "Milestones for China's smart home interconnection standards",
         "columns": [
           "Date",
-          "Milestone",
+          "Event",
           "Status"
         ],
         "rows": [
           {
             "cells": [
-              "13 March 2026",
-              "GIIC, an industry consortium, releases its own smart-home interconnection standards series in Shanghai. This is an industry-level track, separate from and not part of the national IISH standard programme",
-              "working"
+              "2025-10-05",
+              "GB/T 46456.1-2025 (architecture and general requirements) issued by SAMR and SAC",
+              "Confirmed"
             ],
-            "recordKey": "milestone-giic-industry-standard",
+            "status": "working",
+            "recordKey": "tl-46456-1-issued",
             "evidenceRefs": [
-              "ev_024"
+              "ev_019"
             ],
-            "observedAt": "2026-12-08"
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
           },
           {
             "cells": [
-              "17–23 March 2026",
-              "Public consultation window for the five mandatory standard drafts",
-              "working"
+              "2025 (same series)",
+              "GB/T 46456.2-2025 (test method) and GB/T 46456.3-2025 (local interconnection requirements) published as current editions",
+              "Confirmed as published; exact day not stated on the source"
             ],
-            "recordKey": "milestone-consultation-2026-03",
+            "status": "working",
+            "recordKey": "tl-46456-2-3-published",
             "evidenceRefs": [
-              "ev_024"
+              "ev_019"
             ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://www.sesec-eu.org/"
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
           },
           {
             "cells": [
-              "12 July 2026",
-              "MIIT signs its formal response to an NPC proposal, confirming compulsory standards research organised with standards bodies and major smart-home businesses",
-              "working"
+              "2026-02-01",
+              "GB/T 46456.1-2025 takes effect",
+              "Confirmed"
             ],
-            "recordKey": "milestone-miit-response-signed",
+            "status": "working",
+            "recordKey": "tl-46456-1-effective",
             "evidenceRefs": [
-              "ev_024"
+              "ev_019"
             ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://www.sesec-eu.org/"
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
           },
           {
             "cells": [
-              "23 October 2026",
-              "MIIT publishes that response, keeping the mandatory-standards programme officially on record",
-              "working"
+              "2026-11-20",
+              "Draft Part 3 (common command set) working revision dated; covers ten device categories",
+              "Draft working version; no official text published"
             ],
-            "recordKey": "milestone-miit-response-published",
-            "evidenceRefs": [
-              "ev_024"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://www.sesec-eu.org/"
+            "status": "unconfirmed",
+            "recordKey": "tl-draft-part-3-revision",
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
               "Not yet announced",
-              "Publication and implementation dates for the five mandatory standards (access requirements, test methods, public instruction set, thing model, security specifications)",
-              "awaited"
+              "Official numbers and consultation outcome for the five mandatory draft parts",
+              "Open"
             ],
-            "recordKey": "milestone-mandatory-publication",
-            "observedAt": "2026-12-08"
+            "status": "unconfirmed",
+            "recordKey": "tl-drafts-official-numbers",
+            "observedAt": "2026-12-09"
           }
         ],
-        "lastCheckedAt": "2026-12-08"
+        "lastCheckedAt": "2026-12-09"
       }
     },
     {
-      "id": "what-happens-next",
-      "title": "What happens next, and what to watch",
-      "body": "",
-      "steps": [
+      "id": "what-to-watch",
+      "title": "What to watch next",
+      "body": "Three signals move a product roadmap, and each one arrives with a date you can plan against.",
+      "items": [
         {
-          "title": "Final text published",
-          "body": "MIIT publishes the five compulsory standards, each with its own issue date and implementation date. The gap between those two dates is your migration window; how long it will be is not known yet, because no part of the series has been published."
+          "title": "Official numbers for the drafts",
+          "body": "The moment a draft gets an official GB number, its consultation status and later effective date become trackable. Until then, LAN access requirements and the other draft parts stay placeholder GB XXXXX here."
         },
         {
-          "title": "Conformity testing opens",
-          "body": "The testing-methods standard defines how a product proves it meets the LAN access requirements and the public instruction set. Once test methods are published, certification bodies can accept submissions, and the queue for early certificates forms fast."
+          "title": "Draft text revisions",
+          "body": "The draft parts are living documents: the common command set alone has a revision dated 2026-11-20. A clause your design depends on can change between versions, which is why paid plans include diff tracking and an alert within 48 hours of a draft change."
         },
         {
-          "title": "Enforcement begins",
-          "body": "After each part's implementation date, products sold in China are expected to conform. This is the deadline that matters for a product roadmap, and it is set per part, not once for the series."
+          "title": "Interoperability certification rules",
+          "body": "Conformance and interoperability certification requirements attach to the mandatory parts once published, not before. Watch for the certification annexes in each draft's test method, and read the [draft parts guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) for what each part currently demands."
         }
       ]
     },
     {
-      "id": "who-tracks-this",
-      "title": "Who this timeline serves",
-      "body": "A standards-affairs or compliance manager at an appliance or IoT exporter uses this page to date the programme; the [part-by-part English explanations](/standards/) cover what each standard says, and the [Matter comparison](/vs-matter/) covers what it means next to the protocol your products already ship. If your roadmap decision depends on a clause reading, the pricing page lists what a Professional plan adds. Questions about a date or a source go through the [contact form](/contact/)."
+      "id": "keep-watching",
+      "title": "Keep the timeline close",
+      "body": "When a draft moves, this page moves with it. [Check a clause now](/clauses/)."
     }
   ],
   "faq": [
     {
-      "question": "When does China's smart home interoperability standard take effect?",
-      "answer": "No date exists yet. The five mandatory IISH standards completed public consultation in March 2026, but no publication or implementation date has been announced, so no compulsory deadline exists today. This page records each date the day MIIT announces it."
+      "question": "When do the five mandatory drafts take effect?",
+      "answer": "No effective dates exist yet. The drafts are consultation texts without official GB numbers, so any date attached to them today is a working assumption, not a published milestone. This page marks every draft row unconfirmed and updates it when SAMR announces numbers and dates. Based on draft texts; the officially published text prevails."
     },
     {
-      "question": "What are the five mandatory standards about?",
-      "answer": "MIIT's drafts cover five areas: access requirements for how devices join a network, testing methods, a common public instruction set, thing models that describe devices, and security specifications. Together they turn the IISH architecture — the interconnection of devices, gateways and service platforms described in the drafts — into requirements a product can be tested against."
+      "question": "Is GB/T 46456.1 binding on my product today?",
+      "answer": "It is a recommended national standard, so conformance is not compulsory by law the way a mandatory standard is. It matters commercially anyway: it defines the architecture and general requirements the mandatory draft parts build on, and buyers and platforms in China increasingly reference it in procurement."
     },
     {
-      "question": "How long between a standard's publication and its implementation date?",
-      "answer": "Not known for this programme yet: no IISH part has been published, so the gap between publication and implementation has not been observed. Each mandatory part will carry its own dates when published; this page records them as they land."
-    },
-    {
-      "question": "Do the drafts already require anything of exporters?",
-      "answer": "Not yet. Draft standards have no legal force, so no product is illegal for ignoring them. The commercial pressure arrives earlier than law: interoperability certification has already issued over 300 certificates to more than 100 companies, and retailers and platforms increasingly expect conformance."
-    },
-    {
-      "question": "Where can I read the official Chinese text?",
-      "answer": "Nowhere yet: no part of the five mandatory standards has been published, so there is no official public text. The circulated drafts are not public documents; this site's [clause library](/clauses/) provides the English interpretation of their excerpts, always marked as draft and subject to the officially published text."
+      "question": "How will I know when a date changes?",
+      "answer": "Watch this page, which is reviewed on a regular cycle and shows its last-checked date. If a missed draft change would cost you a redesign, the paid plans add diff tracking on all five draft parts and an alert within 48 hours of a change; the plans page has the details."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "China smart home standard timeline: draft to effective dates",
-    "about": "China's smart home interoperability standard programme (IISH): the five drafted mandatory national standards and their progress",
-    "publisher": {
-      "@type": "Organization",
-      "name": "China Smart Home Interoperability Standard Iish"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://iish.homes/timeline/#article",
+        "headline": "China Smart Home Standard Timeline: Drafts, Dates, Watchlist",
+        "description": "Every dated milestone for China's smart home interoperability standard: the GB/T 46456 series in force, the five mandatory drafts, and what to watch next.",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish",
+          "url": "https://iish.homes/"
+        },
+        "mainEntityOfPage": "https://iish.homes/timeline/"
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/five-parts-devices.png",
+    "alt": "Smart home devices arranged on a desk",
+    "caption": "The device categories the draft parts cover, from lighting to security.",
+    "credit": "Andrey Matveev via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/modern-smart-home-devices-on-wooden-surface-34241691/"
   }
 }

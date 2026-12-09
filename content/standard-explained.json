@@ -1,0 +1,135 @@
+{
+  "title": "China Smart Home Interconnection Standard, Explained | China Smart Home Interoperability Standard Iish",
+  "description": "Understand China's smart home interconnection standard in plain English: what GB/T 46456 requires, how the five draft parts work, and how to check a clause before you ship a compliant device.",
+  "h1": "China Smart Home Interconnection Standard, Explained",
+  "heroText": "China's smart home interconnection standard, GB/T 46456, tells device makers how products join a home network, describe themselves, talk to each other and stay secure — so any compliant app can run any compliant device. This guide explains the standard in plain English and shows how to check any clause before you design against it.",
+  "ctas": [
+    {
+      "label": "Search a clause now",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "Compare with Matter",
+      "href": "/vs-matter/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What the standard actually requires",
+      "body": "Strip away the document numbers and the standard asks four things of a device.",
+      "steps": [
+        {
+          "title": "Join the home network by the rules",
+          "body": "Part 1, GB/T 46456.1-2025, fixes local interconnection: how a device is discovered on the LAN, pairs, shares permissions and handles sessions and upgrades — no vendor cloud required in the path."
+        },
+        {
+          "title": "Speak the shared commands",
+          "body": "Part 3's public instruction set gives every product category the same verbs: on, off, set brightness, report an event. Apps implement the verbs once, not per vendor."
+        },
+        {
+          "title": "Describe yourself in the thing model",
+          "body": "Part 4 defines the machine-readable description of your device — identifier, properties, formats — so an app knows what it can do without your documentation."
+        },
+        {
+          "title": "Meet the security floor",
+          "body": "Part 5 sets access, credential, transport and privacy requirements, each with a matching test method."
+        }
+      ]
+    },
+    {
+      "id": "who-makes-it",
+      "title": "Who writes and enforces it",
+      "body": "The standard is developed as mandatory national standards for smart home interconnection and interoperability, with the China Household Electric Appliance Association's group standard T/CHEAA 0049-2025 among its reference points. Mandatory status means market access, not best practice. The [mandatory drafts guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) tracks each part's status."
+    },
+    {
+      "id": "reading-order",
+      "title": "How to read the standard without drowning",
+      "body": "Three passes cover most teams' needs.",
+      "items": [
+        {
+          "title": "Pass one: your category",
+          "body": "Read the thing model rows and instruction-set clauses for your product type. That is 80 percent of your design input."
+        },
+        {
+          "title": "Pass two: access and pairing",
+          "body": "Read Part 1's discovery, association and permission-sharing clauses if your device pairs directly with apps or gateways."
+        },
+        {
+          "title": "Pass three: the tests",
+          "body": "Before a lab visit, run Part 2's test cases yourself. Finding failures yourself is cheaper than a retest."
+        }
+      ]
+    },
+    {
+      "id": "gateway-role",
+      "title": "Where gateways sit",
+      "body": "Gateway requirements run through the series: a gateway bridges non-direct-connect devices into the LAN standard, handles proxy association and group management, and inherits the same security floor. If your product line includes a hub, treat Parts 1, 2 and 5 as your primary documents."
+    },
+    {
+      "id": "check-a-clause",
+      "title": "Check any clause in English",
+      "body": "This site keeps a clause library of English interpretations, clause by clause, with each clause's part, status and free-or-paid coverage marked. Type a clause number, a product category or a keyword and get the matching clauses. Draft clauses carry the note: draft basis, pending the officially published text."
+    },
+    {
+      "id": "closing",
+      "title": "Put it to work",
+      "body": "One line: search your first clause now."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is China's smart home interconnection standard?",
+      "answer": "GB/T 46456, developed as mandatory national standards. It defines how smart home devices join a home network, describe themselves, exchange commands and stay secure, so devices from different vendors interoperate locally without each vendor's cloud."
+    },
+    {
+      "question": "Is GB/T 46456 the same as the OneConnect series?",
+      "answer": "Yes — OneConnect is the industry shorthand. GB/T 46456 is the published standard number; the five draft parts (access, testing, instructions, thing model, security) sit under that umbrella."
+    },
+    {
+      "question": "Do I need a gateway to comply?",
+      "answer": "Only for device types that cannot connect directly. Gateway requirements let a hub bridge those products into the standard's local interconnection model, with proxy association and the same security duties. Direct-connect devices skip that path."
+    },
+    {
+      "question": "What is T/CHEAA 0049-2025?",
+      "answer": "A group standard from the China Household Electric Appliance Association in the same field. It is a reference point on the road to the mandatory national standard, useful context but not the compliance bar."
+    },
+    {
+      "question": "How do I check one specific clause?",
+      "answer": "Use the [clause library](/clauses/): type the clause number or a product category and it lists matching clauses with part, status and free-or-paid coverage. A clause marked draft reads as draft basis, pending the officially published text."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "China Smart Home Interconnection Standard, Explained",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish",
+          "url": "https://iish.homes/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is China's smart home interconnection standard?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GB/T 46456, developed as mandatory national standards. It defines how smart home devices join a home network, describe themselves, exchange commands and stay secure."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

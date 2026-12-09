@@ -1,60 +1,65 @@
 {
-  "title": "China Smart Home Interoperability Standard Iish: Your Account",
-  "description": "Your account page on China Smart Home Interoperability Standard Iish: manage your subscription, seats and email reminders for updates on the IISH standard (five mandatory parts, numbers to be confirmed).",
-  "h1": "Your Account",
-  "heroText": "The account page is where your subscription lives. Sign in to see your current plan and renewal date, manage the seats on a Team plan, and set email reminders for updates on the smart home interoperability standard as it moves from public consultation draft to published national standard under MIIT.",
+  "title": "Account — China Smart Home Interoperability Standard Iish",
+  "description": "Sign in to your iish.homes account, see your current plan, seats and remaining access, and manage your subscription from one page.",
+  "h1": "Account",
+  "heroText": "",
   "ctas": [
     {
-      "label": "See the plans",
+      "label": "See plans and prices",
       "href": "/pricing/",
-      "primary": true
+      "primary": false
     },
     {
-      "label": "Track the standard's timeline",
-      "href": "/timeline/",
-      "primary": false
+      "label": "Contact the owner",
+      "href": "/contact/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "plan-and-billing",
-      "title": "Your plan and billing",
-      "body": "Once signed in, the account page shows which plan you are on and when the next renewal falls. Paid plans exist for readers who want the full English interpretation of the five draft parts; a free visitor needs no account at all.",
-      "items": [
-        {
-          "title": "What you see here",
-          "body": "Your plan name, its renewal date, and the seats in use if you are on a Team plan."
-        },
-        {
-          "title": "Changing plan",
-          "body": "Plan changes and cancellations start here. The refund and cancellation terms are linked beside the control that acts on them."
-        }
-      ]
+      "id": "what-you-see",
+      "title": "What your account shows",
+      "body": "After signing in, this page shows the plan you are on, the seats included in it, how much of your access remains in the current period, and a direct link to cancel or change the plan. Free visitors with no plan see the free coverage of the clause interpretation library and the option to upgrade."
     },
     {
-      "id": "update-reminders",
-      "title": "Update reminders",
-      "body": "The standard is not yet published, so what this site can report changes as it moves through drafting and review. In your account you choose which changes you want an email about: a new clause interpretation added to the clause library, a change in the implementation date, or a new comparison note against Matter.",
-      "items": [
-        {
-          "title": "What a reminder covers",
-          "body": "One short email when tracked content changes, with a link to what changed. Every email carries a one-click unsubscribe, and reminder preferences live here so you can retune them any time."
-        }
-      ]
+      "id": "managing-your-plan",
+      "title": "Managing your plan",
+      "body": "Upgrades and downgrades take effect from the next billing cycle, and cancelling stops the next charge while keeping your access to the end of the period you paid for. Team seats are managed on this page too: add a seat by upgrading, remove one by downgrading, and each of the five seats on a Team plan gets its own sign-in."
     },
     {
-      "id": "why-an-account",
-      "title": "Why an account",
-      "body": "Reading the clause library, the standards pages and the timeline needs no account. The account exists for the paid plans and for reminders, and it stores nothing about how you read the public instruction set or the draft material itself."
+      "id": "who-sees-what",
+      "title": "Who can see your data",
+      "body": "Your account holds an email address and a plan record. The site is run by one person, and no one else sees it. Deleting your account removes the record; write through the contact page and it is done within a few days."
+    },
+    {
+      "id": "free-coverage",
+      "title": "Using the site without a plan",
+      "body": "No account is needed to browse the standards guides or the draft timeline. An account becomes useful when you want the paid coverage: clause-level English readings across the five parts, including the security specifications part, diff tracking and the 48-hour change alerts."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I sign in?",
+      "answer": "Use the sign-in button in the header and sign in with your email address. No password is stored on this site; the sign-in confirms you own that address, and the plan record attaches to it."
+    },
+    {
+      "question": "I bought a plan but my account shows free. What now?",
+      "answer": "Sign out and back in with the same email you paid with. If it still shows free, write to us with the payment email and the date of the purchase and we will fix it the same day."
+    },
+    {
+      "question": "Can I move my plan to a different email?",
+      "answer": "Yes. Write through the contact page from the old address and name the new one. The plan, its seats and its remaining period move across; nothing is lost."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Your Account",
+    "name": "Account",
+    "url": "https://iish.homes/account/",
     "publisher": {
       "@type": "Organization",
-      "name": "China Smart Home Interoperability Standard Iish"
+      "name": "China Smart Home Interoperability Standard Iish",
+      "url": "https://iish.homes/"
     }
   }
 }

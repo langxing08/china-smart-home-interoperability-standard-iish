@@ -1,28 +1,24 @@
 {
-  "title": "China Smart Home Interoperability Standard Iish — Terms of Service",
-  "description": "Terms for reading the site and for paid plans: what the content is, what it is not, and how subscriptions work.",
-  "h1": "Terms of service",
-  "heroText": "These terms cover reading the site and buying a plan. The short version: the content is interpretation, not legal advice, and the site is independent of every body behind the standard.",
+  "title": "Terms of Use — China Smart Home Interoperability Standard IISH",
+  "description": "Terms for using iish.homes: what the clause interpretations are, what they are not, and the rules for accounts, subscriptions and acceptable use.",
+  "h1": "Terms of Use",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "what-the-content-is",
-      "title": "What the content is",
-      "body": "All English text and interpretation on this site is a working translation and reading prepared by the site. It is provided for information. It is not an official translation, not legal advice, and not a substitute for the published standard text or certified professional translation. Compliance decisions should rest on official sources and accredited testing."
+      "id": "what-this-site-is",
+      "title": "What this site is",
+      "body": "China Smart Home Interoperability Standard Iish is an independent English-language reference for China's smart home interconnection draft standards, run by its owner. Its clause interpretations are one engineer's readings of draft texts. They are not the official standards, not translations authorized by any standards body, and not legal or certification advice. Every clause entry carries a draft-basis note: the official published text governs."
     },
     {
-      "id": "independence",
-      "title": "Independence",
-      "body": "This site is independent and run by its owner. It has no affiliation with the China Household Electric Appliance Research Institute, the Ministry of Industry and Information Technology, any standards committee, or any standards store. Product and body names appear only to identify them factually."
+      "id": "acceptable-use",
+      "title": "Using the site",
+      "body": "Read the library freely within your plan's coverage. Do not scrape, resell or republish the interpretations or the clause dataset, and do not present them as official standard text. The draft texts themselves remain with their drafting bodies; this site never republishes the source drafts, only its own interpretations."
     },
     {
       "id": "subscriptions",
       "title": "Subscriptions and purchases",
-      "body": "Paid plans grant reading access as described on the pricing page and can be cancelled at any time; the [refund and cancellation policy](/refund-policy/) states refund terms. Site content remains the site's; your right is to read it while your plan is active."
+      "body": "Paid plans grant access to the clause interpretations described on the pricing page for the period you paid for. One-time part purchases are permanent for the parts they name but exclude diff tracking and alerts. Subscriptions renew until cancelled, and cancellations take effect at the end of the paid period. Refunds follow the refund policy page."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage"
-  }
+  ]
 }

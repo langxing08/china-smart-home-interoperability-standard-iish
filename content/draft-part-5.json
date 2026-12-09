@@ -1,0 +1,204 @@
+{
+  "title": "Smart Home Security Specifications: Draft Part 5 (English) | China Smart Home Interoperability Standard Iish",
+  "description": "Draft Part 5 sets the security bar for compliant smart home devices: access, credentials, AES-128 CCM transport, micro-isolation and privacy. English clause interpretation, marked draft, old version reference only.",
+  "h1": "Smart Home Security Specifications: Draft Part 5 (English)",
+  "heroText": "Draft Part 5 is the security volume of China's smart home interconnection series. It sets requirements for access, credentials, transport encryption and privacy, plus a matching test method for each. The archived text is an older version kept for reference only — treat it as context, not the compliance bar. Draft basis, pending the officially published text.",
+  "ctas": [
+    {
+      "label": "Look up a Part 5 clause",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "Read Part 4, the thing model",
+      "href": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "old-version-warning",
+      "title": "Old version, reference only",
+      "body": "The archived Part 5 text is version 8.0 and superseded in the drafting process. The archive keeps it because its structure previews the published part's shape.",
+      "items": [
+        {
+          "title": "What reference only means",
+          "body": "You may use it to understand scope and terminology, but no conformance claim can rest on it. The published text will govern."
+        },
+        {
+          "title": "Marked everywhere",
+          "body": "Every Part 5 row in the clause library carries the reference-only flag and the draft-basis note, so no reader mistakes it for current law."
+        }
+      ]
+    },
+    {
+      "id": "security-requirements",
+      "title": "What the security requirements cover",
+      "body": "The requirements chapters run from general duties down to per-feature rules. Each item below is one block of the draft.",
+      "items": [
+        {
+          "title": "General and access security",
+          "body": "Baseline duties plus rules for how a device joins the network and proves what it is."
+        },
+        {
+          "title": "Identity credentials and transport",
+          "body": "Credential handling rules and transport protection at AES-128 CCM or stronger."
+        },
+        {
+          "title": "High-sensitivity functions and micro-isolation",
+          "body": "Sensitive operations need explicit confirmation, and devices are isolated so one compromised node cannot roam the LAN."
+        },
+        {
+          "title": "Data, privacy and app security",
+          "body": "Data handling and privacy duties, application-layer security, and deletion and disposal rules when a device or account leaves."
+        }
+      ]
+    },
+    {
+      "id": "test-methods",
+      "title": "Test methods mirror the requirements",
+      "body": "For nearly every requirement the draft gives the test that proves it. The mapped blocks:",
+      "table": {
+        "caption": "Draft Part 5 requirement-to-test mapping (archived V8.0, reference only)",
+        "columns": [
+          "Requirement area",
+          "Test method focus"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Ports and keys",
+              "Port exposure checks, key handling checks"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p5-t-ports",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Trigger confirmation and authentication",
+              "Confirmation prompts and authentication flows exercised"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p5-t-auth",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Encryption and out-of-band pairing",
+              "Cipher strength verified, out-of-band pairing exercised"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p5-t-enc",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Micro-isolation and privacy",
+              "Isolation between nodes and privacy data flows checked"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p5-t-iso",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Logs and abnormal instructions",
+              "Log retention and handling of malformed commands"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p5-t-logs",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Upgrade integrity",
+              "Upgrade package signature verification and result notification"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p5-t-ota",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Executable content and EM safety",
+              "Protection against malicious executables, electromagnetic safety"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p5-t-exec",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "normative-references",
+      "title": "Normative references",
+      "body": "The draft cites national norms, including GB/T 35273, GB/T 37092, GB/T 41479 and GB 46864. These references survive into the published text more often than clause wording does, so they are a safe early read."
+    },
+    {
+      "id": "draft-status",
+      "title": "How to use this page",
+      "body": "Read the structure, plan your security design around it, and verify nothing against the old text. When the published part lands, the library updates its rows and drops the reference-only flag."
+    },
+    {
+      "id": "closing",
+      "title": "Read the clauses",
+      "body": "One line: the library holds Part 5 clause by clause, flagged old version, reference only."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Draft Part 5 the current security requirement?",
+      "answer": "No. The archived text is version 8.0 of the draft and is kept for reference only. Use it to preview scope and structure; conformance claims must wait for the officially published text, which the clause library will flag when it lands."
+    },
+    {
+      "question": "What transport encryption does Part 5 require?",
+      "answer": "The archived draft requires transport protection of AES-128 CCM or stronger, the same cipher family the LAN access part uses for local sessions. The published text will state the final floor."
+    },
+    {
+      "question": "What is micro-isolation in this standard?",
+      "answer": "It is the rule that devices on one home network are isolated from each other, so a compromised light bulb cannot reach a security camera. The draft pairs the requirement with a dedicated test method."
+    },
+    {
+      "question": "Which national standards does Part 5 cite?",
+      "answer": "The archived draft cites GB/T 35273, GB/T 37092, GB/T 41479 and GB 46864. These cover personal information handling and related security baselines, and are useful early reading for any exporter."
+    },
+    {
+      "question": "Where can I read Part 5 clauses in English?",
+      "answer": "The [clause library](/clauses/) carries each clause with its status and free-or-paid coverage. Part 5 rows are marked old version, reference only, plus the draft-basis note."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Smart Home Security Specifications: Draft Part 5 (English)",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish",
+          "url": "https://iish.homes/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Draft Part 5 the current security requirement?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The archived text is version 8.0 of the draft and is kept for reference only. Conformance claims must wait for the officially published text."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

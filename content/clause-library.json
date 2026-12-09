@@ -1,0 +1,182 @@
+{
+  "title": "Clause Library: English Interpretations, Clause by Clause | China Smart Home Interoperability Standard Iish",
+  "description": "Search the clause library for English interpretations of China's smart home interconnection drafts: type a clause number, product category or keyword and get matching clauses with part, status and free-or-paid coverage.",
+  "h1": "Clause Library: English Interpretations of China's Smart Home Standards",
+  "heroText": "Type a clause number, a product category or a keyword, and the library lists every matching clause with its standard part, its draft or published status, and whether the English interpretation is free or part of a plan. The archive covers all five draft parts of China's smart home interconnection series, organised clause by clause.",
+  "ctas": [
+    {
+      "label": "Find my clause",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "How the parts fit together",
+      "href": "/standards/unified-smart-home-interconnection-series-standards-oneconnect/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the library works",
+      "body": "One search box, three kinds of match. Each result row tells you where the clause lives and what you can read.",
+      "steps": [
+        {
+          "title": "Search",
+          "body": "Enter a clause number (for example IF-05 or IF-07), a product category like lighting or security, or a plain keyword such as pairing or OTA."
+        },
+        {
+          "title": "Read the row",
+          "body": "Each matching clause shows its standard part, its status — published or draft — and free-or-paid coverage, so you know before you click."
+        },
+        {
+          "title": "Open the interpretation",
+          "body": "Free clauses open on the spot. Plan-covered clauses open for subscribers; see the plans for what each tier includes."
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "title": "What the archive covers",
+      "body": "The clause archive spans the whole series, with the depth listed per part.",
+      "table": {
+        "caption": "Clause archive coverage by part",
+        "columns": [
+          "Part",
+          "Clause groups archived"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Part 1: LAN access requirements",
+              "Discovery, association, permission sharing, sessions, OTA, bridging, proxy, groups, scenes"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cl-p1",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Part 2: LAN access test methods",
+              "Test case sets per Part 1 interface, over 80 cases for permission sharing alone"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cl-p2",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Part 3: public instruction set",
+              "Generic properties, methods and events; category instruction appendices for ten product types"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cl-p3",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Part 4: thing model",
+              "Model structure, data formats, function-set entries (about 129), JSON and CBOR appendices"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cl-p4",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Part 5: security specifications",
+              "Requirements and matching test methods; old version, reference only"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cl-p5",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "what-each-entry-gives",
+      "title": "What each interpretation gives you",
+      "body": "Every entry follows the same structure, so once you have read one you can read any of them at speed.",
+      "items": [
+        {
+          "title": "Clause number plus short Chinese summary",
+          "body": "The original clause's number and a one-line Chinese gist, so you can match it against the source document."
+        },
+        {
+          "title": "English interpretation",
+          "body": "What the clause requires, in working English, with terms explained where the draft assumes them."
+        },
+        {
+          "title": "Draft-basis note and check date",
+          "body": "Each entry carries the note: draft basis, pending the officially published text — plus the date the interpretation was last checked against the draft."
+        }
+      ]
+    },
+    {
+      "id": "draft-honesty",
+      "title": "Draft honesty",
+      "body": "No draft original text appears on this site, and standard numbers stay as GB XXXXX placeholders until publication. Part 5 entries carry a second flag: old version, reference only. These marks exist so no one builds a conformance claim on an unpublished word."
+    },
+    {
+      "id": "who-it-serves",
+      "title": "Who the library is for",
+      "body": "Export product managers scoping a China launch, firmware engineers locking a data schema, and test teams preparing conformance runs. If you need one clause answered today, start free; if you live in these documents, the plans cover all five parts. Questions about access go through the [contact page](/contact/)."
+    },
+    {
+      "id": "closing",
+      "title": "Search now",
+      "body": "One line: the search box at the top of this page is the fastest route in."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I find a specific clause?",
+      "answer": "Type the clause number, product category or keyword into the search box. Results list matching clauses with their standard part, status and free-or-paid coverage. IF-05 or IF-07, lighting or OTA all work as searches."
+    },
+    {
+      "question": "Are clause interpretations free?",
+      "answer": "The library marks free-or-paid coverage on every clause. Some interpretations open free; the rest are covered by a plan. The [plans page](/pricing/) states what each tier includes, and no draft original text is published anywhere on the site."
+    },
+    {
+      "question": "Can I rely on a draft interpretation for compliance?",
+      "answer": "No. Every draft entry carries the note: draft basis, pending the officially published text. Use the interpretations for design and planning; make conformance claims only against officially published text."
+    },
+    {
+      "question": "Why are standard numbers shown as GB XXXXX?",
+      "answer": "Draft-stage documents do not carry final standard numbers. The library keeps GB XXXXX placeholders until each part is officially published, then updates the rows."
+    },
+    {
+      "question": "What does old version, reference only mean on Part 5?",
+      "answer": "The archived Part 5 text is a superseded draft version kept for context. Its structure previews the published part, but no conformance claim can rest on it, and every Part 5 row carries that flag."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Clause Library: English Interpretations, Clause by Clause",
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish",
+          "url": "https://iish.homes/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I find a specific clause?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Type the clause number, product category or keyword into the search box. Results list matching clauses with their standard part, status and free-or-paid coverage."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
