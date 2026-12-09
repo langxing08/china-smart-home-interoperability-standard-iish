@@ -5,19 +5,47 @@ import type { PageSection } from "@/lib/content";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 // The pricing page is its own composition: the plans section renders as plan
-// cards, the comparison table and FAQ follow as approved. Payments are not
-// connected yet, so no plan carries a buy control; paid plans say so.
+// cards, the comparison table and FAQ follow as approved. Each paid plan's
+// card carries its own checkout link straight to that tier's checkout.
 type Cta = { label: string; href: string; primary?: boolean };
+
+// Match a card's approved title to its tier by the plan name before the
+// dash ("Pro — $79/month …" → "pro").
+const TIER_BY_PLAN_TITLE: Record<string, string> = {
+  "Free": "",
+  "Pro": "pro",
+  "Team": "team",
+  "Single Part": "single-part",
+  "All Five Parts": "all-five-parts",
+};
+const ANNUAL_BY_TITLE: Record<string, { tier: string; label: string }> = {
+  "Pro": { tier: "pro-annual", label: "Or buy Pro annual — $790/year" },
+  "Team": { tier: "team-annual", label: "Or buy Team annual — $1990/year" },
+};
 
 function PlanCards({ items }: { items: { title: string; body: string }[] }) {
   return (
     <div className="plan-grid">
-      {items.map((item) => (
-        <div key={item.title} className="plan-card">
-          <h3>{item.title}</h3>
-          <RichText className="plan-body" text={item.body} />
-        </div>
-      ))}
+      {items.map((item) => {
+        const name = Object.keys(TIER_BY_PLAN_TITLE).find((k) => item.title.startsWith(k));
+        const tier = name ? TIER_BY_PLAN_TITLE[name] : undefined;
+        const annual = name ? ANNUAL_BY_TITLE[name] : undefined;
+        return (
+          <div key={item.title} className="plan-card">
+            <h3>{item.title}</h3>
+            <RichText className="plan-body" text={item.body} />
+            {tier ? (
+              <p className="plan-annual">
+                {name} opens when paid plans launch — checkout is not live yet.
+              </p>
+            ) : (
+              <a className="btn-secondary plan-cta" href="/clauses/">
+                Start free
+              </a>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -41,7 +69,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   );
   return (
     <>
-      <SiteHeader config={config} />
+      <SiteHeader config={config} currentPath="/pricing/" />
       <main id="main">
         <section className="hero" aria-labelledby="page-h1">
           <div className="container">

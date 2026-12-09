@@ -12,7 +12,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const draftSection = sections.find((s) => s.items?.length);
   return (
     <>
-      <SiteHeader config={config} />
+      <SiteHeader config={config} currentPath="/" />
       <main id="main">
         <section className="hero" aria-labelledby="home-h1">
           <div className="container">

@@ -474,7 +474,7 @@ export async function handleApi(request, env) {
   }
   if (pathname.startsWith("/api/clauses/") && request.method === "GET") {
     const clauseId = decodeURIComponent(pathname.slice("/api/clauses/".length));
-    return await handleClauseDelivery(request, env, clauseId);
+    return await handleClause(request, env, clauseId);
   }
   if (pathname === "/api/alerts" && request.method === "GET") {
     return await handleAlertsList(request, env);

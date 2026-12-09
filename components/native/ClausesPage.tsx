@@ -9,7 +9,7 @@ import type { NativeRouteProps } from "@/components/native/registry";
 export default function ClausesPage({ content, config }: NativeRouteProps) {
   return (
     <>
-      <SiteHeader config={config} />
+      <SiteHeader config={config} currentPath="/clauses/" />
       <main id="main">
         <section className="hero" aria-labelledby="clauses-h1">
           <div className="container">

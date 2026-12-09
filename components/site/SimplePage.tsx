@@ -7,7 +7,7 @@ import type { NativeRouteProps } from "@/components/native/registry";
 // Shared body renderer for the site's inner pages: hero, approved sections in
 // order, FAQ, and a closing action when the copy carries one. Pages that need
 // their own composition (home, clauses, pricing, contact) do not use this.
-export default function SimplePage({ content, config, closing }: NativeRouteProps & {
+export default function SimplePage({ content, config, route, closing }: NativeRouteProps & {
   closing?: { title: string; body: string; label: string; href: string };
 }) {
   const sections: PageSection[] = content.sections ?? [];
@@ -15,7 +15,7 @@ export default function SimplePage({ content, config, closing }: NativeRouteProp
   const closingCta = ctas.find((c) => c.href.startsWith("/"));
   return (
     <>
-      <SiteHeader config={config} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <section className="hero" aria-labelledby="page-h1">
           <div className="container">
