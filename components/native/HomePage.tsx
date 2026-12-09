@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageSections, PageFaq, RichText } from "@/components/site/Sections";
 import ClauseLookup from "@/components/native/ClauseLookup";
 import ContactForm from "@/components/site/ContactForm";
+import AlertsSignup from "@/components/site/AlertsSignup";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 export default function HomePage({ route, content, config }: NativeRouteProps) {
@@ -37,6 +38,19 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         </div>
         <PageSections sections={content.sections ?? []} />
         <PageFaq faq={content.faq ?? []} />
+        <section className="section" id="change-alerts">
+          <div className="container narrow">
+            <h2>Change alerts</h2>
+            <p>
+              The series is still being dated: Part 1 is in force, and the
+              mandatory parts' numbers and effective dates are still pending.
+              Leave an email address and the editors will write when the dates,
+              numbers or status on this site change — nothing else, no
+              marketing.
+            </p>
+            <AlertsSignup />
+          </div>
+        </section>
         <section className="section" id="contact">
           <div className="container narrow">
             <h2>Ask the editors</h2>

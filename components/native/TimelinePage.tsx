@@ -4,6 +4,7 @@
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText, PageFaq } from "@/components/site/Sections";
+import AlertsSignup from "@/components/site/AlertsSignup";
 import type { PageSection } from "@/lib/content";
 import type { NativeRouteProps } from "@/components/native/registry";
 
@@ -53,6 +54,17 @@ export default function TimelinePage({ route, content, config }: NativeRouteProp
           </div>
         </section>
         <PageFaq faq={content.faq ?? []} />
+        <section className="section" id="change-alerts">
+          <div className="container narrow">
+            <h2>Change alerts</h2>
+            <p>
+              Dates on this page move as the series lands. Leave an email
+              address and the editors will write when a date, number or status
+              here changes — nothing else, no marketing.
+            </p>
+            <AlertsSignup />
+          </div>
+        </section>
         <section className="closing">
           <div className="container narrow">
             <h2>Check a clause against the dates</h2>
