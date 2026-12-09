@@ -12,6 +12,7 @@ import Link from "next/link";
 import { searchClauses, type ClauseEntry } from "@/lib/clauses";
 import { fill, uiStringsFor } from "@/lib/ui-strings";
 import { trackEvent } from "@/lib/events";
+import UpgradeCard from "@/components/site/UpgradeCard";
 
 type Props = { language?: string; id?: string };
 
@@ -180,6 +181,10 @@ export default function ClauseLookup({ language = "en", id = "lookup" }: Props) 
         aria-live="polite"
       >
         {result}
+        {/* The paid-intent entrance: the free preview layer was read — a
+            clause card opened (or a matched list) — so the Professional offer
+            shows here, once per result, linking to /pricing/. */}
+        {matches.length >= 1 ? <UpgradeCard context="clause-opened" /> : null}
       </div>
     </section>
   );

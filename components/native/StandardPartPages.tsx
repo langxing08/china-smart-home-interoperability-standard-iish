@@ -5,6 +5,7 @@
 
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageSections, PageFaq, RichText } from "@/components/site/Sections";
+import UpgradeCard from "@/components/site/UpgradeCard";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 function PartPage({ route, content, config }: NativeRouteProps) {
@@ -36,6 +37,11 @@ function PartPage({ route, content, config }: NativeRouteProps) {
           </div>
         </div>
         <PageSections sections={content.sections ?? []} />
+        {/* The part page is the free preview layer; once it has been read to
+            its end, the paid-intent entrance shows here, before the FAQ. */}
+        <div className="container narrow">
+          <UpgradeCard context="part-preview" />
+        </div>
         {content.faq && content.faq.length > 0 ? <PageFaq faq={content.faq} /> : null}
       </main>
       <SiteFooter config={config} />
