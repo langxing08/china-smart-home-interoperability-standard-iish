@@ -497,7 +497,7 @@
       "path": "/checkout/",
       "contentKey": "checkout",
       "title": "Checkout — China Smart Home Interoperability Standard Iish",
-      "description": "Checkout on iish.homes: subscription and one-time purchase plans for the IISH clause library are coming soon. The clause library is free to use while checkout is closed.",
+      "description": "Checkout on iish.homes: finish your subscription or one-time purchase for the IISH clause library — coming soon. Checkout through Stripe opens after sign-in is connected; the clause library is free to use while checkout is closed.",
       "index": false,
       "canonical": "/checkout/",
       "navLabel": "Checkout",
@@ -2380,6 +2380,7 @@
   },
   "analyticsTags": {
     "ga4": "G-LHE8QLCFKD",
+    "cloudflare": "51de541b2a8b4194ab53137155228009",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "iish.homes"
