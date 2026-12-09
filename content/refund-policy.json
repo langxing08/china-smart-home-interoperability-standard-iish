@@ -14,15 +14,11 @@
     {
       "id": "what-you-can-buy",
       "title": "What you can buy",
-      "body": "This site sells three paid items: a Professional subscription, a Team subscription, and a one-time Draft Series Report. Each is described on its own page.",
+      "body": "This site sells two paid items: a Professional subscription and a Team subscription. Each is described on its own page.",
       "items": [
         {
           "title": "Professional and Team subscriptions",
           "body": "Recurring plans that renew automatically at the end of each billing period. Prices and seat counts are listed on the pricing page."
-        },
-        {
-          "title": "Draft Series Report",
-          "body": "A one-time purchase of the five draft parts interpreted in English, delivered after payment. Nothing renews and nothing charges again."
         }
       ]
     },
@@ -44,11 +40,11 @@
     {
       "id": "refunds",
       "title": "Refunds",
-      "body": "Subscription refunds and one-time purchase refunds are handled case by case. Write through the contact form with the email you paid with, the plan or report name, the date of the charge, and what went wrong, so the request can be acted on. Because the paid material is delivered digitally at purchase, requests made after substantial use may not qualify.",
+      "body": "Subscription refunds are handled case by case. Write through the contact form with the email you paid with, the plan name, the date of the charge, and what went wrong, so the request can be acted on. Because the paid material is delivered digitally at purchase, requests made after substantial use may not qualify.",
       "items": [
         {
           "title": "What a refund request should include",
-          "body": "The paying email address, the charge date, the plan or report name, and the reason. A payment transaction reference helps when one is available."
+          "body": "The paying email address, the charge date, the plan name, and the reason. A payment transaction reference helps when one is available."
         }
       ]
     },

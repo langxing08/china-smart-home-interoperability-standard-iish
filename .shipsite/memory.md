@@ -22,5 +22,6 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-09 · On this site: a purely presentational paid-intent element (the UpgradeCard link aside) must NOT carry data-capability without data-operation — the tool-surface rule treats it as a tool control and fails 6 blocking checks — why: An earlier UpgradeCard draft with data-capability="upgrade-intent" and no data-operation tripped blocking tool-surface violations in quick_check; removing the attribute cleared them. (from run_124e7bb4-07a)
 - 2026-12-08 · On this site: the dev Worker is shipsite-prj-f7e29e40-a1c-dev (https://shipsite-prj-f7e29e40-a1c-dev.dennis-donght.workers.dev) because $SHIPSITE_DEV_WORKER is empty in the shell; record_fix only accepts ids A1–A30, so f — why: Discovered in run fixing the missing /api/_site/events route: empty-env deploy failed silently, record_fix("B1") rejected, and the smoke ignored migrations/, costing several rounds. (from run_eec4dcd9-e21)
 - 2026-12-08 · asset_plan 里 source/license "open-collection" 不被确定性检查接受；可用的图片链是同一路径两条目：第一条 ai-image-generated（带 fallback_query 与 generation_prompt），第二条 ai-generated-original（带 generated_svg，fallback:true，路径须 .png）。 — why: 本工作区没有画图 key，ai-image-generated 在构建期退化为图库搜索；直接写 open-collection 会被打回。 (from run_16785f25-d0b-design)

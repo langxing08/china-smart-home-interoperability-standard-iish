@@ -2,8 +2,9 @@
 // Pricing: plan cards are the page's object. The paid cards carry the real
 // purchase buttons once the Worker's /api/pay/status reports the payment
 // platform connected for this environment; until then they carry the honest
-// "Checkout is being connected" state instead of a dead button. The
-// monthly/yearly toggle still switches the prices shown.
+// "Checkout is being connected" state instead of a dead button. Monthly
+// billing only: the yearly SKUs and the one-time report were removed from
+// the catalog at the owner's request (Free / Professional / Team only).
 // The approved comparison table renders below the cards; plans section facts
 // are carried by the cards themselves.
 
@@ -14,10 +15,16 @@ import type { PageSection } from "@/lib/content";
 import { trackEvent } from "@/lib/events";
 import type { NativeRouteProps } from "@/components/native/registry";
 
-type Plan = { id: string; name: string; monthly: string; annual: string };
+type Plan = { id: string; name: string; price: string };
+
+type PlanCard = Plan & {
+  lead: string;
+  points: string[];
+  terms?: string;
+  cta?: { label: string; href: string };
+};
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
-  const [period, setPeriod] = useState<"monthly" | "annual">("monthly");
   // Real checkout: the page asks the Worker's /api/pay/status whether the
   // payment platform is connected for this environment. Until it answers,
   // and whenever it answers "not connected", the paid cards carry the
@@ -42,27 +49,25 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
   }, []);
 
   function tierFor(plan: Plan): string {
-    if (plan.id === "professional") return period === "annual" ? "pro-annual" : "pro";
-    if (plan.id === "team") return period === "annual" ? "team-annual" : "team";
+    if (plan.id === "professional") return "pro";
+    if (plan.id === "team") return "team";
     return plan.id;
   }
 
   function buyLabel(plan: Plan): string {
-    const price = plan.id === "draft-series-report" ? plan.monthly : period === "monthly" ? plan.monthly : plan.annual;
-    const unit = plan.id === "draft-series-report" ? " once" : period === "monthly" ? "/month" : "/year";
-    return `Buy ${plan.name} — ${price}${unit}`;
+    return `Buy ${plan.name} — ${plan.price}/month`;
   }
 
   async function startCheckout(plan: Plan) {
     const tier = tierFor(plan);
-    trackEvent("checkout_click", { plan: tier, period });
+    trackEvent("checkout_click", { plan: tier });
     setOpening(tier);
     setOpenError(null);
     try {
       const response = await fetch("/api/pay/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: plan.id, billingPeriod: period === "annual" ? "year" : "month" }),
+        body: JSON.stringify({ plan: plan.id, billingPeriod: "month" }),
       });
       const data = (await response.json().catch(() => ({}))) as { checkoutUrl?: string; error?: string };
       if (response.ok && typeof data.checkoutUrl === "string" && data.checkoutUrl) {
@@ -82,12 +87,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
     setOpening(null);
   }
 
-  const plans = [
+  const plans: PlanCard[] = [
     {
       id: "free",
       name: "Free",
-      monthly: "$0",
-      annual: "$0",
+      price: "$0",
       lead: "Read the site",
       points: [
         "Every explainer page, the timeline and the GB/T vs Matter comparison",
@@ -99,45 +103,25 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
     {
       id: "professional",
       name: "Professional",
-      monthly: "$19",
-      annual: "$192",
+      price: "$19",
       lead: "One standards-affairs manager",
       points: [
         "Full clause-level English text and interpretation of all 5 draft parts",
         "No waiting and no preview limits on the clause library",
         "1 seat",
       ],
-      terms: {
-        monthly: "then $19/month, cancel any time",
-        annual: "billed $192/year — two months free against monthly",
-      },
+      terms: "then $19/month, cancel any time",
     },
     {
       id: "team",
       name: "Team",
-      monthly: "$79",
-      annual: "$792",
+      price: "$79",
       lead: "Product, certification and legal together",
       points: [
         "The same full clause coverage as the single-seat plan",
         "5 seats, one shared interpretation",
       ],
-      terms: {
-        monthly: "then $79/month, cancel any time",
-        annual: "billed $792/year — two months free against monthly",
-      },
-    },
-    {
-      id: "draft-series-report",
-      name: "Draft Series Report",
-      monthly: "$149 once",
-      annual: "$149 once",
-      lead: "A one-time written report",
-      points: [
-        "What each of the five mandatory drafts requires",
-        "How the drafts differ from the issued parts",
-        "Pay once, no subscription",
-      ],
+      terms: "then $79/month, cancel any time",
     },
   ];
 
@@ -154,24 +138,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         <section className="plans-section" aria-labelledby="plans-heading">
           <div className="container">
             <h2 id="plans-heading">{(content.sections ?? []).find((s) => s.id === "plans")?.title ?? "Plans"}</h2>
-            <div className="period-toggle" role="group" aria-label="Billing period">
-              <button
-                type="button"
-                className={period === "monthly" ? "toggle-button is-on" : "toggle-button"}
-                aria-pressed={period === "monthly"}
-                onClick={() => setPeriod("monthly")}
-              >
-                Monthly
-              </button>
-              <button
-                type="button"
-                className={period === "annual" ? "toggle-button is-on" : "toggle-button"}
-                aria-pressed={period === "annual"}
-                onClick={() => setPeriod("annual")}
-              >
-                Yearly
-              </button>
-            </div>
             <div className="plan-grid">
               {plans.map((plan) => (
                 <article
@@ -181,11 +147,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   <h3>{plan.name}</h3>
                   <p className="plan-lead">{plan.lead}</p>
                   <p className="plan-price">
-                    {period === "monthly" ? plan.monthly : plan.annual}
+                    {plan.price}
                     {plan.id === "professional" || plan.id === "team" ? (
-                      <span className="plan-unit">
-                        {period === "monthly" ? " /month" : " /year"}
-                      </span>
+                      <span className="plan-unit"> /month</span>
                     ) : null}
                   </p>
                   <ul className="point-list">
@@ -204,7 +168,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     <a
                       data-shipsite-checkout
                       data-product={tierFor(plan)}
-                      href={`/api/pay/checkout?plan=${plan.id}&billingPeriod=${period === "annual" ? "year" : "month"}`}
+                      href={`/api/pay/checkout?plan=${plan.id}&billingPeriod=month`}
                       className="button-primary"
                       aria-busy={opening === tierFor(plan)}
                       onClick={(event) => {
@@ -223,9 +187,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     <p className="plan-error" role="status">{openError}</p>
                   ) : null}
                   {plan.terms ? (
-                    <p className="plan-terms">
-                      {period === "monthly" ? plan.terms.monthly : plan.terms.annual}
-                    </p>
+                    <p className="plan-terms">{plan.terms}</p>
                   ) : null}
                 </article>
               ))}

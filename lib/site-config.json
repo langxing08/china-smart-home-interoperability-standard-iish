@@ -160,7 +160,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "China Smart Home Interoperability Standard Iish: GB translation price",
-      "description": "See what free reading covers and what a Professional or Team plan adds: English interpretation of all 5 draft parts, seats for your team, or a one-time draft series report.",
+      "description": "See what free reading covers and what a Professional or Team plan adds: English interpretation of all 5 draft parts and seats for your team.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -824,7 +824,7 @@
           },
           {
             "type": "cards",
-            "variant": "plan cards side by side with monthly/annual billing toggle;",
+            "variant": "plan cards side by side, three tiers (Free / Professional / Team), monthly billing;",
             "source": "plans"
           },
           {
@@ -2834,13 +2834,16 @@
   "footerNote": "An independent site run by its owner, with no affiliation to any drafting body, government agency or standards store. Interpretation only — not legal advice; compliance decisions should rest on official sources and accredited testing.",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in"
     ]
   },
   "analyticsTags": {
-    "ga4": "G-LHE8QLCFKD"
+    "ga4": "G-LHE8QLCFKD",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "iish.homes"
+    }
   }
 }
