@@ -55,17 +55,18 @@ CREATE TABLE IF NOT EXISTS alert_subscribers (
   confirmed_at INTEGER
 );
 
--- Plan rows mirror the pricing contract (prices in USD cents, billing_period
--- null for the one-off report tier). The Worker reads these for /api/pay/plan.
+-- Plan rows mirror the pricing catalog (prices in USD cents, monthly billing
+-- only). Three tiers, per the owner's request: Free $0, Professional $19/month,
+-- Team $79/month. The annual SKUs (pro-annual, team-annual) and the one-time
+-- draft-series-report were removed from the catalog (migration 0003); the
+-- Worker reads these rows for /api/pay/plan.
 INSERT OR REPLACE INTO plans (id, name, price_cents, billing_period, entitlements, active) VALUES
   ('free', 'Free reading', 0, NULL,
-   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":false,"draftSeriesReport":false,"changeAlerts":"email"}', 1),
-  ('professional', 'Professional', 12900, 'month',
-   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of GB/T 46456","draftSeriesReport":false,"changeAlerts":"email"}', 1),
-  ('team', 'Team', 49900, 'month',
-   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of GB/T 46456","draftSeriesReport":false,"changeAlerts":"email","seats":5}', 1),
-  ('draft-series-report', 'Draft series report', 29900, NULL,
-   '{"fullClauseLibrary":true,"gbTranslation":false,"draftSeriesReport":"part-by-part report on the draft series, delivered as PDF","changeAlerts":"email"}', 1);
+   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":false,"changeAlerts":"email"}', 1),
+  ('pro', 'Professional', 1900, 'month',
+   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of GB/T 46456","changeAlerts":"email","seats":1}', 1),
+  ('team', 'Team', 7900, 'month',
+   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of GB/T 46456","changeAlerts":"email","seats":5}', 1);
 
 -- shipsite_events: the site's first-party event record (see owner-accounts.md,
 -- Events). Written by POST /api/_site/events (backend/api.mjs, handleEvents).
