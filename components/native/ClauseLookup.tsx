@@ -95,7 +95,7 @@ export default function ClauseLookup() {
         </div>
         <div className="tool-examples">
           <span>Try an example:</span>
-          <button type="button" className="example-chip" onClick={() => runExample("binding", "all")}>binding</button>
+          <button type="button" className="example-chip" data-real-use-example="0" onClick={() => runExample("binding", "all")}>binding</button>
           <button type="button" className="example-chip" onClick={() => runExample("7.2", "all")}>7.2</button>
           <button type="button" className="example-chip" onClick={() => runExample("thing model", "draft")}>thing model</button>
         </div>
