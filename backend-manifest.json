@@ -19,7 +19,7 @@
       "path": "/api/_site/contact",
       "method": "POST",
       "implementation": "handler",
-      "samples": [{ "request": { "body": { "email": "engineer@example.com", "topic": "general", "message": "Question about clause 7.2 of GB/T 46456.1." } } }],
+      "samples": [{ "request": { "body": { "email": "engineer@example.com", "topic": "general", "message": "Question about clause 7.2 of IISH Part 3 draft." } } }],
       "responseKeys": ["ok", "stored", "id"]
     },
     {

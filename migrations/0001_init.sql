@@ -56,8 +56,8 @@ INSERT OR REPLACE INTO plans (id, name, price_cents, billing_period, entitlement
   ('free', 'Free reading', 0, NULL,
    '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":false,"draftSeriesReport":false,"changeAlerts":"email"}', 1),
   ('professional', 'Professional', 12900, 'month',
-   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of GB/T 46456","draftSeriesReport":false,"changeAlerts":"email"}', 1),
+   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of the five IISH mandatory draft parts","draftSeriesReport":false,"changeAlerts":"email"}', 1),
   ('team', 'Team', 49900, 'month',
-   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of GB/T 46456","draftSeriesReport":false,"changeAlerts":"email","seats":5}', 1),
+   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of the five IISH mandatory draft parts","draftSeriesReport":false,"changeAlerts":"email","seats":5}', 1),
   ('draft-series-report', 'Draft series report', 29900, NULL,
    '{"fullClauseLibrary":true,"gbTranslation":false,"draftSeriesReport":"part-by-part report on the draft series, delivered as PDF","changeAlerts":"email"}', 1);

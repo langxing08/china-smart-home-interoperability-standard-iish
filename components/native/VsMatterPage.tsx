@@ -1,4 +1,4 @@
-// GB/T 46456 vs Matter: a comparison page. Its skeleton is built around the
+// IISH vs Matter: a comparison page. Its skeleton is built around the
 // table: a short lead, then the approved sections in order, with the
 // comparison section set wider than the reading column so the table keeps its
 // columns at every width, and a close that hands the reader to the clause

@@ -1,8 +1,8 @@
 {
-  "title": "China smart home standard timeline | IISH GB/T 46456 dates",
-  "description": "Every dated milestone for China's smart home interoperability standard: GB/T 46456.1 issued, its implementation date, the mandatory drafts' consultation window, and what is still pending.",
+  "title": "China smart home standard timeline | IISH mandatory standard dates",
+  "description": "Every dated milestone for China's IISH smart home interoperability programme (Interconnection and Intercommunication of Smart Home): the five mandatory drafts' consultation window, MIIT's formal response, and what is still pending.",
   "h1": "China smart home standard timeline: draft to effective dates",
-  "heroText": "This page tracks every dated milestone in China's smart home interoperability programme, in English, from GB/T 46456.1-2025's issue in October 2025 to the implementation date of 1 February 2026 and the five mandatory standards still moving through drafting. Each entry carries its source and a status, so a compliance team can see at a glance what is settled and what is not. The clause-level English text lives in the [clause library](/clauses/).",
+  "heroText": "This page tracks every dated milestone in the IISH programme — Interconnection and Intercommunication of Smart Home, China's smart home interoperability work — in English, from the five mandatory standards' public consultation window in March 2026 to MIIT's formal response that keeps the programme officially on record. No part of the five mandatory standards has been published yet, so no implementation date exists today. Each entry carries its source and a status, so a compliance team can see at a glance what is settled and what is not. The clause-level English text lives in the [clause library](/clauses/).",
   "ctas": [
     {
       "label": "Read the clause library",
@@ -14,11 +14,11 @@
     {
       "id": "current-status",
       "title": "Where the programme stands now",
-      "body": "Two things are settled and one is not. The recommended national standard GB/T 46456.1-2025, the architecture part the whole series rests on, was issued on 5 October 2025 and its implementation date has passed: it has been in force since 1 February 2026. The Chinese official text is freely readable on [SAMR's open standards portal](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=B28B02D00D9658EC25B40CA8B98C66EC) — what is not free is the English translation and interpretation this site provides.",
+      "body": "One thing is settled and one is not. The five mandatory IISH standards — access requirements, testing methods, a public instruction set, thing models and security specifications — exist as circulated drafts and went to public consultation in March 2026; none has been published as final text yet, so no implementation date exists today. What is settled is that the programme is officially on record: MIIT has confirmed the compulsory-standards work and published its formal response to an NPC proposal. Draft clauses are readable in the [clause library](/clauses/).",
       "items": [
         {
-          "title": "In force: GB/T 46456.1-2025",
-          "body": "The recommended (GB/T, not GB) standard covers the architecture: the roles of device, controller and gateway, the layers from transport to application, the device model and the security and privacy baseline. As a recommended standard it does not yet force a product change, but it is the base the mandatory parts build on."
+          "title": "No part is published yet",
+          "body": "The five drafts' public consultation window ran from 17 to 23 March 2026, but no publication date or national standard number has been announced — this site shows the five parts as GB XXXXX with numbers to be confirmed. Until a part is published, its requirements are not settled."
         },
         {
           "title": "Drafting: five mandatory standards",
@@ -50,35 +50,8 @@
         "rows": [
           {
             "cells": [
-              "5 October 2025",
-              "GB/T 46456.1-2025 issued by SAMR and SAC, the first national standard of the series",
-              "working"
-            ],
-            "recordKey": "milestone-issued-part1",
-            "evidenceRefs": [
-              "ev_020",
-              "ev_010"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=B28B02D00D9658EC25B40CA8B98C66EC"
-          },
-          {
-            "cells": [
-              "1 February 2026",
-              "Implementation date of GB/T 46456.1-2025: the standard takes effect",
-              "working"
-            ],
-            "recordKey": "milestone-effective-part1",
-            "evidenceRefs": [
-              "ev_020"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-          },
-          {
-            "cells": [
               "13 March 2026",
-              "GIIC, an industry consortium, releases its own smart-home interconnection standards series in Shanghai. This is an industry-level track, separate from and not part of the national GB/T series",
+              "GIIC, an industry consortium, releases its own smart-home interconnection standards series in Shanghai. This is an industry-level track, separate from and not part of the national IISH standard programme",
               "working"
             ],
             "recordKey": "milestone-giic-industry-standard",
@@ -146,7 +119,7 @@
       "steps": [
         {
           "title": "Final text published",
-          "body": "MIIT publishes the five compulsory standards, each with its own issue date and implementation date. The gap between those two dates is your migration window: it has been about four months for GB/T 46456.1, and the mandatory parts may allow less."
+          "body": "MIIT publishes the five compulsory standards, each with its own issue date and implementation date. The gap between those two dates is your migration window; how long it will be is not known yet, because no part of the series has been published."
         },
         {
           "title": "Conformity testing opens",
@@ -161,36 +134,36 @@
     {
       "id": "who-tracks-this",
       "title": "Who this timeline serves",
-      "body": "A standards-affairs or compliance manager at an appliance or IoT exporter uses this page to date the programme; the [part-by-part English explanations](/standards/) cover what each standard says, and the [GB/T vs Matter comparison](/vs-matter/) covers what it means next to the protocol your products already ship. If your roadmap decision depends on a clause reading, the pricing page lists what a Professional plan adds. Questions about a date or a source go through the [contact form](/contact/)."
+      "body": "A standards-affairs or compliance manager at an appliance or IoT exporter uses this page to date the programme; the [part-by-part English explanations](/standards/) cover what each standard says, and the [Matter comparison](/vs-matter/) covers what it means next to the protocol your products already ship. If your roadmap decision depends on a clause reading, the pricing page lists what a Professional plan adds. Questions about a date or a source go through the [contact form](/contact/)."
     }
   ],
   "faq": [
     {
       "question": "When does China's smart home interoperability standard take effect?",
-      "answer": "GB/T 46456.1-2025, the architecture part, has been in force since 1 February 2026, after being issued on 5 October 2025. It is a recommended standard. The five mandatory standards are still drafts: they completed public consultation in March 2026, but no publication or implementation date for them has been announced yet, so no compulsory deadline exists today."
+      "answer": "No date exists yet. The five mandatory IISH standards completed public consultation in March 2026, but no publication or implementation date has been announced, so no compulsory deadline exists today. This page records each date the day MIIT announces it."
     },
     {
       "question": "What are the five mandatory standards about?",
-      "answer": "MIIT's drafts cover five areas: access requirements for how devices join a network, testing methods, a common public instruction set, thing models that describe devices, and security specifications. Together they turn the architecture in GB/T 46456.1 into requirements a product can be tested against."
+      "answer": "MIIT's drafts cover five areas: access requirements for how devices join a network, testing methods, a common public instruction set, thing models that describe devices, and security specifications. Together they turn the IISH architecture — the interconnection of devices, gateways and service platforms described in the drafts — into requirements a product can be tested against."
     },
     {
-      "question": "How long between a standard's issue and its implementation date?",
-      "answer": "For GB/T 46456.1-2025 the gap was just under four months: issued 5 October 2025, in force 1 February 2026. Treat that as the observed pace for this programme, not a guaranteed rule; each mandatory part will carry its own dates when published."
+      "question": "How long between a standard's publication and its implementation date?",
+      "answer": "Not known for this programme yet: no IISH part has been published, so the gap between publication and implementation has not been observed. Each mandatory part will carry its own dates when published; this page records them as they land."
     },
     {
-      "question": "Does the recommended standard already require anything of exporters?",
-      "answer": "Not by force. A GB/T standard is recommended, so no product is illegal for ignoring it. The commercial pressure comes earlier than law: interoperability certification against the series has already issued over 300 certificates to more than 100 companies, and retailers and platforms increasingly expect conformance."
+      "question": "Do the drafts already require anything of exporters?",
+      "answer": "Not yet. Draft standards have no legal force, so no product is illegal for ignoring them. The commercial pressure arrives earlier than law: interoperability certification has already issued over 300 certificates to more than 100 companies, and retailers and platforms increasingly expect conformance."
     },
     {
       "question": "Where can I read the official Chinese text?",
-      "answer": "SAMR's open standards portal carries the full public record of GB/T 46456.1-2025 free of charge. The Chinese text itself was never the barrier for an international team; reading it in English, clause by clause with interpretation, is what this site exists to provide."
+      "answer": "Nowhere yet: no part of the five mandatory standards has been published, so there is no official public text. The circulated drafts are not public documents; this site's [clause library](/clauses/) provides the English interpretation of their excerpts, always marked as draft and subject to the officially published text."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "China smart home standard timeline: draft to effective dates",
-    "about": "China's smart home interoperability standard programme: GB/T 46456.1-2025 and the five drafted mandatory national standards",
+    "about": "China's smart home interoperability standard programme (IISH): the five drafted mandatory national standards and their progress",
     "publisher": {
       "@type": "Organization",
       "name": "China Smart Home Interoperability Standard Iish"

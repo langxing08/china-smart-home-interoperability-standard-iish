@@ -64,9 +64,9 @@ INSERT OR REPLACE INTO plans (id, name, price_cents, billing_period, entitlement
   ('free', 'Free reading', 0, NULL,
    '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":false,"changeAlerts":"email"}', 1),
   ('pro', 'Professional', 1900, 'month',
-   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of GB/T 46456","changeAlerts":"email","seats":1}', 1),
+   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of the five IISH mandatory draft parts","changeAlerts":"email","seats":1}', 1),
   ('team', 'Team', 7900, 'month',
-   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of GB/T 46456","changeAlerts":"email","seats":5}', 1);
+   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of the five IISH mandatory draft parts","changeAlerts":"email","seats":5}', 1);
 
 -- shipsite_events: the site's first-party event record (see owner-accounts.md,
 -- Events). Written by POST /api/_site/events (backend/api.mjs, handleEvents).

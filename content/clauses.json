@@ -2,7 +2,7 @@
   "title": "Clause Library: China Smart Home Interoperability Standard Iish",
   "description": "Search the clause library by clause number: short excerpts of the original Chinese text beside plain-English interpretation, with draft and official status marked on every entry. Free to read.",
   "h1": "Clause Library: English Text & Interpretation",
-  "heroText": "Every clause of GB/T 46456 and the five mandatory draft parts, in English. Look up a clause by number, read a short excerpt of the original Chinese beside our interpretation, and see at a glance whether you are reading published text or a draft. Free to read, no sign-up needed for the library.",
+  "heroText": "Every clause of the five mandatory IISH draft parts, in English. Look up a clause by number, read a short excerpt of the original Chinese beside our interpretation, and see at a glance that you are reading draft text — no part of the series has official published text yet. Free to read, no sign-up needed for the library.",
   "ctas": [
     {
       "label": "Find a clause in the library",
@@ -19,7 +19,7 @@
     {
       "id": "how-to-read",
       "title": "How each entry is structured",
-      "body": "A clause entry is built for checking, not reading cover to cover. It carries four things: the clause number so you can cite it, a short excerpt of the original Chinese so you can verify the reading, the English interpretation in plain terms, and a status mark saying whether the text is published or draft.",
+      "body": "A clause entry is built for checking, not reading cover to cover. It carries four things: the clause number so you can cite it, a short excerpt of the original Chinese so you can verify the reading, the English interpretation in plain terms, and a status mark saying whether the text is draft or officially published.",
       "items": [],
       "steps": [
         {
@@ -32,7 +32,7 @@
         },
         {
           "title": "Check the status mark",
-          "body": "Every entry says whether it interprets published text (Official) or a draft (Draft). Draft entries change when the official text lands; official entries change only when the standard is amended."
+          "body": "Every entry says whether it interprets draft text (Draft) or officially published text (Official). No part of the IISH series has official published text yet, so every entry today is Draft; when an official text lands, its entries move to Official."
         },
         {
           "title": "Trace the source",
@@ -40,7 +40,7 @@
         }
       ],
       "table": {
-        "caption": "Sample clause entries from Part 1's table of contents",
+        "caption": "Sample clause entries from the Part 1 draft (number to be confirmed)",
         "columns": [
           "Clause",
           "Subject",
@@ -51,7 +51,7 @@
             "cells": [
               "7.2",
               "Binding of control and execution devices",
-              "Published text"
+              "Draft text (Part 1 draft)"
             ],
             "status": "working",
             "recordKey": "clause-7-2-binding",
@@ -59,13 +59,13 @@
               "ev_020"
             ],
             "observedAt": "2026-12-08",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "sourceUrl": "https://iish.homes/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
           },
           {
             "cells": [
               "7.5",
               "Scene management",
-              "Published text"
+              "Draft text (Part 1 draft)"
             ],
             "status": "working",
             "recordKey": "clause-7-5-scene",
@@ -73,13 +73,13 @@
               "ev_020"
             ],
             "observedAt": "2026-12-08",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "sourceUrl": "https://iish.homes/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
           },
           {
             "cells": [
               "8.2",
               "Gateway protocol conversion",
-              "Published text"
+              "Draft text (Part 1 draft)"
             ],
             "status": "working",
             "recordKey": "clause-8-2-protocol",
@@ -87,13 +87,13 @@
               "ev_020"
             ],
             "observedAt": "2026-12-08",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "sourceUrl": "https://iish.homes/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
           },
           {
             "cells": [
               "9.1",
               "Service platform interface management",
-              "Published text"
+              "Draft text (Part 1 draft)"
             ],
             "status": "working",
             "recordKey": "clause-9-1-interface",
@@ -101,7 +101,7 @@
               "ev_020"
             ],
             "observedAt": "2026-12-08",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "sourceUrl": "https://iish.homes/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
           }
         ],
         "lastCheckedAt": "2026-12-08"
@@ -110,12 +110,12 @@
     {
       "id": "draft-vs-official",
       "title": "Draft text versus official text",
-      "body": "The library marks every clause Official or Draft. Official means the excerpt comes from text published through the national standards full-text open system — for now, the GB/T 46456 parts already issued. Draft means the excerpt comes from the draft documents circulating for the five mandatory standards; that wording is the most likely to change before issuance, and the owner of this site holds the draft documents, which are not publicly downloadable. Where a draft point has since been settled differently in published text, the entry states the difference rather than quietly updating the excerpt, so you can see both. If you are writing a compliance statement, cite Official clauses as settled and treat Draft clauses as provisional."
+      "body": "The library marks every clause Official or Draft. Official means the excerpt comes from text published through the national standards full-text open system — no part of the IISH series has been published that way yet, so today the library has no Official entries. Draft means the excerpt comes from the draft documents circulating for the five mandatory standards; that wording is the most likely to change before issuance, and the owner of this site holds the draft documents, which are not publicly downloadable. Every Draft entry is subject to the officially published text: when an official text lands, the entry states any point where the draft and the published text differ rather than quietly updating the excerpt, so you can see both. If you are writing a compliance statement, treat every Draft clause as provisional."
     },
     {
       "id": "limitations",
       "title": "What this library does not do",
-      "body": "It is an interpretation, not a legal or certified translation: for anything contract-binding, verify against the official Chinese text. It covers the clauses the drafts and published parts have released so far — thirteen interpreted clauses spanning LAN access, binding, scenes, gateway conversion, platform interfaces, the thing model, local control, security and series scope — not the full contents of parts still unwritten: Mandatory Parts 2 through 5 have no complete draft text to interpret yet. If your word does not match, the search says so plainly instead of showing a near miss, and a topic such as certification or test methods will simply return nothing until a clause covering it exists. And it does not predict dates: dates live on the [timeline page](/timeline/) only where a source states them. Each entry shows the date it was last checked so you can judge how fresh a reading is. For how these requirements compare with Matter, the [GB/T vs Matter comparison](/vs-matter/) reads the same clauses next to the protocol most exporters already ship."
+      "body": "It is an interpretation, not a legal or certified translation: for anything contract-binding, verify against the official Chinese text once it is published. It covers the clauses the draft parts circulated so far — thirteen interpreted clauses spanning LAN access, binding, scenes, gateway conversion, platform interfaces, the thing model, local control, security and series scope — not the full contents of parts still unwritten: Mandatory Parts 2 through 5 have no complete draft text to interpret yet. If your word does not match, the search says so plainly instead of showing a near miss, and a topic such as certification or test methods will simply return nothing until a clause covering it exists. And it does not predict dates: dates live on the [timeline page](/timeline/) only where a source states them. Each entry shows the date it was last checked so you can judge how fresh a reading is. For how these requirements compare with Matter, the [Matter comparison](/vs-matter/) reads the same clauses next to the protocol most exporters already ship."
     }
   ],
   "faq": [

@@ -23,7 +23,7 @@ const primary = {
   statusDraft: "Draft",
   statusCheckLine: "Status checked {date}",
   lookupExample: "Try an example: clause 7.2",
-  lookupExampleCredit: "Example excerpt from GB/T 46456.1-2025, the official published text.",
+  lookupExampleCredit: "Example excerpt from the Part 1 draft (GB XXXXX, number to be confirmed); subject to the officially published text.",
   zhLabel: "Original Chinese",
   enLabel: "English interpretation",
   contactName: "Contact form",

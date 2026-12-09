@@ -68,7 +68,7 @@
     {
       "id": "sources",
       "title": "Sources and further reading",
-      "body": "This site is independent and reads the standard from public and purchased sources; it is not affiliated with any drafting body. The Chinese official text is published through China's national standards full-text disclosure system, and commercial English translations of the series, such as the [GB/T 46456-1-2025 listing at ChinaStandards.org](https://chinastandards.org/standards/gb-t-46456-1-2025) (read 2026-12-08), exist for buyers who need a certified translation. For how Chinese standardisation works from a European trade perspective, [SESEC](https://www.sesec-eu.org/) (read 2026-12-08) publishes background on the Chinese standardisation system. Questions or corrections go through the [contact page](/contact/), and the site's plan and pricing are on [the pricing page](/pricing/)."
+      "body": "This site is independent and reads the standard from public and purchased sources; it is not affiliated with any drafting body. No part of the five-part mandatory series has official published text yet — the national standard numbers are still to be confirmed, shown here as GB XXXXX — so every excerpt on this site comes from circulated working drafts and is subject to the officially published text once it appears. For how Chinese standardisation works from a European trade perspective, [SESEC](https://www.sesec-eu.org/) (read 2026-12-08) publishes background on the Chinese standardisation system. Questions or corrections go through the [contact page](/contact/), and the site's plan and pricing are on [the pricing page](/pricing/)."
     },
     {
       "id": "record-data",
@@ -181,7 +181,7 @@
     },
     {
       "question": "Does this part apply to products sold outside China?",
-      "answer": "Not directly. GB/T 46456 is a recommended (GB/T) national standard, not a mandatory one; the compulsory requirements for products on the Chinese market come from the separate five-part mandatory set, whose national standard numbers have not been assigned yet. A global product line usually still reads it, because design choices made for China compliance affect the roadmap, and some requirements echo into international platform planning. The [comparison with Matter](/vs-matter/) covers that overlap."
+      "answer": "The compulsory requirements for products on the Chinese market come from the five mandatory IISH parts — the national standard numbers are still to be confirmed and are shown here as GB XXXXX. A global product line usually reads them early, because design choices made for China compliance affect the roadmap, and some requirements echo into international platform planning. The [comparison with Matter](/vs-matter/) covers that overlap."
     }
   ],
   "schema": {
