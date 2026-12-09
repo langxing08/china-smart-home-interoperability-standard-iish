@@ -9,7 +9,7 @@
     "dev": "next dev",
     "predev": "node scripts/copy-pdf-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/emit-static-assets.mjs",
     "prebuild": "node scripts/copy-pdf-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/optimize-images.mjs && node scripts/emit-static-assets.mjs",
-    "build": "NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-https://shipsite-site-prj-f7e29e40-a1c-site-preview.dennis-donght.workers.dev} next build",
+    "build": "NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-$([ \"$NEXT_PUBLIC_BUILD_ENV\" = production ] && echo https://iish.homes || echo https://shipsite-site-prj-f7e29e40-a1c-site-preview.dennis-donght.workers.dev)} next build",
     "postbuild": "node scripts/flatten-rsc-payloads.mjs && node scripts/generate-csp-manifest.mjs",
     "deploy": "opennextjs-cloudflare build && wrangler deploy",
     "cf-build": "opennextjs-cloudflare build",
@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@opennextjs/cloudflare": "1.20.16",
+    "@waffo/pancake-ts": "^0.30.0",
     "fflate": "0.8.3",
     "next": "16.4.5",
     "pdfjs-dist": "6.3.289",
