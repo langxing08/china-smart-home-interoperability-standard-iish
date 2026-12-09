@@ -467,7 +467,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Plans & Pricing — China Smart Home Interoperability Standard IISH",
+      "title": "Plans & Pricing — China Smart Home Standard English Interpretation",
       "description": "Compare Free, Pro and Team plans for the IISH clause library: English interpretations of China's smart home interconnection drafts, diff tracking and draft-part alerts.",
       "index": true,
       "canonical": "/pricing/",
@@ -2380,6 +2380,7 @@
   },
   "analyticsTags": {
     "ga4": "G-LHE8QLCFKD",
+    "cloudflare": "51de541b2a8b4194ab53137155228009",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "iish.homes"

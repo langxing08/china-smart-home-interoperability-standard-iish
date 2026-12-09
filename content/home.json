@@ -2,7 +2,7 @@
   "title": "China Smart Home Interoperability Standard IISH — English Guide",
   "description": "Plain-English guide to China's smart home interoperability standard: the five mandatory national-standard drafts, and a clause library with English interpretations.",
   "h1": "China Smart Home Interoperability Standard (IISH) — English Guide",
-  "heroText": "China's smart home interoperability standard is being written as five mandatory national-standard drafts (IISH). This site gives export-compliance engineers and product teams the map and a clause-by-clause library of English interpretations, so you can check what each part demands without reading the Chinese text. The clause library and its English interpretations are the heart of the site; plan coverage is described on the plans page.",
+  "heroText": "China's smart home interoperability standard is being written as five mandatory national-standard drafts (IISH). This site gives export-compliance engineers a clause-by-clause library of English interpretations, so you can check what each part demands without reading the Chinese text.",
   "ctas": [
     {
       "label": "Browse the clause library",
@@ -19,7 +19,7 @@
     {
       "id": "answer",
       "title": "What this standard asks of your product",
-      "body": "The five parts are drafted as mandatory national standards for smart home interconnection and interoperability (IISH), developed under SAMR and SAC: requirements for LAN access, the supporting test and instruction parts, the thing model and the security specification. Nothing is published yet, and no official numbers or dates have been announced. The search box above is live: type a clause number such as IF-07, a product category such as lighting or a topic such as security, press Search clauses and the matching rows appear below it, each marked with its part and whether its interpretation is free or paid."
+      "body": "Nothing is published yet — no official numbers or dates have been announced. Type a clause number such as IF-07, a product category or a topic such as security into the live search above and the matching rows appear below it, each marked with its part and whether its interpretation is free or paid."
     },
     {
       "id": "standards-map",
@@ -115,7 +115,7 @@
       "items": [
         {
           "title": "Check a clause fast",
-          "body": "Search by clause number, keyword or product category and read the English interpretation, not the Chinese original. Every interpretation notes its source and the date it was checked."
+          "body": "Read the English interpretation, not the Chinese original. Every interpretation notes its source and the date it was checked."
         },
         {
           "title": "Compare with Matter interoperability",
@@ -134,17 +134,17 @@
     {
       "id": "start-here",
       "title": "Start with a clause",
-      "body": "The search box at the top of this page is live — try IF-07, gateway or sensitive data and read the interpretation in the rows it returns. The full library with more ways in is on the [clause library](/clauses/) page."
+      "body": "The full library, with more ways in, is on the [clause library](/clauses/) page."
     }
   ],
   "faq": [
     {
       "question": "What does IISH stand for, and where does the name come from?",
-      "answer": "IISH is how this site refers to China's smart home interoperability standard family: the five mandatory national-standard drafts for interconnection and interoperability now in consultation, with official numbers (GB XXXXX) not yet assigned."
+      "answer": "IISH is how this site refers to China's smart home interoperability standard family. The five drafts are in consultation and their official numbers (GB XXXXX) are not yet assigned."
     },
     {
       "question": "Is certification against this standard mandatory for my product?",
-      "answer": "The five draft parts are drafted as mandatory national standards, which would make conformance compulsory for products sold in China once they are finalized and given official numbers. The drafts' final scope and dates are not yet published, so certification requirements follow the officially published text once it exists."
+      "answer": "The five draft parts are drafted as mandatory national standards, so conformance would be compulsory in China once they are finalized and given official numbers. Until then, the drafts' final scope and dates are not yet published."
     },
     {
       "question": "How does this compare with Matter interoperability?",
@@ -179,7 +179,7 @@
             "name": "What does IISH stand for, and where does the name come from?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "IISH is how this site refers to China's smart home interoperability standard family: the five mandatory national-standard drafts for interconnection and interoperability now in consultation, with official numbers (GB XXXXX) not yet assigned."
+              "text": "IISH is how this site refers to China's smart home interoperability standard family. The five drafts are in consultation and their official numbers (GB XXXXX) are not yet assigned."
             }
           },
           {
@@ -187,7 +187,7 @@
             "name": "Is certification against this standard mandatory for my product?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The five draft parts are drafted as mandatory national standards, which would make conformance compulsory for products sold in China once they are finalized and given official numbers. The drafts' final scope and dates are not yet published, so certification requirements follow the officially published text once it exists."
+              "text": "The five draft parts are drafted as mandatory national standards, so conformance would be compulsory in China once they are finalized and given official numbers. Until then, the drafts' final scope and dates are not yet published."
             }
           },
           {
