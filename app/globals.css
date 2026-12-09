@@ -48,6 +48,12 @@ small, .small { font-size: .875rem; color: var(--text-muted); }
 }
 .chip--seal { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .chip--gold { background: transparent; border-color: var(--secondary); color: var(--secondary); }
+.chip--link {
+  cursor: pointer; display: inline-flex; align-items: center; min-height: 40px;
+  background: transparent; font: inherit; font-size: .8125rem; font-weight: 600;
+  letter-spacing: .02em; padding: 3px 12px; color: var(--text);
+}
+.chip--link:hover { border-color: var(--secondary); color: var(--secondary); }
 
 /* ---------- panels & cards ---------- */
 .panel {
@@ -125,7 +131,7 @@ small, .small { font-size: .875rem; color: var(--text-muted); }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; color: var(--secondary); font-weight: 700; }
 .faq details[open] summary::after { content: "–"; }
-.faq details > div { padding: 0 0 14px; color: var(--text-muted); max-width: 80ch; }
+.faq details > div { padding: 0 0 14px; color: var(--text-muted); max-width: 728px; }
 
 /* ---------- plans ---------- */
 .plan { display: flex; flex-direction: column; gap: 14px; }

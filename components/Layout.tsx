@@ -43,7 +43,7 @@ import { InlineText } from "./InlineText";
 export const INDEXED_PAGE = ":has(> .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby]):not(:has(.ss-body[data-aside], [data-operation]))";
 const INDEXED_SECTIONS = `${INDEXED_PAGE} > :is(.ss-section[data-reading], .ss-section[data-reading] ~ .ss-section)`;
 
-const RAIL = "grid-template-columns:minmax(0,80ch) minmax(20rem,1fr);column-gap:max(var(--space-group,32px),48px)";
+const RAIL = "grid-template-columns:minmax(0,728px) minmax(20rem,1fr);column-gap:max(var(--space-group,32px),48px)";
 const LAYOUT_CSS = `@layer theme, base, components, utilities;
 @layer components {
 .ss-container{box-sizing:border-box;width:100%;max-width:var(--container,1200px);margin-inline:auto;padding-inline:var(--gutter,clamp(16px,4vw,32px))}
@@ -51,11 +51,11 @@ const LAYOUT_CSS = `@layer theme, base, components, utilities;
 .ss-section:not(.ss-band)+.ss-section:not(.ss-band){padding-block-start:0}
 .ss-band{background:var(--surface-alt,var(--surface,transparent))}
 .ss-section>.ss-container{display:flex;flex-direction:column;gap:var(--space-group,clamp(20px,3vw,32px))}
-.ss-section[data-reading]>.ss-container{max-width:calc(80ch + 2 * var(--gutter,clamp(16px,4vw,32px)))}
+.ss-section[data-reading]>.ss-container{max-width:calc(728px + 2 * var(--gutter,clamp(16px,4vw,32px)))}
 .ss-head,.ss-flow,.ss-point{display:flex;flex-direction:column;gap:var(--space-related,12px);min-width:0}
-.ss-head{max-width:880px}
+.ss-head{max-width:728px}
 .ss-head>*,.ss-flow>*,.ss-point>*{margin-block:0}
-.ss-flow>p{max-width:80ch}
+.ss-flow>p{max-width:728px}
 .ss-body{display:grid;gap:var(--space-group,clamp(20px,3vw,32px))}
 .ss-points{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-group,24px)}
 .ss-points>li{display:grid;grid-template-columns:1.25em minmax(0,1fr);align-items:baseline}
