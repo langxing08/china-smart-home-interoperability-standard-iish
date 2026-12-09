@@ -40,6 +40,6 @@ img,figure,table{max-width:100%}
 .zh,.pair .zh{overflow-wrap:anywhere}
 body{overflow-wrap:break-word}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media(max-width:900px){.tool-card{order:-1;width:100%}.pair{grid-template-columns:1fr}.parts{grid-template-columns:1fr}table.status{min-width:0}}
+@media(max-width:900px){.tool-card{order:-1;width:100%}.pair{grid-template-columns:1fr}.parts{grid-template-columns:1fr}table.status{min-width:0}.plan-grid{grid-template-columns:1fr;gap:20px}.plan-card{max-width:100%;min-width:0}.plan-body,.plan-annual{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 `;

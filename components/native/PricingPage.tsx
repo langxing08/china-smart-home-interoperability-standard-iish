@@ -31,13 +31,30 @@ function PlanCards({ items }: { items: { title: string; body: string }[] }) {
         const tier = name ? TIER_BY_PLAN_TITLE[name] : undefined;
         const annual = name ? ANNUAL_BY_TITLE[name] : undefined;
         return (
-          <div key={item.title} className="plan-card">
+          <div key={item.title} className={tier ? "plan-card plan-card-paid" : "plan-card"}>
             <h3>{item.title}</h3>
             <RichText className="plan-body" text={item.body} />
             {tier ? (
-              <p className="plan-annual">
-                {name} opens when paid plans launch — checkout is not live yet.
-              </p>
+              <>
+                <a
+                  className="btn-primary plan-cta"
+                  href={`/api/pay/checkout?plan=${tier}`}
+                  data-shipsite-checkout
+                  data-product={tier}
+                >
+                  Buy {name}
+                </a>
+                {annual ? (
+                  <a
+                    className="plan-annual"
+                    href={`/api/pay/checkout?plan=${annual.tier}`}
+                    data-shipsite-checkout
+                    data-product={annual.tier}
+                  >
+                    {annual.label}
+                  </a>
+                ) : null}
+              </>
             ) : (
               <a className="btn-secondary plan-cta" href="/clauses/">
                 Start free
