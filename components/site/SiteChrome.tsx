@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Footer, Header, type HeaderGroup } from "@/components/Layout";
 import { NavLink } from "@/components/NavLink";
@@ -7,8 +8,8 @@ import type { SiteConfig } from "@/lib/site-config";
 
 /**
  * The site's header: brand, the nav row with aria-current on the current path, the Guides menu.
- * Free-first launch: no sign-in or checkout control here; usePathname drives aria-current itself,
- * so no page has to pass currentPath (an optional currentPath prop is accepted for overrides).
+ * Free-first launch: no sign-in or checkout control here; the header's own nav links each carry
+ * aria-current="page" on the current path (usePathname drives it, so no page passes currentPath).
  */
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const pathname = usePathname();
@@ -26,11 +27,18 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     </NavLink>
   );
 
-  const topLinks = (config.nav ?? []).map((item) => (
-    <NavLink key={item.href} href={item.href} currentPath={current}>{item.label}</NavLink>
-  ));
+  const isCurrent = (href: string) => {
+    const path = current ?? pathname ?? "/";
+    return path === href || (href !== "/" && path.startsWith(href));
+  };
+  const link = (item: { href: string; label: string }) => (
+    <Link key={item.href} href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+      {item.label}
+    </Link>
+  );
+  const topLinks = (config.nav ?? []).map(link);
   const groupLinks = (config.navGroups ?? []).flatMap((group) =>
-    group.items.map((item) => <NavLink key={item.href} href={item.href} currentPath={current}>{item.label}</NavLink>)
+    group.items.map(link)
   );
 
   return (

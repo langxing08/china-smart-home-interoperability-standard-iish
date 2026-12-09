@@ -16,6 +16,8 @@ export const UI_STRINGS = {
     part: "Part",
     source: "Draft record",
     tryExample: "Try:",
+    needQuery: "Type what to look for first — a clause number (IF-07), a product (gateway) or a topic (security).",
+    exampleCredit: "Example terms are drawn from this site's own clause library of the five IISH draft parts (draft basis — the officially published text prevails).",
   },
 } as const;
 

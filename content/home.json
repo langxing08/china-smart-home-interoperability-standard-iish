@@ -2,7 +2,7 @@
   "title": "China Smart Home Interoperability Standard IISH — English Guide",
   "description": "Plain-English guide to China's smart home interoperability standard: the five mandatory national-standard drafts, and a clause library with English interpretations.",
   "h1": "China Smart Home Interoperability Standard (IISH) — English Guide",
-  "heroText": "China's smart home interoperability standard is being written as five mandatory national-standard drafts (互联互通, IISH). This site gives export-compliance engineers and product teams the map and a clause-by-clause library of English interpretations, so you can check what each part demands without reading the Chinese text. The clause library and its English interpretations are the heart of the site; plan coverage is described on the plans page.",
+  "heroText": "China's smart home interoperability standard is being written as five mandatory national-standard drafts (IISH). This site gives export-compliance engineers and product teams the map and a clause-by-clause library of English interpretations, so you can check what each part demands without reading the Chinese text. The clause library and its English interpretations are the heart of the site; plan coverage is described on the plans page.",
   "ctas": [
     {
       "label": "Browse the clause library",
@@ -19,7 +19,7 @@
     {
       "id": "answer",
       "title": "What this standard asks of your product",
-      "body": "The five parts are drafted as mandatory national standards for smart home interconnection and interoperability (互联互通, IISH), developed under SAMR and SAC: requirements for LAN access, the supporting test and instruction parts, the thing model and the security specification. Nothing is published yet, and no official numbers or dates have been announced. The search box above is live: type a clause number such as IF-07, a product category such as lighting or a topic such as security, press Search clauses and the matching rows appear below it, each marked with its part and whether its interpretation is free or paid."
+      "body": "The five parts are drafted as mandatory national standards for smart home interconnection and interoperability (IISH), developed under SAMR and SAC: requirements for LAN access, the supporting test and instruction parts, the thing model and the security specification. Nothing is published yet, and no official numbers or dates have been announced. The search box above is live: type a clause number such as IF-07, a product category such as lighting or a topic such as security, press Search clauses and the matching rows appear below it, each marked with its part and whether its interpretation is free or paid."
     },
     {
       "id": "standards-map",
