@@ -39,23 +39,27 @@ export function searchClauses(
   return data.records
     .filter((r) => (collection === "all" ? true : r.collection === collection))
     .map((r) => {
-      const haystack = [
-        r.clause,
-        r.clauseId,
-        r.title,
-        r.chapter,
-        r.partLabel,
-        r.excerptZh,
-        r.interpretationEn,
-        r.tags.join(" "),
-      ]
-        .join(" ")
-        .toLowerCase();
-      const hits = terms.filter((t) => haystack.includes(t)).length;
-      return { r, hits, exact: r.clause.toLowerCase() === q || r.clauseId.toLowerCase() === q };
+      const clauseText = `${r.clause} ${r.clauseId}`.toLowerCase();
+      const headText = `${r.title} ${r.chapter} ${r.tags.join(" ")}`.toLowerCase();
+      const bodyText = `${r.partLabel} ${r.excerptZh} ${r.interpretationEn}`.toLowerCase();
+      const allText = `${clauseText} ${headText} ${bodyText}`;
+      const hits = terms.filter((t) => allText.includes(t)).length;
+      // A term found in the clause number, title or tags outweighs a term
+      // found only in the prose, so a tag query ("binding") ranks the clause
+      // tagged with it over one that merely mentions the word in a body.
+      const score =
+        terms.reduce(
+          (s, t) =>
+            s +
+            (clauseText.includes(t) ? 4 : 0) +
+            (headText.includes(t) ? 3 : 0) +
+            (bodyText.includes(t) ? 1 : 0),
+          0,
+        ) || hits;
+      return { r, hits, score, exact: r.clause.toLowerCase() === q || r.clauseId.toLowerCase() === q };
     })
     .filter((m) => m.hits === terms.length || m.exact)
-    .sort((a, b) => Number(b.exact) - Number(a.exact) || b.hits - a.hits)
+    .sort((a, b) => Number(b.exact) - Number(a.exact) || b.score - a.score)
     .slice(0, limit)
     .map((m) => m.r);
 }

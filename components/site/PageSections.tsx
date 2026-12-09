@@ -10,7 +10,7 @@ export function PageSections({ sections, ctaLabelFor }: {
   return (
     <>
       {sections.map((section, i) => (
-        <section className="ss-section" key={section.id} aria-labelledby={`sec-${section.id}`}>
+        <section className="ss-section" id={section.id} key={section.id} aria-labelledby={`sec-${section.id}`}>
           <div className="container section-grid">
             <div className="section-body">
               <h2 id={`sec-${section.id}`}>{section.title}</h2>

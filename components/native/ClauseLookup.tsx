@@ -37,7 +37,7 @@ export default function ClauseLookup() {
   };
 
   return (
-    <div className="tool-card surface-card" id="lookup" data-tool="clause-lookup" data-capability="clause-lookup" role="region" aria-label="Clause lookup">
+    <div className="tool-card surface-card" id="lookup" data-tool="clause-lookup" data-capability="clause-lookup" data-operation="tool-spec" data-state={submitted ? "result" : "idle"} role="region" aria-label="Clause lookup">
       <form
         className="tool-form"
         onSubmit={(e) => {
@@ -53,6 +53,7 @@ export default function ClauseLookup() {
               type="text"
               name="q"
               data-clause-input
+              data-tool-input="q"
               value={q}
               placeholder="e.g. 7.2, binding, thing model"
               autoComplete="off"
@@ -65,6 +66,7 @@ export default function ClauseLookup() {
               id="clause-collection"
               name="collection"
               data-collection-select
+              data-tool-input="collection"
               value={collection}
               onChange={(e) => setCollection(e.target.value as "all" | "draft" | "published")}
             >
@@ -74,20 +76,23 @@ export default function ClauseLookup() {
             </select>
           </div>
         </div>
-        <button
-          type="submit"
-          className="btn-primary tool-submit"
-          data-clause-submit
-          aria-disabled={!ready}
-          onClick={(e) => {
-            if (!ready) {
-              e.preventDefault();
-              (document.getElementById("clause-q") as HTMLInputElement | null)?.focus();
-            }
-          }}
-        >
-          {ready ? "Look up the clause" : "Enter a clause number or topic"}
-        </button>
+        <div className="tool-actions capability-actions">
+          <button
+            type="submit"
+            className="btn-primary tool-submit"
+            data-clause-submit
+            data-jtbd-action
+            aria-disabled={!ready}
+            onClick={(e) => {
+              if (!ready) {
+                e.preventDefault();
+                (document.getElementById("clause-q") as HTMLInputElement | null)?.focus();
+              }
+            }}
+          >
+            {ready ? "Look up the clause" : "Enter a clause number or topic"}
+          </button>
+        </div>
         <div className="tool-examples">
           <span>Try an example:</span>
           <button type="button" className="example-chip" onClick={() => runExample("binding", "all")}>binding</button>
