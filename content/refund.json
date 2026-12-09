@@ -1,6 +1,6 @@
 {
-  "title": "Refund & Cancellation Policy - China Smart Home Interoperability Standard Iish",
-  "description": "How refunds and cancellations work on iish.homes: monthly and yearly plans, one-time draft-part purchases, and how to request a refund through the contact form.",
+  "title": "Refund & Cancellation Policy - China Smart Home Interoperability",
+  "description": "How refunds and cancellations work on iish.homes: the Pro and Team monthly plans, and how to request a refund through the contact form.",
   "h1": "Refunds and Cancellations",
   "heroText": "",
   "ctas": [
@@ -19,7 +19,7 @@
     {
       "id": "how-refunds-work",
       "title": "How refunds work",
-      "body": "China Smart Home Interoperability Standard Iish sells monthly and yearly plans plus one-time purchases, and every payment runs through Stripe. This page states what you can expect back and when, in plain terms."
+      "body": "China Smart Home Interoperability Standard Iish sells two monthly plans (Pro and Team), and every payment runs through the site's own payment provider. This page states what you can expect back and when, in plain terms."
     },
     {
       "id": "subscriptions",
@@ -36,14 +36,14 @@
         },
         {
           "title": "How the money comes back",
-          "body": "Refunds go back to the original payment method through Stripe."
+          "body": "Refunds go back to the original payment method through the payment provider."
         }
       ]
     },
     {
       "id": "one-time-purchases",
       "title": "One-time purchases",
-      "body": "Single Part ($99) and All Five Parts ($395) are one-time purchases of clause-level English interpretation for the five mandatory draft parts, including the Part 5 security specifications.",
+      "body": "Pro and Team are monthly subscriptions to clause-level English interpretation for all five mandatory draft parts, including the Part 5 security specifications. Cancelling stops the next charge; the interpretation stays readable to the end of the period already paid.",
       "items": [
         {
           "title": "If a file fails",
@@ -58,7 +58,7 @@
     {
       "id": "how-to-request",
       "title": "How to request a refund",
-      "body": "Refunds are handled by a person, not a form button. Use the message form on the contact page and include the email address you paid with, the plan or purchase, the date of the charge, and one line on what went wrong. We read every message, and an approved refund is issued to your original payment method through Stripe."
+      "body": "Refunds are handled by a person, not a form button. Use the message form on the contact page and include the email address you paid with, the plan or purchase, the date of the charge, and one line on what went wrong. We read every message, and an approved refund is issued to your original payment method through the payment provider."
     }
   ],
   "schema": {

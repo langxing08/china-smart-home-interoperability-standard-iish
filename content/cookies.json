@@ -1,35 +1,25 @@
 {
-  "title": "Cookie Notice",
-  "description": "What cookies iish.homes sets, why, and how to control them in your browser.",
-  "h1": "Cookie Notice",
-  "heroText": "This site sets a small number of cookies: ones that keep your session working if you sign in, and privacy-friendly analytics that tell us which pages are read. No advertising cookies are used.",
-  "ctas": [
-    {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — China Smart Home Interoperability Standard Iish",
+  "description": "Cookie Policy for China Smart Home Interoperability Standard Iish: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for China Smart Home Interoperability Standard Iish. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What we set",
-      "body": "Session cookies keep you signed in. Analytics cookies measure page views without identifying you. Nothing on this site tracks you across other websites."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated and dated before they are set."
     },
     {
-      "id": "controlling-cookies",
-      "title": "Controlling cookies",
-      "body": "Your browser's settings let you block or delete cookies at any time. Blocking them may sign you out, but the free pages of the site remain fully readable without cookies."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks and standard designations remain the property of their respective owners, and official standard texts are published by their issuing bodies only."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Notice",
-    "publisher": {
-      "@type": "Organization",
-      "name": "China Smart Home Interoperability Standard Iish",
-      "url": "https://iish.homes/"
-    }
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-09"
   }
 }

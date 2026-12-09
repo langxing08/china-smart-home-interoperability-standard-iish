@@ -57,7 +57,7 @@
       "items": [
         {
           "title": "Part overviews",
-          "body": "The standards map lists every part with its focus, including the published GB/T 46456.1-2025 and the five mandatory drafts."
+          "body": "The standards map lists every part with its focus, including the published IISH Part 1 and the five mandatory drafts."
         },
         {
           "title": "Clause depth",
@@ -73,7 +73,7 @@
   "faq": [
     {
       "question": "Is this one standard or several?",
-      "answer": "A series. One goal — devices from different vendors working together locally — is split into five parts covering LAN access, its test methods, a common command set, the thing model and security specifications, with GB/T 46456 as the published entry so far."
+      "answer": "A series. One goal — devices from different vendors working together locally — is split into five parts covering LAN access, its test methods, a common command set, the thing model and security specifications, with IISH as the published entry so far."
     },
     {
       "question": "Does compliance apply outside China?",
@@ -112,7 +112,7 @@
             "name": "Is this one standard or several?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A series. One goal — devices from different vendors working together locally — is split into five parts covering LAN access, its test methods, a common command set, the thing model and security specifications, with GB/T 46456 as the published entry so far."
+              "text": "A series. One goal — devices from different vendors working together locally — is split into five parts covering LAN access, its test methods, a common command set, the thing model and security specifications, with IISH as the published entry so far."
             }
           },
           {

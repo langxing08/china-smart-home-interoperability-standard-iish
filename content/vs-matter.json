@@ -1,8 +1,8 @@
 {
-  "title": "GB/T 46456 vs Matter: What Compliance Teams Need to Know",
-  "description": "GB/T 46456 and Matter compared in plain terms: scope, governance, network model, device description and certification — and what a vendor selling into China should do.",
-  "h1": "GB/T 46456 vs Matter: What Compliance Teams Need to Know",
-  "heroText": "If you build smart home devices, you will likely meet both GB/T 46456 and Matter. They solve the same problem — devices from different vendors working together — but they answer to different regulators, run on different assumptions, and certify through different bodies. This page compares them where the difference changes your decisions. The Chinese series is read on a draft basis; the officially published text governs.",
+  "title": "IISH vs Matter: What Compliance Teams Need to Know",
+  "description": "IISH and Matter compared in plain terms: scope, governance, network model, device description and certification — and what a vendor selling into China should do.",
+  "h1": "IISH vs Matter: What Compliance Teams Need to Know",
+  "heroText": "If you build smart home devices, you will likely meet both IISH and Matter. They solve the same problem — devices from different vendors working together — but they answer to different regulators, run on different assumptions, and certify through different bodies. This page compares them where the difference changes your decisions. The Chinese series is read on a draft basis; the officially published text governs.",
   "ctas": [
     {
       "label": "See the full comparison page",
@@ -21,10 +21,10 @@
       "title": "The two standards side by side",
       "body": "Six dimensions decide most compliance questions. Read the row that matches your next decision first.",
       "table": {
-        "caption": "GB/T 46456 series and Matter, compared on the dimensions that change decisions",
+        "caption": "IISH series and Matter, compared on the dimensions that change decisions",
         "columns": [
           "Dimension",
-          "GB/T 46456 series",
+          "IISH series",
           "Matter"
         ],
         "rows": [
@@ -36,8 +36,7 @@
             ],
             "status": "unconfirmed",
             "recordKey": "vs-matter-scope",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
@@ -47,8 +46,7 @@
             ],
             "status": "unconfirmed",
             "recordKey": "vs-matter-governance",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
@@ -58,8 +56,7 @@
             ],
             "status": "unconfirmed",
             "recordKey": "vs-matter-network",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
@@ -69,8 +66,7 @@
             ],
             "status": "unconfirmed",
             "recordKey": "vs-matter-model",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
@@ -80,8 +76,7 @@
             ],
             "status": "unconfirmed",
             "recordKey": "vs-matter-commands",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
@@ -91,8 +86,7 @@
             ],
             "status": "unconfirmed",
             "recordKey": "vs-matter-cert",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           }
         ],
         "lastCheckedAt": "2026-12-09"
@@ -105,7 +99,7 @@
       "items": [
         {
           "title": "Market access in China",
-          "body": "Matter certification does not satisfy a mandatory Chinese requirement. A product line sold in China needs to pass the GB/T 46456 series on top of whatever else it already carries."
+          "body": "Matter certification does not satisfy a mandatory Chinese requirement. A product line sold in China needs to pass the IISH series on top of whatever else it already carries."
         },
         {
           "title": "Engineering overlap, not reuse",
@@ -136,15 +130,15 @@
     },
     {
       "question": "Which one wins in China?",
-      "answer": "For devices sold in China, the mandatory national standards decide market access once published. Matter remains a feature vendors may offer, but it does not substitute for GB/T 46456 series compliance."
+      "answer": "For devices sold in China, the mandatory national standards decide market access once published. Matter remains a feature vendors may offer, but it does not substitute for IISH series compliance."
     },
     {
-      "question": "Is GB/T 46456 derived from Matter?",
+      "question": "Is IISH derived from Matter?",
       "answer": "No evidence supports that. The two were developed separately by different bodies, and their device models, command vocabularies and certification routes are defined independently."
     },
     {
       "question": "Where can I compare them clause by clause?",
-      "answer": "The dedicated GB/T 46456 vs Matter comparison goes deeper, and paid plans add clause-level interpretation with difference tracking, so a change in either draft reaches you within 48 hours."
+      "answer": "The dedicated IISH vs Matter comparison goes deeper, and paid plans add clause-level interpretation with difference tracking, so a change in either draft reaches you within 48 hours."
     }
   ],
   "schema": {
@@ -152,7 +146,7 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "GB/T 46456 vs Matter: What Compliance Teams Need to Know",
+        "headline": "IISH vs Matter: What Compliance Teams Need to Know",
         "author": {
           "@type": "Organization",
           "name": "China Smart Home Interoperability Standard Iish"
@@ -179,12 +173,12 @@
             "name": "Which one wins in China?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "For devices sold in China, the mandatory national standards decide market access once published. Matter remains a feature vendors may offer, but it does not substitute for GB/T 46456 series compliance."
+              "text": "For devices sold in China, the mandatory national standards decide market access once published. Matter remains a feature vendors may offer, but it does not substitute for IISH series compliance."
             }
           },
           {
             "@type": "Question",
-            "name": "Is GB/T 46456 derived from Matter?",
+            "name": "Is IISH derived from Matter?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No evidence supports that. The two were developed separately by different bodies, and their device models, command vocabularies and certification routes are defined independently."
@@ -195,7 +189,7 @@
             "name": "Where can I compare them clause by clause?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The dedicated GB/T 46456 vs Matter comparison goes deeper, and paid plans add clause-level interpretation with difference tracking, so a change in either draft reaches you within 48 hours."
+              "text": "The dedicated IISH vs Matter comparison goes deeper, and paid plans add clause-level interpretation with difference tracking, so a change in either draft reaches you within 48 hours."
             }
           }
         ]

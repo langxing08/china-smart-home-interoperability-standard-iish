@@ -1,14 +1,9 @@
 {
-  "title": "China Smart Home Interoperability Standard Iish: GB/T 46456 Guide",
-  "description": "China Smart Home Interoperability Standard Iish explains GB/T 46456 and the five mandatory drafts in English: clause library, timeline, Matter interoperability comparison, and change alerts.",
-  "h1": "China Smart Home Interoperability Standards, Explained in English",
-  "heroText": "China's smart home interoperability rules now reach every device you export there: the national standard GB/T 46456.1-2025 is already in force, and five mandatory national standard drafts covering LAN access, testing, commands, device models and security are moving through the official process. This site turns both into clause-level English interpretation, so your compliance team can check what each clause asks of your product without reading Chinese or buying a translation PDF for every part.",
+  "title": "China Smart Home Interoperability Standard Iish: IISH Guide",
+  "description": "China Smart Home Interoperability Standard Iish explains IISH and the five mandatory drafts in English: clause library, timeline, Matter interoperability comparison, and change alerts.",
+  "h1": "China Smart Home Interoperability Standard IISH, Explained in English",
+  "heroText": "China's smart home interoperability rules now reach every device you export there: the mandatory national standard series IISH (Interconnection and Intercommunication of Smart Home) is being finalised, with five draft parts covering LAN access, test methods, commands, device models and security moving through the official process. This site turns both into clause-level English interpretation, so your compliance team can check what each clause asks of your product without reading Chinese or buying a translation PDF for every part.",
   "ctas": [
-    {
-      "label": "Open the clause library",
-      "href": "/clause-library/",
-      "primary": true
-    },
     {
       "label": "See how it compares to Matter",
       "href": "/vs-matter/",
@@ -19,11 +14,11 @@
     {
       "id": "answer",
       "title": "What this site does",
-      "body": "Every device that joins a Chinese smart home ecosystem has to interconnect the way the national standard defines: discovery, network configuration, authentication, control, status reporting and maintenance upgrades over the local network. GB/T 46456.1-2025, the published Part 1, describes the architecture and the requirements for execution devices, control devices, gateways and service platforms. The five mandatory drafts extend that into required access, test methods, a public instruction set, a thing model and security specifications. This site reads those texts clause by clause and explains each one in English: what it requires, which devices it covers, and what changes between drafts. The interpretations are written here from the source texts; the official Chinese text stays free on the state platform, and the site does not sell standard documents.",
+      "body": "Every device that joins a Chinese smart home ecosystem has to interconnect the way the national standard defines: discovery, network configuration, authentication, control, status reporting and maintenance upgrades over the local network. Draft Part 1 describes the architecture and the requirements for execution devices, control devices, gateways and service platforms; the later parts cover LAN access test methods, a public instruction set, the thing model and security specifications. This site reads those texts clause by clause and explains each one in English: what it requires, which devices it covers, and what changes between drafts. The interpretations are written here from the draft texts; every page carries the draft-basis notice, and the site does not sell standard documents.",
       "items": [
         {
           "title": "Published standard, explained free",
-          "body": "The clause library covers GB/T 46456, its related standards and the local-interconnection standard T/CHEAA 0049-2025, clause by clause in English, free to read."
+          "body": "The clause library covers IISH, its related standards and the local-interconnection standard T/CHEAA 0049-2025, clause by clause in English, free to read."
         },
         {
           "title": "Mandatory drafts, tracked",
@@ -45,17 +40,16 @@
         "rows": [
           {
             "cells": [
-              "GB/T 46456.1-2025",
+              "IISH Part 1",
               "Architecture and general requirements: execution devices, control devices, gateways, service platforms",
               "Issued 2025-10-05, effective 2026-02-01"
             ],
             "status": "working",
-            "recordKey": "gbt-46456-1-2025",
+            "recordKey": "iish-part-1",
             "evidenceRefs": [
               "ev_012"
             ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-08"
           },
           {
             "cells": [
@@ -106,13 +100,13 @@
     {
       "id": "who-its-for",
       "title": "Who this is for",
-      "body": "Export compliance engineers and product engineers at smart home device makers outside China. Your job is to answer, before launch: which clauses apply to this product, what each requires, and what will change when the mandatory standards take effect. The free pages answer the first two for the published standard; the subscription answers them for the drafts, and the difference tracking and 48-hour alerts keep the answers current. The [timeline](/timeline/) lists every dated step in the series, the [comparison with Matter interoperability](/vs-matter/) shows where the Chinese requirements and the Matter specification agree and diverge, and the [methodology](/methodology/) page explains how each interpretation is written and checked. Questions about coverage go through the [contact page](/contact/)."
+      "body": "Export compliance engineers and product engineers at smart home device makers outside China. Your job is to answer, before launch: which clauses apply to this product, what each requires, and what will change as the mandatory standards are finalised. The free pages answer the first two for the drafts; the subscription adds difference tracking and 48-hour alerts that keep the answers current. The [timeline](/timeline/) lists every dated step in the series, the [comparison with Matter interoperability](/vs-matter/) shows where the Chinese requirements and the Matter specification agree and diverge, and the [methodology](/methodology/) page explains how each interpretation is written and checked. Questions about coverage go through the [contact page](/contact/)."
     }
   ],
   "faq": [
     {
       "question": "What does IISH stand for?",
-      "answer": "The site uses IISH as its own shorthand for the Interconnection and Intercommunication of Smart Home standard series, the family of Chinese national standards usually cited as GB/T 46456. It is not an official abbreviation used by the standards bodies. The official titles read Interconnection and intercommunication of smart home, with a part number for each document."
+      "answer": "The site uses IISH as its own shorthand for the Interconnection and Intercommunication of Smart Home standard series, the family of Chinese national standards usually cited as IISH. It is not an official abbreviation used by the standards bodies. The official titles read Interconnection and intercommunication of smart home, with a part number for each document."
     },
     {
       "question": "Is this site an official Chinese government source?",
@@ -120,15 +114,15 @@
     },
     {
       "question": "How does the Chinese standard relate to Matter interoperability?",
-      "answer": "They solve the same job — devices from different brands working together in one home — under different rules. GB/T 46456 defines a Chinese national architecture with execution devices, control devices, gateways and service platforms, while Matter is a multinational connectivity specification. The dedicated comparison page maps clause areas against each other honestly, including where the Chinese standard asks for things Matter does not."
+      "answer": "They solve the same job — devices from different brands working together in one home — under different rules. IISH defines a Chinese national architecture with execution devices, control devices, gateways and service platforms, while Matter is a multinational connectivity specification. The dedicated comparison page maps clause areas against each other honestly, including where the Chinese standard asks for things Matter does not."
     },
     {
       "question": "What is free and what is paid?",
-      "answer": "Everything about the published standards is free: the clause library, the timeline and the Matter comparison. The paid subscription covers the five mandatory draft parts: clause-level English interpretation, difference tracking between draft versions, and an alert within 48 hours of a draft change. Prices are on the pricing page."
+      "answer": "Everything in the clause library, the timeline and the Matter comparison is free. The paid subscription covers the five mandatory draft parts: clause-level English interpretation, difference tracking between draft versions, and an alert within 48 hours of a draft change. Prices are on the pricing page."
     },
     {
       "question": "Can I buy the standard text here?",
-      "answer": "No. This site does not sell or distribute standard documents. The official Chinese text of GB/T 46456.1-2025 can be previewed free on the state standards platform, and paid English translations are sold by third parties such as chinastandards.org (as of 8 Dec 2026). This site sells its own written interpretations, not the texts."
+      "answer": "No. This site sells its own written interpretations, not the standards themselves. The draft texts are not sold here; each clause entry explains the requirement in its own words and carries the draft-basis notice: the officially published text prevails."
     }
   ],
   "schema": {
@@ -140,7 +134,7 @@
         "name": "What does IISH stand for?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The site uses IISH as its own shorthand for the Interconnection and Intercommunication of Smart Home standard series, the family of Chinese national standards usually cited as GB/T 46456. It is not an official abbreviation used by the standards bodies."
+          "text": "The site uses IISH as its own shorthand for the Interconnection and Intercommunication of Smart Home standard series, the family of Chinese national standards usually cited as IISH. It is not an official abbreviation used by the standards bodies."
         }
       },
       {
@@ -164,7 +158,7 @@
         "name": "What is free and what is paid?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Everything about the published standards is free: the clause library, the timeline and the Matter comparison. The paid subscription covers the five mandatory draft parts with clause-level interpretation, difference tracking and 48-hour alerts."
+          "text": "Everything in the clause library, the timeline and the Matter comparison is free. The paid subscription covers the five mandatory draft parts with clause-level interpretation, difference tracking and 48-hour alerts."
         }
       },
       {

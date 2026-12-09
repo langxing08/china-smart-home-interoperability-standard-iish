@@ -36,8 +36,7 @@
             ],
             "status": "unconfirmed",
             "recordKey": "oneconnect-part-1",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
@@ -47,8 +46,7 @@
             ],
             "status": "unconfirmed",
             "recordKey": "oneconnect-part-2",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
@@ -58,8 +56,7 @@
             ],
             "status": "unconfirmed",
             "recordKey": "oneconnect-part-3",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
@@ -69,8 +66,7 @@
             ],
             "status": "unconfirmed",
             "recordKey": "oneconnect-part-4",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
@@ -80,8 +76,7 @@
             ],
             "status": "unconfirmed",
             "recordKey": "oneconnect-part-5",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           }
         ],
         "lastCheckedAt": "2026-12-09"
@@ -90,7 +85,7 @@
     {
       "id": "one-naming",
       "title": "One programme, several names",
-      "body": "Vendors and press call the programme OneConnect; the standards themselves are the interconnection series drafted as mandatory national standards, with GB/T 46456 as the published entry of the series. This site uses OneConnect for the programme and the part names for the documents.",
+      "body": "Vendors and press call the programme OneConnect; the standards themselves are the interconnection series drafted as mandatory national standards, with IISH as the published entry of the series. This site uses OneConnect for the programme and the part names for the documents.",
       "image": {
         "src": "/images/five-parts-devices.png",
         "alt": "Smart home devices of several kinds, the products the unified series covers",
@@ -126,11 +121,11 @@
   "faq": [
     {
       "question": "Is OneConnect the official name of the standards?",
-      "answer": "OneConnect is the shorthand the industry uses for the unified smart home interconnection series. The documents themselves are the series of interconnection standards for smart home devices, drafted as mandatory national standards, with GB/T 46456 as the first published part."
+      "answer": "OneConnect is the shorthand the industry uses for the unified smart home interconnection series. The documents themselves are the series of interconnection standards for smart home devices, drafted as mandatory national standards, with IISH as the first published part."
     },
     {
       "question": "Are all five parts published yet?",
-      "answer": "Parts are at different stages: the series drafts circulate while GB/T 46456.1-2025 is the published current edition of Part 1. Part numbers on the unpublished drafts appear as GB XXXXX placeholders until assigned."
+      "answer": "Parts are at different stages: the series drafts circulate while IISH Part 1 is the published current edition of Part 1. Part numbers on the unpublished drafts appear as GB XXXXX placeholders until assigned."
     },
     {
       "question": "Do I need all five parts for my product?",
@@ -165,7 +160,7 @@
             "name": "Is OneConnect the official name of the standards?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "OneConnect is the shorthand the industry uses for the unified smart home interconnection series. The documents themselves are the series of interconnection standards for smart home devices, drafted as mandatory national standards, with GB/T 46456 as the first published part."
+              "text": "OneConnect is the shorthand the industry uses for the unified smart home interconnection series. The documents themselves are the series of interconnection standards for smart home devices, drafted as mandatory national standards, with IISH as the first published part."
             }
           },
           {
@@ -173,7 +168,7 @@
             "name": "Are all five parts published yet?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Parts are at different stages: the series drafts circulate while GB/T 46456.1-2025 is the published current edition of Part 1. Part numbers on the unpublished drafts appear as GB XXXXX placeholders until assigned."
+              "text": "Parts are at different stages: the series drafts circulate while IISH Part 1 is the published current edition of Part 1. Part numbers on the unpublished drafts appear as GB XXXXX placeholders until assigned."
             }
           },
           {

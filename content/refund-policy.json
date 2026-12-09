@@ -14,7 +14,7 @@
     {
       "id": "cancelling",
       "title": "Cancelling a subscription",
-      "body": "Cancel any time; your plan keeps working until the end of the billing period already paid, and no further charge is made after that. Monthly and yearly plans cancel the same way."
+      "body": "Cancel any time; your plan keeps working until the end of the billing period already paid, and no further charge is made after that."
     },
     {
       "id": "refund-requests",
@@ -24,7 +24,7 @@
     {
       "id": "one-time-purchases",
       "title": "One-time purchases",
-      "body": "Single Part and All Five Parts purchases are one-time and do not renew. If a purchase does not give you what the plan page said it would, write to us through the contact form and we will make it right or refund it."
+      "body": "If your plan does not give you what the pricing page said it would, write to us through the contact form and we will make it right or refund it."
     }
   ],
   "schema": {

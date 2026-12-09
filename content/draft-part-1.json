@@ -2,7 +2,7 @@
   "title": "Smart Home Interconnection Draft Part 1: LAN Access Requirements",
   "description": "Read Draft Part 1 clause by clause in English: what the LAN access requirements demand of a smart home device, and how Part 2 tests them.",
   "h1": "Draft Part 1: LAN Access Requirements, Clause by Clause",
-  "heroText": "Part 1 of the mandatory draft series defines what a smart home device must do to join and operate on a home local network. This page walks its structure clause by clause in English and shows how each requirement pairs with a test method. Draft basis: the published standard text prevails.",
+  "heroText": "Part 1 of the mandatory draft series defines what a smart home device must do to join and operate on a home local network. This page walks its structure clause by clause in English and shows how each requirement pairs with a test method. Draft basis: subject to the officially published text.",
   "ctas": [],
   "sections": [
     {

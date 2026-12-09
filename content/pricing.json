@@ -1,43 +1,40 @@
 {
   "title": "China Smart Home Interoperability Standard Iish: Plans & Pricing",
-  "description": "Plans for clause-level interpretation of the five draft parts, difference tracking and 48-hour change alerts. Subscriptions from $79/month; single-part packs from $99.",
+  "description": "Plans for clause-level English interpretation of the five draft parts, difference tracking and 48-hour change alerts. Free to start; Pro from $79/month; Team from $199/month.",
   "h1": "Plans & Pricing: Draft Clause Interpretation and Change Alerts",
-  "heroText": "Every plan unlocks clause-level English interpretation of China's five smart home interoperability draft parts. Subscriptions add difference tracking and alerts within 48 hours of a change; one-time packs buy a fixed set of parts outright. Draft basis: the officially published text prevails.",
+  "heroText": "Every paid plan unlocks clause-level English interpretation of China's five smart home interoperability draft parts. Pro adds difference tracking and alerts within 48 hours of a change; Team adds 5 seats for one organization. Draft basis: the officially published text prevails.",
   "ctas": [
     {
-      "label": "Start Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "label": "Browse the clause library",
+      "href": "/clauses/",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Compliance teams, product managers and certification engineers choose a subscription when they need to know the moment a clause changes. A one-time pack suits a single project with one deliverable. All paid plans include the five draft parts.",
+      "body": "Compliance teams, product managers and certification engineers choose Pro when they need to know the moment a clause changes, and Team when several people read the same interpretation. Start free to see how we read a standard before paying. Every price is what checkout charges.",
       "items": [
         {
           "title": "Free — $0",
           "body": "Published-standard explainers, the timeline and comparisons. No draft clause interpretation, no alerts. The way to see how we read a standard before paying."
         },
         {
-          "title": "Pro — $79/month (save 17% with yearly at $790/year)",
+          "title": "Pro — $79/month (or $790/year, billed yearly)",
           "body": "Clause interpretation of all 5 draft parts, difference tracking, alerts within 48 hours of a change. 1 seat. For a single compliance or product owner."
         },
         {
-          "title": "Team — $199/month (save 17% with yearly at $1990/year)",
+          "title": "Team — $199/month (or $1990/year, billed yearly)",
           "body": "Everything in Pro with 5 seats, so engineers and QA read the same interpretation. All 5 draft parts, 48-hour alerts, difference tracking."
         },
         {
           "title": "Single Part — $99 once",
-          "body": "Clause interpretation of 1 draft part, yours permanently. No difference tracking, no alerts. Best for a fixed audit on one part."
+          "body": "One-time purchase of clause interpretation for a single draft part — pick Part 1 (LAN access), Part 4 (thing model) or Part 5 (security). No subscription."
         },
         {
           "title": "All Five Parts — $395 once",
-          "body": "Clause interpretation of all 5 draft parts, yours permanently. No difference tracking, no alerts. Best when you need the full set once, not ongoing monitoring."
+          "body": "One-time purchase of clause interpretation for all five draft parts, at a saving over five Single Part purchases. No subscription."
         }
       ],
       "image": {
@@ -50,7 +47,7 @@
     {
       "id": "comparison",
       "title": "What differs between plans",
-      "body": "One row per difference. Everything not listed here is identical across paid plans.",
+      "body": "One row per difference. Everything not listed here is identical across paid plans. Every price is what checkout charges.",
       "table": {
         "caption": "Plan comparison",
         "columns": [
@@ -66,7 +63,7 @@
             "cells": [
               "Free",
               "$0",
-              "—",
+              "1",
               "0 (explainers only)",
               "No",
               "No"
@@ -97,7 +94,7 @@
               "Single Part",
               "$99 once",
               "1",
-              "1",
+              "1 (your choice)",
               "No",
               "No"
             ]
@@ -125,23 +122,23 @@
   "faq": [
     {
       "question": "What do I get that the free pages do not have?",
-      "answer": "Paid plans add clause-level interpretation of the five draft parts, difference tracking between versions, and alerts within 48 hours of a change. Free covers published-standard explainers, the timeline and comparisons only."
+      "answer": "Pro and Team add clause-level interpretation of the five draft parts, difference tracking between versions, and alerts within 48 hours of a change. Free covers published-standard explainers, the timeline and comparisons only. Single Part and All Five Parts buy the same clause interpretation as a one-time purchase, without alerts or difference tracking."
     },
     {
-      "question": "How does billing work for subscriptions?",
-      "answer": "Pro bills $79 monthly or $790 yearly; Team bills $199 monthly or $1990 yearly. Yearly billing saves about two months. Checkout runs through Stripe, and the subscription renews until you cancel."
+      "question": "How does billing work?",
+      "answer": "Pro bills $79 monthly (or $790 billed yearly) and Team $199 monthly (or $1990 billed yearly), renewing until you cancel. Single Part ($99) and All Five Parts ($395) are one-time purchases and never renew. The price beside each plan is the only price, and it is the same price checkout charges."
     },
     {
       "question": "How do I cancel, and what happens to my access?",
-      "answer": "Cancel anytime from your account. Access and alerts continue to the end of the paid period, then stop. The one-time packs never renew and never expire, so cancelling does not affect them."
+      "answer": "Cancel a subscription anytime from your account. Access and alerts continue to the end of the paid period, then stop. One-time purchases never need cancelling."
     },
     {
       "question": "What is your refund policy?",
-      "answer": "Refunds and cancellation terms are stated in full on our [Refund and Cancellation Policy](/refund-policy/) page. In short: subscriptions can be cancelled anytime and run to the end of the paid period; one-time packs are covered by the terms on that page."
+      "answer": "Refunds and cancellation terms are stated in full on our [Refund and Cancellation Policy](/refund-policy/) page. In short: subscriptions can be cancelled anytime and run to the end of the paid period."
     },
     {
-      "question": "Can I upgrade from a one-time pack to a subscription later?",
-      "answer": "Yes. A pack gives you permanent clause interpretation of the parts you bought; a subscription adds difference tracking and 48-hour alerts across all five parts. Buy the subscription whenever monitoring becomes the need."
+      "question": "Can I upgrade from Pro to Team later?",
+      "answer": "Yes. Team carries everything Pro gives — all five draft parts, difference tracking, 48-hour alerts — with 5 seats for one organization instead of one."
     }
   ],
   "schema": {
@@ -157,26 +154,20 @@
         "offers": [
           {
             "@type": "Offer",
+            "name": "Free",
+            "price": "0.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
             "name": "Pro",
             "price": "79.00",
             "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "790.00",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
             "name": "Team",
             "price": "199.00",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Team yearly",
-            "price": "1990.00",
             "priceCurrency": "USD"
           },
           {
@@ -198,10 +189,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does billing work for subscriptions?",
+            "name": "How does billing work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro bills $79 monthly or $790 yearly; Team bills $199 monthly or $1990 yearly. Yearly billing saves about two months. Checkout runs through Stripe, and the subscription renews until you cancel."
+              "text": "Pro bills $79 monthly (or $790 billed yearly) and Team $199 monthly (or $1990 billed yearly), renewing until you cancel. Single Part ($99) and All Five Parts ($395) are one-time purchases and never renew."
             }
           }
         ]

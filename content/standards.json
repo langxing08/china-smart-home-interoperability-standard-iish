@@ -1,8 +1,8 @@
 {
-  "title": "GB/T 46456: China's Smart Home Interconnection Standard Series",
-  "description": "The GB/T 46456 series explained part by part: what each part covers, which editions are published, and how the mandatory draft series relates to it.",
-  "h1": "GB/T 46456: China's Smart Home Interconnection Standard Series",
-  "heroText": "GB/T 46456 is China's national standard series for smart home interconnection and intercommunication. This guide maps the whole series: what each part requires, which edition is current, and how it sits beside the five mandatory draft standards. Every page on this site interprets draft and published texts in English, and the published standard text always prevails.",
+  "title": "IISH: China's Smart Home Interconnection Standard Series",
+  "description": "The IISH series explained part by part: what each draft part covers, how the five parts fit together, and what is still pending.",
+  "h1": "IISH: China's Smart Home Interconnection Standard Series",
+  "heroText": "IISH is China's national standard series for smart home interconnection and intercommunication. This guide maps the whole series: what each of the five draft parts requires, how they fit together, and where each part stands in the official process. Every page on this site interprets the draft texts in English, and the officially published text prevails once each part is published.",
   "ctas": [],
   "sections": [
     {
@@ -10,7 +10,7 @@
       "title": "How the series is structured",
       "body": "The series is numbered like most Chinese national standards: one number, one part per subject. Part 1 carries the access requirements every device must meet, and later parts carry the methods used to check them.",
       "table": {
-        "caption": "GB/T 46456 series at a glance",
+        "caption": "IISH series at a glance",
         "columns": [
           "Standard",
           "Part",
@@ -20,39 +20,36 @@
         "rows": [
           {
             "cells": [
-              "GB/T 46456.1-2025",
+              "IISH Part 1",
               "Part 1",
               "Interconnection of information technology equipment — requirements for smart home LAN access",
               "Current edition"
             ],
             "status": "working",
-            "recordKey": "gb-t-46456-1-2025",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "recordKey": "iish-part-1",
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
-              "GB/T 46456.2",
+              "IISH",
               "Part 2",
               "Test methods used to check Part 1 conformance",
               "See Part 2 page"
             ],
             "status": "unconfirmed",
-            "recordKey": "gb-t-46456-2",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "recordKey": "iish-part-2",
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
-              "GB/T 46456.3",
+              "IISH",
               "Part 3",
               "Common command set for connected devices",
               "See Part 3 page"
             ],
             "status": "unconfirmed",
-            "recordKey": "gb-t-46456-3",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "recordKey": "iish-part-3",
+            "observedAt": "2026-12-09"
           }
         ],
         "lastCheckedAt": "2026-12-09"
@@ -79,8 +76,8 @@
     },
     {
       "id": "drafts-and-this-series",
-      "title": "Drafts beside the published series",
-      "body": "A separate programme of five mandatory national standard drafts is moving through China's standardisation pipeline in parallel. They share the same goal — every smart home device that talks on the local network does it one way — but they are draft texts, and their part numbers carry GB XXXXX placeholders until publication.",
+      "title": "The five draft parts",
+      "body": "The five mandatory national standard drafts are moving through China's standardisation pipeline. They share the same goal — every smart home device that talks on the local network does it one way — but they are draft texts, and their part numbers carry GB XXXXX placeholders until publication.",
       "items": [
         {
           "title": "What the drafts add",
@@ -88,7 +85,7 @@
         },
         {
           "title": "How we treat them",
-          "body": "We publish clause-level English interpretation of the drafts for subscribers, with change tracking when a draft is revised. Draft basis: the published standard text prevails."
+          "body": "We publish clause-level English interpretation of the drafts for subscribers, with change tracking when a draft is revised. Draft basis: subject to the officially published text."
         }
       ],
       "image": {
@@ -109,7 +106,7 @@
         },
         {
           "title": "Comparing with Matter?",
-          "body": "The [GB/T 46456 vs Matter comparison](/standards/gb-t-46456-vs-matter/) sets the two systems side by side for compliance teams."
+          "body": "The [IISH vs Matter comparison](/standards/gb-t-46456-vs-matter/) sets the two systems side by side for compliance teams."
         },
         {
           "title": "Tracking the dates?",
@@ -120,16 +117,16 @@
   ],
   "faq": [
     {
-      "question": "What is GB/T 46456?",
-      "answer": "GB/T 46456 is China's national standard series for smart home interconnection and intercommunication. Part 1, GB/T 46456.1-2025, defines the requirements a device must meet to join a home local network. Later parts define the test methods and the command set used to check and operate those devices."
+      "question": "What is IISH?",
+      "answer": "IISH is China's national standard series for smart home interconnection and intercommunication. Part 1, IISH Part 1, defines the requirements a device must meet to join a home local network. Later parts define the test methods and the command set used to check and operate those devices."
     },
     {
-      "question": "Is GB/T 46456 mandatory?",
-      "answer": "The published GB/T 46456 parts are recommended national standards, which is what the GB/T prefix means. A separate series of five mandatory national standard drafts is in progress; until those are published with final numbers, no mandatory requirement from them applies."
+      "question": "Is IISH mandatory?",
+      "answer": "IISH is a mandatory national standard series. Its five parts are in draft; final numbers are pending, and until each part is published with its final number, its draft clauses guide design rather than set legal obligations."
     },
     {
       "question": "How does the series relate to the five mandatory drafts?",
-      "answer": "They cover the same ground — LAN access, test methods, commands, the thing model and security — in draft form. Read the published series for what applies today and the drafts for what is coming, and treat draft texts as provisional: the published standard text prevails."
+      "answer": "They cover the same ground — LAN access, test methods, commands, the thing model and security — in draft form. Treat draft texts as provisional: the officially published text prevails once each part is published."
     },
     {
       "question": "Where can I read the clauses in English?",
@@ -139,7 +136,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "GB/T 46456: China's Smart Home Interconnection Standard Series",
+    "headline": "IISH: China's Smart Home Interconnection Standard Series",
     "author": {
       "@type": "Organization",
       "name": "China Smart Home Interoperability Standard Iish"

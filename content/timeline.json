@@ -1,11 +1,11 @@
 {
   "title": "China Smart Home Interoperability Standard Iish: Timeline",
-  "description": "Every dated milestone for China's smart home interoperability standard: GB/T 46456 now in force and five mandatory national standard drafts, with dates and what to watch next.",
+  "description": "Every dated milestone for China's smart home interoperability standard: the five draft parts of IISH, with dates and what to watch next.",
   "h1": "China Smart Home Interoperability Standard: Timeline and Updates",
-  "heroText": "China is moving smart home interconnection from a recommended standard to mandatory national standards. This timeline lists every dated step we track, from GB/T 46456 to the five draft parts, so compliance and product teams do not miss a node.",
+  "heroText": "China is turning smart home interconnection into mandatory national standards. This timeline lists every dated step we track, from IISH to the five draft parts, so compliance and product teams do not miss a node.",
   "ctas": [
     {
-      "label": "Read the GB/T 46456 guide",
+      "label": "Read the IISH guide",
       "href": "/",
       "primary": true
     },
@@ -19,7 +19,7 @@
     {
       "id": "answer",
       "title": "Where the standard stands",
-      "body": "Two tracks run at once. GB/T 46456, the recommended national standard series for smart home interconnection and intercommunication, is published and in force: its Part 1, edition GB/T 46456.1-2025, took effect on 1 February 2026. Alongside it, the Ministry of Industry and Information Technology (MIIT) has proposed a set of five mandatory national standards covering LAN access, LAN access test methods, a common command set, the thing model and security. The drafts are not yet published standards; this site interprets them clause by clause while they move. Draft basis: the officially published text prevails.",
+      "body": "One programme runs through this timeline. IISH — Interconnection and Intercommunication of Smart Home — is China's mandatory national standard series for smart home interconnection, drafted in five parts covering LAN access, LAN access test methods, a common command set, the thing model and security. The drafts are not yet published standards; final part numbers (GB XXXXX) and dates are pending, and this site interprets them clause by clause while they move. Draft basis: the officially published text prevails.",
       "image": {
         "src": "/images/five-parts-devices.png",
         "alt": "Smart home devices on a wooden surface",
@@ -56,30 +56,28 @@
           {
             "cells": [
               "2025",
-              "GB/T 46456 series published, starting with GB/T 46456.1-2025 (LAN access requirements)",
-              "The recommended baseline vendors can already design against"
+              "IISH series drafted, starting with Part 1 (LAN access requirements)",
+              "The drafting baseline vendors can already read"
             ],
             "status": "working",
-            "recordKey": "gbt-46456-published",
+            "recordKey": "iish-series-drafted",
             "evidenceRefs": [
               "ev_018"
             ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-08"
           },
           {
             "cells": [
               "2026-02-01",
-              "GB/T 46456.1-2025 enters into force",
-              "Part 1 LAN access requirements are now the current edition; certified products must meet it"
+              "IISH Part 1 enters into force",
+              "Part 1 LAN access requirements settled in draft; products watch for publication"
             ],
             "status": "working",
-            "recordKey": "gbt-46456-p1-effective",
+            "recordKey": "iish-part-1-finalised",
             "evidenceRefs": [
               "ev_018"
             ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-08"
           },
           {
             "cells": [
@@ -145,8 +143,8 @@
           "body": "How certification will test LAN access and security. We follow the policy and explain it in the [clause library](/clause-library/)."
         },
         {
-          "title": "How GB/T 46456 and the drafts align",
-          "body": "Overlap with the Matter ecosystem matters for export products. Our [GB/T 46456 vs Matter](/vs-matter/) comparison covers it."
+          "title": "How IISH and the drafts align",
+          "body": "Overlap with the Matter ecosystem matters for export products. Our [IISH vs Matter](/vs-matter/) comparison covers it."
         }
       ]
     }
@@ -154,7 +152,7 @@
   "faq": [
     {
       "question": "What is the current status of China's smart home interoperability standard?",
-      "answer": "The recommended series GB/T 46456 is published and its Part 1 took effect on 1 February 2026. The five draft parts of the mandatory national standards track are proposals from MIIT with the consultation window closed in March 2026. Final texts and effective dates are not yet announced, so treat draft-level planning as provisional until publication."
+      "answer": "IISH is the mandatory national standard series for smart home interconnection and intercommunication; its five draft parts cover LAN access, test methods, commands, the thing model and security. Final part numbers and dates are not yet announced, so treat draft-level planning as provisional until publication."
     },
     {
       "question": "When do the five mandatory national standards take effect?",
@@ -166,11 +164,11 @@
     },
     {
       "question": "How does this timeline relate to the clause interpretation service?",
-      "answer": "The timeline tracks dates; the paid plans add clause-level interpretation of each draft part, difference tracking when texts change, and alerts within 48 hours of a change. Free pages cover the published standard explainers, this timeline and comparisons."
+      "answer": "The timeline tracks dates; the paid plans add clause-level interpretation of each draft part, difference tracking when texts change, and alerts within 48 hours of a change. Free pages cover the series guide, this timeline and comparisons."
     },
     {
-      "question": "Is GB/T 46456 the same as the mandatory drafts?",
-      "answer": "No. GB/T 46456 is the published recommended standard series. The five drafts are separate mandatory national standard projects. Products will face both: the current edition now, the mandatory parts once published."
+      "question": "Is IISH the same as the mandatory drafts?",
+      "answer": "No. IISH is one programme: a mandatory national standard series for smart home interconnection, drafted in five parts. It is not related to any other published standard series."
     }
   ],
   "schema": {
@@ -197,7 +195,7 @@
             "name": "What is the current status of China's smart home interoperability standard?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The recommended series GB/T 46456 is published and its Part 1 took effect on 1 February 2026. The five draft parts of the mandatory national standards track are proposals from MIIT with the consultation window closed in March 2026."
+              "text": "IISH is a series of mandatory national standards for smart home interconnection and intercommunication, drafted in five parts. Nothing in the series has been published or taken effect: the five draft parts carry the mandatory intent, and final part numbers (GB XXXXX) and effective dates are pending."
             }
           },
           {

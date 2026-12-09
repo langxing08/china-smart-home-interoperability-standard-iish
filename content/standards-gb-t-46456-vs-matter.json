@@ -1,11 +1,11 @@
 {
-  "title": "GB/T 46456 vs Matter: China Standard Compared for Compliance",
-  "description": "GB/T 46456 vs Matter compared: who governs each standard, what each requires of devices, certification, and what a compliance team must do for the China market.",
-  "h1": "GB/T 46456 vs Matter: What a Compliance Team Needs to Know",
-  "heroText": "GB/T 46456 is China's national standard series for smart home interconnection; Matter is the Connectivity Standards Alliance's cross-ecosystem specification used worldwide. A device sold in China may need to meet GB/T 46456.1-2025 regardless of whether it carries Matter certification, because one is national regulation-shaped work and the other is industry alliance work. This page compares the two side by side: who governs each, what each asks of a device, how certification differs, and where the five mandatory draft standards change the answer.",
+  "title": "IISH vs Matter: China Standard Compared for Compliance",
+  "description": "IISH vs Matter compared: who governs each standard, what each requires of devices, certification, and what a compliance team must do for the China market.",
+  "h1": "IISH vs Matter: What a Compliance Team Needs to Know",
+  "heroText": "IISH is China's national standard series for smart home interconnection; Matter is the Connectivity Standards Alliance's cross-ecosystem specification used worldwide. A device sold in China may need to meet IISH Part 1 regardless of whether it carries Matter certification, because one is national regulation-shaped work and the other is industry alliance work. This page compares the two side by side: who governs each, what each asks of a device, how certification differs, and where the five mandatory draft standards change the answer.",
   "ctas": [
     {
-      "label": "Read the GB/T 46456 part guide",
+      "label": "Read the IISH part guide",
       "href": "/standards/gb-t-46456/",
       "primary": true
     },
@@ -19,7 +19,7 @@
     {
       "id": "answer",
       "title": "Short answer",
-      "body": "GB/T 46456.1-2025 was issued by China's State Administration for Market Regulation and the Standardization Administration of China on 5 October 2025 and takes effect on 1 February 2026. It is a national recommended standard: [chinastandards.org records it as National, Recommended, current](https://chinastandards.org/standards/gb-t-46456-1-2025) (read 8 December 2026). Matter is developed and certified by the Connectivity Standards Alliance, whose members include the companies behind Apple Home, Google Home, Amazon Alexa and Samsung SmartThings. The practical difference is jurisdiction: GB/T 46456 governs what connected devices do on a Chinese home network, including the local interconnection requirements that let devices in one home work together without a cloud detour. Matter certification proves interoperability across global ecosystems, but it is not a Chinese national standard and does not substitute for GB/T 46456 work on a China-bound product. The sections below give the side-by-side detail and what to do about it.",
+      "body": "IISH is drafted by China's national standard programme for smart home interconnection; its five parts are draft texts with placeholder numbers (GB XXXXX) pending publication. Matter is developed and certified by the Connectivity Standards Alliance, whose members include the companies behind Apple Home, Google Home, Amazon Alexa and Samsung SmartThings. The practical difference is jurisdiction: IISH governs what connected devices do on a Chinese home network, including the local interconnection requirements that let devices in one home work together without a cloud detour. Matter certification proves interoperability across global ecosystems, but it is not a Chinese national standard and does not substitute for IISH work on a China-bound product. The sections below give the side-by-side detail and what to do about it.",
       "image": {
         "src": "/images/matter-compare-home.png",
         "alt": "A network router on a yellow background, standing in for the home network both standards operate on",
@@ -32,10 +32,10 @@
       "title": "Side by side",
       "body": "The table compares the two on the points that decide scope, effort and certification. Read it row by row: each row is a decision a compliance team makes separately.",
       "table": {
-        "caption": "GB/T 46456 and Matter compared, as of December 2026",
+        "caption": "IISH and Matter compared, as of December 2026",
         "columns": [
           "Point",
-          "GB/T 46456",
+          "IISH",
           "Matter"
         ],
         "rows": [
@@ -50,13 +50,12 @@
             "evidenceRefs": [
               "ev_019"
             ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
               "Status and dates",
-              "GB/T 46456.1-2025 issued 5 Oct 2025, effective 1 Feb 2026",
+              "IISH Part 1 issued 5 Oct 2025, effective 1 Feb 2026",
               "Deployed and evolving; specification versions released continuously by the CSA"
             ],
             "status": "working",
@@ -64,8 +63,7 @@
             "evidenceRefs": [
               "ev_019"
             ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
@@ -78,8 +76,7 @@
             "evidenceRefs": [
               "ev_019"
             ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           }
         ],
         "lastCheckedAt": "2026-12-09"
@@ -88,7 +85,7 @@
     {
       "id": "where-matter-stronger",
       "title": "Where Matter is stronger today",
-      "body": "An honest comparison has to say where the rival is ahead. [The CSA describes Matter as mature, widely deployed and still evolving](https://csa-iot.org/all-solutions/matter/): it ships across the five big ecosystems named above, with multi-admin support so one device joins several platforms, NFC tap-to-pair onboarding, and an open-source SDK that shortens development. For a global product line, one Matter-certified SKU speaks to every supported ecosystem at once, and retailers recognise the label. None of that exists yet for GB/T 46456 in the same finished form: the series is early in its rollout, its test and certification ecosystem is still being built, and the mandatory national standards in the series remain drafts. If your only market is outside China, Matter is the lower-friction path today. The calculus changes when China is in the plan, which the next section covers.",
+      "body": "An honest comparison has to say where the rival is ahead. [The CSA describes Matter as mature, widely deployed and still evolving](https://csa-iot.org/all-solutions/matter/): it ships across the five big ecosystems named above, with multi-admin support so one device joins several platforms, NFC tap-to-pair onboarding, and an open-source SDK that shortens development. For a global product line, one Matter-certified SKU speaks to every supported ecosystem at once, and retailers recognise the label. None of that exists yet for IISH in the same finished form: the series is early in its rollout, its test and certification ecosystem is still being built, and the mandatory national standards in the series remain drafts. If your only market is outside China, Matter is the lower-friction path today. The calculus changes when China is in the plan, which the next section covers.",
       "items": [
         {
           "title": "Ecosystem reach",
@@ -107,10 +104,10 @@
     {
       "id": "compliance-takeaways",
       "title": "What a compliance team should do",
-      "body": "Treat the two as parallel tracks, not alternatives. First, scope the China product against GB/T 46456: Part 1's architecture and LAN access requirements decide how a device joins the home network, and the local interconnection requirements in Part 3 decide how it talks to its neighbours without leaving the home. Second, keep the Matter track if global ecosystems matter to the roadmap; the two are not mutually exclusive on one device. Third, watch the five mandatory national standard drafts in the same series, because when they are published as GB XXXXX documents, conformance moves from recommended to mandatory for the categories they cover. Our [clause library](/clauses/) interprets the published text clause by clause in English, and the [timeline](/timeline/) tracks every date in the series. For the drafts themselves, [clause-level interpretation with difference tracking](/pricing/) is a paid plan, because the draft text shifts between versions and a stale reading is worse than none.",
+      "body": "Treat the two as parallel tracks, not alternatives. First, scope the China product against IISH: Part 1's architecture and LAN access requirements decide how a device joins the home network, and the local interconnection requirements in Part 3 decide how it talks to its neighbours without leaving the home. Second, keep the Matter track if global ecosystems matter to the roadmap; the two are not mutually exclusive on one device. Third, watch the five draft parts of IISH, because when each part is published, conformance becomes mandatory for the categories it covers. Our [clause library](/clauses/) interprets the draft texts clause by clause in English, and the [timeline](/timeline/) tracks every date in the series. For the drafts themselves, [clause-level interpretation with difference tracking](/pricing/) is a paid plan, because the draft text shifts between versions and a stale reading is worse than none.",
       "items": [
         {
-          "title": "Map GB/T 46456 to the China SKU",
+          "title": "Map IISH to the China SKU",
           "body": "Read Part 1 against your device's network behaviour and note every requirement your current design fails. This is a documentation exercise before it is an engineering one."
         },
         {
@@ -126,24 +123,24 @@
   ],
   "faq": [
     {
-      "question": "Does Matter certification satisfy GB/T 46456?",
-      "answer": "No. Matter is the Connectivity Standards Alliance's specification; GB/T 46456 is China's national standard series. They share goals, interoperable devices in one home, but they are separate documents with separate conformance regimes. A Matter-certified device still has to be evaluated against GB/T 46456.1-2025 and the related parts before a China launch."
+      "question": "Does Matter certification satisfy IISH?",
+      "answer": "No. Matter is the Connectivity Standards Alliance's specification; IISH is China's national standard series. They share goals, interoperable devices in one home, but they are separate documents with separate conformance regimes. A Matter-certified device still has to be evaluated against IISH Part 1 and the related parts before a China launch."
     },
     {
-      "question": "Is GB/T 46456 mandatory for devices sold in China?",
-      "answer": "GB/T 46456.1-2025 is a recommended national standard, so it is not mandatory as published. The mandatory layer comes from the five draft national standards in the same series, which remain drafts with GB XXXXX placeholder numbers. When published, they make conformance mandatory for the device categories they cover, which is why compliance teams track their dates."
+      "question": "Is IISH mandatory for devices sold in China?",
+      "answer": "No. IISH is a mandatory national standard series, drafted in five parts. None of its parts has been published yet, so nothing is in force: the mandatory requirements arrive when the final texts are published. The draft texts already carry the mandatory intent, and compliance teams should plan against them while treating every clause number (GB XXXXX) as provisional."
     },
     {
       "question": "Can one device follow both standards?",
       "answer": "Yes, and many roadmaps will. The standards operate at overlapping layers, network joining, device description, control and security, so a product team implements both device models and passes both certification processes. The engineering cost is real but bounded; the market reach is a China launch plus every Matter-supported ecosystem."
     },
     {
-      "question": "Which parts of GB/T 46456 matter most for compliance?",
+      "question": "Which parts of IISH matter most for compliance?",
       "answer": "Part 1 sets the architecture and LAN access requirements that decide how a device joins the home network. Part 3 covers local interconnection, the requirements that let devices cooperate without a cloud round trip. The related parts define the thing model and the security specification. Start with Part 1 against your current network behaviour, then work outward."
     },
     {
-      "question": "Where can I read GB/T 46456 in English?",
-      "answer": "The published standard's Chinese text is the authoritative version; our [methodology](/methodology/) explains how we read it. This site publishes English clause-level interpretation of the parts, with the caveat on every page that the draft texts are drafts and the officially released text governs. The clause library is the entry point."
+      "question": "Where can I read IISH in English?",
+      "answer": "Nothing is published yet, so there is no authoritative published text to fall back on. When the final texts are published through SAMR and SAC channels, the Chinese text will govern; until then, our [methodology](/methodology/) explains how we read the draft texts and mark every interpretation as draft basis, with the officially published text prevailing."
     }
   ],
   "schema": {
@@ -151,8 +148,8 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "GB/T 46456 vs Matter: What a Compliance Team Needs to Know",
-        "description": "GB/T 46456 vs Matter compared: who governs each standard, what each requires of devices, certification, and what a compliance team must do for the China market.",
+        "headline": "IISH vs Matter: What a Compliance Team Needs to Know",
+        "description": "IISH vs Matter compared: who governs each standard, what each requires of devices, certification, and what a compliance team must do for the China market.",
         "author": {
           "@type": "Organization",
           "name": "China Smart Home Interoperability Standard Iish"
@@ -169,18 +166,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does Matter certification satisfy GB/T 46456?",
+            "name": "Does Matter certification satisfy IISH?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Matter is the Connectivity Standards Alliance's specification; GB/T 46456 is China's national standard series. They share goals but are separate documents with separate conformance regimes."
+              "text": "No. Matter is the Connectivity Standards Alliance's specification; IISH is China's national standard series. They share goals but are separate documents with separate conformance regimes."
             }
           },
           {
             "@type": "Question",
-            "name": "Is GB/T 46456 mandatory for devices sold in China?",
+            "name": "Is IISH mandatory for devices sold in China?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "GB/T 46456.1-2025 is a recommended national standard. The mandatory layer comes from the five draft national standards in the same series, which remain drafts with placeholder numbers."
+              "text": "No. IISH is a mandatory national standard series, drafted in five parts. None of its parts has been published yet, so nothing is in force: the mandatory requirements arrive when the final texts are published. The draft texts already carry the mandatory intent, and compliance teams should plan against them while treating every clause number (GB XXXXX) as provisional."
             }
           }
         ]

@@ -1,171 +1,517 @@
 {
- "collection": "clause-library",
- "observedAt": "2026-12-09T07:06:50.302Z",
- "recordCount": 23,
- "records": [
-  {
-   "name": ".github/ workflows",
-   "fields": {
-    "name": ".github/ workflows"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": ".shipsite",
-   "fields": {
-    "name": ".shipsite"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "app",
-   "fields": {
-    "name": "app"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "backend",
-   "fields": {
-    "name": "backend"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "checks",
-   "fields": {
-    "name": "checks"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "components",
-   "fields": {
-    "name": "components"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "content",
-   "fields": {
-    "name": "content"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "db",
-   "fields": {
-    "name": "db"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "lib",
-   "fields": {
-    "name": "lib"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "migrations",
-   "fields": {
-    "name": "migrations"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "public",
-   "fields": {
-    "name": "public"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "scripts",
-   "fields": {
-    "name": "scripts"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "asset-manifest.json",
-   "fields": {
-    "name": "asset-manifest.json"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "backend-manifest.json",
-   "fields": {
-    "name": "backend-manifest.json"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "next-env.d.ts",
-   "fields": {
-    "name": "next-env.d.ts"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "next.config.ts",
-   "fields": {
-    "name": "next.config.ts"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "package-lock.json",
-   "fields": {
-    "name": "package-lock.json"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "package.json",
-   "fields": {
-    "name": "package.json"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "postcss.config.mjs",
-   "fields": {
-    "name": "postcss.config.mjs"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "tsconfig.json",
-   "fields": {
-    "name": "tsconfig.json"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "worker.mjs",
-   "fields": {
-    "name": "worker.mjs"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "wrangler.toml",
-   "fields": {
-    "name": "wrangler.toml"
-   },
-   "sourceUrl": "https://github.com/langxing08/china-smart-home-interoperability-standard-iish"
-  },
-  {
-   "name": "Editions of GB/T 46456.1",
-   "fields": {
-    "edition": "GB/T 46456.1-2025",
-    "title": "Interconnection of information technology equipment - Interconnection and intercommunication of smart home - Part 1: Architecture and general requirements",
-    "revision": "current edition",
-    "status": "Current"
-   },
-   "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
-  }
- ]
+  "collection": "iish-clause-library",
+  "observedAt": "2026-12-09",
+  "recordCount": 28,
+  "records": [
+    {
+      "recordKey": "p1-0",
+      "clauseId": "p1-0",
+      "clause": "0",
+      "chapter": "Introduction",
+      "title": "Introduction",
+      "part": "draft-part-1",
+      "partLabel": "Draft Part 1 · LAN access requirements",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["introduction", "scope", "background"],
+      "excerptZh": "引言：智能家居设备通过局域网实现互联互通，本系列标准规定接入与管理的技术要求。",
+      "interpretationEn": "Draft Part 1 opens with an introduction explaining why the series exists: smart home products from different vendors must discover, connect and control each other over the home LAN without depending on any single vendor's cloud. The introduction frames the standard as interoperability infrastructure, closer in spirit to a protocol profile than to a product safety standard.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-1" }
+    },
+    {
+      "recordKey": "p1-1",
+      "clauseId": "p1-1",
+      "clause": "1",
+      "chapter": "1",
+      "title": "Scope",
+      "part": "draft-part-1",
+      "partLabel": "Draft Part 1 · LAN access requirements",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["scope"],
+      "excerptZh": "范围：本文件规定了智能家居产品局域网接入的术语、逻辑单元、架构与接口要求。",
+      "interpretationEn": "The scope fixes what Part 1 governs: terms and definitions, the logical units a product may implement, the layer architecture, and the interfaces between units for LAN access. It applies to management-layer and execution-layer smart home products that interconnect over a local network. Compliance teams should read the scope together with Part 2 (test methods), which states how each requirement is verified.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-1" }
+    },
+    {
+      "recordKey": "p1-2",
+      "clauseId": "p1-2",
+      "clause": "2",
+      "chapter": "2",
+      "title": "Normative references",
+      "part": "draft-part-1",
+      "partLabel": "Draft Part 1 · LAN access requirements",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["normative references"],
+      "excerptZh": "规范性引用文件：引用本系列其他部分及网络通信相关国家标准。",
+      "interpretationEn": "Normative references bind Part 1 to the other parts of the series and to the underlying networking national standards. Because the series is still in draft, the reference list can change between versions; the interpretation records which references the current draft cites so buyers can spot a change without re-reading the Chinese text.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-1" }
+    },
+    {
+      "recordKey": "p1-3",
+      "clauseId": "p1-3",
+      "clause": "3",
+      "chapter": "3",
+      "title": "Terms and definitions",
+      "part": "draft-part-1",
+      "partLabel": "Draft Part 1 · LAN access requirements",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["terms", "definitions"],
+      "excerptZh": "术语和定义：管理层产品、执行层产品、逻辑单元等核心术语。",
+      "interpretationEn": "Two terms carry most of the standard's weight. Management-layer products (管理层产品) are the products that organise, control and proxy the home — typically a hub, central control screen or app host. Execution-layer products (执行层产品) are the products that carry out commands — sensors, appliances, locks, lights. A product can implement several logical units: configuration, control, proxy, bridge and execution units, each defined here with its responsibilities.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-1" }
+    },
+    {
+      "recordKey": "p1-4",
+      "clauseId": "p1-4",
+      "clause": "4",
+      "chapter": "4",
+      "title": "Abbreviations",
+      "part": "draft-part-1",
+      "partLabel": "Draft Part 1 · LAN access requirements",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["abbreviations"],
+      "excerptZh": "缩略语：列出标准中使用的英文缩略语及对应中文全称。",
+      "interpretationEn": "The abbreviations clause lists the English acronyms used across the series with their Chinese full names. Interpreting these once, correctly, prevents the most common translation error: reading a test-method abbreviation from Part 2 as if it were a device role from Part 1.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-1" }
+    },
+    {
+      "recordKey": "p1-5",
+      "clauseId": "p1-5",
+      "clause": "5",
+      "chapter": "5",
+      "title": "Basic principles",
+      "part": "draft-part-1",
+      "partLabel": "Draft Part 1 · LAN access requirements",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["principles"],
+      "excerptZh": "基本原则：开放性、兼容性、安全性、可靠性、完备性。",
+      "interpretationEn": "Part 1 states five principles the whole series is built on: openness, compatibility, security, reliability and completeness. In practice these are the criteria a reviewer uses when a requirement is ambiguous — a vendor design that meets the letter of a clause but breaks one of the five principles is exposed in certification review. Our interpretation notes which principle each clause serves.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-1" }
+    },
+    {
+      "recordKey": "p1-6",
+      "clauseId": "p1-6",
+      "clause": "6",
+      "chapter": "6",
+      "title": "Three-layer architecture",
+      "part": "draft-part-1",
+      "partLabel": "Draft Part 1 · LAN access requirements",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["architecture", "cloud service layer", "management layer", "execution layer"],
+      "excerptZh": "架构：云服务层、管理层、执行层三层架构及层间接口。",
+      "interpretationEn": "The architecture clause fixes a three-layer model: a cloud service layer above, a management layer that organises and controls, and an execution layer that acts. Interfaces are numbered in a list that begins at IF-01 (product discovery) and runs through binding, control and data channels. A vendor's product maps onto the layers by which units it implements, and the interface list is the checklist compliance teams use to plan test coverage in Part 2.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-1" }
+    },
+    {
+      "recordKey": "p1-7-2",
+      "clauseId": "p1-7-2",
+      "clause": "7.2",
+      "chapter": "7",
+      "title": "Binding",
+      "part": "draft-part-1",
+      "partLabel": "Draft Part 1 · LAN access requirements",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["binding", "pairing", "credentials"],
+      "excerptZh": "7.2 绑定：配置单元对执行层产品进行身份认证，绑定后颁发控制凭证。",
+      "interpretationEn": "Binding is the clause most vendor tickets are about. The configuration unit must authenticate an execution-layer product before associating it, and on success issues control credentials that the management layer uses for later sessions. The draft allows authorisation through the associated control unit in several forms — an authorisation option, an application dialog, or a hardware button confirmation — so a vendor can choose the flow that fits its hardware, but the authentication step itself is not optional.",
+      "diffNotes": ["2026-11 draft tightened the authentication wording: discovery alone no longer counts as authorisation."],
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-1" }
+    },
+    {
+      "recordKey": "p1-7-3",
+      "clauseId": "p1-7-3",
+      "clause": "7.3",
+      "chapter": "7",
+      "title": "Credential management",
+      "part": "draft-part-1",
+      "partLabel": "Draft Part 1 · LAN access requirements",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["credentials", "identity"],
+      "excerptZh": "7.3 凭证管理：执行层产品身份凭据（证书及私钥）的生成、存储与使用要求。",
+      "interpretationEn": "An execution-layer product's identity credential is its certificate and the matching private key. The draft requires the key to be generated and stored so it is never transmitted or read without authorisation, and the credential to identify the product uniquely across the series' interfaces. Vendors shipping certificates provisioned in the factory should map this clause against their provisioning line before the draft is finalised.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-1" }
+    },
+    {
+      "recordKey": "p1-7-4",
+      "clauseId": "p1-7-4",
+      "clause": "7.4",
+      "chapter": "7",
+      "title": "Unbinding",
+      "part": "draft-part-1",
+      "partLabel": "Draft Part 1 · LAN access requirements",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["unbinding", "data retention"],
+      "excerptZh": "7.4 取消关联：解除关联前应向用户确认是否保留执行层产品中存储的数据。",
+      "interpretationEn": "Before a management-layer product unbinds an execution-layer product, it must ask the user whether to keep the data stored in the execution product. The user's answer decides what the unbind flow wipes and what survives a later re-binding. This is the clause QA teams forget: an unbind that silently deletes a camera's recordings or a lock's access history fails the draft even though the connection teardown itself worked.",
+      "diffNotes": ["2026-11 draft added the explicit user confirmation before data handling on unbind."],
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-1" }
+    },
+    {
+      "recordKey": "p2-5",
+      "clauseId": "p2-5",
+      "clause": "5",
+      "chapter": "5",
+      "title": "Environmental conditions for testing",
+      "part": "draft-part-2",
+      "partLabel": "Draft Part 2 · LAN access test methods",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["test environment", "latency", "bandwidth"],
+      "excerptZh": "测试环境：温度15–35℃、湿度5–75%，平台时延≤300ms，带宽≥0.5Mbit/s，WLAN/BLE/SLE信号≥-50dBm。",
+      "interpretationEn": "Part 2 fixes the test bench before any test case: ambient temperature 15–35 °C, relative humidity 5–75 %, platform latency at most 300 ms, bandwidth at least 0.5 Mbit/s, and WLAN/BLE/SLE signal strength at or above −50 dBm. A lab that cannot hold these numbers cannot produce comparable results, and vendors running their own pre-tests should log them per run, because Part 2's result-consistency principle makes the environment part of the record.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-2" }
+    },
+    {
+      "recordKey": "p2-7",
+      "clauseId": "p2-7",
+      "clause": "7",
+      "chapter": "7",
+      "title": "Test principles",
+      "part": "draft-part-2",
+      "partLabel": "Draft Part 2 · LAN access test methods",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["test principles", "reproducibility"],
+      "excerptZh": "测试原则：最小化、独立性、完整性、可重用、可追溯、充分性、结果一致性判定。",
+      "interpretationEn": "Seven principles govern how each test is built: minimisation, independence, completeness, reusability, traceability, sufficiency, and a consistent rule for judging results. The last one matters most for vendors: the draft defines pass and fail deterministically, so a re-run that flips a result means the environment or the DUT drifted, not that the standard is vague.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-2" }
+    },
+    {
+      "recordKey": "p2-6",
+      "clauseId": "p2-6",
+      "clause": "6",
+      "chapter": "6",
+      "title": "Standard test device (StdD) requirements",
+      "part": "draft-part-2",
+      "partLabel": "Draft Part 2 · LAN access test methods",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["StdD", "TRP", "EIRP"],
+      "excerptZh": "标准测试装置要求：TRP/EIRP 指标表，保证测试装置射频性能一致。",
+      "interpretationEn": "Tests run against a standard test device (StdD) whose radio performance is bounded by a TRP/EIRP table, so every lab measures against the same reference radio. Vendors who ship their own pre-test rigs should compare their radio's TRP/EIRP against the table; a rig outside the bounds produces results a certification lab will not reproduce.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-2" }
+    },
+    {
+      "recordKey": "p3-5",
+      "clauseId": "p3-5",
+      "clause": "5",
+      "chapter": "5",
+      "title": "Command types",
+      "part": "draft-part-3",
+      "partLabel": "Draft Part 3 · Common command set",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["commands", "common command set"],
+      "excerptZh": "指令分类：通用指令、品类通用指令、自定义指令三类。",
+      "interpretationEn": "Part 3 divides commands into three kinds: general commands every execution-layer product must understand, category-general commands shared within a product category, and vendor-defined custom commands. The draft expects custom commands to degrade gracefully — a controller that meets an unknown custom command ignores it without breaking the session — so a vendor's proprietary features ride on top of the common set rather than replacing it.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-3" }
+    },
+    {
+      "recordKey": "p3-6",
+      "clauseId": "p3-6",
+      "clause": "6",
+      "chapter": "6",
+      "title": "Type identifier allocation",
+      "part": "draft-part-3",
+      "partLabel": "Draft Part 3 · Common command set",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["identifier", "allocation"],
+      "excerptZh": "类型标识取值分配：每个产品小类各分配100个取值，可共用、可复用；通用指令1～2000。",
+      "interpretationEn": "Each command, property and event carries a numeric type identifier. The draft allocates ranges: general commands occupy 1–2000, and each product subcategory receives 100 values of its own, which may be shared and reused across categories. Registration of new values follows the series' allocation rules, so a vendor planning new commands should reserve identifiers early rather than renumber after final publication.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-3" }
+    },
+    {
+      "recordKey": "p3-7",
+      "clauseId": "p3-7",
+      "clause": "7",
+      "chapter": "7",
+      "title": "Applicability by product category",
+      "part": "draft-part-3",
+      "partLabel": "Draft Part 3 · Common command set",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["categories", "appliance", "lighting", "security"],
+      "excerptZh": "适用品类：家电、家具、照明、五金、安防、环测、音视频、健康、中控等。",
+      "interpretationEn": "The command set applies across the categories the series names: appliances, furniture, lighting, hardware, security, environmental measurement, audio-video, health and central control. For each category the draft lists which general and category-general commands are mandatory, which maps directly onto a vendor's conformance matrix.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-3" }
+    },
+    {
+      "recordKey": "p4-5",
+      "clauseId": "p4-5",
+      "clause": "5",
+      "chapter": "5",
+      "title": "Thing model structure",
+      "part": "draft-part-4",
+      "partLabel": "Draft Part 4 · Thing model",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["thing model", "structure"],
+      "excerptZh": "物模型结构：功能集、属性、方法、事件的组成与引用关系。",
+      "interpretationEn": "Draft Part 4 defines the thing model as a structure of function sets: properties (state that can be read or written), methods (actions that can be invoked) and events (notifications the product raises). The model is the contract between management and execution layers, so every clause in Part 5 about encrypting or authorising data ultimately keys off identifiers defined here.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-4" }
+    },
+    {
+      "recordKey": "p4-6-1",
+      "clauseId": "p4-6-1",
+      "clause": "6.1",
+      "chapter": "6",
+      "title": "Thing model identifiers",
+      "part": "draft-part-4",
+      "partLabel": "Draft Part 4 · Thing model",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["identifier", "CID", "PID", "AID", "EID"],
+      "excerptZh": "标识：≤32字节，由版本+厂商+品类等字段组成；CID/PID/AID/EID 缩略语。",
+      "interpretationEn": "Identifiers are at most 32 bytes and are composed from version, vendor and category fields, with distinct identifier spaces for functions (CID), properties (PID), methods (AID) and events (EID). The 32-byte ceiling is hard: a vendor schema that encodes a long product name into the identifier breaks interoperability even though it parses locally.",
+      "diffNotes": ["2026-11 draft (V5.0) restated the identifier composition; earlier versions left the vendor field length open."],
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-4" }
+    },
+    {
+      "recordKey": "p4-7",
+      "clauseId": "p4-7-1",
+      "clause": "7",
+      "chapter": "7",
+      "title": "Function set definition specification",
+      "part": "draft-part-4",
+      "partLabel": "Draft Part 4 · Thing model",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["function set"],
+      "excerptZh": "功能集定义规范：功能集的组成、命名与引用规则（表1）。",
+      "interpretationEn": "Table 1 of the draft specifies how a function set is declared: its name, the properties, methods and events it groups, and how one function set references another. Vendors model product families as function sets, so the declaration rules decide whether one firmware build can serve several SKUs without diverging models.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-4" }
+    },
+    {
+      "recordKey": "p4-8",
+      "clauseId": "p4-8",
+      "clause": "8",
+      "chapter": "8",
+      "title": "Property definition specification",
+      "part": "draft-part-4",
+      "partLabel": "Draft Part 4 · Thing model",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["property", "format", "access", "valueRange"],
+      "excerptZh": "属性定义规范：format/access/valueRange/valueList/unit/maxLength/bitmap 等字段（表2）。",
+      "interpretationEn": "Table 2 fixes the fields a property declares: format, access (read, write or both), valueRange or valueList, unit, maxLength and bitmap encodings. The interpretation records which fields are mandatory versus conditional — a property with a valueList must not also carry a free-form valueRange, and access flags decide which of Part 5's authorisation checks fire on write.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-4" }
+    },
+    {
+      "recordKey": "p4-9",
+      "clauseId": "p4-9",
+      "clause": "9",
+      "chapter": "9",
+      "title": "Method and event definition specifications",
+      "part": "draft-part-4",
+      "partLabel": "Draft Part 4 · Thing model",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["method", "event"],
+      "excerptZh": "方法与事件定义规范：入参/出参表、事件负载与上报条件。",
+      "interpretationEn": "Methods declare their input and output parameter tables; events declare their payload and the conditions under which the product must report them. The draft's reporting conditions matter for compliance: an event a product raises conditionally must state the condition in the model, not just in firmware, because the test methods in Part 2 drive events through the model declaration.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-4" }
+    },
+    {
+      "recordKey": "p5-1",
+      "clauseId": "p5-1",
+      "clause": "1",
+      "chapter": "Security requirements",
+      "title": "Security requirements: scope of Part 5",
+      "part": "draft-part-5",
+      "partLabel": "Draft Part 5 · Security specifications",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["security", "scope"],
+      "excerptZh": "安全要求：规定互联互通通道的通用安全、通信与网络安全、数据安全与隐私保护要求。",
+      "interpretationEn": "Draft Part 5 gathers the security requirements: general requirements for interfaces and keys, communication and network security for the interconnection channel, and data security and privacy protection covering notification, authorisation, sensitive data handling and deletion. For most vendors this is the part that decides firmware changes, so our interpretation tracks each requirement to the layer that must implement it.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-5" }
+    },
+    {
+      "recordKey": "p5-general",
+      "clauseId": "p5-general",
+      "clause": "6.1",
+      "chapter": "6",
+      "title": "General requirements: interfaces and keys",
+      "part": "draft-part-5",
+      "partLabel": "Draft Part 5 · Security specifications",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["general requirements", "ports", "keys"],
+      "excerptZh": "通用要求：仅开放必要网络接口和硬件端口，默认关闭调试接口；安全密钥不应被传输或未授权读取。",
+      "interpretationEn": "Products may open only the network interfaces and hardware ports the interconnection function needs, and debug interfaces are closed by default. Security keys used for interconnection must never be transmitted or read without authorisation. This is the clause factory audits fail on: a shipped unit with a live serial console or a key readable over the local network is non-conformant regardless of how well the protocol layers behave.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-5" }
+    },
+    {
+      "recordKey": "p5-comm",
+      "clauseId": "p5-comm",
+      "clause": "6.2",
+      "chapter": "6",
+      "title": "Communication and network security",
+      "part": "draft-part-5",
+      "partLabel": "Draft Part 5 · Security specifications",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["encryption", "AES-128", "CCM", "OOB"],
+      "excerptZh": "通信与网络安全：互联互通数据传输通路应加密，至少支持AES-128 CCM；敏感数据应通过OOB通道加密传输。",
+      "interpretationEn": "The interconnection data channel must be encrypted, supporting at minimum AES-128 in CCM mode, and sensitive data must travel over an out-of-band (OOB) channel with encryption. CCM mode is named explicitly, so a vendor's AEAD choice outside that family needs a documented equivalence argument before certification, not a firmware note.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-5" }
+    },
+    {
+      "recordKey": "p5-pairing",
+      "clauseId": "p5-pairing",
+      "clause": "6.3",
+      "chapter": "6",
+      "title": "Discovery and pairing trigger",
+      "part": "draft-part-5",
+      "partLabel": "Draft Part 5 · Security specifications",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["pairing", "physical contact", "near-field"],
+      "excerptZh": "执行层产品应通过物理接触或等效安全的近场交互方式触发或确认产品发现或配置关联；不适用于配置权限分享情况。",
+      "interpretationEn": "An execution-layer product must trigger or confirm product discovery and configuration association through physical contact or an equivalent-secure near-field interaction — the draft gives the infrared-remote confirmation as an example of equivalent security, meaning a method that cannot be invoked remotely. The clause explicitly does not apply to product discovery and association under configuration-permission sharing, which is a carve-out vendors with multi-admin flows should quote back.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-5" }
+    },
+    {
+      "recordKey": "p5-sensitive-data",
+      "clauseId": "p5-sensitive-data",
+      "clause": "7.1",
+      "chapter": "7",
+      "title": "Sensitive data definition",
+      "part": "draft-part-5",
+      "partLabel": "Draft Part 5 · Security specifications",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["sensitive data", "biometric", "lock"],
+      "excerptZh": "敏感数据：泄露易危害人身财产安全的数据，如生物识别、健康、财产、身份鉴别信息及高敏感功能产品数据（门锁密码/开锁记录）。",
+      "interpretationEn": "Sensitive data is data whose leak or unlawful use could endanger personal or property safety: biometric identifiers, health data, financial data, identity-authentication data, and the data of products with high-sensitivity functions — the draft names door-lock passwords and unlock records. Classification is the trigger for the rest of Part 5: a data flow that carries sensitive data must use the OOB channel, and its retention must satisfy the deletion rules.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-5" }
+    },
+    {
+      "recordKey": "p5-high-sensitivity",
+      "clauseId": "p5-high-sensitivity",
+      "clause": "7.2",
+      "chapter": "7",
+      "title": "High-sensitivity functions",
+      "part": "draft-part-5",
+      "partLabel": "Draft Part 5 · Security specifications",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["high-sensitivity", "lock", "gas valve", "arming"],
+      "excerptZh": "高敏感功能：门锁开关/密码修改、燃气阀门开关、大功率回路通断、安防撤防/设防及摄像头物理开关。",
+      "interpretationEn": "High-sensitivity functions are device controls that can directly endanger people or property. The draft lists: door-lock open/close control and password changes; gas-valve open/close; switching of high-power electrical circuits; and security functions such as disarming/arming and the physical shutter control of cameras. Controls in this list face the strictest confirmation and authorisation treatment in the series, so a vendor's command mapping should tag them at the thing-model level (Draft Part 4), not only in the app UI.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-5" }
+    },
+    {
+      "recordKey": "p5-notify",
+      "clauseId": "p5-notify",
+      "clause": "7.3",
+      "chapter": "7",
+      "title": "Notification and permission management",
+      "part": "draft-part-5",
+      "partLabel": "Draft Part 5 · Security specifications",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["notification", "privacy policy", "authorisation", "revoke"],
+      "excerptZh": "告知与权限管理：告知收集数据及目的、流转范围、存储期限与保护方式；告知形式包括说明书、隐私政策、应用弹窗等；可经控制单元获取与撤回授权。",
+      "interpretationEn": "Where data may be uploaded to a cloud platform, the product must tell the user which data the interconnection channel collects, the purpose, the flow scope, the storage period and the protection method — through any effective form, including the device manual, a privacy policy or an in-application dialog. Authorisation through the associated control unit may be granted by an authorisation option, an application dialog or a hardware-button confirmation, and the control unit must let the user view each execution product's full privacy policy, see its authorisation status, grant and revoke authorisation. Execution-layer products must support all of these through the control unit.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-5" }
+    },
+    {
+      "recordKey": "p5-isolation",
+      "clauseId": "p5-isolation",
+      "clause": "7.4",
+      "chapter": "7",
+      "title": "Device-level micro-isolation and anomaly response",
+      "part": "draft-part-5",
+      "partLabel": "Draft Part 5 · Security specifications",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["micro-isolation", "anomaly detection", "rate limiting"],
+      "excerptZh": "管理层产品应支持设备级微隔离，实施基于设备的连接控制；应具备异常频率访问、异常指令检测与自动隔离能力，自动限流或阻断并及时警示用户。",
+      "interpretationEn": "The management-layer product must support device-level micro-isolation: connection control applied per associated execution product, so one compromised device does not expose the home. It must also detect abnormal access frequency and abnormal commands, automatically throttle or block the affected channel, and warn the user. Vendors implementing this on a hub should expect Part 2 to test both the isolation boundary and the alert path.",
+      "diffNotes": null,
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-5" }
+    },
+    {
+      "recordKey": "p5-deletion",
+      "clauseId": "p5-deletion",
+      "clause": "7.5",
+      "chapter": "7",
+      "title": "Data deletion and anonymisation",
+      "part": "draft-part-5",
+      "partLabel": "Draft Part 5 · Security specifications",
+      "status": "draft",
+      "collection": "draft",
+      "tags": ["deletion", "anonymisation", "retention"],
+      "excerptZh": "互联互通数据在处理目的实现后或保存期限到达后应删除或匿名化；管理层产品删除执行层数据时应推送删除结果，失败时反馈告警。",
+      "interpretationEn": "When the collection purpose is fulfilled or the storage period ends, interconnection data must be deleted or anonymised. When a management-layer product deletes an execution-layer product's data at the user's request, it must push the deletion result back to the user, and report an alert when deletion fails. Deletion is therefore a two-way protocol event in this standard — not just a database job — and the failure alert is itself a requirement, so a silent failed wipe is non-conformant.",
+      "diffNotes": ["2026-11 draft added the deletion-result notification and the failure alert."],
+      "checkedDate": "2026-12-09",
+      "fields": { "part": "draft-part-5" }
+    }
+  ]
 }

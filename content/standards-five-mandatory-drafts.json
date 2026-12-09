@@ -2,13 +2,8 @@
   "title": "China Smart Home Interoperability Standard Iish: Five Mandatory Drafts",
   "description": "The five mandatory smart home interconnection standard drafts from MIIT: LAN access, test method, public instruction set, thing model and security, explained part by part in English. Based on draft texts; the officially published text prevails.",
   "h1": "Five Mandatory Smart Home Interconnection Standard Drafts (China)",
-  "heroText": "On 16 March 2026, China's Ministry of Industry and Information Technology released a draft plan for five mandatory national standards on smart home interconnection and intercommunication, with public consultation from 17 to 23 March. Unlike the recommended GB/T 46456 series, mandatory standards carry compliance force once published: a device that fails them cannot lawfully be sold into the Chinese market. This page explains what each draft requires, who is drafting it, and where each stands now.",
+  "heroText": "On 16 March 2026, China's Ministry of Industry and Information Technology released a draft plan for five mandatory national standards on smart home interconnection and intercommunication, with public consultation from 17 to 23 March. Unlike the recommended IISH series, mandatory standards carry compliance force once published: a device that fails them cannot lawfully be sold into the Chinese market. This page explains what each draft requires, who is drafting it, and where each stands now.",
   "ctas": [
-    {
-      "label": "Read the clause library",
-      "href": "/clause-library/",
-      "primary": true
-    },
     {
       "label": "Track draft changes: see plans",
       "href": "/pricing/",
@@ -81,7 +76,7 @@
   "faq": [
     {
       "question": "Are these five standards mandatory right now?",
-      "answer": "Not yet. They exist as a draft plan released by MIIT on 16 March 2026 and were open for consultation from 17 to 23 March 2026. They become binding only when each is published as a final mandatory national standard with an official GB number and an effective date. What is already in force is GB/T 46456.1-2025, a recommended national standard, effective 1 February 2026."
+      "answer": "Not yet. They exist as draft texts inside the national standard drafting programme. None has been published, so no part is in force: part numbers (GB XXXXX) and effective dates are pending, and this site reads the drafts so compliance teams can prepare early."
     },
     {
       "question": "Why are the standard numbers shown as GB XXXXX?",
@@ -109,7 +104,7 @@
         "name": "Are these five standards mandatory right now?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Not yet. They exist as a draft plan released by MIIT on 16 March 2026 and were open for consultation from 17 to 23 March 2026. What is already in force is GB/T 46456.1-2025, a recommended national standard, effective 1 February 2026."
+          "text": "Not yet. They exist as draft texts inside the national standard drafting programme. None has been published, so no part is in force: part numbers (GB XXXXX) and effective dates are pending, and this site reads the drafts so compliance teams can prepare early."
         }
       },
       {
@@ -164,7 +159,7 @@
             "name": "Are these five standards mandatory right now?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not yet. They exist as a draft plan released by MIIT on 16 March 2026 and were open for consultation from 17 to 23 March 2026. What is already in force is GB/T 46456.1-2025, a recommended national standard, effective 1 February 2026."
+              "text": "Not yet. They exist as draft texts inside the national standard drafting programme. None has been published, so no part is in force: part numbers (GB XXXXX) and effective dates are pending, and this site reads the drafts so compliance teams can prepare early."
             }
           },
           {

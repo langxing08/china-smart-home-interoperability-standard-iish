@@ -17,6 +17,11 @@
       "body": "Contact form: the message you send, with any name and email you include, kept so the owner can reply. Payments: handled by the payment provider; the site keeps only the plan, the amount and the subscription status needed to run your access. Analytics: basic, privacy-respecting usage statistics (page views, session recordings and heatmaps) used to see which pages help and which do not. Account email: where a plan needs sign-in, the email you registered."
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as which collection was searched and when), never the file itself, and nothing you place in the browser is sent to a server."
+    },
+    {
       "id": "how-it-is-used",
       "title": "How it is used and deleted",
       "body": "Data is used to answer your message, run your paid access, and improve the pages. It is not sold or shared with advertisers. To have your data deleted, write through the [contact form](/contact/) with the email you used; deletion requests are actioned within 30 days. Cookies are described on the [cookie notice](/cookies/)."

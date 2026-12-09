@@ -2,7 +2,7 @@
   "title": "Five Mandatory Smart Home Interconnection Standard Drafts (China)",
   "description": "The five mandatory national standard drafts for smart home interconnection, part by part: LAN access, test methods, common command set, thing model and security.",
   "h1": "Five Mandatory Smart Home Interconnection Standard Drafts",
-  "heroText": "China is moving smart home interconnection from recommended standards to mandatory national standards through a five-part draft series. This page maps all five parts, what each one governs, and how a compliance team should read them while the texts are still drafts. Draft basis: the published standard text prevails.",
+  "heroText": "China is moving smart home interconnection from recommended standards to mandatory national standards through a five-part draft series. This page maps all five parts, what each one governs, and how a compliance team should read them while the texts are still drafts. Draft basis: subject to the officially published text.",
   "ctas": [],
   "sections": [
     {
@@ -12,7 +12,7 @@
       "items": [
         {
           "title": "What stays the same",
-          "body": "The draft series keeps the architecture the GB/T 46456 series established: requirements, test methods, commands, the thing model, security."
+          "body": "The draft series keeps the architecture the IISH series established: requirements, test methods, commands, the thing model, security."
         },
         {
           "title": "What changes",
@@ -125,7 +125,7 @@
   "faq": [
     {
       "question": "Are these five standards mandatory today?",
-      "answer": "No. They are drafts with GB XXXXX placeholder numbers. They become mandatory obligations when published with final numbers and dates; until then, the published GB/T 46456 parts are the standards that apply."
+      "answer": "No. They are drafts with GB XXXXX placeholder numbers. They become mandatory obligations when published with final numbers and dates; until then, the published IISH parts are the standards that apply."
     },
     {
       "question": "Why do the drafts carry version numbers like 5.0 and 8.0?",
@@ -136,8 +136,8 @@
       "answer": "Part 3 defines the public instruction set — the commands any compliant device exposes so controllers and other devices can operate it on the local network without proprietary extensions."
     },
     {
-      "question": "Do the drafts replace GB/T 46456?",
-      "answer": "They build on the same architecture and subjects, but until publication both exist: GB/T 46456 as the recommended series in force, the five drafts as the coming mandatory series. Plan against both."
+      "question": "Do the drafts replace IISH?",
+      "answer": "They build on the same architecture and subjects, but until publication both exist: IISH as the recommended series in force, the five drafts as the coming mandatory series. Plan against both."
     }
   ],
   "schema": {

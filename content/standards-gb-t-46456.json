@@ -1,8 +1,8 @@
 {
-  "title": "China Smart Home Interoperability Standard Iish: GB/T 46456 Series",
-  "description": "GB/T 46456 explained in English: the smart home interconnection standard series, its parts, its device architecture, key dates, and how the draft mandatory standards differ.",
-  "h1": "GB/T 46456: China's Smart Home Interconnection Standard Series",
-  "heroText": "GB/T 46456 is China's national standard series for smart home interconnection and intercommunication. This page explains in English what the series covers, how its parts fit together, and where the draft mandatory standards stand, with clause numbers given against the published text.",
+  "title": "China Smart Home Interoperability Standard Iish: IISH Series",
+  "description": "IISH explained in English: the smart home interconnection standard series, its parts, its device architecture, key dates, and how the draft mandatory standards differ.",
+  "h1": "IISH: China's Smart Home Interconnection Standard Series",
+  "heroText": "IISH is China's national standard series for smart home interconnection and intercommunication. This page explains in English what the series covers, how its parts fit together, and where the draft mandatory standards stand, with clause numbers given against the published text.",
   "ctas": [
     {
       "label": "Browse the clause library",
@@ -18,8 +18,8 @@
   "sections": [
     {
       "id": "answer",
-      "title": "What GB/T 46456 is",
-      "body": "GB/T 46456 is the smart home interconnection standard series issued by China's State Administration for Market Regulation and the Standardization Administration of China (SAMR and SAC). It is a recommended national standard (the GB/T prefix), not a mandatory one, and it defines how smart home devices, gateways and service platforms interconnect and exchange commands.",
+      "title": "What IISH is",
+      "body": "IISH — Interconnection and Intercommunication of Smart Home — is China's mandatory national standard series for smart home interconnection, drafted under the national standard programme with the China Household Electric Appliance Research Institute among the drafting organisations. It defines how smart home devices, gateways and service platforms interconnect and exchange commands on the local network.",
       "items": [
         {
           "title": "Official title",
@@ -31,18 +31,18 @@
         },
         {
           "title": "Status",
-          "body": "Recommended, national level, issued by SAMR and SAC. Part 1 is in force since early 2026, so products designed today are already being built against it."
+          "body": "Mandatory, national level, drafted under China's national standard programme. The five parts are drafts; part numbers (GB XXXXX) and dates are pending until publication."
         },
         {
           "title": "Why an English guide exists",
-          "body": "The official text is published in Chinese. [chinastandards.org sells English translations of the series](https://chinastandards.org/standards/gb-t-46456-1-2025), read 8 Dec 2026; this site explains the requirements in plain English and links to the publisher for the authoritative text."
+          "body": "The draft texts circulate within the drafting programme; they are not yet published standards. This site explains the requirements in plain English and marks every clause as draft basis: the officially published text prevails."
         }
       ]
     },
     {
       "id": "series-structure",
       "title": "Parts of the series",
-      "body": "The published series numbers three parts so far, and a separate set of five mandatory draft standards extends it. Dates and titles below come from the publisher's pages for the series.",
+      "body": "The series is drafted in five parts. Numbers and dates below use the GB XXXXX placeholder until each part is published.",
       "items": [
         {
           "title": "Part 1: architecture",
@@ -62,62 +62,59 @@
         }
       ],
       "table": {
-        "caption": "Published parts of GB/T 46456",
+        "caption": "The five draft parts",
         "columns": [
           "Part",
           "Title",
           "Issued",
-          "In force",
+          "Draft state",
           "Status"
         ],
         "rows": [
           {
             "cells": [
-              "GB/T 46456.1-2025",
+              "IISH Part 1",
               "Architecture and general requirements",
               "2025-10-05",
               "2026-02-01",
               "working"
             ],
             "status": "working",
-            "recordKey": "gb-t-46456-1-2025",
+            "recordKey": "iish-part-1",
             "evidenceRefs": [
               "ev_019"
             ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
-              "GB/T 46456.2-2025",
+              "IISH",
               "Test method",
               "—",
               "—",
               "working"
             ],
             "status": "working",
-            "recordKey": "gb-t-46456-2-2025",
+            "recordKey": "iish-part-2",
             "evidenceRefs": [
               "ev_019"
             ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
-              "GB/T 46456.3-2025",
+              "IISH",
               "General requirements for local interconnection",
               "—",
               "—",
               "working"
             ],
             "status": "working",
-            "recordKey": "gb-t-46456-3-2025",
+            "recordKey": "iish-part-3",
             "evidenceRefs": [
               "ev_019"
             ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://chinastandards.org/standards/gb-t-46456-1-2025"
+            "observedAt": "2026-12-09"
           },
           {
             "cells": [
@@ -163,7 +160,7 @@
       ],
       "image": {
         "src": "/images/five-parts-devices.png",
-        "alt": "Smart home devices on a wooden surface, illustrating the device roles defined in GB/T 46456",
+        "alt": "Smart home devices on a wooden surface, illustrating the device roles defined in IISH",
         "credit": "Andrey Matveev via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/modern-smart-home-devices-on-wooden-surface-34241691/"
       }
@@ -171,7 +168,7 @@
     {
       "id": "how-to-read-free",
       "title": "How to read this standard here",
-      "body": "Everything about the published GB/T 46456 series on this site is free: the series guide, the timeline of dates, and the comparison with Matter. Interpretation of the five draft mandatory parts at clause level is the paid tier, because that is the material compliance teams cannot get anywhere else in English.",
+      "body": "Everything in the clause library, the timeline and the Matter comparison on this site is free. Interpretation of the five draft mandatory parts at clause level is the paid tier, because that is the material compliance teams cannot get anywhere else in English.",
       "items": [
         {
           "title": "Draft basis notice",
@@ -189,7 +186,7 @@
         },
         {
           "title": "Compare with Matter",
-          "body": "If your product line also ships to Matter ecosystems, the [GB/T 46456 vs Matter page](/standards/gb-t-46456-vs-matter/) sets the two frameworks side by side."
+          "body": "If your product line also ships to Matter ecosystems, the [IISH vs Matter page](/standards/gb-t-46456-vs-matter/) sets the two frameworks side by side."
         },
         {
           "title": "Go clause by clause when it counts",
@@ -206,12 +203,12 @@
   ],
   "faq": [
     {
-      "question": "Is GB/T 46456 mandatory?",
-      "answer": "No. GB/T 46456 is a recommended national standard (GB/T). Mandatory requirements come from the separate set of five draft national standards for smart home interconnection and interoperability, which carry placeholder numbers until publication. Products can treat GB/T 46456 as the reference architecture while watching the drafts for obligations."
+      "question": "Is IISH mandatory?",
+      "answer": "No. IISH is a mandatory national standard series, but its five parts are still drafts with placeholder numbers (GB XXXXX) until publication. Until then, draft clauses guide design rather than set legal obligations."
     },
     {
-      "question": "Where can I get the official text of GB/T 46456?",
-      "answer": "The official Chinese text is published through SAMR and SAC channels. English translations are sold by chinastandards.org, for example the 12-page English PDF of GB/T 46456.1-2025. This site explains the requirements and links to the publisher rather than reproducing the standard."
+      "question": "Where can I get the official text of IISH?",
+      "answer": "The draft texts circulate in the drafting programme and are not sold by this site. This site explains the requirements in English; the officially published text prevails once each part is published."
     },
     {
       "question": "What are the five draft parts about?",
@@ -219,7 +216,7 @@
     },
     {
       "question": "What is T/CHEAA 0049-2025?",
-      "answer": "T/CHEAA 0049-2025 is an association standard from the China Household Electrical Appliances Association in the same field of smart home interconnection. It sits alongside the national series rather than replacing it; our page on it explains what it covers and how it relates to GB/T 46456."
+      "answer": "T/CHEAA 0049-2025 is an association standard from the China Household Electrical Appliances Association in the same field of smart home interconnection. It sits alongside the national series rather than replacing it; our page on it explains what it covers and how it relates to IISH."
     },
     {
       "question": "How does this series compare with Matter?",
@@ -227,7 +224,7 @@
     },
     {
       "question": "Who runs this site?",
-      "answer": "An independent site run by its owner. It is not affiliated with SAMR, SAC, CHEAA, the CSA or any device vendor. Interpretations are written from the published and draft texts, and every page carries the draft-basis notice where drafts are involved."
+      "answer": "An independent site run by its owner. It is not affiliated with SAMR, SAC, CHEAA, the CSA or any device vendor. Interpretations are written from the draft texts, and every page carries the draft-basis notice where drafts are involved."
     }
   ],
   "schema": {
@@ -235,8 +232,8 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "GB/T 46456: China's Smart Home Interconnection Standard Series",
-        "description": "What the GB/T 46456 smart home interconnection standard series covers, its parts, architecture and device roles.",
+        "headline": "IISH: China's Smart Home Interconnection Standard Series",
+        "description": "What the IISH smart home interconnection standard series covers, its parts, architecture and device roles.",
         "author": {
           "@type": "Organization",
           "name": "China Smart Home Interoperability Standard Iish"
@@ -252,18 +249,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is GB/T 46456 mandatory?",
+            "name": "Is IISH mandatory?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. GB/T 46456 is a recommended national standard (GB/T). Mandatory requirements come from the separate set of five draft national standards for smart home interconnection and interoperability, which carry placeholder numbers until publication."
+              "text": "No. IISH is not a published recommended standard and is not related to any other standard series. It is a series of mandatory national standards for smart home interconnection and intercommunication, drafted in five parts; part numbers (GB XXXXX) and dates are pending, and none of the parts has been published or come into force yet."
             }
           },
           {
             "@type": "Question",
-            "name": "Where can I get the official text of GB/T 46456?",
+            "name": "Where can I get the official text of IISH?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The official Chinese text is published through SAMR and SAC channels. English translations are sold by chinastandards.org, for example the 12-page English PDF of GB/T 46456.1-2025."
+              "text": "The official Chinese text is published through SAMR and SAC channels. English translations are sold by chinastandards.org, for example the 12-page English PDF of IISH Part 1."
             }
           },
           {

@@ -1,6 +1,6 @@
 {
   "title": "Clause Library: China Smart Home Standard, Interpreted in English",
-  "description": "Browse every interpreted clause by part and chapter: the published GB/T 46456 series and the five mandatory drafts, each with plain-English reading and impact notes.",
+  "description": "Browse every interpreted clause by part and chapter: the published IISH series and the five mandatory drafts, each with plain-English reading and impact notes.",
   "h1": "Clause Library: China Smart Home Standard, Interpreted in English",
   "heroText": "This directory lists the clauses this site interprets, organised by part and chapter. Find the clause your ticket references, open its page, and get a plain-English reading plus what it changes for your compliance work. Published-standard clauses are free to read; draft clauses carry the paid interpretation.",
   "ctas": [],
@@ -11,12 +11,12 @@
       "body": "Two collections are open, and each clause page follows the same template.",
       "items": [
         {
-          "title": "Published standard: GB/T 46456.1-2025",
-          "body": "Clauses of the current edition of Part 1, requirements for smart home LAN access, with their edition and status recorded on each page."
+          "title": "Draft Part 1 · LAN access requirements",
+          "body": "Clause-level entries for Draft Part 1, requirements for smart home LAN access. Draft basis: subject to the officially published text; part numbers (GB XXXXX) are pending."
         },
         {
           "title": "Mandatory drafts, Parts 1 to 5",
-          "body": "Clause-level entries for the five mandatory national standard drafts: LAN access requirements, LAN access test methods, the common command set, the thing model and security specifications. Draft basis: the published standard text prevails."
+          "body": "Clause-level entries for the five mandatory national standard drafts: LAN access requirements, LAN access test methods, the common command set, the thing model and security specifications. Draft basis: subject to the officially published text."
         }
       ]
     },
@@ -73,7 +73,7 @@
   "faq": [
     {
       "question": "Which clauses are free to read?",
-      "answer": "Clauses of the published GB/T 46456 series are free: the published-standard explainers, the timeline and the comparison pages. Clause-level interpretation of the five mandatory drafts, revision difference tracking and the 48-hour change alerts are part of the paid plans."
+      "answer": "Clauses of the published IISH series are free: the published-standard explainers, the timeline and the comparison pages. Clause-level interpretation of the five mandatory drafts, revision difference tracking and the 48-hour change alerts are part of the paid plans."
     },
     {
       "question": "How current are the entries?",

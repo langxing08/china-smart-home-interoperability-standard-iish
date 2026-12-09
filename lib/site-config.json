@@ -1,853 +1,787 @@
 {
   "title": "China Smart Home Interoperability Standard Iish",
-  "description": "Clause-level English interpretation of China's smart home interoperability standards: GB/T 46456, the five mandatory draft parts, and a Matter comparison.",
+  "description": "Clause-level English interpretation of China's smart home interoperability standards: IISH, the five mandatory draft parts, and a Matter comparison.",
   "brandName": "China Smart Home Interoperability Standard Iish",
   "domain": "iish.homes",
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "China Smart Home Interoperability Standard Iish: GB/T 46456 Guide",
-    "description": "China Smart Home Interoperability Standard Iish explains GB/T 46456 and the five mandatory drafts in English: clause library, timeline, Matter interoperability comparison, and change alerts.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:932cc7ed7493735ef6bca62c24f55aad696d421aa62ed073f573750d0d6793f8",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/standards/",
-    "contentKey": "standards",
-    "title": "GB/T 46456: China's Smart Home Interconnection Standard Series",
-    "description": "The GB/T 46456 series explained part by part: what each part covers, which editions are published, and how the mandatory draft series relates to it.",
-    "index": true,
-    "canonical": "/standards/",
-    "navLabel": "GB/T 46456",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:f14086a3da824f054bcc17096077b4e498e98553acb65d054eb9a3c249744581",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/clauses/",
-    "contentKey": "clauses",
-    "title": "Clause Library: China Smart Home Standard, Interpreted in English",
-    "description": "Browse every interpreted clause by part and chapter: the published GB/T 46456 series and the five mandatory drafts, each with plain-English reading and impact notes.",
-    "index": true,
-    "canonical": "/clauses/",
-    "navLabel": "Clause Library",
-    "role": "directory",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/clauses/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "4a4214d8fb98ba37ba36959a7d6576bc38848acfebac18b7e90aa7cb3b446cba",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:a66225d39435a7882a535014b2897ceec1283835b04988e195bffbf7b5b44e86",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/",
-    "contentKey": "drafts-overview",
-    "title": "Five Mandatory Smart Home Interconnection Standard Drafts (China)",
-    "description": "The five mandatory national standard drafts for smart home interconnection, part by part: LAN access, test methods, common command set, thing model and security.",
-    "index": true,
-    "canonical": "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/",
-    "navLabel": "Mandatory Drafts",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:561c35d609d2a3bfbf7a0bbf66c0cbbf3696f88275ce85a4c3a61846579d3a9d",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/",
-    "contentKey": "draft-part-1",
-    "title": "Smart Home Interconnection Draft Part 1: LAN Access Requirements",
-    "description": "Read Draft Part 1 clause by clause in English: what the LAN access requirements demand of a smart home device, and how Part 2 tests them.",
-    "index": true,
-    "canonical": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/",
-    "navLabel": "Part 1: LAN Access",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:591a9fe3578ccb696c268c7d796a364b10ee8f02ce5c1b27385632622778d279",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/",
-    "contentKey": "draft-part-4",
-    "title": "Smart Home Thing Model: Draft Part 4 Requirements Explained",
-    "description": "What draft Part 4 of China's smart home interconnection standard asks of the thing model, explained clause by clause in English. Draft-basis notes throughout.",
-    "index": true,
-    "canonical": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/",
-    "navLabel": "Part 4: Thing Model",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:aaf33bbd05ce7c8cfc0aa609328a5fa035f8d2dee57d7137c233d2c9b18afd0f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/",
-    "contentKey": "draft-part-5",
-    "title": "Smart Home Security Specifications: Draft Part 5 Explained",
-    "description": "What draft Part 5 of China's smart home interconnection standard requires on security, explained in English clause by clause. Draft-basis reading, published text governs.",
-    "index": true,
-    "canonical": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/",
-    "navLabel": "Part 5: Security",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:732fc0035ead5729bb7e55525e9fb5c0d8dad3bbbc0f8d8614cf95bf05a7a48f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/standards/unified-smart-home-interconnection-series-standards-oneconnect/",
-    "contentKey": "oneconnect",
-    "title": "Unified Smart Home Interconnection Series Standards (OneConnect)",
-    "description": "The structure of China's unified smart home interconnection series standards: five parts covering LAN access, test methods, commands, the thing model and security.",
-    "index": true,
-    "canonical": "/standards/unified-smart-home-interconnection-series-standards-oneconnect/",
-    "navLabel": "OneConnect Series",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:87fda16200fafe990996497292cf2f1e4697d2970c9cfa4ba3d02cb43face6b7",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/standards/smart-home-interconnection-standard/",
-    "contentKey": "standard-guide",
-    "title": "China Smart Home Interconnection Standard: What It Requires",
-    "description": "What China's smart home interconnection standard requires of devices, apps and test labs, in English: LAN access, a public instruction set, one thing model, security.",
-    "index": true,
-    "canonical": "/standards/smart-home-interconnection-standard/",
-    "navLabel": "Standard Guide",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:e0cbefee4cb5d1bdee06b949adccddf40d3b710df38db3808a712686561228f2",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/vs-matter/",
-    "contentKey": "vs-matter",
-    "title": "GB/T 46456 vs Matter: What Compliance Teams Need to Know",
-    "description": "GB/T 46456 and Matter compared in plain terms: scope, governance, network model, device description and certification — and what a vendor selling into China should do.",
-    "index": true,
-    "canonical": "/vs-matter/",
-    "navLabel": "vs Matter",
-    "role": "compare",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/vs-matter/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1e46394d1552344ee874a6703c2dab53e09acf8ac78c04f142de491414b68ca0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:8fbd93e935befccfcdaab183b196bbd37bcdd5ebe3eef625ecd9163beaf0bfee",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/timeline/",
-    "contentKey": "timeline",
-    "title": "China Smart Home Interoperability Standard Iish: Timeline",
-    "description": "Every dated milestone for China's smart home interoperability standard: GB/T 46456 now in force and five mandatory national standard drafts, with dates and what to watch next.",
-    "index": true,
-    "canonical": "/timeline/",
-    "navLabel": "Timeline",
-    "role": "article",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/timeline/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "2ff95f1b9520f84ce644c768a984f2ca408ccb7730ab56e76217419bb602a455",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:41cc069d774de0c679ee5e097eee9a02f9d0092dc2e3e8ec03f5333f19abf395",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "China Smart Home Interoperability Standard Iish: Plans & Pricing",
-    "description": "Plans for clause-level interpretation of the five draft parts, difference tracking and 48-hour change alerts. Subscriptions from $79/month; single-part packs from $99.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "51d44cb0dbfdada0c391893fd7776c45af4f473db292fa483062c7d86658184f",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:846b25f96bcadb4333c09cd53a1542c5739dbdfc9462a190e5a3f221d8d6dbce",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About iish.homes: Who Writes These Interpretations",
-    "description": "iish.homes is an independent site run by its owner, explaining China's smart home interconnection standards in English. What it does, what it charges, and how to reach it.",
-    "index": true,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:afc8e947e4a383f2ff886639444a31add2bde08d93b0ae016319f3e8f741010d",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/methodology/",
-    "contentKey": "methodology",
-    "title": "How iish.homes Interprets China's Smart Home Standards",
-    "description": "How iish.homes reads China's smart home interconnection standards: clause-level English interpretation, sources, checks and the limits of draft-based work.",
-    "index": true,
-    "canonical": "/methodology/",
-    "navLabel": "Methodology",
-    "role": "article",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:8414571492d599b30385ac0bdd2d695abd74c202cdb7c412025222cef2aeb591",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact iish.homes",
-    "description": "Write to iish.homes through the message form: wrong results, missing clauses, billing questions, or privacy requests. No email address or phone needed.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:70a09c1f4268ad16f97d5584c523956b1dfc78c7d503c4ef8abadfdba0f30b82",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — iish.homes",
-    "description": "What iish.homes collects: contact-form messages, payment records from the payment provider, and basic analytics. No standard or draft data leaves your device.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:0bc1e4b13059a560708f5a2e058a6c40e70a3c531d4ba10f9fa0b99be6dfbac3",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use — iish.homes",
-    "description": "Terms for using iish.homes: interpretations are informational, not official translations or conformance advice; paid access is per seat; refunds follow the refund policy.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:f7f2fd444e560da77dcdd82d712a48988fef30db07ab04e69110d7c17d4e4aa4",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/refund-policy/",
-    "contentKey": "refund-policy",
-    "title": "Refund and Cancellation Policy",
-    "description": "How to cancel a subscription on iish.homes, what happens to your access, and how to request a refund.",
-    "index": true,
-    "canonical": "/refund-policy/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:7e199988bacdb7acd36b21bc388304f6ea3113d116e936913ab3be40d6915fbc",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Notice",
-    "description": "What cookies iish.homes sets, why, and how to control them in your browser.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:6129f8ab651431f2454e17abade657a94c5e824fa458b8ed69ecdf0b1479c31b",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/standards/five-mandatory-drafts/",
-    "contentKey": "standards-five-mandatory-drafts",
-    "title": "China Smart Home Interoperability Standard Iish: Five Mandatory Drafts",
-    "description": "The five mandatory smart home interconnection standard drafts from MIIT: LAN access, test method, public instruction set, thing model and security, explained part by part in English. Based on draft texts; the officially published text prevails.",
-    "index": true,
-    "canonical": "/standards/five-mandatory-drafts/",
-    "navLabel": "China Smart Home Interoperability Standard Iish: Five Mandatory Drafts",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:a0f5475d7bfaf6bea34badac27832c8676f1b5501f19a15662a08010a2c93abc",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/standards/gb-t-46456/",
-    "contentKey": "standards-gb-t-46456",
-    "title": "China Smart Home Interoperability Standard Iish: GB/T 46456 Series",
-    "description": "GB/T 46456 explained in English: the smart home interconnection standard series, its parts, its device architecture, key dates, and how the draft mandatory standards differ.",
-    "index": true,
-    "canonical": "/standards/gb-t-46456/",
-    "navLabel": "China Smart Home Interoperability Standard Iish: GB/T 46456 Series",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:01b3d918a534c2de7c166f863ee9ba37a6e6e4bd9ca98e3018973a9d4fbe61b3",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/standards/gb-t-46456-vs-matter/",
-    "contentKey": "standards-gb-t-46456-vs-matter",
-    "title": "GB/T 46456 vs Matter: China Standard Compared for Compliance",
-    "description": "GB/T 46456 vs Matter compared: who governs each standard, what each requires of devices, certification, and what a compliance team must do for the China market.",
-    "index": true,
-    "canonical": "/standards/gb-t-46456-vs-matter/",
-    "navLabel": "GB/T 46456 vs Matter: China Standard Compared for Compliance",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:dbf97197bb2adf3b53222f3d83cfa5d08a48522558a0ba46475c6fdb53de4aec",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund & Cancellation Policy - China Smart Home Interoperability",
-    "description": "How refunds and cancellations work on iish.homes: monthly and yearly plans, one-time draft-part purchases, and how to request a refund through the contact form.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refund & Cancellation Policy - China Smart Home Interoperability Standard Iish",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:ce7d40672c381a32e05914a4beeb27fcb371fbf72d4cf4467bb68b147942cd6f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-09"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "China Smart Home Interoperability Standard Iish: IISH Guide",
+      "description": "China Smart Home Interoperability Standard Iish explains IISH and the five mandatory drafts in English: clause library, timeline, Matter interoperability comparison, and change alerts.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:932cc7ed7493735ef6bca62c24f55aad696d421aa62ed073f573750d0d6793f8",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/standards/",
+      "contentKey": "standards",
+      "title": "IISH: China's Smart Home Interconnection Standard Series",
+      "description": "The IISH series explained part by part: what each draft part covers, how the five parts fit together, and what is still pending.",
+      "index": true,
+      "canonical": "/standards/",
+      "navLabel": "IISH",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f14086a3da824f054bcc17096077b4e498e98553acb65d054eb9a3c249744581",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/clauses/",
+      "contentKey": "clauses",
+      "title": "Clause Library: China Smart Home Standard, Interpreted in English",
+      "description": "Browse every interpreted clause by part and chapter: the five mandatory draft parts, each with plain-English reading and impact notes.",
+      "index": true,
+      "canonical": "/clauses/",
+      "navLabel": "Clause Library",
+      "role": "directory",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/clauses/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4a4214d8fb98ba37ba36959a7d6576bc38848acfebac18b7e90aa7cb3b446cba",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a66225d39435a7882a535014b2897ceec1283835b04988e195bffbf7b5b44e86",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/",
+      "contentKey": "drafts-overview",
+      "title": "Five Mandatory Smart Home Interconnection Standard Drafts (China)",
+      "description": "The five mandatory national standard drafts for smart home interconnection, part by part: LAN access, test methods, common command set, thing model and security.",
+      "index": true,
+      "canonical": "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/",
+      "navLabel": "Mandatory Drafts",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:561c35d609d2a3bfbf7a0bbf66c0cbbf3696f88275ce85a4c3a61846579d3a9d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/",
+      "contentKey": "draft-part-1",
+      "title": "Smart Home Interconnection Draft Part 1: LAN Access Requirements",
+      "description": "Read Draft Part 1 clause by clause in English: what the LAN access requirements demand of a smart home device, and how Part 2 tests them.",
+      "index": true,
+      "canonical": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/",
+      "navLabel": "Part 1: LAN Access",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:591a9fe3578ccb696c268c7d796a364b10ee8f02ce5c1b27385632622778d279",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/",
+      "contentKey": "draft-part-4",
+      "title": "Smart Home Thing Model: Draft Part 4 Requirements Explained",
+      "description": "What draft Part 4 of China's smart home interconnection standard asks of the thing model, explained clause by clause in English. Draft-basis notes throughout.",
+      "index": true,
+      "canonical": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/",
+      "navLabel": "Part 4: Thing Model",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:aaf33bbd05ce7c8cfc0aa609328a5fa035f8d2dee57d7137c233d2c9b18afd0f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/",
+      "contentKey": "draft-part-5",
+      "title": "Smart Home Security Specifications: Draft Part 5 Explained",
+      "description": "What draft Part 5 of China's smart home interconnection standard requires on security, explained in English clause by clause. Draft-basis reading, published text governs.",
+      "index": true,
+      "canonical": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/",
+      "navLabel": "Part 5: Security",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:732fc0035ead5729bb7e55525e9fb5c0d8dad3bbbc0f8d8614cf95bf05a7a48f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/standards/unified-smart-home-interconnection-series-standards-oneconnect/",
+      "contentKey": "oneconnect",
+      "title": "Unified Smart Home Interconnection Series Standards (OneConnect)",
+      "description": "The structure of China's unified smart home interconnection series standards: five parts covering LAN access, test methods, commands, the thing model and security.",
+      "index": true,
+      "canonical": "/standards/unified-smart-home-interconnection-series-standards-oneconnect/",
+      "navLabel": "OneConnect Series",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:87fda16200fafe990996497292cf2f1e4697d2970c9cfa4ba3d02cb43face6b7",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/standards/smart-home-interconnection-standard/",
+      "contentKey": "standard-guide",
+      "title": "China Smart Home Interconnection Standard: What It Requires",
+      "description": "What China's smart home interconnection standard requires of devices, apps and test labs, in English: LAN access, a public instruction set, one thing model, security.",
+      "index": true,
+      "canonical": "/standards/smart-home-interconnection-standard/",
+      "navLabel": "Standard Guide",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e0cbefee4cb5d1bdee06b949adccddf40d3b710df38db3808a712686561228f2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/vs-matter/",
+      "contentKey": "vs-matter",
+      "title": "IISH vs Matter: What Compliance Teams Need to Know",
+      "description": "IISH and Matter compared in plain terms: scope, governance, network model, device description and certification — and what a vendor selling into China should do.",
+      "index": true,
+      "canonical": "/vs-matter/",
+      "navLabel": "vs Matter",
+      "role": "compare",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/vs-matter/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1e46394d1552344ee874a6703c2dab53e09acf8ac78c04f142de491414b68ca0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8fbd93e935befccfcdaab183b196bbd37bcdd5ebe3eef625ecd9163beaf0bfee",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/timeline/",
+      "contentKey": "timeline",
+      "title": "China Smart Home Interoperability Standard Iish: Timeline",
+      "description": "Every dated milestone for China's smart home interoperability standard: the five draft parts of IISH, with dates and what to watch next.",
+      "index": true,
+      "canonical": "/timeline/",
+      "navLabel": "Timeline",
+      "role": "article",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/timeline/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2ff95f1b9520f84ce644c768a984f2ca408ccb7730ab56e76217419bb602a455",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:41cc069d774de0c679ee5e097eee9a02f9d0092dc2e3e8ec03f5333f19abf395",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "China Smart Home Interoperability Standard Iish: Plans & Pricing",
+      "description": "Plans for clause-level interpretation of the five draft parts, difference tracking and 48-hour change alerts. Free to start; Pro $79/month; Team $199/month.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "51d44cb0dbfdada0c391893fd7776c45af4f473db292fa483062c7d86658184f",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:846b25f96bcadb4333c09cd53a1542c5739dbdfc9462a190e5a3f221d8d6dbce",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About iish.homes: Who Writes These Interpretations",
+      "description": "iish.homes is an independent site run by its owner, explaining China's smart home interconnection standards in English. What it does, what it charges, and how to reach it.",
+      "index": true,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:afc8e947e4a383f2ff886639444a31add2bde08d93b0ae016319f3e8f741010d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "title": "How iish.homes Interprets China's Smart Home Standards",
+      "description": "How iish.homes reads China's smart home interconnection standards: clause-level English interpretation, sources, checks and the limits of draft-based work.",
+      "index": true,
+      "canonical": "/methodology/",
+      "navLabel": "Methodology",
+      "role": "article",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8414571492d599b30385ac0bdd2d695abd74c202cdb7c412025222cef2aeb591",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact iish.homes",
+      "description": "Write to iish.homes through the message form: wrong results, missing clauses, billing questions, or privacy requests. No email address or phone needed.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:70a09c1f4268ad16f97d5584c523956b1dfc78c7d503c4ef8abadfdba0f30b82",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — iish.homes",
+      "description": "What iish.homes collects: contact-form messages, payment records from the payment provider, and basic analytics. No standard or draft data leaves your device.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:0bc1e4b13059a560708f5a2e058a6c40e70a3c531d4ba10f9fa0b99be6dfbac3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — iish.homes",
+      "description": "Terms for using iish.homes: interpretations are informational, not official translations or conformance advice; paid access is per seat; refunds follow the refund policy.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f7f2fd444e560da77dcdd82d712a48988fef30db07ab04e69110d7c17d4e4aa4",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/refund-policy/",
+      "contentKey": "refund-policy",
+      "title": "Refund and Cancellation Policy",
+      "description": "How to cancel a subscription on iish.homes, what happens to your access, and how to request a refund.",
+      "index": true,
+      "canonical": "/refund-policy/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:7e199988bacdb7acd36b21bc388304f6ea3113d116e936913ab3be40d6915fbc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Notice",
+      "description": "What cookies iish.homes sets, why, and how to control them in your browser.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6129f8ab651431f2454e17abade657a94c5e824fa458b8ed69ecdf0b1479c31b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/standards/five-mandatory-drafts/",
+      "contentKey": "standards-five-mandatory-drafts",
+      "title": "China Smart Home Interoperability Standard Iish: Five Mandatory Drafts",
+      "description": "The five mandatory smart home interconnection standard drafts from MIIT: LAN access, test method, public instruction set, thing model and security, explained part by part in English. Based on draft texts; the officially published text prevails.",
+      "index": true,
+      "canonical": "/standards/five-mandatory-drafts/",
+      "navLabel": "China Smart Home Interoperability Standard Iish: Five Mandatory Drafts",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a0f5475d7bfaf6bea34badac27832c8676f1b5501f19a15662a08010a2c93abc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/standards/gb-t-46456/",
+      "contentKey": "standards-gb-t-46456",
+      "title": "China Smart Home Interoperability Standard Iish: IISH Series",
+      "description": "IISH explained in English: the smart home interconnection standard series, its parts, its device architecture, key dates, and how the draft mandatory standards differ.",
+      "index": true,
+      "canonical": "/standards/gb-t-46456/",
+      "navLabel": "China Smart Home Interoperability Standard Iish: IISH Series",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:01b3d918a534c2de7c166f863ee9ba37a6e6e4bd9ca98e3018973a9d4fbe61b3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/standards/gb-t-46456-vs-matter/",
+      "contentKey": "standards-gb-t-46456-vs-matter",
+      "title": "IISH vs Matter: China Standard Compared for Compliance",
+      "description": "IISH vs Matter compared: who governs each standard, what each requires of devices, certification, and what a compliance team must do for the China market.",
+      "index": true,
+      "canonical": "/standards/gb-t-46456-vs-matter/",
+      "navLabel": "IISH vs Matter: China Standard Compared for Compliance",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:dbf97197bb2adf3b53222f3d83cfa5d08a48522558a0ba46475c6fdb53de4aec",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund & Cancellation Policy - China Smart Home Interoperability",
+      "description": "How refunds and cancellations work on iish.homes: the Pro and Team monthly plans, and how to request a refund through the contact form.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund & Cancellation Policy - China Smart Home Interoperability Standard Iish",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ce7d40672c381a32e05914a4beeb27fcb371fbf72d4cf4467bb68b147942cd6f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  }
-],
+    {
+      "label": "Standards",
+      "href": "/standards/"
+    },
+    {
+      "label": "Clause Library",
+      "href": "/clauses/"
+    },
+    {
+      "label": "vs Matter",
+      "href": "/vs-matter/"
+    },
+    {
+      "label": "Timeline",
+      "href": "/timeline/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "Standards",
-        "href": "/standards/"
-      },
-      {
-        "label": "Clause Library",
-        "href": "/clauses/"
-      },
-      {
-        "label": "vs Matter",
-        "href": "/vs-matter/"
-      },
-      {
-        "label": "Timeline",
-        "href": "/timeline/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Standards",
+          "href": "/standards/"
+        },
+        {
+          "label": "Clause Library",
+          "href": "/clauses/"
+        },
+        {
+          "label": "vs Matter",
+          "href": "/vs-matter/"
+        },
+        {
+          "label": "Timeline",
+          "href": "/timeline/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#f2f4f1",
-  "surface": "#ffffff",
-  "text": "#16211e",
-  "accent": "#0e5a4c",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "A single 1120px ledger container on every page; tool card an",
-  "navigationModel": "Header keeps five grouped links plus the pricing action at t",
-  "heroComposition": "Headline and lede on the left, the working clause-lookup car",
-  "radiusFamily": "One family: 8px on controls and chips' containers, 14px on c",
-  "buttonGeometry": "Flat accent fill, white label at 4.5:1, 44px minimum height,",
-  "surfaceTreatment": "Cards are white fills one step above the sage-grey ground, h",
-  "backgroundTexture": "None — the ground stays flat sage-grey ledger paper.",
-  "dataDisplay": "The clause-pair card is the unit of data everywhere: paired",
-  "iconLanguage": "One recurring glyph: the interlock brackets of the mark, red",
-  "sectionSequence": [
-    "answer-tool",
-    "standards-map-status-table",
-    "five-part-cards",
-    "who-its-for",
-    "closing-back-to-the-lookup",
-    "footer"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "clause-pair result fades up 200ms on arrival, resting instan",
-    "stamp chips settle with a 150ms color ease on state change",
-    "smooth scroll to the tool from the page's closing link"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 78,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#f2f4f1",
     "surface": "#ffffff",
     "text": "#16211e",
     "accent": "#0e5a4c",
-    "secondary": "#7a5f14",
-    "gradient": {
-      "angle": 150,
-      "from": "#d7e2dd",
-      "to": "#aec6c0"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A single 1120px ledger container on every page; tool card an",
+    "navigationModel": "Header keeps five grouped links plus the pricing action at t",
+    "heroComposition": "Headline and lede on the left, the working clause-lookup car",
+    "radiusFamily": "One family: 8px on controls and chips' containers, 14px on c",
+    "buttonGeometry": "Flat accent fill, white label at 4.5:1, 44px minimum height,",
+    "surfaceTreatment": "Cards are white fills one step above the sage-grey ground, h",
+    "backgroundTexture": "None — the ground stays flat sage-grey ledger paper.",
+    "dataDisplay": "The clause-pair card is the unit of data everywhere: paired",
+    "iconLanguage": "One recurring glyph: the interlock brackets of the mark, red",
+    "sectionSequence": [
+      "answer-tool",
+      "standards-map-status-table",
+      "five-part-cards",
+      "who-its-for",
+      "closing-back-to-the-lookup",
+      "footer"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "clause-pair result fades up 200ms on arrival, resting instan",
+      "stamp chips settle with a 150ms color ease on state change",
+      "smooth scroll to the tool from the page's closing link"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#f2f4f1",
+      "surface": "#ffffff",
+      "text": "#16211e",
+      "accent": "#0e5a4c",
+      "secondary": "#7a5f14",
+      "gradient": {
+        "angle": 150,
+        "from": "#d7e2dd",
+        "to": "#aec6c0"
+      },
+      "font": "'Public Sans', 'Helvetica Neue', Arial, sans-serif",
+      "headingFont": "'Source Serif 4', Georgia, serif"
     },
-    "font": "'Public Sans', 'Helvetica Neue', Arial, sans-serif",
-    "headingFont": "'Source Serif 4', Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "Left-aligned serif headline of at most two lines, one lede s",
-    "tool": "One bounded white card: labelled input and primary button as",
-    "table": "Status-ledger tables with 14px cell padding, hairline row ed",
-    "cards": "Collection or part cards are white fills with 24px padding,"
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1
+    "variantDefaults": {
+      "hero": "Left-aligned serif headline of at most two lines, one lede s",
+      "tool": "One bounded white card: labelled input and primary button as",
+      "table": "Status-ledger tables with 14px cell padding, hairline row ed",
+      "cards": "Collection or part cards are white fills with 24px padding,"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Read the clauses before the rules land.",
-    "lede": "Clause-level English interpretation of China's smart home interconnection standards — the published series free, the five draft parts by plan."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "ledger-headline: serif two-line headline, one lede sentence,",
-                "source": "answer",
-                "emphasis": "lead"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "tool",
-                "variant": "clause-pair-card: one bounded white card — search field and",
-                "source": "answer",
-                "capability": "clause-lookup",
-                "motion": "result rows enter with a 200ms fade-rise, resting instantly,"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "media",
-        "variant": "full-width quiet band: the connected-home photograph set as",
-        "source": "standards-map"
-      },
-      {
-        "type": "table",
-        "variant": "status-ledger table: standard | what it covers | status stam",
-        "source": "standards-map",
-        "mobilePresentation": "cards"
-      },
-      {
-        "type": "cards",
-        "variant": "five-part cards, one per mandatory part, each carrying its d",
-        "source": "standards-map"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "prose",
-            "source": "who-its-for",
-            "emphasis": "normal",
-            "span": 7
-          },
-          {
-            "type": "media",
-            "variant": "side figure: the desk reading photograph in a rounded frame",
-            "source": "who-its-for",
-            "span": 5
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/clauses/": {
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Read the clauses before the rules land.",
+      "lede": "The five draft parts are the material: clause-level English interpretation of mandatory national standard drafts, marked draft-basis everywhere."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -858,109 +792,65 @@
           "type": "row",
           "children": [
             {
-              "type": "hero",
-              "source": "browse-by-collection",
-              "emphasis": "lead",
-              "span": 5
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "ledger-headline: serif two-line headline, one lede sentence,",
+                  "source": "answer",
+                  "emphasis": "lead"
+                }
+              ]
             },
             {
-              "type": "tool",
-              "variant": "clause-pair-card",
-              "source": "browse-by-collection",
-              "span": 7,
-              "capability": "clause-lookup"
+              "type": "group",
+              "span": 5,
+              "collapse": "stack",
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "clause-pair-card: one bounded white card — search field and",
+                  "source": "answer",
+                  "capability": "clause-lookup",
+                  "motion": "result rows enter with a 200ms fade-rise, resting instantly,"
+                }
+              ]
             }
           ]
         },
         {
-          "type": "cards",
-          "variant": "collection groups: one card per part and chapter, each listi",
-          "source": "browse-by-collection"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-find"
-        },
-        {
-          "type": "prose",
-          "source": "what-each-page-gives"
-        },
-        {
-          "type": "actions",
-          "variant": "one closing action into the plans",
-          "source": "get-full-access"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "pricing head: one-line headline with billing toggle beside i",
-          "source": "plans",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "plan cards side by side at 1440, every big price figure visi",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "feature comparison table grouped under small headings, recom",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "variant": "collapsed question list",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/vs-matter/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "side-by-side",
-          "emphasis": "lead"
-        },
-        {
           "type": "media",
-          "variant": "narrow figure: the router photograph beside the intro, capti",
-          "source": "side-by-side"
+          "variant": "full-width quiet band: the connected-home photograph set as",
+          "source": "standards-map"
         },
         {
           "type": "table",
-          "variant": "side-by-side comparison with a point of view per row, honest",
-          "source": "side-by-side",
+          "variant": "status-ledger table: standard | what it covers | status stam",
+          "source": "standards-map",
           "mobilePresentation": "cards"
         },
         {
-          "type": "prose",
-          "source": "what-changes-for-vendors"
+          "type": "cards",
+          "variant": "five-part cards, one per mandatory part, each carrying its d",
+          "source": "standards-map"
         },
         {
-          "type": "prose",
-          "source": "when-to-track-which"
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "who-its-for",
+              "emphasis": "normal",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "variant": "side figure: the desk reading photograph in a rounded frame",
+              "source": "who-its-for",
+              "span": 5
+            }
+          ]
         },
         {
           "type": "footer"
@@ -968,988 +858,1032 @@
       ]
     }
   },
-  "/timeline/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "answer",
-          "emphasis": "lead"
-        },
-        {
-          "type": "timeline",
-          "variant": "dated ledger: each event a dated row with its stamp, most re",
-          "source": "dated-events"
-        },
-        {
-          "type": "prose",
-          "source": "what-to-watch"
-        },
-        {
-          "type": "footer"
-        }
-      ]
+  "routeCompositions": {
+    "/clauses/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "source": "browse-by-collection",
+                "emphasis": "lead",
+                "span": 5
+              },
+              {
+                "type": "tool",
+                "variant": "clause-pair-card",
+                "source": "browse-by-collection",
+                "span": 7,
+                "capability": "clause-lookup"
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "collection groups: one card per part and chapter, each listi",
+            "source": "browse-by-collection"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-find"
+          },
+          {
+            "type": "prose",
+            "source": "what-each-page-gives"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing action into the plans",
+            "source": "get-full-access"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "pricing head: one-line headline with billing toggle beside i",
+            "source": "plans",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "plan cards side by side at 1440, every big price figure visi",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "feature comparison table grouped under small headings, recom",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed question list",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/vs-matter/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "side-by-side",
+            "emphasis": "lead"
+          },
+          {
+            "type": "media",
+            "variant": "narrow figure: the router photograph beside the intro, capti",
+            "source": "side-by-side"
+          },
+          {
+            "type": "table",
+            "variant": "side-by-side comparison with a point of view per row, honest",
+            "source": "side-by-side",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "what-changes-for-vendors"
+          },
+          {
+            "type": "prose",
+            "source": "when-to-track-which"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/timeline/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "answer",
+            "emphasis": "lead"
+          },
+          {
+            "type": "timeline",
+            "variant": "dated ledger: each event a dated row with its stamp, most re",
+            "source": "dated-events"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-watch"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
-  }
-},
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "clause-lookup",
-    "title": "Clause lookup",
-    "jtbd": "Filters the site's clause library dataset (clause number, title, part/collection, topic tags, short original excerpt, English interpretation, status) against a free-text query plus a collection select, and renders the top match as a clause-",
-    "inputs": [
-      {
-        "id": "q",
-        "kind": "text",
-        "label": "Clause number or topic",
-        "placeholder": "e.g. 7.2, binding, thing model",
-        "required": true,
-        "typical": {
+    {
+      "id": "clause-lookup",
+      "title": "Clause lookup",
+      "jtbd": "Filters the site's clause library dataset (clause number, title, part/collection, topic tags, short original excerpt, English interpretation, status) against a free-text query plus a collection select, and renders the top match as a clause-",
+      "inputs": [
+        {
+          "id": "q",
           "kind": "text",
-          "profile": "a clause number like 7.2 or a two-word topic like binding or thing model"
+          "label": "Clause number or topic",
+          "placeholder": "e.g. 7.2, binding, thing model",
+          "required": true,
+          "typical": {
+            "kind": "text",
+            "profile": "a clause number like 7.2 or a two-word topic like binding or thing model"
+          }
+        },
+        {
+          "id": "collection",
+          "kind": "select",
+          "label": "Collection",
+          "options": [
+            {
+              "value": "all",
+              "label": "All clauses"
+            },
+            {
+              "value": "draft",
+              "label": "Mandatory draft parts"
+            }
+          ]
         }
+      ],
+      "output": {
+        "label": "Clause reading",
+        "description": "One clause-pair card rendered inside the lookup card: title with clause number and stamp, checked date, the short original excerpt and the English interpretation side by side (stacked on a phone), the"
       },
-      {
-        "id": "collection",
-        "kind": "select",
-        "label": "Collection",
-        "options": [
-          {
-            "value": "all",
-            "label": "All clauses"
+      "acceptance": [
+        {
+          "id": "binding-7-2",
+          "given": {
+            "q": "binding"
           },
-          {
-            "value": "published",
-            "label": "Published standard series"
-          },
-          {
-            "value": "draft",
-            "label": "Mandatory draft parts"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Clause reading",
-      "description": "One clause-pair card rendered inside the lookup card: title with clause number and stamp, checked date, the short original excerpt and the English interpretation side by side (stacked on a phone), the"
-    },
-    "acceptance": [
-      {
-        "id": "binding-7-2",
-        "given": {
-          "q": "binding"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "7.2"
+            },
+            {
+              "kind": "contains",
+              "value": "binding"
+            },
+            {
+              "kind": "contains",
+              "value": "Interpretation"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "7.2"
+        {
+          "id": "thing-model-draft",
+          "given": {
+            "q": "thing model",
+            "collection": "draft"
           },
-          {
-            "kind": "contains",
-            "value": "binding"
-          },
-          {
-            "kind": "contains",
-            "value": "Interpretation"
-          }
-        ]
-      },
-      {
-        "id": "thing-model-draft",
-        "given": {
-          "q": "thing model",
-          "collection": "draft"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "thing model"
+            },
+            {
+              "kind": "contains",
+              "value": "Draft"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "thing model"
+        {
+          "id": "typical-number-lookup",
+          "given": {
+            "q": "7.2"
           },
-          {
-            "kind": "contains",
-            "value": "Draft"
-          }
-        ]
-      },
-      {
-        "id": "typical-number-lookup",
-        "given": {
-          "q": "7.2"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "7.2"
-          },
-          {
-            "kind": "contains",
-            "value": "binding"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The query is matched against the clause dataset already on the page; nothing is sent to a server."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":false,"requiredCapabilityOperations":[],"requiresAuth":true,"requiresBilling":false},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "7.2"
+            },
+            {
+              "kind": "contains",
+              "value": "binding"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The query is matched against the clause dataset already on the page; nothing is sent to a server."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": false,
+    "requiredCapabilityOperations": [],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "2cb06a9911c16d81f78892650b36c9f09b190eca496c54dfd58e5fe46505a120",
   "assetPlan": [
-  {
-    "path": "/images/hero-smarthome.png",
-    "subject": "A calm living room with a large TV on a white shelf, a smart speaker, remote, smartphone and tablet arranged nearby — the connected home the standards govern",
-    "purpose": "",
-    "alt": "A tidy living room with a smart TV, speaker, phone and tablet on a white shelf",
-    "source": "https://images.pexels.com/photos/28549934/pexels-photo-28549934.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/modern-home-living-room-with-smart-devices-28549934/",
-    "license": "pexels-license",
-    "attribution": "Jakub Zerdzicki via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as a wide quiet band with rounded top corners, captioned in small quiet type; never behind text, never inside the tool zone",
-    "caption": "The connected home these standards will govern: one room, many vendors' devices."
-  },
-  {
-    "path": "/images/clause-reading-desk.png",
-    "subject": "Two people on a couch reviewing printed documents, one holding a page of instructions",
-    "purpose": "",
-    "alt": "Two people seated on a couch reviewing printed documents together",
-    "source": "https://images.pexels.com/photos/6457522/pexels-photo-6457522.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/black-woman-reading-information-of-important-document-6457522/",
-    "license": "pexels-license",
-    "attribution": "Alexander Suhorucov via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "who-its-for",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Side figure in a rounded frame beside the prose column, caption and credit beneath",
-    "caption": "Compliance work is reading work: a team going through a standard's pages line by line."
-  },
-  {
-    "path": "/images/five-parts-devices.png",
-    "subject": "A group of smart speakers and displays of various sizes and colours on a wooden surface",
-    "purpose": "",
-    "alt": "Various smart speakers and displays of different sizes on a wooden surface",
-    "source": "https://images.pexels.com/photos/34241691/pexels-photo-34241691.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/modern-smart-home-devices-on-wooden-surface-34241691/",
-    "license": "pexels-license",
-    "attribution": "Andrey Matveev via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "standards-map",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "A slim figure between the status table and the part cards, captioned; subordinate to the table",
-    "caption": "The device range the five parts reach, from speakers to displays."
-  },
-  {
-    "path": "/images/matter-compare-home.png",
-    "subject": "A white wireless router with three antennas on a solid yellow ground",
-    "purpose": "",
-    "alt": "A white wireless router with three antennas on a yellow background",
-    "source": "https://images.pexels.com/photos/4218546/pexels-photo-4218546.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/wifi-router-on-yellow-background-4218546/",
-    "license": "pexels-license",
-    "attribution": "Aditya Singh via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/vs-matter/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Narrow rounded figure beside the intro text, captioned and credited; the table stays the page's dominant element",
-    "caption": "Both standards ultimately meet in the same home network hardware."
-  },
-  {
-    "path": "/images/entities/gbt-46456-1-2025.svg",
-    "subject": "GB/T 46456.1-2025",
-    "purpose": "",
-    "alt": "GB/T 46456.1-2025",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "gbt-46456-1-2025",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/five-mandatory-drafts.svg",
-    "subject": "Five mandatory national standard drafts (GB XXXXX, numbers not yet assigned)",
-    "purpose": "",
-    "alt": "Five mandatory national standard drafts (GB XXXXX, numbers not yet assigned)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "five-mandatory-drafts",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/t-cheaa-0049-2025.svg",
-    "subject": "T/CHEAA 0049-2025",
-    "purpose": "",
-    "alt": "T/CHEAA 0049-2025",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "t-cheaa-0049-2025",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/miit-response.svg",
-    "subject": "MIIT compulsory-standards programme",
-    "purpose": "",
-    "alt": "MIIT compulsory-standards programme",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "miit-response",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/gb-t-46456-1-2025.svg",
-    "subject": "GB/T 46456.1-2025",
-    "purpose": "",
-    "alt": "GB/T 46456.1-2025",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "gb-t-46456-1-2025",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/gb-t-46456-2.svg",
-    "subject": "GB/T 46456.2",
-    "purpose": "",
-    "alt": "GB/T 46456.2",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "gb-t-46456-2",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/gb-t-46456-3.svg",
-    "subject": "GB/T 46456.3",
-    "purpose": "",
-    "alt": "GB/T 46456.3",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "gb-t-46456-3",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/draft-part-1.svg",
-    "subject": "Part 1",
-    "purpose": "",
-    "alt": "Part 1",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "draft-part-1",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/draft-part-2.svg",
-    "subject": "Part 2",
-    "purpose": "",
-    "alt": "Part 2",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "draft-part-2",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/draft-part-3.svg",
-    "subject": "Part 3",
-    "purpose": "",
-    "alt": "Part 3",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "draft-part-3",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/draft-part-4.svg",
-    "subject": "Part 4",
-    "purpose": "",
-    "alt": "Part 4",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "draft-part-4",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/draft-part-5.svg",
-    "subject": "Part 5",
-    "purpose": "",
-    "alt": "Part 5",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "draft-part-5",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/oneconnect-part-1.svg",
-    "subject": "Part 1",
-    "purpose": "",
-    "alt": "Part 1",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "oneconnect-part-1",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/oneconnect-part-2.svg",
-    "subject": "Part 2",
-    "purpose": "",
-    "alt": "Part 2",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "oneconnect-part-2",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/oneconnect-part-3.svg",
-    "subject": "Part 3",
-    "purpose": "",
-    "alt": "Part 3",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "oneconnect-part-3",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/oneconnect-part-4.svg",
-    "subject": "Part 4",
-    "purpose": "",
-    "alt": "Part 4",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "oneconnect-part-4",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/oneconnect-part-5.svg",
-    "subject": "Part 5",
-    "purpose": "",
-    "alt": "Part 5",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "oneconnect-part-5",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vs-matter-scope.svg",
-    "subject": "Scope",
-    "purpose": "",
-    "alt": "Scope",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vs-matter-scope",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vs-matter-governance.svg",
-    "subject": "Governance",
-    "purpose": "",
-    "alt": "Governance",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vs-matter-governance",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vs-matter-network.svg",
-    "subject": "Network model",
-    "purpose": "",
-    "alt": "Network model",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vs-matter-network",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vs-matter-model.svg",
-    "subject": "Device description",
-    "purpose": "",
-    "alt": "Device description",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vs-matter-model",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vs-matter-commands.svg",
-    "subject": "Commands",
-    "purpose": "",
-    "alt": "Commands",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vs-matter-commands",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vs-matter-cert.svg",
-    "subject": "Certification",
-    "purpose": "",
-    "alt": "Certification",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vs-matter-cert",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/gbt-46456-published.svg",
-    "subject": "2025",
-    "purpose": "",
-    "alt": "2025",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "gbt-46456-published",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/gbt-46456-p1-effective.svg",
-    "subject": "2026-02-01",
-    "purpose": "",
-    "alt": "2026-02-01",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "gbt-46456-p1-effective",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/miit-draft-plan.svg",
-    "subject": "2026-03-16",
-    "purpose": "",
-    "alt": "2026-03-16",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "miit-draft-plan",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/consultation-window.svg",
-    "subject": "2026-03-17 to 2026-03-23",
-    "purpose": "",
-    "alt": "2026-03-17 to 2026-03-23",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "consultation-window",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/five-draft-parts.svg",
-    "subject": "2026",
-    "purpose": "",
-    "alt": "2026",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "five-draft-parts",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/free.svg",
-    "subject": "Free",
-    "purpose": "",
-    "alt": "Free",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Free",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pro.svg",
-    "subject": "Pro",
-    "purpose": "",
-    "alt": "Pro",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Pro",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/team.svg",
-    "subject": "Team",
-    "purpose": "",
-    "alt": "Team",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Team",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/single-part.svg",
-    "subject": "Single Part",
-    "purpose": "",
-    "alt": "Single Part",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Single Part",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/all-five-parts.svg",
-    "subject": "All Five Parts",
-    "purpose": "",
-    "alt": "All Five Parts",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "All Five Parts",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/gb-t-46456-2-2025.svg",
-    "subject": "GB/T 46456.2-2025",
-    "purpose": "",
-    "alt": "GB/T 46456.2-2025",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "gb-t-46456-2-2025",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/gb-t-46456-3-2025.svg",
-    "subject": "GB/T 46456.3-2025",
-    "purpose": "",
-    "alt": "GB/T 46456.3-2025",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "gb-t-46456-3-2025",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/governing-body.svg",
-    "subject": "Governing body",
-    "purpose": "",
-    "alt": "Governing body",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "governing-body",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/status-dates.svg",
-    "subject": "Status and dates",
-    "purpose": "",
-    "alt": "Status and dates",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "status-dates",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/compliance-duty.svg",
-    "subject": "Compliance duty for a China launch",
-    "purpose": "",
-    "alt": "Compliance duty for a China launch",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "compliance-duty",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/hero-smarthome.png",
+      "subject": "A calm living room with a large TV on a white shelf, a smart speaker, remote, smartphone and tablet arranged nearby — the connected home the standards govern",
+      "purpose": "",
+      "alt": "A tidy living room with a smart TV, speaker, phone and tablet on a white shelf",
+      "source": "https://images.pexels.com/photos/28549934/pexels-photo-28549934.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/modern-home-living-room-with-smart-devices-28549934/",
+      "license": "pexels-license",
+      "attribution": "Jakub Zerdzicki via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a wide quiet band with rounded top corners, captioned in small quiet type; never behind text, never inside the tool zone",
+      "caption": "The connected home these standards will govern: one room, many vendors' devices."
+    },
+    {
+      "path": "/images/clause-reading-desk.png",
+      "subject": "Two people on a couch reviewing printed documents, one holding a page of instructions",
+      "purpose": "",
+      "alt": "Two people seated on a couch reviewing printed documents together",
+      "source": "https://images.pexels.com/photos/6457522/pexels-photo-6457522.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/black-woman-reading-information-of-important-document-6457522/",
+      "license": "pexels-license",
+      "attribution": "Alexander Suhorucov via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "who-its-for",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Side figure in a rounded frame beside the prose column, caption and credit beneath",
+      "caption": "Compliance work is reading work: a team going through a standard's pages line by line."
+    },
+    {
+      "path": "/images/five-parts-devices.png",
+      "subject": "A group of smart speakers and displays of various sizes and colours on a wooden surface",
+      "purpose": "",
+      "alt": "Various smart speakers and displays of different sizes on a wooden surface",
+      "source": "https://images.pexels.com/photos/34241691/pexels-photo-34241691.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/modern-smart-home-devices-on-wooden-surface-34241691/",
+      "license": "pexels-license",
+      "attribution": "Andrey Matveev via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "standards-map",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A slim figure between the status table and the part cards, captioned; subordinate to the table",
+      "caption": "The device range the five parts reach, from speakers to displays."
+    },
+    {
+      "path": "/images/matter-compare-home.png",
+      "subject": "A white wireless router with three antennas on a solid yellow ground",
+      "purpose": "",
+      "alt": "A white wireless router with three antennas on a yellow background",
+      "source": "https://images.pexels.com/photos/4218546/pexels-photo-4218546.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/wifi-router-on-yellow-background-4218546/",
+      "license": "pexels-license",
+      "attribution": "Aditya Singh via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/vs-matter/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Narrow rounded figure beside the intro text, captioned and credited; the table stays the page's dominant element",
+      "caption": "Both standards ultimately meet in the same home network hardware."
+    },
+    {
+      "path": "/images/entities/iish-part-1.svg",
+      "subject": "IISH Part 1",
+      "purpose": "",
+      "alt": "IISH Part 1",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "iish-part-1",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/five-mandatory-drafts.svg",
+      "subject": "Five mandatory national standard drafts (GB XXXXX, numbers not yet assigned)",
+      "purpose": "",
+      "alt": "Five mandatory national standard drafts (GB XXXXX, numbers not yet assigned)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "five-mandatory-drafts",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/t-cheaa-0049-2025.svg",
+      "subject": "T/CHEAA 0049-2025",
+      "purpose": "",
+      "alt": "T/CHEAA 0049-2025",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "t-cheaa-0049-2025",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/miit-response.svg",
+      "subject": "MIIT compulsory-standards programme",
+      "purpose": "",
+      "alt": "MIIT compulsory-standards programme",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "miit-response",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/iish-part-2.svg",
+      "subject": "IISH",
+      "purpose": "",
+      "alt": "IISH",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "iish-part-2",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/iish-part-3.svg",
+      "subject": "IISH",
+      "purpose": "",
+      "alt": "IISH",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "iish-part-3",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/draft-part-1.svg",
+      "subject": "Part 1",
+      "purpose": "",
+      "alt": "Part 1",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "draft-part-1",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/draft-part-2.svg",
+      "subject": "Part 2",
+      "purpose": "",
+      "alt": "Part 2",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "draft-part-2",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/draft-part-3.svg",
+      "subject": "Part 3",
+      "purpose": "",
+      "alt": "Part 3",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "draft-part-3",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/draft-part-4.svg",
+      "subject": "Part 4",
+      "purpose": "",
+      "alt": "Part 4",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "draft-part-4",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/draft-part-5.svg",
+      "subject": "Part 5",
+      "purpose": "",
+      "alt": "Part 5",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "draft-part-5",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/oneconnect-part-1.svg",
+      "subject": "Part 1",
+      "purpose": "",
+      "alt": "Part 1",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "oneconnect-part-1",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/oneconnect-part-2.svg",
+      "subject": "Part 2",
+      "purpose": "",
+      "alt": "Part 2",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "oneconnect-part-2",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/oneconnect-part-3.svg",
+      "subject": "Part 3",
+      "purpose": "",
+      "alt": "Part 3",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "oneconnect-part-3",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/oneconnect-part-4.svg",
+      "subject": "Part 4",
+      "purpose": "",
+      "alt": "Part 4",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "oneconnect-part-4",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/oneconnect-part-5.svg",
+      "subject": "Part 5",
+      "purpose": "",
+      "alt": "Part 5",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "oneconnect-part-5",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vs-matter-scope.svg",
+      "subject": "Scope",
+      "purpose": "",
+      "alt": "Scope",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vs-matter-scope",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vs-matter-governance.svg",
+      "subject": "Governance",
+      "purpose": "",
+      "alt": "Governance",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vs-matter-governance",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vs-matter-network.svg",
+      "subject": "Network model",
+      "purpose": "",
+      "alt": "Network model",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vs-matter-network",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vs-matter-model.svg",
+      "subject": "Device description",
+      "purpose": "",
+      "alt": "Device description",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vs-matter-model",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vs-matter-commands.svg",
+      "subject": "Commands",
+      "purpose": "",
+      "alt": "Commands",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vs-matter-commands",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vs-matter-cert.svg",
+      "subject": "Certification",
+      "purpose": "",
+      "alt": "Certification",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vs-matter-cert",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/iish-series-drafted.svg",
+      "subject": "2025",
+      "purpose": "",
+      "alt": "2025",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "iish-series-drafted",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/iish-part-1-finalised.svg",
+      "subject": "2026-02-01",
+      "purpose": "",
+      "alt": "2026-02-01",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "iish-part-1-finalised",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/miit-draft-plan.svg",
+      "subject": "2026-03-16",
+      "purpose": "",
+      "alt": "2026-03-16",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "miit-draft-plan",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/consultation-window.svg",
+      "subject": "2026-03-17 to 2026-03-23",
+      "purpose": "",
+      "alt": "2026-03-17 to 2026-03-23",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "consultation-window",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/five-draft-parts.svg",
+      "subject": "2026",
+      "purpose": "",
+      "alt": "2026",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "five-draft-parts",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pro.svg",
+      "subject": "Pro",
+      "purpose": "",
+      "alt": "Pro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Pro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/team.svg",
+      "subject": "Team",
+      "purpose": "",
+      "alt": "Team",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Team",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/governing-body.svg",
+      "subject": "Governing body",
+      "purpose": "",
+      "alt": "Governing body",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "governing-body",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/status-dates.svg",
+      "subject": "Status and dates",
+      "purpose": "",
+      "alt": "Status and dates",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "status-dates",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/compliance-duty.svg",
+      "subject": "Compliance duty for a China launch",
+      "purpose": "",
+      "alt": "Compliance duty for a China launch",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "compliance-duty",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#F2F4F1;--surface:#FFFFFF;--text:#16211E;--accent:#0E5A4C;--accent-ink:#FFFFFF;--secondary:#7A5F14;--edge:#6E8680;--edge-soft:#DCE3DF;--ink-quiet:#44554F;--radius:8px;--radius-lg:14px}\nhtml{background:var(--background);color:var(--text);font:400 17px/1.6 var(--font-body);overflow-x:hidden}\nh1,h2,h3,.lead{text-wrap:balance;font-family:var(--font-heading);font-weight:600}\np,li,figcaption{text-wrap:pretty}\n.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}\n.container{max-width:1120px;margin:0 auto;padding:0 24px}\n.btn-primary{background:var(--accent);color:var(--accent-ink);border:none;border-radius:var(--radius);min-height:44px;padding:12px 24px;font-weight:600;transition:background-color .15s ease,opacity .15s ease}\n.btn-primary:hover{background:#0B473C}.btn-primary:active{background:#093A31}\n.btn-primary[aria-disabled=\"true\"],.btn-primary:disabled{opacity:.45;cursor:not-allowed}\n.btn-secondary{background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:var(--radius);min-height:44px;padding:12px 24px;font-weight:600}\n.btn-secondary:hover{background:#E7ECE9}.btn-secondary:active{background:#DDE4E1}\n.quiet-link{color:var(--accent);font-weight:600;text-underline-offset:2px;min-height:24px;display:inline-block}\ninput[type=text],input[type=search],select{appearance:none;border:1.5px solid var(--edge);border-radius:var(--radius);padding:12px;background:var(--surface);color:var(--text);min-height:44px;max-width:100%}\ninput:hover,select:hover{border-color:var(--accent)}\ninput:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}\ninput[type=range]{appearance:none;height:6px;border-radius:3px;background:var(--edge-soft)}\ninput[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}\ninput[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n.dropzone{border:1.5px dashed var(--edge);border-radius:var(--radius-lg);padding:24px;background:var(--surface)}\n.dropzone:hover,.dropzone.dragover{border-color:var(--accent)}\n.chip{border-radius:99px;padding:3px 10px;font-size:.8rem;font-weight:600}\n.chip-official{background:var(--accent);color:#fff}.chip-draft{background:var(--secondary);color:#fff}\n.table-wrap{overflow-x:auto;max-width:100%}.status-table th,.status-table td{padding:14px;text-align:left;border-bottom:1px solid var(--edge-soft)}\n.surface-card{background:var(--surface);border-radius:var(--radius-lg);padding:24px;max-width:100%}\nimg,figure,table{max-width:100%}\n.zh,.pair .zh{overflow-wrap:anywhere}\nbody{overflow-wrap:break-word}\na:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n@media(max-width:900px){.tool-card{order:-1;width:100%}.pair{grid-template-columns:1fr}.parts{grid-template-columns:1fr}table.status{min-width:0}}\n@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "clause-lookup"
+    "executableCapabilityIds": [
+      "clause-lookup"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"],
   "ogImage": "/images/hero-smarthome.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Clause Library",
-        "href": "/clauses/"
-      },
-      {
-        "label": "Standards",
-        "href": "/standards/"
-      },
-      {
-        "label": "vs Matter",
-        "href": "/vs-matter/"
-      },
-      {
-        "label": "Timeline",
-        "href": "/timeline/"
-      }
-    ]
-  },
-  {
-    "title": "Plans",
-    "links": [
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Methodology",
-        "href": "/methodology/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund-policy/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Clause Library",
+          "href": "/clauses/"
+        },
+        {
+          "label": "Standards",
+          "href": "/standards/"
+        },
+        {
+          "label": "vs Matter",
+          "href": "/vs-matter/"
+        },
+        {
+          "label": "Timeline",
+          "href": "/timeline/"
+        }
+      ]
+    },
+    {
+      "title": "Plans",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Methodology",
+          "href": "/methodology/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund-policy/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
   "footerNote": "iish.homes is an independent site run by its owner, with no affiliation to any drafting body, government agency or standards store. Interpretations are informational and based on draft texts — the officially published text prevails; not legal advice."
 }
