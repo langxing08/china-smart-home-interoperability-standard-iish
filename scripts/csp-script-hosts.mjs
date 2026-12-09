@@ -53,6 +53,8 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
   "https://*.clarity.ms",
   // Cloudflare Web Analytics' beacon (the owner's analyticsTags.cloudflare).
   "https://static.cloudflareinsights.com",
+  // The beacon reports back to its apex host.
+  "https://cloudflareinsights.com",
 ]);
 
 /**
