@@ -50,8 +50,10 @@ function authReady(env) {
 // Product ids are created once by scripts/waffo-setup.mjs (each tagged with
 // this project's and the tier's id) and carried to the Worker as
 // WAFFO_PRODUCT_* vars in wrangler.toml.
-const SUBSCRIPTION_TIERS = new Set(["pro", "pro-annual", "team", "team-annual"]);
-const REPORT_TIER = "draft-series-report";
+// Monthly billing only: the yearly SKUs (pro-annual, team-annual) and the
+// one-time draft-series-report were removed from the catalog at the owner's
+// request — pricing carries Free / Professional / Team only.
+const SUBSCRIPTION_TIERS = new Set(["pro", "team"]);
 
 function paymentClient(env) {
   const preview = env.SHIPSITE_ENVIRONMENT === "preview";
@@ -64,20 +66,17 @@ function paymentClient(env) {
 function productTierMap(env) {
   return {
     pro: env.WAFFO_PRODUCT_PRO ?? "",
-    "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL ?? "",
     team: env.WAFFO_PRODUCT_TEAM ?? "",
-    "team-annual": env.WAFFO_PRODUCT_TEAM_ANNUAL ?? "",
-    "draft-series-report": env.WAFFO_PRODUCT_REPORT ?? "",
   };
 }
 
-// plan id + billing period -> the tier (and so the product) being bought.
-function resolveTier(plan, billingPeriod) {
+// plan id -> the tier (and so the product) being bought. Only monthly
+// billing exists now: a checkout that still asks for a yearly period
+// resolves to the plan's monthly product, which is what the page sells.
+function resolveTier(plan) {
   const id = String(plan ?? "").trim();
-  const period = String(billingPeriod ?? "month").trim();
-  if (id === "pro" || id === "professional") return period === "year" ? "pro-annual" : "pro";
-  if (id === "team") return period === "year" ? "team-annual" : "team";
-  if (id === REPORT_TIER) return REPORT_TIER;
+  if (id === "pro" || id === "professional") return "pro";
+  if (id === "team") return "team";
   return SUBSCRIPTION_TIERS.has(id) ? id : null;
 }
 
@@ -193,7 +192,7 @@ async function handlePayCheckout(request, env) {
   const body = request.method === "POST"
     ? await readJson(request)
     : Object.fromEntries(new URL(request.url).searchParams);
-  const tier = resolveTier(body.plan ?? body.tier, body.billingPeriod ?? body.period);
+  const tier = resolveTier(body.plan ?? body.tier);
   if (!tier) return json({ error: "invalid_plan", ok: false }, 400);
   const productId = productTierMap(env)[tier];
   if (!productId) return json({ error: "payments_not_ready" }, 503);

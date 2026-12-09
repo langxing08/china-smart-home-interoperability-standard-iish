@@ -39,6 +39,41 @@
       ]
     },
     {
+      "id": "matter-pain-points",
+      "title": "What Real-World Matter Users Complain About — and Where IISH Takes a Different Path",
+      "body": "The complaints below are documented, recurring reports from Matter users — in CSA survey commentary, Home Assistant community threads and press coverage — not predictions about GB/T 46456. For each one, we set out how GB/T 46456.1-2025 and the five draft mandatory standards built on it — the basis of the IISH certification the drafts foresee, IISH being short for Interconnection and Intercommunication of Smart Home — approach the same concern. The drafts are still under consultation, so every contrast below is a design intention, not a tested outcome.",
+      "items": [
+        {
+          "title": "The feature-subset problem",
+          "body": "Users repeatedly report that a Matter-exposed device does less than the same device on its brand's native integration: the Matter side carries a stripped-down subset of functions. The draft series attacks this from the definition side — the draft thing model (Part 4) and the unified device model of GB/T 46456 require a certified device to declare its capabilities in one national model, so the certificate describes the functions the product exposes. Whether that closes the gap depends on the certification tests, which are not published yet."
+        },
+        {
+          "title": "Hype versus reality after pairing",
+          "body": "Community reports describe devices that pair half-way and expose little more than on/off and battery after the marketing promised room-level control. The drafts answer with uniform, testable conformance: because every certified device must implement the same interface clauses of GB/T 46456.1-2025 and the mandatory parts, a national certification body checks advertised behaviour against one model rather than each vendor's private interpretation. The structural comparison is real; the enforcement record does not exist yet."
+        },
+        {
+          "title": "Certified devices that lose advertised features",
+          "body": "The clearest documented case is locks: users report hundreds of passcodes promised on the box, one delivered over Matter. The draft series ties the certificate to the thing model, so a feature would have to be in the model to be sold as certified — and once the mandatory standards take effect, a device sold in China that fails to expose what its model declares would sit outside a market-access requirement. That is a stronger structural lever than voluntary certification, though it is an expectation from the draft texts, not a proven one."
+        },
+        {
+          "title": "Opaque debugging",
+          "body": "Matter and Thread failures are famously hard to diagnose: when pairing or control breaks, users report no usable diagnostics anywhere in the stack. The GB/T series does not ship a debugging tool either, but its Part 1 LAN access requirements put a certified device's control traffic on the local network against published interfaces, so behaviour is observable and testable with ordinary network tooling instead of hidden inside a vendor stack. Published clause text is at least a fixed reference when something breaks."
+        },
+        {
+          "title": "Distrust of built-in controls",
+          "body": "Some Matter users read the specification's device attestation as a potential kill switch — a mechanism that could shut a device out of local control. The draft series takes the opposite stance: Part 1 requires LAN access, so local control is an obligation the standard imposes rather than a privilege a trust list grants. The security part (Part 5) governs how that access is authenticated. As with everything here, the final text is not yet published."
+        },
+        {
+          "title": "Cloud, app and account still required",
+          "body": "Users document Matter-certified devices that still demand the vendor's cloud, app and account before they work. The consulted drafts differ by requirement: the LAN access clause of Part 1 is written so a device must be controllable on the local network, and nothing in them obliges a vendor cloud account as a condition of basic control. Whether real products ship that way is exactly the draft-to-device gap this site tracks."
+        },
+        {
+          "title": "Setup complexity and hardware cost",
+          "body": "Reports of Matter setup describe border routers, USB dongles and IPv6 requirements as a hidden tax on a smart home. GB/T 46456's architecture routes interconnection through the devices, gateways and service platforms already common in Chinese homes, and the consulted drafts introduce no new radio technology and mandate no dedicated in-home hardware of their own. The final hardware bill will not be known until the mandatory parts are published and products are certified against them."
+        }
+      ]
+    },
+    {
       "id": "scope-comparison",
       "title": "Scope: GB/T 46456 vs the Matter Standard",
       "body": "The clearest difference is what each standard claims to cover. The table compares the two on the dimensions a product planner actually decides with.",
@@ -265,8 +300,16 @@
       "answer": "The [clause library](/clauses/) carries English text and interpretation side by side for each clause, with draft-vs-official differences marked. The published Part 1 also exists as a paid English PDF from ChinaStandards.org. Start with the [standards guide](/standards/) for part-by-part context."
     },
     {
+      "question": "Does GB/T 46456 fix Matter's feature-subset problem?",
+      "answer": "Not automatically, and no final text proves it yet. The published GB/T 46456.1-2025 and the draft thing-model part require a certified device to declare its functions in one unified model, which is designed to make the certified feature set the exposed feature set. Whether the gap actually closes depends on how China's certification body tests that model, and the test requirements are not public while the drafts remain under consultation. Treat it as a structural difference in intent, not a demonstrated fix."
+    },
+    {
+      "question": "Will IISH certification force a Chinese cloud account like Matter devices often do?",
+      "answer": "The consulted drafts point the other way, but nothing is final. The draft Part 1 (LAN access requirements) is written so a device must be controllable on the local network, and the drafts do not condition basic control on a vendor cloud account. Interconnection with Chinese service platforms is part of the architecture, though, so a platform account could still enter the picture for remote or cross-ecosystem features — the same distinction the [clause library](/clauses/) tracks in draft-versus-official form. Until the mandatory text is published, no certified product exists to test this against."
+    },
+    {
       "question": "How much does full access to this site cost?",
-      "answer": "Reading the core explanations is free. Full clause access, the draft series report and team seats are paid plans. Current prices, what each plan includes, and the points where readers usually upgrade are listed on the [pricing page](/pricing/). No plan is required to read this comparison."
+      "answer": "Reading the core explanations is free. Full clause access and team seats are paid plans. Current prices, what each plan includes, and the points where readers usually upgrade are listed on the [pricing page](/pricing/). No plan is required to read this comparison."
     },
     {
       "question": "Who runs this comparison?",
@@ -319,10 +362,26 @@
           },
           {
             "@type": "Question",
+            "name": "Does GB/T 46456 fix Matter's feature-subset problem?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not automatically, and no final text proves it yet. The published GB/T 46456.1-2025 and the draft thing-model part require a certified device to declare its functions in one unified model, which is designed to make the certified feature set the exposed feature set. Whether the gap closes depends on the certification tests, which are not public while the drafts remain under consultation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will IISH certification force a Chinese cloud account like Matter devices often do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The consulted drafts point the other way, but nothing is final. Draft Part 1's LAN access requirements are written so a device must be controllable on the local network, and the drafts do not condition basic control on a vendor cloud account. Until the mandatory text is published, no certified product exists to test this against."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "How much does full access to this site cost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Reading the core explanations is free. Full clause access, the draft series report and team seats are paid plans; prices are listed on the pricing page."
+              "text": "Reading the core explanations is free. Full clause access and team seats are paid plans; prices are listed on the pricing page."
             }
           },
           {

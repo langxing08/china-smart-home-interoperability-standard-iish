@@ -29,10 +29,7 @@ const WEBHOOK_EVENTS = [
 
 const TIERS = [
   { id: "pro", kind: "subscription", name: "IISH Homes Professional", amount: "19.00", billingPeriod: "monthly", taxCategory: "saas" },
-  { id: "pro-annual", kind: "subscription", name: "IISH Homes Professional (annual)", amount: "192.00", billingPeriod: "yearly", taxCategory: "saas" },
   { id: "team", kind: "subscription", name: "IISH Homes Team", amount: "79.00", billingPeriod: "monthly", taxCategory: "saas" },
-  { id: "team-annual", kind: "subscription", name: "IISH Homes Team (annual)", amount: "792.00", billingPeriod: "yearly", taxCategory: "saas" },
-  { id: "draft-series-report", kind: "onetime", name: "IISH Homes Draft Series Report", amount: "149.00", taxCategory: "digital_goods" },
 ];
 
 const outPath = new URL("./waffo-products.json", import.meta.url);

@@ -1,8 +1,8 @@
 {
   "title": "China Smart Home Interoperability Standard Iish: GB translation price",
-  "description": "See what free reading covers and what a Professional or Team plan adds: English interpretation of all 5 draft parts, seats for your team, or a one-time draft series report.",
+  "description": "See what free reading covers and what a Professional or Team plan adds: English interpretation of all 5 draft parts and seats for your team.",
   "h1": "Pricing: free reading, Professional and Team plans",
-  "heroText": "Reading China Smart Home Interoperability Standard Iish is free. Paying buys speed and depth for a team that has to act on the standards: interpretation of the clause library across all 5 draft parts, more seats, and a written report you can circulate. Prices are in US dollars, charged through Stripe, and you can cancel any time.",
+  "heroText": "Reading China Smart Home Interoperability Standard Iish is free. Paying buys speed and depth for a team that has to act on the standards: interpretation of the clause library across all 5 draft parts and more seats for a team that reads together. Prices are in US dollars, charged through Stripe, and you can cancel any time.",
   "ctas": [
     {
       "label": "Start reading free",
@@ -27,15 +27,11 @@
         },
         {
           "title": "Professional — $19 a month",
-          "body": "For one standards-affairs or compliance manager who needs the full clause-level English text and interpretation of all 5 draft parts. No waiting and no preview limits on the clause library. Also available yearly at $192 a year (two months free against monthly)."
+          "body": "For one standards-affairs or compliance manager who needs the full clause-level English text and interpretation of all 5 draft parts. No waiting and no preview limits on the clause library."
         },
         {
           "title": "Team — $79 a month",
-          "body": "The same full clause coverage for 5 seats, so a product, certification and legal group reads from one shared interpretation instead of five conflicting notes. Also available yearly at $792 a year (two months free against monthly)."
-        },
-        {
-          "title": "Draft Series Report — $149 once",
-          "body": "A one-time written report on the five mandatory standard drafts: what each draft requires, how the drafts differ from the issued parts, and what to watch next. Pay once, no subscription."
+          "body": "The same full clause coverage for 5 seats, so a product, certification and legal group reads from one shared interpretation instead of five conflicting notes."
         }
       ]
     },
@@ -46,18 +42,18 @@
       "table": {
         "caption": "Plan comparison",
         "columns": [
+          "Plan",
           "Free",
           "Professional",
-          "Team",
-          "Draft Series Report"
+          "Team"
         ],
         "rows": [
           {
             "cells": [
               "Price",
               "$0",
-              "$19 a month or $192 a year",
-              "$79 a month or $792 a year"
+              "$19 a month",
+              "$79 a month"
             ],
             "status": "working",
             "recordKey": "cmp-price",
@@ -89,8 +85,8 @@
             "cells": [
               "Billing",
               "None",
-              "Monthly or yearly",
-              "Monthly or yearly"
+              "Monthly",
+              "Monthly"
             ],
             "status": "working",
             "recordKey": "cmp-billing",
@@ -103,16 +99,12 @@
   ],
   "faq": [
     {
-      "question": "What does the yearly price buy over monthly?",
-      "answer": "The same plan at two months free: Professional is $192 a year instead of $228 billed monthly, and Team is $792 a year instead of $948. Entitlements are identical; only the billing period and the price differ."
-    },
-    {
       "question": "Can I cancel?",
       "answer": "Yes, any time, from your account page. Cancelling stops the next charge and keeps your access until the end of the period you already paid for."
     },
     {
       "question": "Do you refund?",
-      "answer": "The refund and cancellation terms are set out on the refund policy page, linked in the footer. In short: cancel any time and you keep access to the end of the paid period; the one-time Draft Series Report is delivered on purchase."
+      "answer": "The refund and cancellation terms are set out on the refund policy page, linked in the footer. In short: cancel any time and you keep access to the end of the paid period."
     },
     {
       "question": "How do I pay?",

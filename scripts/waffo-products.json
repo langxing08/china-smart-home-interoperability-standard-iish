@@ -3,18 +3,12 @@
   "liveStoreId": "STO_1cE9kXsoh435EQfLR76IgE",
   "testProducts": {
     "pro": "PROD_5wYtAvJbhzD1nOt1WBi6Dr",
-    "pro-annual": "PROD_3PHGjEdZDqaRqb9cZ9efqw",
-    "team": "PROD_3tJdQuhpbuN6yoG2pIoZvP",
-    "team-annual": "PROD_5DPBmUWVRkXiJfRyF5IhNt",
-    "draft-series-report": "PROD_3meOl0b8uxqyIOsPLZkQIS"
+    "team": "PROD_3tJdQuhpbuN6yoG2pIoZvP"
   },
   "products": {
     "testStoreId": "STO_4OpvvwnvaPn51AKMb5MsR2",
     "pro": "PROD_5pnrJSlpuNJikZOmGgszjw",
-    "pro-annual": "PROD_6283OCQgJkzJNgzKUlcT61",
     "team": "PROD_4hfgJQxkg9wJw0wBv6VtnG",
-    "team-annual": "PROD_2bnKwlSiuSVAtRmRVNG5xQ",
-    "draft-series-report": "PROD_6UnssvjDFiG6Fl5X99PjT4",
     "liveStoreId": "STO_5O4nauY2OPtYQ4RiXXobRI"
   }
 }
