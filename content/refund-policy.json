@@ -24,7 +24,7 @@
     {
       "id": "subscriptions",
       "title": "Subscriptions",
-      "body": "You can cancel a subscription at any time from your account page. Cancelling stops the next charge, and your plan stays active until the end of the period you already paid for. A cancelled month is not refunded by default, because the clause interpretation library, diff tracking and the 48-hour alert window are available for the whole period you paid for. If something did not work as this site promised, that is a different case: write to us and we will make it right, including a refund."
+      "body": "You can cancel a subscription at any time: write through the contact form with the email you paid with and we cancel it for you. Cancelling stops the next charge, and your plan stays active until the end of the period you already paid for. A cancelled month is not refunded by default, because the clause interpretation library, diff tracking and the 48-hour alert window are available for the whole period you paid for. If something did not work as this site promised, that is a different case: write to us and we will make it right, including a refund."
     },
     {
       "id": "how-to-request",
@@ -40,7 +40,7 @@
   "faq": [
     {
       "question": "Do I need a reason to cancel my subscription?",
-      "answer": "No. Cancel from your account page in two clicks, any time. The plan stays active until the end of the period you paid for, and no further charge happens."
+      "answer": "No. Write through the contact form with the email you paid with and we cancel it for you, any time. The plan stays active until the end of the period you paid for, and no further charge happens."
     },
     {
       "question": "Can I switch between Professional and Team?",
@@ -48,7 +48,7 @@
     },
     {
       "question": "Who processes the payment and the refund?",
-      "answer": "Payments run through Stripe, and a refund is issued to the same card or wallet the purchase came from. Stripe never shares your full card details with this site."
+      "answer": "Payments run through this site's payment processor, and a refund is issued to the same card or wallet the purchase came from. The processor never shares your full card details with this site."
     }
   ],
   "schema": {

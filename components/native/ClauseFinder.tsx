@@ -116,6 +116,16 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
     sendFunnelEvent("paywall_shown", { moment: "limit", offer: "pro" });
   }, [showLimitCard]);
 
+  // Real proof for the pricing page (owner, 2026-12): every submitted search
+  // that comes back with results is one real result, recorded as a
+  // clause_search event so the past-7-day count is this site's own event
+  // log, never a claim. Once per tab per query, so re-running the same
+  // search does not inflate the count.
+  useEffect(() => {
+    if (!showResults || !onceInSession(`clause_search:${submitted}`)) return;
+    sendFunnelEvent("clause_search", { tool: "clause-finder", results: rows.length });
+  }, [showResults, submitted, rows]);
+
   function runSearch(q: string) {
     if (timer.current) clearTimeout(timer.current);
     setSearching(true);

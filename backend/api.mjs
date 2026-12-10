@@ -328,6 +328,27 @@ async function handleWebhook(request, env) {
 const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
 const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 
+// Real proof for the pricing page (owner, 2026-12): how many clause searches
+// the tool answered with results in the past 7 days, counted from this
+// site's own shipsite_events log — the clause_search rows the browser
+// writes when a submitted search shows results. No number is invented here:
+// the answer is the SQL count, whatever it is, and 0 is a true 0.
+async function handleStats(env) {
+  const nowIso = () => new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+  const since = nowIso();
+  let results7d = 0;
+  try {
+    const row = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = ? AND occurred_at >= ?"
+    ).bind("clause_search", new Date(Date.now() - 7 * 24 * 3600_000).toISOString().replace(/\.\d{3}Z$/, "Z")).first();
+    results7d = row?.n ?? 0;
+  } catch (error) {
+    console.warn(`stats-query-failed: ${error?.message ?? error}`);
+    return json({ error: "stats_unavailable", ok: false }, 503, { "Cache-Control": "no-store" });
+  }
+  return json({ ok: true, results7d, since }, 200, { "Cache-Control": "no-store" });
+}
+
 async function handleEvents(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const body = await readJson(request);
@@ -406,6 +427,10 @@ export async function handleApi(request, env) {
   }
   if (pathname === "/api/_site/events") {
     return corsSameOrigin(await handleEvents(request, env));
+  }
+  if (pathname === "/api/_site/stats") {
+    if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
+    return corsSameOrigin(await handleStats(env));
   }
   if (pathname === "/api/alerts/subscribe") {
     return corsSameOrigin(await handleAlerts(request, env));

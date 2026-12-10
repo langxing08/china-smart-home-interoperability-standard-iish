@@ -18,6 +18,7 @@
         ]
       },
       "note": "Paid plans are coming soon — checkout is not switched on yet, so nothing can be charged today. Free use needs no account.",
+      "terms": "**Refunds and cancellation:** cancel any time — a plan stays active until the end of the period you paid for, then no further charge. If a plan is not what you expected, ask for a full refund within 14 days of paying; a duplicate or mistaken charge is refunded whenever you report it. Every request is answered within two business days. [Read the full refund policy](/refund-policy/).",
       "plans": [
         {
           "name": "Free",
@@ -155,7 +156,7 @@
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refund terms are stated on the refund policy page, linked from every checkout. Write through the contact form with your purchase email and the plan you bought."
+      "answer": "Yes: if a plan is not what you expected, ask for a full refund within 14 days of paying, and a duplicate or mistaken charge is refunded whenever you report it. The full terms are on the refund policy page, linked from every checkout. Write through the contact form with your purchase email and the plan you bought."
     }
   ]
 }

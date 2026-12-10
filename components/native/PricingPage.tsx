@@ -3,6 +3,7 @@ import { Section } from "@/components/Layout";
 import { PageContent, type PlanBilling, type PlanTier } from "@/lib/content";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import PlanCards from "@/components/native/PlanCards";
+import ResultsProof from "@/components/native/ResultsProof";
 import type { SiteConfig } from "@/lib/site-config";
 
 function rowCells(row: unknown): string[] {
@@ -29,6 +30,8 @@ export default function PricingPage({ content, config }: { content: PageContent;
             {plans.plans?.length ? (
               <PlanCards plans={plans.plans} billing={plans.billing} />
             ) : null}
+            {plans.terms ? <p className="small plan-terms"><InlineText text={plans.terms} /></p> : null}
+            <ResultsProof />
             {plans.note ? <p className="small plan-note"><InlineText text={plans.note} /></p> : null}
           </Section>
         ) : null}

@@ -86,6 +86,9 @@ export type PageSection = {
   steps?: { title: string; body: string; image?: PageImage }[];
   plans?: PlanTier[];
   billing?: PlanBilling;
+  /** The refund and cancellation terms shown beside the offer. Must state the
+   *  same terms as content/refund-policy.json — one source of truth. */
+  terms?: string;
   note?: string;
 };
 
