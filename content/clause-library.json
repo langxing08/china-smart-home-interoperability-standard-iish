@@ -2,7 +2,7 @@
   "title": "Clause Library: English Interpretations, Clause by Clause | China",
   "description": "Search the clause library for English interpretations of China's smart home interconnection drafts: type a clause number, product category or keyword and get matching clauses with part, status and free-or-paid coverage.",
   "h1": "Clause Library: English Interpretations of China's Smart Home Standards",
-  "heroText": "Type a clause number, a product category or a keyword, and the library lists every matching clause with its standard part, its draft or published status, and whether the English interpretation is free or part of a plan. The archive covers all five draft parts of China's smart home interconnection series, organised clause by clause.",
+  "heroText": "Type a clause number, a product category or a keyword — the library lists every matching clause with its part, its status and its free-or-paid coverage.",
   "ctas": [
     {
       "label": "Find my clause",
@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How the library works",
-      "body": "One search box, three kinds of match. Each result row tells you where the clause lives and what you can read.",
+      "body": "One search box, three kinds of match. Each result row tells you where the clause lives and what you can read. The archive covers all five draft parts of China's smart home interconnection series, organised clause by clause.",
       "steps": [
         {
           "title": "Search",
