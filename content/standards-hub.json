@@ -80,7 +80,7 @@
     {
       "id": "draft-parts",
       "title": "The five draft parts",
-      "body": "The mandatory drafts under development carry placeholder numbering (GB XXXXX) until officially assigned. They go beyond the published editions: a public instruction set shared across ten device categories, a versioned thing model with roughly 129 function-set entries, and a security specification with requirements and matching test methods. Each draft part has its own page here, and every clause entry in the clause library says which part it comes from and whether it is free or paid."
+      "body": "The mandatory drafts under development carry placeholder numbering (GB XXXXX) until officially assigned. They go beyond the published editions: a public instruction set shared across ten device categories, a versioned thing model with roughly 129 function-set entries, and a security specification with requirements and matching test methods. Each draft part has its own page here, and every clause entry in the clause library says which part it comes from and whether it is free or paid. When the mandatory parts are published, the family becomes a market-access bar — the [certification guide](/certification/) explains how testing and certification are expected to work and what to prepare now."
     }
   ]
 }

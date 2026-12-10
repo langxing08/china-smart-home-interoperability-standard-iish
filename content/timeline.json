@@ -72,7 +72,7 @@
         },
         {
           "title": "Interoperability certification rules",
-          "body": "Conformance and interoperability certification requirements attach to the mandatory parts once published, not before. Watch for the certification annexes in each draft's test method, and read the [draft parts guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) for what each part currently demands."
+          "body": "Conformance and interoperability certification requirements attach to the mandatory parts once published, not before. Watch for the certification annexes in each draft's test method, and read the [draft parts guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) for what each part currently demands. The [certification guide](/certification/) explains how the testing and certification step is expected to work once the parts take effect."
         }
       ]
     },

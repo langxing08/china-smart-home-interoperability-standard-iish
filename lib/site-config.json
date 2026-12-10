@@ -547,6 +547,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/certification/",
+      "contentKey": "certification",
+      "role": "guide",
+      "title": "China Smart Home Interoperability Certification: GB/T 46456 Guide",
+      "description": "How GB/T 46456 conformity assessment and certification will work for exporters: timeline, testing labs, and what to prepare, in plain English.",
+      "index": true,
+      "navLabel": "Certification",
+      "lastModified": "2026-12-10",
+      "canonical": "/certification/"
     }
   ],
   "nav": [
@@ -566,6 +577,10 @@
         {
           "label": "Standards",
           "href": "/standards/"
+        },
+        {
+          "label": "Certification",
+          "href": "/certification/"
         },
         {
           "label": "Clause Library",
@@ -2295,6 +2310,10 @@
         {
           "label": "Standard explained",
           "href": "/standards/smart-home-interconnection-standard/"
+        },
+        {
+          "label": "Certification",
+          "href": "/certification/"
         },
         {
           "label": "Timeline",

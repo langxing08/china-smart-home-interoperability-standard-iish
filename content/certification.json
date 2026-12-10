@@ -1,0 +1,99 @@
+{
+  "title": "China Smart Home Interoperability Certification: GB/T 46456 Guide",
+  "description": "How GB/T 46456 conformity assessment and certification will work for exporters: timeline, testing labs, and what to prepare, in plain English.",
+  "h1": "China Smart Home Interoperability Certification: How GB/T 46456 Testing and Certification Will Work",
+  "heroText": "GB/T 46456 is the first published part of China's smart home interoperability standard family, and five mandatory sibling parts are moving toward publication — which for exporters means a conformity-assessment and certification step before devices can be sold into China. This guide explains how that step is expected to work, what to have ready now, and how to use this site's clause library and timeline to prepare.",
+  "ctas": [
+    {
+      "label": "Search the clause library",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "Track the timeline",
+      "href": "/timeline/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-certification",
+      "title": "Why a mandatory standard series implies a certification step",
+      "body": "Mandatory national standards are market-access rules, not best practice: once they take effect, a device sold into China has to demonstrate it conforms, and demonstrating conformity is testing plus certification. China's smart home interconnection family is on exactly that path. GB/T 46456.1, the family's first published part covering local interconnection, is already in effect as a national standard. The five mandatory parts — access, testing, instructions, thing model and security — are still drafts, with their official numbers not yet assigned (they appear as GB XXXXX placeholders). Mandatory status arrives when those parts are published and take effect, and that is when certification becomes the gate. What each part requires is explained in the [smart home interconnection standard guide](/standards/smart-home-interconnection-standard/)."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs conformity assessment, and what to have ready",
+      "body": "The standard texts themselves define the technical bar and their own test methods. The certification scheme — which body designates the testing labs, what a certificate covers and how conformity is assessed for this series — is set out in certification rules that accompany mandatory standards, and those rules have not been published for the smart home interconnection series yet. That is not a reason to wait: the evidence any scheme will ask for is the evidence you can assemble now.",
+      "items": [
+        {
+          "title": "Documentation",
+          "body": "Your device's thing model files and its instruction-set coverage for every product category it claims, in the machine-readable forms the standard defines."
+        },
+        {
+          "title": "Test evidence",
+          "body": "Results from running the test-method clauses yourself — the same cases a lab will run. Failures found in-house are cheaper than failures found in a retest."
+        },
+        {
+          "title": "Thing model conformance",
+          "body": "Proof that your device describes itself — identifier, properties, formats — exactly as the thing model part requires, so an app knows what it can do without your documentation."
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "How certification lines up with the effective dates",
+      "body": "Certification demand follows the standard family's calendar, not a separate one: each mandatory part's publication and effective date is the moment its requirements move from design input to market-access bar. The family's own dates — which parts are published, which are draft, what is next on the standardization path — are what determine when you must be ready. This site keeps a [dated timeline](/timeline/) of the family's milestones, from GB/T 46456.1 through each draft stage of the five mandatory parts, so you can place your product roadmap against it instead of monitoring Chinese-language announcements yourself."
+    },
+    {
+      "id": "checklist",
+      "title": "A preparation checklist, clause by clause",
+      "body": "Export compliance teams can work through the family one part at a time. Each item below maps to a part of the series, and each is covered clause by clause in this site's [standards library](/standards/), where every interpretation cites the clause it is based on.",
+      "items": [
+        {
+          "title": "Local interconnection",
+          "body": "Check the access clauses for how your device is discovered on the LAN, pairs, shares permissions and handles sessions and upgrades — the path any compliant app uses to reach it."
+        },
+        {
+          "title": "Test cases",
+          "body": "Run the testing part's cases against your device before any lab engagement, and keep the results as your test evidence."
+        },
+        {
+          "title": "Instruction set",
+          "body": "Read the public instruction set for your product categories and confirm your device implements the shared verbs — on, off, set brightness, report an event — not vendor-specific variants."
+        },
+        {
+          "title": "Thing model",
+          "body": "Verify your machine-readable description matches the thing model's identifier, property and format definitions row by row."
+        },
+        {
+          "title": "Security floor",
+          "body": "Work through the access, credential, transport and privacy requirements, each paired with its test method, as a pre-audit of your device's security posture."
+        }
+      ]
+    },
+    {
+      "id": "how-this-site-helps",
+      "title": "Use the clause library and timeline to prepare — not a certification service",
+      "body": "This site is a preparation tool, not a certification body or a test lab, and it does not resell standard texts. What it gives you is the English-language working layer for the steps above: a [clause library](/clauses/) of interpretations you can search by clause number, part or product category, with each clause's status and free-or-paid coverage marked, plus draft-difference tracking across the five drafts with update alerts so a scheme change or text change reaches you fast. Read the interpretations, run the checklist, watch the timeline — then take your evidence to the lab when the certification rules name one."
+    },
+    {
+      "id": "disclaimer",
+      "title": "Where this guide stands",
+      "body": "This page is based on the published and draft texts of the standard family as they stand. The officially published text prevails, and certification schemes may change as the mandatory parts are finalized and their certification rules are issued."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will a Matter-certified device pass China's interoperability certification automatically?",
+      "answer": "No. They are different standards with different requirements, and China's certification will assess conformity to its own series. A Matter-certified device still needs to meet the local interconnection, instruction-set, thing model and security requirements of the Chinese family. The [Matter comparison](/vs-matter/) walks through where the two overlap and where they diverge."
+    },
+    {
+      "question": "Can I buy an English copy of GB/T 46456 on this site?",
+      "answer": "No. This site does not sell or resell standard texts. It publishes its own clause-level English interpretations in the [clause library](/clauses/), each tied to the clause it explains, so you can work in English against the official Chinese text."
+    },
+    {
+      "question": "How do I know when the certification rules are published?",
+      "answer": "Watch the [timeline](/timeline/): the site tracks each official milestone of the standard family, and paid subscriptions add update alerts so you hear about a certification-related change shortly after it happens, without monitoring Chinese-language sources yourself."
+    }
+  ]
+}

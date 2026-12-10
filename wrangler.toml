@@ -44,7 +44,9 @@ SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_f7e29e40-a1c"
 
 WAFFO_PRODUCT_PRO = "PROD_5wYtAvJbhzD1nOt1WBi6Dr"
+WAFFO_PRODUCT_PRO_YEARLY = "PROD_73C5NipQBRu0WB69oPYuWj"
 WAFFO_PRODUCT_TEAM = "PROD_3tJdQuhpbuN6yoG2pIoZvP"
+WAFFO_PRODUCT_TEAM_YEARLY = "PROD_3OAV8dnZumfTNym0lBnuuR"
 [[env.preview.d1_databases]]
 binding = "DB"
 database_name = "iish-interoperability-preview-db"
@@ -73,7 +75,9 @@ SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_f7e29e40-a1c"
 
 WAFFO_PRODUCT_PRO = "PROD_5pnrJSlpuNJikZOmGgszjw"
+WAFFO_PRODUCT_PRO_YEARLY = "PROD_2q90aqDiOI0v3heXw2m1JJ"
 WAFFO_PRODUCT_TEAM = "PROD_4hfgJQxkg9wJw0wBv6VtnG"
+WAFFO_PRODUCT_TEAM_YEARLY = "PROD_3979ci9nYmjD5tJWpAinPq"
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "iish-interoperability-db"

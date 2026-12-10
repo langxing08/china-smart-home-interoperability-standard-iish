@@ -50,10 +50,11 @@ function authReady(env) {
 // Product ids are created once by scripts/waffo-setup.mjs (each tagged with
 // this project's and the tier's id) and carried to the Worker as
 // WAFFO_PRODUCT_* vars in wrangler.toml.
-// Monthly billing only: the yearly SKUs (pro-annual, team-annual) and the
-// one-time draft-series-report were removed from the catalog at the owner's
-// request — pricing carries Free / Professional / Team only.
-const SUBSCRIPTION_TIERS = new Set(["pro", "team"]);
+// Owner's final pricing (2026-12-10): Professional $19 monthly / $190 yearly,
+// Team $79 monthly / $790 yearly, as contract tiers. The one-time SKUs
+// (single-part, all-five-parts, draft-series-report) stay removed and Free
+// needs no checkout.
+const SUBSCRIPTION_TIERS = new Set(["pro", "pro-annual", "team", "team-annual"]);
 
 function paymentClient(env) {
   const preview = env.SHIPSITE_ENVIRONMENT === "preview";
@@ -66,18 +67,22 @@ function paymentClient(env) {
 function productTierMap(env) {
   return {
     pro: env.WAFFO_PRODUCT_PRO ?? "",
+    "pro-annual": env.WAFFO_PRODUCT_PRO_YEARLY ?? "",
     team: env.WAFFO_PRODUCT_TEAM ?? "",
+    "team-annual": env.WAFFO_PRODUCT_TEAM_YEARLY ?? "",
   };
 }
 
-// plan id -> the tier (and so the product) being bought. Only monthly
-// billing exists now (owner decision 2026-12-10): a yearly cycle is chosen
-// at checkout, never as a plan, and the removed one-time SKUs
-// (single-part, all-five-parts) resolve to null and are rejected.
+// plan id -> the tier (and so the product) being bought. Yearly billing is a
+// contract tier (owner, 2026-12-10): pro-annual and team-annual are their own
+// tiers, and the removed one-time SKUs (single-part, all-five-parts) resolve
+// to null and are rejected.
 function resolveTier(plan) {
   const id = String(plan ?? "").trim();
   if (id === "pro" || id === "professional") return "pro";
+  if (id === "pro-annual" || id === "pro-yearly" || id === "professional-annual") return "pro-annual";
   if (id === "team") return "team";
+  if (id === "team-annual" || id === "team-yearly") return "team-annual";
   return SUBSCRIPTION_TIERS.has(id) ? id : null;
 }
 
