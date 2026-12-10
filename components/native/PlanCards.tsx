@@ -80,6 +80,13 @@ export default function PlanCards({
           );
         })}
       </div>
+      <p className="plan-manage">
+        Already paying?{" "}
+        <a href="/api/pay/portal" data-shipsite-billing-portal>
+          Manage or cancel your subscription
+        </a>{" "}
+        — the billing portal takes your purchase email; cancellations run to the end of the period you paid for.
+      </p>
     </>
   );
 }

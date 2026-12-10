@@ -18,7 +18,7 @@
     {
       "id": "subscriptions",
       "title": "Subscriptions and purchases",
-      "body": "Paid plans grant access to the clause interpretations described on the pricing page for the period you paid for. One-time part purchases are permanent for the parts they name but exclude diff tracking and alerts. Subscriptions renew until cancelled, and cancellations take effect at the end of the paid period. Refunds follow the refund policy page."
+      "body": "Paid plans grant access to the clause interpretations described on the pricing page for the period you paid for. Subscriptions renew until you cancel them — do this any time from the billing portal ([Manage or cancel your subscription](/api/pay/portal), the button under the plan cards on the pricing page), and your access runs to the end of the period you paid for. Refunds follow the refund policy page."
     }
   ]
 }

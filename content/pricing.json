@@ -154,11 +154,11 @@
     },
     {
       "question": "How do subscriptions renew and how do I cancel?",
-      "answer": "Basic and Pro renew on the billing cycle you picked — monthly or yearly — until you cancel. Cancel any time; access runs to the end of the period you paid for."
-    },
-    {
-      "question": "Can I get a refund?",
-      "answer": "Yes: if a plan is not what you expected, ask for a full refund within 14 days of paying, and a duplicate or mistaken charge is refunded whenever you report it. The full terms are on the refund policy page, linked from every checkout. Write through the contact form with your purchase email and the plan you bought."
+      "answer": "Basic and Pro renew on the billing cycle you picked — monthly or yearly — until you cancel. Cancel any time from the billing portal ([Manage or cancel your subscription](/api/pay/portal), the link under the plan cards on this page); access then runs to the end of the period you paid for."
+  },
+  {
+    "question": "Can I get a refund?",
+    "answer": "Yes: if a plan is not what you expected, ask for a full refund within 14 days of paying, and a duplicate or mistaken charge is refunded whenever you report it. The full terms are on the refund policy page, linked from every checkout. Start from the billing portal under the plan cards ([Manage or cancel your subscription](/api/pay/portal)) or write through the contact form with your purchase email and the plan you bought."
     }
   ]
 }

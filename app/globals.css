@@ -142,6 +142,8 @@ small, .small { font-size: .875rem; color: var(--text-muted); }
 
 .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: stretch; }
 .plans-grid + .plan-note { margin-top: 12px; }
+.plan-manage { margin-top: 12px; font-size: .95rem; color: var(--text-muted); }
+.plan-manage a { font-weight: 600; }
 .plan-card { display: flex; flex-direction: column; gap: 8px; }
 .plan-card__name { font-size: 1.2rem; margin: 0; }
 .plan-card__body { flex: 1; }

@@ -185,23 +185,28 @@ async function handlePayStatus(env) {
 // tier the visitor picked.
 async function handlePayCheckout(request, env) {
   const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
-  if (request.method !== "POST" && !(request.method === "GET" && wantsHtml)) {
+  if (request.method !== "POST" && request.method !== "GET") {
     return json({ error: "method_not_allowed" }, 405);
   }
+  const isNav = request.method === "GET" && wantsHtml;
   const pay = paymentClient(env);
   if (!pay) {
-    if (request.method === "GET" && wantsHtml) {
-      return new Response(null, { status: 302, headers: { Location: "/pricing/?payment=not_connected" } });
-    }
+    if (isNav) return redirect("/pricing/?payment=not_connected");
     return json({ error: "payments_not_ready" }, 503);
   }
   const body = request.method === "POST"
     ? await readJson(request)
     : Object.fromEntries(new URL(request.url).searchParams);
   const tier = resolveTier(body.plan ?? body.tier);
-  if (!tier) return json({ error: "invalid_plan", ok: false }, 400);
+  if (!tier) {
+    if (isNav) return redirect("/pricing/?payment=invalid_plan");
+    return json({ error: "invalid_plan", ok: false }, 400);
+  }
   const productId = productTierMap(env)[tier];
-  if (!productId) return json({ error: "payments_not_ready" }, 503);
+  if (!productId) {
+    if (isNav) return redirect("/pricing/?payment=not_connected");
+    return json({ error: "payments_not_ready" }, 503);
+  }
   const origin = env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
   const ref = {};
   for (const key of ["sfr", "offer", "variant", "moment"]) {
@@ -224,11 +229,23 @@ async function handlePayCheckout(request, env) {
     const sessionId = session?.sessionId ?? session?.session_id ?? "";
     if (!checkoutUrl) throw new Error("no checkout url in provider answer");
     await recordWorkerEvent(env, "checkout_started", "/pricing", { plan: tier, session_id: sessionId });
+    // A visitor who clicked the pricing page's button lands here as a browser
+    // navigation: send them straight on to the provider's hosted checkout,
+    // never a raw JSON answer. The page's own fetch calls (POST, or a GET
+    // without an HTML Accept) keep getting the JSON.
+    if (isNav) return redirect(checkoutUrl);
     return json({ ok: true, checkoutUrl, sessionId });
   } catch (error) {
     console.warn(`checkout-failed:${tier}: ${error?.message ?? error}`);
+    if (isNav) return redirect("/pricing/?payment=failed");
     return json({ error: "checkout_failed", ok: false }, 502);
   }
+}
+
+/** A literal-relative-or-provider-hosted-checkout redirect for browser
+ *  navigations that hit an API route (never for data fetches). */
+function redirect(location) {
+  return new Response(null, { status: 302, headers: { Location: location } });
 }
 
 // Back from the provider's hosted checkout. There is no entitlement to
