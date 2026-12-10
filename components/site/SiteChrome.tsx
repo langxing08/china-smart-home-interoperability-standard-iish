@@ -52,7 +52,6 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       links={topLinks}
       group={groupLinks.length ? { label: "Guides", links: groupLinks } : undefined}
       actions={<AccountArea planName={planName} />}
-      drawer={<AccountArea layout="list" planName={planName} />}
     />
   );
 }

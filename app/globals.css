@@ -2,6 +2,7 @@
    writes the components: buttons, chips, tables, cards, forms, prose, chrome. */
 
 /* ---------- base ---------- */
+:root { --line-strong: color-mix(in srgb, var(--text) 55%, var(--background)); }
 main:focus-visible { outline: none; }
 
 .ss-skip {
@@ -16,6 +17,8 @@ h1 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); line-height: 1.15; margin: 0 0 .4e
 h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.2; margin: 0; }
 h3 { font-size: 1.2rem; line-height: 1.3; margin: 0; }
 p.lead { font-size: 1.08rem; color: var(--text-muted); }
+main p { max-width: 80ch; }
+main h2 { max-width: 80ch; }
 small, .small { font-size: .875rem; color: var(--text-muted); }
 
 /* ---------- buttons: one flat fill family, three looks total ---------- */
@@ -52,6 +55,8 @@ small, .small { font-size: .875rem; color: var(--text-muted); }
   cursor: pointer; display: inline-flex; align-items: center; min-height: 40px;
   background: transparent; font: inherit; font-size: .8125rem; font-weight: 600;
   letter-spacing: .02em; padding: 3px 12px; color: var(--text);
+  border: 1px solid var(--line-strong); border-radius: 5px;
+  text-decoration: underline; text-underline-offset: 3px;
 }
 .chip--link:hover { border-color: var(--secondary); color: var(--secondary); }
 
@@ -166,4 +171,5 @@ small, .small { font-size: .875rem; color: var(--text-muted); }
   .tool__search { flex-direction: column; }
   .tool__field { flex-basis: auto; }
   .btn { width: 100%; }
+  .data-table th { white-space: nowrap; }
 }

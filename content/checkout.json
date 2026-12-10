@@ -1,6 +1,6 @@
 {
   "title": "Checkout — China Smart Home Interoperability Standard Iish",
-  "description": "Checkout on iish.homes: finish your subscription or one-time purchase for the IISH clause library — coming soon. Checkout through Stripe opens after sign-in is connected; the clause library is free to use while checkout is closed.",
+  "description": "Checkout on iish.homes: finish your Basic or Pro subscription for the IISH clause library. Checkout opens Waffo's hosted card page at exactly the price shown on the pricing page; the clause library stays free to use without a plan.",
   "h1": "Checkout",
   "heroText": "",
   "ctas": [
@@ -19,12 +19,12 @@
     {
       "id": "how-it-works",
       "title": "How checkout works",
-      "body": "Pick a plan on the pricing page and checkout opens here. Payment runs on Stripe's secure page, so your card details never touch this site. The moment the payment confirms, your plan is active and the full clause interpretation library for your tier unlocks."
+      "body": "Pick a plan on the pricing page and checkout opens here. Payment runs on Waffo's secure page, so your card details never touch this site. The moment the payment confirms, your Basic or Pro plan is active and the full clause interpretation library for your tier unlocks."
     },
     {
       "id": "after-payment",
       "title": "What you get right away",
-      "body": "A subscription unlocks clause interpretations across all five draft parts, diff tracking between draft versions and alerts when a part changes, within the limits of your plan. A one-time purchase delivers the English readings of the parts you bought, including the security specifications part, with no renewal to watch."
+      "body": "A Basic or Pro subscription unlocks clause interpretations across all five draft parts, diff tracking between draft versions and alerts when a part changes, within the limits of your plan. Basic covers one reader; Pro adds five seats so a compliance or firmware team shares the same coverage."
     },
     {
       "id": "problems",
@@ -40,7 +40,7 @@
   "faq": [
     {
       "question": "Which cards and wallets can I pay with?",
-      "answer": "Whatever Stripe accepts in your country: major credit and debit cards, plus local wallet methods where available. The Stripe page shows the options before you confirm."
+      "answer": "Whatever Waffo accepts in your country: major credit and debit cards, plus local wallet methods where available. The Waffo page shows the options before you confirm."
     },
     {
       "question": "Do I need an account before I pay?",
@@ -48,7 +48,7 @@
     },
     {
       "question": "Is my payment information stored on this site?",
-      "answer": "No. The checkout is a Stripe-hosted page and this site only receives a confirmation that the payment succeeded. Card numbers and wallet credentials stay with Stripe."
+      "answer": "No. The checkout is a Waffo-hosted page and this site only receives a confirmation that the payment succeeded. Card numbers and wallet credentials stay with Waffo."
     }
   ],
   "schema": {

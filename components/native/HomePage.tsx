@@ -61,7 +61,20 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
       );
     default:
       return (
-        <Section id={section.id} title={section.title} lead={section.body} />
+        <Section id={section.id} title={section.title} lead={section.body}>
+          {section.items?.length ? (
+            <ul className="ss-points">
+              {section.items.map((item) => (
+                <li key={item.title}>
+                  <div className="ss-point">
+                    <strong className="ss-point-title">{item.title}</strong>
+                    <span><InlineText text={item.body} /></span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </Section>
       );
   }
 }
@@ -82,6 +95,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <Section id="top" level={1}>
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
+          <ClauseFinder records={records} strings={UI_STRINGS} />
           {ctas.length ? (
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
               {ctas.map((cta) => (
@@ -89,17 +103,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               ))}
             </div>
           ) : null}
-          <ClauseFinder records={records} strings={UI_STRINGS} />
         </Section>
-        {content.sections.map((section) => (
+        {content.sections.filter((s) => s.id !== "start-here").map((section) => (
           <SectionBody key={section.id} section={section} records={records} />
         ))}
-        <Closing
-          id="start-here"
-          title={content.sections.find((s) => s.id === "start-here")?.title ?? "Start with a clause"}
-          line={content.description}
-          action={<a className="btn" href="#clause-finder">{content.ctas?.find((c) => c.primary)?.label ?? "Search the clause library"}</a>}
-        />
         {content.faq?.length ? (
           <Section id="faq" title="Frequently asked questions">
             <div className="faq">
@@ -112,6 +119,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             </div>
           </Section>
         ) : null}
+        <Closing
+          id="start-here"
+          title={content.sections.find((s) => s.id === "start-here")?.title ?? "Start with a clause"}
+          line={content.description}
+          action={<a className="btn" href="#clause-finder">{content.ctas?.find((c) => c.primary)?.label ?? "Search the clause library"}</a>}
+        />
       </main>
       <SiteFooter config={config} />
     </>

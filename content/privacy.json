@@ -16,7 +16,7 @@
         },
         {
           "title": "Accounts and purchases",
-          "body": "If you buy a plan, we keep your email, plan and purchase record so your access works. Payments run on Stripe; we never receive your card number."
+          "body": "If you buy a plan, we keep your email, plan and purchase record so your access works. Payments run on Waffo; we never receive your card number."
         },
         {
           "title": "Messages",

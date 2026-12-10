@@ -2,7 +2,7 @@
   "title": "China Smart Home Interoperability Standard IISH — English Guide",
   "description": "Plain-English guide to China's smart home interoperability standard: the five mandatory national-standard drafts, and a clause library with English interpretations.",
   "h1": "China Smart Home Interoperability Standard (IISH) — English Guide",
-  "heroText": "China's smart home interoperability standard is being written as five mandatory national-standard drafts (IISH). This site gives export-compliance engineers and product teams the map and a clause-by-clause library of English interpretations, so you can check what each part demands without reading the Chinese text.",
+  "heroText": "The English-language map and clause-by-clause interpretation library for China's smart home interoperability standard (IISH).",
   "ctas": [
     {
       "label": "Browse the clause library",
@@ -19,7 +19,7 @@
     {
       "id": "answer",
       "title": "What this standard asks of your product",
-      "body": "The five parts are drafted as mandatory national standards for smart home interconnection and interoperability (IISH), developed under SAMR and SAC. Nothing is published yet, and no official numbers or dates have been announced. The search box above is live: type a clause number such as IF-07, a product category such as lighting or a topic such as security, press Search clauses, and each matching row shows its part and whether its interpretation is free or paid."
+      "body": "The five parts are drafted as mandatory national standards for smart home interconnection and interoperability (IISH), developed under SAMR and SAC. Nothing is published yet, and no official numbers or dates have been announced. The search box above is live: type a clause number such as IF-07, a product category such as lighting or a topic such as security, press Search clauses, and each matching row shows its part and whether its interpretation is free or paid. Built for export-compliance engineers and product teams: check what each part demands without reading the Chinese text."
     },
     {
       "id": "standards-map",
@@ -113,6 +113,66 @@
         {
           "title": "Know the boundary",
           "body": "Free: the timeline, the comparison and sample clause entries. Paid: clause interpretations of the five drafts, diff tracking and alerts within 48 hours of a draft change. Prices are on the [plans page](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "example-rows",
+      "title": "What a clause entry looks like",
+      "body": "Two real rows from this site's clause library, exactly as a search returns them — every clause of the five parts carries the same fields.",
+      "table": {
+        "caption": "Example clause rows from the library (draft texts; the officially published text prevails)",
+        "columns": [
+          "Clause",
+          "Part",
+          "What it covers",
+          "Topics"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "IF-07",
+              "Part 1 · LAN access requirements",
+              "How an owner shares a product's interconnection functions with another user, what the shared user may call, and how sharing is revoked so revoked devices lose access promptly.",
+              "sharing, family members, revocation, permission"
+            ],
+            "status": "unconfirmed",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "IF-05",
+              "Part 1 · LAN access requirements",
+              "How an upgrade package is delivered over the interconnection channel, verified before installation, and how the upgrade result is reported back.",
+              "ota, upgrade, firmware"
+            ],
+            "status": "unconfirmed",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "sources",
+      "title": "Sources",
+      "body": "Where the facts on this page come from.",
+      "items": [
+        {
+          "title": "SAMR — State Administration for Market Regulation",
+          "body": "The regulator under which the five draft parts are being developed: [samr.gov.cn](https://www.samr.gov.cn)."
+        },
+        {
+          "title": "SAC — Standardization Administration of China",
+          "body": "The national standards body the drafts are filed with: [sac.gov.cn](https://www.sac.gov.cn)."
+        },
+        {
+          "title": "Draft texts archive",
+          "body": "The public consultation copies the clause library's interpretations are checked against: [view the archive](https://github.com/langxing08/china-smart-home-interoperability-standard-iish)."
+        },
+        {
+          "title": "Matter, for the comparison",
+          "body": "The [Matter standard](https://en.wikipedia.org/wiki/Matter_(standard)) this site's side-by-side comparison is measured against."
         }
       ]
     },
