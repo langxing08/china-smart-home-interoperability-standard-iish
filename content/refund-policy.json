@@ -1,6 +1,6 @@
 {
   "title": "Refund Policy — China Smart Home Interoperability Standard Iish",
-  "description": "How refunds work on iish.homes: cancel a subscription anytime, request a refund for a one-time purchase within 14 days, and how to reach us.",
+  "description": "How refunds work on iish.homes: cancel a subscription anytime, request a refund within 14 days of paying, and how to reach us.",
   "h1": "Refund Policy",
   "heroText": "",
   "ctas": [
@@ -19,7 +19,7 @@
     {
       "id": "scope",
       "title": "What this policy covers",
-      "body": "This policy covers every paid plan on iish.homes: monthly and yearly subscriptions, and one-time purchases of a single draft part or all five parts of the mandatory national standards series. It applies from the day of purchase."
+      "body": "This policy covers every paid plan on iish.homes: the Professional and Team subscriptions, billed monthly (a yearly billing cycle is available at checkout where offered). It applies from the day of purchase."
     },
     {
       "id": "subscriptions",
@@ -27,14 +27,9 @@
       "body": "You can cancel a subscription at any time from your account page. Cancelling stops the next charge, and your plan stays active until the end of the period you already paid for. A cancelled month is not refunded by default, because the clause interpretation library, diff tracking and the 48-hour alert window are available for the whole period you paid for. If something did not work as this site promised, that is a different case: write to us and we will make it right, including a refund."
     },
     {
-      "id": "one-time",
-      "title": "One-time purchases",
-      "body": "A single Part or the All Five Parts bundle is a one-time purchase of English clause interpretations with no recurring charge. You read everything you bought on the site the moment the payment confirms. If a purchase does not fit your work, you can request a refund within 14 days of buying it. After 14 days we treat the purchase as final, since the content is delivered in full the moment you buy it."
-    },
-    {
       "id": "how-to-request",
       "title": "How to request a refund",
-      "body": "Write through the form on the contact page. Include the email you paid with, the plan or part you bought, the date of the purchase, and one line on what fell short. Refunds go back to the original payment method. We answer every request within two business days and complete approved refunds within five."
+      "body": "Write through the form on the contact page. Include the email you paid with, the plan you bought, the date of the purchase, and one line on what fell short. Refunds go back to the original payment method. We answer every request within two business days and complete approved refunds within five."
     },
     {
       "id": "edge-cases",
@@ -48,8 +43,8 @@
       "answer": "No. Cancel from your account page in two clicks, any time. The plan stays active until the end of the period you paid for, and no further charge happens."
     },
     {
-      "question": "Can I switch from a monthly plan to a one-time purchase?",
-      "answer": "Yes. Cancel the subscription first, then buy the Single Part or All Five Parts bundle if you only need the clause interpretations once. Your subscription refund follows the policy above."
+      "question": "Can I switch between Professional and Team?",
+      "answer": "Yes. Cancel the plan you have and start the other; the change takes effect at the next renewal, and the refund policy above covers the period you already paid for."
     },
     {
       "question": "Who processes the payment and the refund?",

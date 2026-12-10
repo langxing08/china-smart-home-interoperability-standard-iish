@@ -25,14 +25,12 @@ type Content = {
   faq?: { question: string; answer: string }[];
 };
 
-/** Content tier title -> the pricing contract's tier id the checkout charges. */
+/** Content tier title -> the pricing contract's tier id the checkout charges.
+ *  Monthly billing only (owner decision 2026-12-10): three cards, no yearly
+ *  cards — a yearly cycle exists only as an optional cycle at checkout. */
 const TIER_IDS: Record<string, string> = {
-  "Pro": "pro",
-  "Pro (Yearly)": "pro-annual",
+  "Professional": "pro",
   "Team": "team",
-  "Team (Yearly)": "team-annual",
-  "Single Part": "single-part",
-  "All Five Parts": "all-five-parts",
 };
 
 function rowCells(row: unknown): string[] {

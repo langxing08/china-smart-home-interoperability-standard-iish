@@ -66,22 +66,18 @@ function paymentClient(env) {
 function productTierMap(env) {
   return {
     pro: env.WAFFO_PRODUCT_PRO ?? "",
-    "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL ?? "",
     team: env.WAFFO_PRODUCT_TEAM ?? "",
-    "team-annual": env.WAFFO_PRODUCT_TEAM_ANNUAL ?? "",
-    "single-part": env.WAFFO_PRODUCT_SINGLE_PART ?? "",
-    "all-five-parts": env.WAFFO_PRODUCT_ALL_FIVE_PARTS ?? "",
   };
 }
 
 // plan id -> the tier (and so the product) being bought. Only monthly
-// billing exists now: a checkout that still asks for a yearly period
-// resolves to the plan's monthly product, which is what the page sells.
+// billing exists now (owner decision 2026-12-10): a yearly cycle is chosen
+// at checkout, never as a plan, and the removed one-time SKUs
+// (single-part, all-five-parts) resolve to null and are rejected.
 function resolveTier(plan) {
   const id = String(plan ?? "").trim();
   if (id === "pro" || id === "professional") return "pro";
   if (id === "team") return "team";
-  if (id === "pro-annual" || id === "team-annual" || id === "single-part" || id === "all-five-parts") return id;
   return SUBSCRIPTION_TIERS.has(id) ? id : null;
 }
 

@@ -1414,24 +1414,6 @@
       "treatment": "Attributed figure aligned with the who-its-for cards' top edge"
     },
     {
-      "path": "/images/entities/gb-t-46455-2025.svg",
-      "subject": "GB/T 46455-2025",
-      "purpose": "",
-      "alt": "GB/T 46455-2025",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "gb-t-46455-2025",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
       "path": "/images/entities/draft-part-1-lan-access.svg",
       "subject": "Draft Part 1 (GB XXXXX)",
       "purpose": "",
