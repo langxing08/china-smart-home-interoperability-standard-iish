@@ -140,6 +140,20 @@ small, .small { font-size: .875rem; color: var(--text-muted); }
 .plan .btn { width: 100%; }
 .plan__terms { font-size: .8125rem; color: var(--text-muted); }
 
+.plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: stretch; }
+.plans-grid + .plan-note { margin-top: 12px; }
+.plan-card { display: flex; flex-direction: column; gap: 8px; }
+.plan-card__name { font-size: 1.2rem; margin: 0; }
+.plan-card__body { flex: 1; }
+.plan-card .btn { width: 100%; }
+.plan-card--paid { border-color: var(--line-strong); }
+.plan-card__equivalent { margin: 0; color: var(--secondary); font-weight: 600; font-size: .95rem; }
+.plan-card__note { color: var(--text-muted); font-weight: 400; }
+.plan-card__soon { align-self: flex-start; margin: 0; }
+.billing-toggle { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.billing-toggle__option { border: 1px solid var(--line-strong); }
+.billing-toggle__option--on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
 /* ---------- images ---------- */
 .figure { margin: 0; }
 .figure img { width: 100%; height: auto; border-radius: var(--radius-m); border: 1px solid var(--line); display: block; }

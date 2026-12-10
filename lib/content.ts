@@ -54,6 +54,27 @@ export type PageTable = {
 
 export type PageVideo = { src: string; title: string };
 
+export type PlanCyclePrice = {
+  amount: string;
+  per: string;
+  /** Yearly only: the per-month equivalent, e.g. "≈ $16 a month". */
+  equivalent?: string;
+  note?: string;
+};
+
+export type PlanTier = {
+  name: string;
+  paid?: boolean;
+  price: { monthly: PlanCyclePrice; yearly: PlanCyclePrice };
+  bodies: { monthly: string; yearly: string };
+};
+
+export type PlanBilling = {
+  legend: string;
+  default?: "monthly" | "yearly";
+  options: { value: "monthly" | "yearly"; label: string }[];
+};
+
 export type PageSection = {
   id: string;
   title: string;
@@ -63,6 +84,9 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  plans?: PlanTier[];
+  billing?: PlanBilling;
+  note?: string;
 };
 
 export type PageContent = {

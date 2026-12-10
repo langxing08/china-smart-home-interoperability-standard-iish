@@ -8,19 +8,62 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "These plans are for engineers and product managers who need English clause-level interpretations of China's smart home interconnection draft series while it is being finalized. Every plan reads the same clause library; they differ in how much you automate and how many seats you need.",
-      "items": [
+      "body": "These plans are for engineers and product managers who need English clause-level interpretations of China's smart home interconnection draft series while it is being finalized. Every plan reads the same clause library; they differ in how much you automate and how many seats you need. Pick a billing cycle — the same three plans are offered monthly or yearly.",
+      "billing": {
+        "legend": "Billing cycle",
+        "default": "monthly",
+        "options": [
+          { "value": "monthly", "label": "Monthly" },
+          { "value": "yearly", "label": "Yearly — about 2 months free" }
+        ]
+      },
+      "note": "Paid plans are coming soon — checkout is not switched on yet, so nothing can be charged today. Free use needs no account.",
+      "plans": [
         {
-          "title": "Free",
-          "body": "$0. Search and browse the clause library by keyword, product category or clause number. Each result shows the standard part, its draft status, and whether the full interpretation sits behind a paid plan."
+          "name": "Free",
+          "paid": false,
+          "price": {
+            "monthly": { "amount": "$0", "per": "month" },
+            "yearly": { "amount": "$0", "per": "year" }
+          },
+          "bodies": {
+            "monthly": "Search and browse the clause library by keyword, product category or clause number. Each result shows the standard part, its draft status, and whether the full interpretation sits behind a paid plan.",
+            "yearly": "Free stays free whatever the cycle: search and browse the clause library by keyword, product category or clause number, with each result showing the standard part, its draft status and whether the full interpretation sits behind a paid plan."
+          }
         },
         {
-          "title": "Professional",
-          "body": "$19 a month. One seat, all five draft parts covered, diff tracking on changed clauses, and an email alert within 48 hours of a draft update."
+          "name": "Professional",
+          "paid": true,
+          "price": {
+            "monthly": { "amount": "$19", "per": "month" },
+            "yearly": {
+              "amount": "$190",
+              "per": "year",
+              "equivalent": "≈ $16 a month",
+              "note": "About two months free against paying monthly — roughly 17% off."
+            }
+          },
+          "bodies": {
+            "monthly": "One seat, all five draft parts covered, diff tracking on changed clauses, and an email alert within 48 hours of a draft update.",
+            "yearly": "Everything in the monthly plan — one seat, all five draft parts, diff tracking and the 48-hour update alert — for one payment of $190 that covers the full year."
+          }
         },
         {
-          "title": "Team",
-          "body": "$79 a month. Five seats, the same coverage as Professional — all five draft parts, diff tracking and the 48-hour update alert — for a compliance or firmware team."
+          "name": "Team",
+          "paid": true,
+          "price": {
+            "monthly": { "amount": "$79", "per": "month" },
+            "yearly": {
+              "amount": "$790",
+              "per": "year",
+              "equivalent": "≈ $66 a month",
+              "note": "About two months free against paying monthly — roughly 17% off."
+            }
+          },
+          "bodies": {
+            "monthly": "Five seats, the same coverage as Professional — all five draft parts, diff tracking and the 48-hour update alert — for a compliance or firmware team.",
+            "yearly": "Five seats with the same coverage as Professional — all five draft parts, diff tracking and the 48-hour update alert — for one payment of $790 that covers the full year."
+          }
         }
       ]
     },
@@ -52,8 +95,8 @@
             "cells": [
               "Draft parts covered",
               "browse only",
-              "all 5",
-              "all 5"
+              "all 5 drafts",
+              "all 5 drafts"
             ],
             "status": "working",
             "recordKey": "plan-parts",
@@ -83,17 +126,17 @@
           },
           {
             "cells": [
-              "Access length",
-              "ongoing",
-              "monthly",
-              "monthly"
+              "Billing options",
+              "ongoing free",
+              "monthly or yearly",
+              "monthly or yearly"
             ],
             "status": "working",
             "recordKey": "plan-length",
-            "observedAt": "2026-12-09"
+            "observedAt": "2026-12-10"
           }
         ],
-        "lastCheckedAt": "2026-12-09"
+        "lastCheckedAt": "2026-12-10"
       }
     }
   ],
@@ -103,8 +146,12 @@
       "answer": "Searching and browsing the clause library, including each clause's standard part, draft status and whether its full interpretation is paid. Full interpretations of paid coverage need a Professional or Team plan."
     },
     {
+      "question": "How does the yearly discount work?",
+      "answer": "Yearly billing takes about two months free off the monthly price. Professional is billed $190 once a year — about $16 a month instead of $19 — and Team is billed $790 once a year — about $66 a month instead of $79. Both work out to roughly 17% less than paying monthly. When checkout opens you pick the cycle there; the cards above show the same three plans either way."
+    },
+    {
       "question": "How do subscriptions renew and how do I cancel?",
-      "answer": "Professional and Team renew each month until you cancel; a yearly billing cycle, where it is offered, is chosen at checkout rather than as a separate plan. Cancel any time; access runs to the end of the period you paid for."
+      "answer": "Professional and Team renew on the billing cycle you picked — monthly or yearly — until you cancel. Cancel any time; access runs to the end of the period you paid for."
     },
     {
       "question": "Can I get a refund?",
