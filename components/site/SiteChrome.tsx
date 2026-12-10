@@ -4,13 +4,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Footer, Header, type HeaderGroup } from "@/components/Layout";
 import { NavLink } from "@/components/NavLink";
+import { AccountArea } from "@/components/AccountArea";
 import { FunnelTracker } from "@/components/site/FunnelTracker";
 import type { SiteConfig } from "@/lib/site-config";
 
+/** Tier id → the name the pricing page shows (the 2026-12-10 rename: Basic is tier "pro", Pro is tier "team"). */
+const PLAN_NAMES: Record<string, string> = { free: "Free", pro: "Basic", "pro-annual": "Basic", team: "Pro", "team-annual": "Pro" };
+const planName = (planId: string) => PLAN_NAMES[planId] ?? planId.charAt(0).toUpperCase() + planId.slice(1);
+
 /**
- * The site's header: brand, the nav row with aria-current on the current path, the Guides menu.
- * Free-first launch: no sign-in or checkout control here; the header's own nav links each carry
- * aria-current="page" on the current path (usePathname drives it, so no page passes currentPath).
+ * The site's header: brand, the nav row with aria-current on the current path, the Guides menu,
+ * and the account area at the row's right end (Sign in, or the account menu once signed in).
  */
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const pathname = usePathname();
@@ -47,6 +51,8 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       brand={brand}
       links={topLinks}
       group={groupLinks.length ? { label: "Guides", links: groupLinks } : undefined}
+      actions={<AccountArea planName={planName} />}
+      drawer={<AccountArea layout="list" planName={planName} />}
     />
   );
 }

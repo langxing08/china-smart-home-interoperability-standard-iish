@@ -1,6 +1,6 @@
 {
   "title": "Plans & Pricing — China Smart Home Standard English Interpretation (IISH)",
-  "description": "Compare Free, Professional and Team plans for the IISH clause library: English interpretations of China's smart home interconnection drafts, diff tracking and draft-part alerts.",
+  "description": "Compare Free, Basic and Pro plans for the IISH clause library: English interpretations of China's smart home interconnection drafts, diff tracking and draft-part alerts.",
   "h1": "Plans & Pricing",
   "heroText": "",
   "ctas": [],
@@ -17,7 +17,7 @@
           { "value": "yearly", "label": "Yearly — about 2 months free" }
         ]
       },
-      "note": "Paid plans are coming soon — checkout is not switched on yet, so nothing can be charged today. Free use needs no account.",
+      "note": "Checkout is live: a plan's button opens Waffo's card checkout for the cycle you picked, at exactly the price shown. Free use needs no account.",
       "terms": "**Refunds and cancellation:** cancel any time — a plan stays active until the end of the period you paid for, then no further charge. If a plan is not what you expected, ask for a full refund within 14 days of paying; a duplicate or mistaken charge is refunded whenever you report it. Every request is answered within two business days. [Read the full refund policy](/refund-policy/).",
       "plans": [
         {
@@ -33,8 +33,9 @@
           }
         },
         {
-          "name": "Professional",
-          "paid": true,
+          "name": "Basic",
+    "paid": true,
+    "tier": { "monthly": "pro", "yearly": "pro-annual" },
           "price": {
             "monthly": { "amount": "$19", "per": "month" },
             "yearly": {
@@ -50,8 +51,9 @@
           }
         },
         {
-          "name": "Team",
-          "paid": true,
+          "name": "Pro",
+    "paid": true,
+    "tier": { "monthly": "team", "yearly": "team-annual" },
           "price": {
             "monthly": { "amount": "$79", "per": "month" },
             "yearly": {
@@ -62,8 +64,8 @@
             }
           },
           "bodies": {
-            "monthly": "Five seats, the same coverage as Professional — all five draft parts, diff tracking and the 48-hour update alert — for a compliance or firmware team.",
-            "yearly": "Five seats with the same coverage as Professional — all five draft parts, diff tracking and the 48-hour update alert — for one payment of $790 that covers the full year."
+            "monthly": "Five seats, the same coverage as Basic — all five draft parts, diff tracking and the 48-hour update alert — for a compliance or firmware team.",
+            "yearly": "Five seats with the same coverage as Basic — all five draft parts, diff tracking and the 48-hour update alert — for one payment of $790 that covers the full year."
           }
         }
       ]
@@ -77,8 +79,8 @@
         "columns": [
           "What differs",
           "Free",
-          "Professional",
-          "Team"
+          "Basic",
+          "Pro"
         ],
         "rows": [
           {
@@ -144,15 +146,15 @@
   "faq": [
     {
       "question": "What does the free plan include?",
-      "answer": "Searching and browsing the clause library, including each clause's standard part, draft status and whether its full interpretation is paid. Full interpretations of paid coverage need a Professional or Team plan."
+      "answer": "Searching and browsing the clause library, including each clause's standard part, draft status and whether its full interpretation is paid. Full interpretations of paid coverage need a Basic or Pro plan."
     },
     {
       "question": "How does the yearly discount work?",
-      "answer": "Yearly billing takes about two months free off the monthly price. Professional is billed $190 once a year — about $16 a month instead of $19 — and Team is billed $790 once a year — about $66 a month instead of $79. Both work out to roughly 17% less than paying monthly. When checkout opens you pick the cycle there; the cards above show the same three plans either way."
+      "answer": "Yearly billing takes about two months free off the monthly price. Basic is billed $190 once a year — about $16 a month instead of $19 — and Pro is billed $790 once a year — about $66 a month instead of $79. Both work out to roughly 17% less than paying monthly. Pick the cycle with the toggle above and the plan's button goes straight to checkout for that price; you can also switch the cycle at checkout. The cards above show the same three plans either way."
     },
     {
       "question": "How do subscriptions renew and how do I cancel?",
-      "answer": "Professional and Team renew on the billing cycle you picked — monthly or yearly — until you cancel. Cancel any time; access runs to the end of the period you paid for."
+      "answer": "Basic and Pro renew on the billing cycle you picked — monthly or yearly — until you cancel. Cancel any time; access runs to the end of the period you paid for."
     },
     {
       "question": "Can I get a refund?",

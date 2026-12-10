@@ -8,8 +8,8 @@ export type { PlanBilling, PlanTier };
 
 /** The pricing page's billing-cycle switcher (owner decision 2026-12-10): one
  *  toggle, the same three cards for both cycles. Yearly cards show the yearly
- *  total and the per-month equivalent so yearly reads cheaper. No checkout
- *  control is rendered anywhere (free-first launch). */
+ *  total and the per-month equivalent so yearly reads cheaper. Each paid card's
+ *  button goes to checkout for the cycle the toggle picked. */
 export default function PlanCards({
   plans,
   billing,
@@ -64,6 +64,15 @@ export default function PlanCards({
               </p>
               {isFree ? (
                 <a className="btn btn--ghost" href="/clauses/">Search the library free</a>
+              ) : plan.tier?.[cycle] ? (
+                <a
+                  className="btn"
+                  href={`/api/pay/checkout?plan=${plan.tier[cycle]}`}
+                  data-shipsite-checkout
+                  data-product={plan.tier[cycle]}
+                >
+                  Subscribe — {price.amount} per {price.per}
+                </a>
               ) : (
                 <p className="plan-card__soon chip">Coming soon</p>
               )}

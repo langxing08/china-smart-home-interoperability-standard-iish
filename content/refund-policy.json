@@ -19,7 +19,7 @@
     {
       "id": "scope",
       "title": "What this policy covers",
-      "body": "This policy covers every paid plan on iish.homes: the Professional and Team subscriptions, billed monthly (a yearly billing cycle is available at checkout where offered). It applies from the day of purchase."
+      "body": "This policy covers every paid plan on iish.homes: the Basic and Pro subscriptions, billed monthly (a yearly billing cycle is available at checkout where offered). It applies from the day of purchase."
     },
     {
       "id": "subscriptions",
@@ -43,7 +43,7 @@
       "answer": "No. Write through the contact form with the email you paid with and we cancel it for you, any time. The plan stays active until the end of the period you paid for, and no further charge happens."
     },
     {
-      "question": "Can I switch between Professional and Team?",
+      "question": "Can I switch between Basic and Pro?",
       "answer": "Yes. Cancel the plan you have and start the other; the change takes effect at the next renewal, and the refund policy above covers the period you already paid for."
     },
     {

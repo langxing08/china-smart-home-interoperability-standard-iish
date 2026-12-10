@@ -50,10 +50,10 @@ function authReady(env) {
 // Product ids are created once by scripts/waffo-setup.mjs (each tagged with
 // this project's and the tier's id) and carried to the Worker as
 // WAFFO_PRODUCT_* vars in wrangler.toml.
-// Owner's final pricing (2026-12-10): Professional $19 monthly / $190 yearly,
-// Team $79 monthly / $790 yearly, as contract tiers. The one-time SKUs
-// (single-part, all-five-parts, draft-series-report) stay removed and Free
-// needs no checkout.
+// Owner's final pricing (2026-12-10): Basic (tier pro) $19 monthly / $190
+// yearly, Pro (tier team) $79 monthly / $790 yearly. Tier ids stay pro/team;
+// display names changed 2026-12-10 (orq_r12e1mig14). The one-time SKUs
+// (single-part, all-five-parts) stay removed and Free needs no checkout.
 const SUBSCRIPTION_TIERS = new Set(["pro", "pro-annual", "team", "team-annual"]);
 
 function paymentClient(env) {
