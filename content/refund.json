@@ -29,7 +29,7 @@
     {
       "id": "what-happens-next",
       "title": "What happens next",
-      "body": "Approved refunds go back to the original payment method through Stripe, usually within five business days of approval. Subscriptions cancelled by request keep their access to the end of the paid period; one-time purchases of the draft clause readings are refunded in line with the 14-day policy."
+      "body": "Approved refunds go back to the original payment method through Waffo, usually within five business days of approval. Subscriptions cancelled by request keep their access to the end of the paid period, and every refund follows the 14-day policy on the refund policy page."
     },
     {
       "id": "not-a-refund-case",
