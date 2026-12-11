@@ -2,7 +2,7 @@
   "title": "China Smart Home Standards: Clause Interpretation Library in English | China",
   "description": "Clause interpretation library for China's smart home standards in English: search by clause number, product category or keyword and get matching clause interpretations with part, status and free-or-paid coverage.",
   "h1": "Clause Library: English Interpretations of China's Smart Home Standards",
-  "heroText": "Type a clause number, a product category or a keyword — the library lists every matching clause with its part, its status and its free-or-paid coverage.",
+  "heroText": "GB/T 46456 clause interpretation in English: type a clause number, a product category or a keyword — the library lists every matching clause interpretation in English with its part, its status and its free-or-paid coverage.",
   "ctas": [
     {
       "label": "Find my clause",
@@ -43,13 +43,15 @@
         "caption": "Clause archive coverage by part",
         "columns": [
           "Part",
-          "Clause groups archived"
+          "Clause groups archived",
+          "Example interpretation in the library"
         ],
         "rows": [
           {
             "cells": [
               "Part 1: LAN access requirements",
-              "Discovery, association, permission sharing, sessions, OTA, bridging, proxy, groups, scenes"
+              "Discovery, association, permission sharing, sessions, OTA, bridging, proxy, groups, scenes",
+              "IF-07 · Interconnection function sharing and revocation"
             ],
             "status": "unconfirmed",
             "recordKey": "cl-p1",
@@ -58,7 +60,8 @@
           {
             "cells": [
               "Part 2: LAN access test methods",
-              "Test case sets per Part 1 interface, over 80 cases for permission sharing alone"
+              "Test case sets per Part 1 interface, over 80 cases for permission sharing alone",
+              "TM-01 · Discovery and LAN access tests"
             ],
             "status": "unconfirmed",
             "recordKey": "cl-p2",
@@ -67,7 +70,8 @@
           {
             "cells": [
               "Part 3: public instruction set",
-              "Generic properties, methods and events; category instruction appendices for ten product types"
+              "Generic properties, methods and events; category instruction appendices for ten product types",
+              "CC-02 · Lighting commands"
             ],
             "status": "unconfirmed",
             "recordKey": "cl-p3",
@@ -76,7 +80,8 @@
           {
             "cells": [
               "Part 4: thing model",
-              "Model structure, data formats, function-set entries (about 129), JSON and CBOR appendices"
+              "Model structure, data formats, function-set entries (about 129), JSON and CBOR appendices",
+              "TH-05 · CBOR encoding rules"
             ],
             "status": "unconfirmed",
             "recordKey": "cl-p4",
@@ -85,7 +90,8 @@
           {
             "cells": [
               "Part 5: security specifications",
-              "Requirements and matching test methods; old version, reference only"
+              "Requirements and matching test methods; old version, reference only",
+              "SE-04 · Transport security"
             ],
             "status": "unconfirmed",
             "recordKey": "cl-p5",
@@ -117,7 +123,7 @@
     {
       "id": "draft-honesty",
       "title": "Draft honesty",
-      "body": "No draft original text appears on this site, and standard numbers stay as GB XXXXX placeholders until publication. Part 5 entries carry a second flag: old version, reference only. These marks exist so no one builds a conformance claim on an unpublished word."
+      "body": "No draft original text appears on this site, and standard numbers stay as GB XXXXX placeholders until publication. Part 5 entries carry a second flag: old version, reference only. These marks exist so no one builds a conformance claim on an unpublished word. Every interpretation is checked against the archived consultation texts — [view the draft archive](https://github.com/langxing08/china-smart-home-interoperability-standard-iish) — and re-dated when the draft moves."
     },
     {
       "id": "who-it-serves",
@@ -134,6 +140,14 @@
     {
       "question": "How do I find a specific clause?",
       "answer": "Type the clause number, product category or keyword into the search box. Results list matching clauses with their standard part, status and free-or-paid coverage. IF-05 or IF-07, lighting or OTA all work as searches."
+    },
+    {
+      "question": "How do I find the English interpretation of a clause by its number?",
+      "answer": "Type the clause number exactly as the draft prints it — IF-07 for interconnection function sharing, TM-01 for discovery and LAN access tests, CC-02 for lighting commands, TH-05 for CBOR encoding, SE-04 for transport security — into the search box. Each matching row shows the clause's part and its free-or-paid chip, and opens with the English interpretation's first lines in place."
+    },
+    {
+      "question": "What do the free and paid interpretations each cover?",
+      "answer": "Free: the timeline, the comparison and sample clause entries. Paid: clause interpretations of the five drafts, diff tracking and alerts within 48 hours of a draft change. Every row carries a Free or Paid chip before you read, and the [plans page](/pricing/) states each tier's coverage."
     },
     {
       "question": "Are clause interpretations free?",

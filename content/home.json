@@ -1,6 +1,6 @@
 {
   "title": "China Smart Home Interoperability Standard IISH — English Guide",
-  "description": "Plain-English guide to China's smart home interoperability standard: the five mandatory national-standard drafts, and a clause library with English interpretations.",
+  "description": "Plain-English guide to China's smart home interoperability standard GB/T 46456: the published recommended editions, the five mandatory national-standard drafts, and a clause library with English interpretations.",
   "h1": "China Smart Home Interoperability Standard (IISH) — English Guide",
   "heroText": "The English-language map and clause-by-clause interpretation library for China's smart home interoperability standard (IISH).",
   "ctas": [
@@ -19,14 +19,14 @@
     {
       "id": "answer",
       "title": "What this standard asks of your product",
-      "body": "The five parts are drafted as mandatory national standards for smart home interconnection and interoperability (IISH), developed under SAMR and SAC. Nothing is published yet, and no official numbers or dates have been announced. The search box above is live: type a clause number such as IF-07, a product category such as lighting or a topic such as security, press Search clauses, and each matching row shows its part and whether its interpretation is free or paid. Built for export-compliance engineers and product teams: check what each part demands without reading the Chinese text."
+      "body": "China's smart home interoperability standard now carries the series number GB/T 46456: three subparts are published as recommended national standards (GB/T 46456.1-2025, GB/T 46456.2-2025, GB/T 46456.3-2025), and five mandatory draft parts extend the series with official numbers not yet announced. The search box above is live: type a clause number such as IF-07, a category such as lighting or a topic such as security, press Search clauses, and each matching row shows its part and whether its interpretation is free or paid."
     },
     {
       "id": "standards-map",
       "title": "The standards map",
-      "body": "One table, five parts. The five mandatory draft parts carry the clause-level requirements most device teams will build against, and their numbers stay placeholder until official numbers are announced. Based on draft texts; the officially published text prevails.",
+      "body": "One table, the whole GB/T 46456 series: the China smart home standard's published subparts with their measured numbers and dates, and the five mandatory draft parts whose numbers stay to be confirmed until official assignment. Based on draft texts; the officially published text prevails.",
       "table": {
-        "caption": "China smart home interoperability standards — the five draft parts (no official numbers yet)",
+        "caption": "China smart home interoperability standards — the GB/T 46456 series at a glance",
         "columns": [
           "Standard",
           "Covers",
@@ -36,10 +36,43 @@
         "rows": [
           {
             "cells": [
+              "GB/T 46456.1-2025",
+              "Architecture and general requirements",
+              "Published (recommended); effective 2026-02-01",
+              "[Standards hub](/standards/)"
+            ],
+            "status": "confirmed",
+            "recordKey": "gbt-46456-1-2025",
+            "observedAt": "2026-12-12"
+          },
+          {
+            "cells": [
+              "GB/T 46456.2-2025",
+              "Test methods",
+              "Published (recommended); effective 2026-02-01",
+              "[Standards hub](/standards/)"
+            ],
+            "status": "confirmed",
+            "recordKey": "gbt-46456-2-2025",
+            "observedAt": "2026-12-12"
+          },
+          {
+            "cells": [
+              "GB/T 46456.3-2025",
+              "Local interconnection general requirements",
+              "Published (recommended); effective 2026-02-01",
+              "[Standards hub](/standards/)"
+            ],
+            "status": "confirmed",
+            "recordKey": "gbt-46456-3-2025",
+            "observedAt": "2026-12-12"
+          },
+          {
+            "cells": [
               "Draft Part 1 (GB XXXXX)",
               "LAN access requirements",
-              "Draft, number not yet assigned",
-              "Paid clause interpretations"
+              "Draft, number to be confirmed",
+              "[Part 1 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/)"
             ],
             "status": "unconfirmed",
             "recordKey": "draft-part-1-lan-access",
@@ -49,8 +82,8 @@
             "cells": [
               "Draft Part 2 (GB XXXXX)",
               "LAN access test methods",
-              "Draft, number not yet assigned",
-              "Paid clause interpretations"
+              "Draft, number to be confirmed",
+              "[Draft parts guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/)"
             ],
             "status": "unconfirmed",
             "recordKey": "draft-part-2-test-methods",
@@ -61,7 +94,7 @@
               "Draft Part 3 (GB XXXXX)",
               "Common command set for major device categories",
               "Draft, working revision dated 2026-11-20",
-              "Paid clause interpretations"
+              "[Draft parts guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/)"
             ],
             "status": "unconfirmed",
             "recordKey": "draft-part-3-commands",
@@ -71,8 +104,8 @@
             "cells": [
               "Draft Part 4 (GB XXXXX)",
               "Thing model, version 5.0",
-              "Draft, number not yet assigned",
-              "Paid clause interpretations"
+              "Draft, number to be confirmed",
+              "[Part 4 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/)"
             ],
             "status": "unconfirmed",
             "recordKey": "draft-part-4-thing-model",
@@ -82,15 +115,15 @@
             "cells": [
               "Draft Part 5 (GB XXXXX)",
               "Security specifications, version 8.0 (older text, reference only)",
-              "Draft, number not yet assigned",
-              "Paid clause interpretations"
+              "Draft, number to be confirmed",
+              "[Part 5 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/)"
             ],
             "status": "unconfirmed",
             "recordKey": "draft-part-5-security",
             "observedAt": "2026-12-09"
           }
         ],
-        "lastCheckedAt": "2026-12-09"
+        "lastCheckedAt": "2026-12-12"
       }
     },
     {
@@ -200,6 +233,10 @@
           "body": "The national standards body the drafts are filed with: [sac.gov.cn](https://www.sac.gov.cn)."
         },
         {
+          "title": "SAMR national standards database",
+          "body": "The published GB/T 46456 subparts and their dates, checked 2026-12-12: [std.samr.gov.cn](https://std.samr.gov.cn)."
+        },
+        {
           "title": "Draft texts archive",
           "body": "The public consultation copies the clause library's interpretations are checked against: [view the archive](https://github.com/langxing08/china-smart-home-interoperability-standard-iish)."
         },
@@ -212,13 +249,13 @@
     {
       "id": "start-here",
       "title": "Start with a clause",
-      "body": "Try the search box above with your own clause number, then open the full [clause library](/clauses/) to browse by part, category or topic."
+      "body": "Try the search box above with your own clause number, then open the [GB/T 46456 clause interpretation (English)](/clauses/) library to browse by part, category or topic."
     }
   ],
   "faq": [
     {
       "question": "What does IISH stand for, and where does the name come from?",
-      "answer": "IISH is how this site refers to China's smart home interoperability standard family: the five mandatory national-standard drafts for interconnection and interoperability now in consultation, with official numbers (GB XXXXX) not yet assigned."
+      "answer": "IISH is how this site refers to China's smart home interoperability standard family, which carries the national series number GB/T 46456: GB/T 46456.1-2025, GB/T 46456.2-2025 and GB/T 46456.3-2025 are published as recommended national standards, while the five mandatory draft parts for interconnection and interoperability are in consultation, with official numbers (GB XXXXX) not yet assigned."
     },
     {
       "question": "Is certification against this standard mandatory for my product?",
@@ -237,7 +274,7 @@
         "@id": "https://iish.homes/#webpage",
         "url": "https://iish.homes/",
         "name": "China Smart Home Interoperability Standard IISH — English Guide",
-        "description": "Plain-English guide to China's smart home interoperability standard: the five mandatory national-standard drafts, and a clause library with English interpretations.",
+        "description": "Plain-English guide to China's smart home interoperability standard GB/T 46456: the published recommended editions, the five mandatory national-standard drafts, and a clause library with English interpretations.",
         "publisher": {
           "@type": "Organization",
           "name": "China Smart Home Interoperability Standard Iish",
@@ -253,7 +290,7 @@
             "name": "What does IISH stand for, and where does the name come from?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "IISH is how this site refers to China's smart home interoperability standard family: the five mandatory national-standard drafts for interconnection and interoperability now in consultation, with official numbers (GB XXXXX) not yet assigned."
+              "text": "IISH is how this site refers to China's smart home interoperability standard family, which carries the national series number GB/T 46456: GB/T 46456.1-2025, GB/T 46456.2-2025 and GB/T 46456.3-2025 are published as recommended national standards, while the five mandatory draft parts for interconnection and interoperability are in consultation, with official numbers (GB XXXXX) not yet assigned."
             }
           },
           {
