@@ -17,6 +17,25 @@
   ],
   "sections": [
     {
+      "id": "scope",
+      "title": "What the standard governs: scope and objects",
+      "body": "China's smart home interconnection standard covers the moment two devices from different vendors meet on a home network. Its scope is local interconnection and interoperation: how a device is discovered and bound, how it describes what it can do, which commands it must understand, and how that traffic is protected. Its objects are the products that join the home — appliances, lighting, security and monitoring devices, sensors, audio-video equipment, controllers — plus the apps and gateways that control them. What sits outside the scope: vendor cloud accounts, cross-brand marketing platforms and anything that never touches the local interconnection path. Read the scope clauses with one question in mind — could a competitor's app control my device, using only what this standard defines? If the answer is no, a clause you skipped is the reason.",
+      "items": [
+        {
+          "title": "Devices that join the network",
+          "body": "Direct-connect products and products that reach the network through a gateway — both are in scope."
+        },
+        {
+          "title": "Apps that control them",
+          "body": "Any compliant controlling app must be able to operate any compliant device, without the vendor's own cloud in the path."
+        },
+        {
+          "title": "Gateways that bridge",
+          "body": "Products that cannot connect directly are bridged by a gateway, which inherits the same duties."
+        }
+      ]
+    },
+    {
       "id": "what-it-is",
       "title": "What the standard actually requires",
       "body": "Strip away the document numbers and the standard asks four things of a device.",
@@ -45,6 +64,39 @@
       "body": "The standard is developed as mandatory national standards for smart home interconnection and interoperability, with the China Household Electric Appliance Association's group standard T/CHEAA 0049-2025 among its reference points. Mandatory status means market access, not best practice. The [mandatory drafts guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) tracks each part's status. When you plan for the market-access step the mandatory series implies, the [certification guide](/certification/) explains how testing and certification are expected to work."
     },
     {
+      "id": "gateway-role",
+      "title": "Where gateways sit",
+      "body": "Gateway requirements run through the series: a gateway bridges non-direct-connect devices into the LAN standard, handles proxy association and group management, and inherits the same security floor. If your product line includes a hub, treat Parts 1, 2 and 5 as your primary documents."
+    },
+    {
+      "id": "two-layers",
+      "title": "Two layers: published items and the mandatory drafts",
+      "body": "The family carries the national series number GB/T 46456, and it now exists in two layers. The first layer is published: GB/T 46456.1-2025, GB/T 46456.2-2025 and GB/T 46456.3-2025, recommended national standards released in 2025 that set the architecture, the test methods and the local interconnection baseline. The second layer is still in consultation: five mandatory draft parts — LAN access requirements, their test methods, the public instruction set, the thing model and security — that extend the same series and receive their GB/T 46456 part numbers only when each is published. Until then the draft text is the only basis for engineering work, and every interpretation on this site reads as draft basis, pending the officially published text. The [mandatory drafts guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) tracks each part's status."
+    },
+    {
+      "id": "reading-path",
+      "title": "How to read it: from access requirements to thing model and security",
+      "body": "Most teams read the standard in four passes, and the order matters because each layer assumes the one before it.",
+      "steps": [
+        {
+          "title": "Access first: can the device join?",
+          "body": "Start with the LAN access requirements: discovery on join, binding, permission sharing and sessions. This decides whether a product can be controlled at all."
+        },
+        {
+          "title": "Commands next: what must it say?",
+          "body": "Read the public instruction set for your product category — the verbs every compliant app sends. Then open the thing model, the machine-readable description of your device's properties, events and data formats."
+        },
+        {
+          "title": "Description in depth: the thing model",
+          "body": "The [thing model, Part 4](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/) is where most firmware time goes: identifier scheme, property formats, roughly 129 function-set entries and the JSON or CBOR encoding."
+        },
+        {
+          "title": "Security last, but never optional",
+          "body": "The security specification sets access control, credentials, protected transport and sensitive-data handling — and Part 2's test methods tell a lab how each layer will be verified."
+        }
+      ]
+    },
+    {
       "id": "reading-order",
       "title": "How to read the standard without drowning",
       "body": "Three passes cover most teams' needs.",
@@ -64,9 +116,28 @@
       ]
     },
     {
-      "id": "gateway-role",
-      "title": "Where gateways sit",
-      "body": "Gateway requirements run through the series: a gateway bridges non-direct-connect devices into the LAN standard, handles proxy association and group management, and inherits the same security floor. If your product line includes a hub, treat Parts 1, 2 and 5 as your primary documents."
+      "id": "vs-matter",
+      "title": "Key differences from Matter",
+      "body": "The most common question from exporters who already ship Matter: is this the same thing with a Chinese label? No — the two overlap in intent (local, multi-vendor interoperation) but differ in legal nature, network focus and description model. China's standard is a national standard series that products will be certified against for market access, with mandatory draft parts; Matter is an industry consortium specification. The thing model and instruction set are defined centrally per product category, and a defined gateway path covers devices that cannot join directly. The [side-by-side comparison](/vs-matter/) walks through transport, data model, certification and timeline, clause by clause."
+    },
+    {
+      "id": "misconceptions",
+      "title": "Common misconceptions",
+      "body": "Three misunderstandings cost teams real design time. Each one is checkable against the draft text itself.",
+      "items": [
+        {
+          "title": "\"It's already mandatory, so my product is non-compliant today\"",
+          "body": "The five parts are still drafts under consultation. The 2025 recommended editions are recommended, not mandatory. Mandatory status arrives with publication, part by part."
+        },
+        {
+          "title": "\"It's China's Matter\"",
+          "body": "Different legal nature (national standard versus consortium spec), a centrally defined thing model and instruction set, and a gateway path — see the [Matter comparison](/vs-matter/)."
+        },
+        {
+          "title": "\"The draft text is final\"",
+          "body": "Draft clauses move. Design against the draft, but watch for changes — the clause library marks each clause's status, and the [timeline](/timeline/) tracks publication steps with the date each fact was observed."
+        }
+      ]
     },
     {
       "id": "check-a-clause",
@@ -86,15 +157,15 @@
     },
     {
       "question": "Is IISH the same as the OneConnect series?",
-      "answer": "OneConnect is the industry shorthand for the same family: the five mandatory draft parts (access, testing, instructions, thing model, security), whose official numbers (GB XXXXX) are not yet assigned."
+      "answer": "OneConnect is the industry shorthand for the same family: the five mandatory draft parts (access, testing, instructions, thing model, security), whose official numbers are not yet assigned — they receive their GB/T 46456 part numbers when each is published."
     },
     {
       "question": "Do I need a gateway to comply?",
       "answer": "Only for device types that cannot connect directly. Gateway requirements let a hub bridge those products into the standard's local interconnection model, with proxy association and the same security duties. Direct-connect devices skip that path."
     },
     {
-      "question": "What is T/CHEAA 0049-2025?",
-      "answer": "A group standard from the China Household Electric Appliance Association in the same field. It is a reference point on the road to the mandatory national standard, useful context but not the compliance bar."
+      "question": "How is this different from Matter?",
+      "answer": "In legal nature (national standard series versus consortium specification), in the centrally defined thing model and instruction set, and in the certification path. The full [comparison with Matter](/vs-matter/) covers transport, data model and timeline clause by clause."
     },
     {
       "question": "How do I check one specific clause?",

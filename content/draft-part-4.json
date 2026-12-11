@@ -17,6 +17,21 @@
   ],
   "sections": [
     {
+      "id": "place-in-series",
+      "title": "Where the thing model sits in the series",
+      "body": "The smart home thing model is Draft Part 4 of the five mandatory draft parts that extend the GB/T 46456 series. It is the description layer: Part 1 decides whether a device can join the home network, Part 3 gives it shared commands, and Part 4 defines how it tells every app what it is — its properties, methods and events, in a machine-readable form no vendor documentation needs to accompany. That position gives Part 4 two dependences worth knowing before you read a single clause: its function-set entries are called by Part 3's public instruction set, so the two are read together, and every value it describes travels over the access and security behaviour set by Parts 1 and 5. A device that describes itself per Part 4 but cannot protect that description per Part 5 is not compliant. This part is still a draft — the officially published text prevails once it exists.",
+      "items": [
+        {
+          "title": "Read it with Part 3",
+          "body": "Part 3's instruction-set verbs operate the properties Part 4 defines; lock your data schema only after reading both."
+        },
+        {
+          "title": "Read it under Part 5",
+          "body": "Thing-model payloads ride the LAN sessions and credentials Part 5 protects — the description layer inherits the security floor."
+        }
+      ]
+    },
+    {
       "id": "what-it-defines",
       "title": "What the thing model is for",
       "body": "A thing model is the machine-readable description of what a device can do: its properties, methods and events. Part 4 fixes how that description is written so that any compliant app can operate any compliant device without the vendor's own cloud. Based on draft texts; the officially published text prevails.",
@@ -105,6 +120,94 @@
       }
     },
     {
+      "id": "model-structure",
+      "title": "Model structure and data formats",
+      "body": "Part 4 fixes how a device's description is written. The identifier scheme prevents collisions: an identifier combines version, vendor, major category, subcategory and a custom segment, so two vendors can never claim the same property name. Around that scheme, each property carries a data format and an access mode — read, write or report — and capabilities are grouped into function sets and datasets that an app can discover and call. The chapter groups below are taken from the owner's clause archive of the draft text (checked 2026-12-09; draft basis, pending the officially published text).",
+      "table": {
+        "caption": "Draft Part 4 (thing model) chapter groups, per the owner's clause archive",
+        "columns": [
+          "Chapter group",
+          "What it governs"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Scope, terms and abbreviations",
+              "Definitions the rest of the part relies on"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-scope",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Thing model structure",
+              "Identifier = version + vendor + major category + subcategory + custom segment"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-structure",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Data formats and access modes",
+              "Read, write and report semantics for each property"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-data",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Function-set and dataset requirements",
+              "How capabilities are grouped and published"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-functionsets",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Appendix A: function-set entries",
+              "About 129 entries across the ten categories"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-appendixa",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Appendices B–E",
+              "JSON examples, CBOR rules per RFC 8949, extension data formats"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-appendices",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "function-set-entries",
+      "title": "How to read the function-set entries (about 129 of them)",
+      "body": "Appendix A is the part of the smart home thing model vendors actually implement against: roughly 129 function-set entries spread across ten product categories — home appliances, furniture, lighting, hardware, security and monitoring, environment sensing, audio-video, health services, controllers and related types. Count it as about 129: the draft text governs. Each entry names a capability, lists the properties that make it up with their data formats and access modes, and may reference shared datasets. Three passes read an entry correctly.",
+      "steps": [
+        {
+          "title": "Find your category's entries",
+          "body": "Locate your product type among the ten category appendices and list the function-set entries that apply — that list is your compliance surface."
+        },
+        {
+          "title": "Map every property",
+          "body": "For each entry, compare the required properties, their data formats and their access modes (read, write, report) with what your firmware exposes today."
+        },
+        {
+          "title": "Cross-check the verbs",
+          "body": "Match each entry's capabilities against Part 3's public instruction set so the commands an app sends have a property to land on."
+        }
+      ]
+    },
+    {
       "id": "why-exporters-care",
       "title": "Why exporters care about this part",
       "body": "A device that speaks the thing model can be operated by any compliant Chinese app over local interconnection, with no vendor cloud in the path. That is the layer where most integration work lands.",
@@ -118,6 +221,62 @@
           "body": "Part 3's public instruction set calls the same properties; read the two together before locking a data schema."
         }
       ]
+    },
+    {
+      "id": "json-cbor",
+      "title": "JSON and CBOR appendices compared",
+      "body": "Part 4 allows payloads to travel as JSON or CBOR, the binary encoding specified in RFC 8949, and carries a separate appendix for each. Neither is required everywhere; the draft lets a device class pick, and most teams pick per transport and power budget, not per preference.",
+      "table": {
+        "caption": "JSON versus CBOR in Draft Part 4, per the draft appendices (RFC 8949 for CBOR)",
+        "columns": [
+          "Aspect",
+          "JSON appendix",
+          "CBOR appendix"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What the appendix gives",
+              "Payload examples in text form to validate your schema against",
+              "Encoding rules per data type, per RFC 8949"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-appendices",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Readability",
+              "Human-readable — easy to debug on a bench",
+              "Binary — compact on the wire, needs a decoder to inspect"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-appendices",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Typical device class",
+              "Mains-powered devices, gateways, development builds",
+              "Battery and low-power devices on the local network"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-appendices",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Overhead",
+              "Verbose: field names repeat in every payload",
+              "Compact: integer keys and binary strings cut payload size"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p4-appendices",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
     },
     {
       "id": "how-to-read-it",
@@ -139,9 +298,40 @@
       ]
     },
     {
+      "id": "vendor-checklist",
+      "title": "Vendor implementation checklist",
+      "body": "A short, ordered list for a firmware or compliance team implementing the smart home thing model against the draft text. Work top to bottom; each step assumes the one before it.",
+      "steps": [
+        {
+          "title": "1. Fix your category and entry list",
+          "body": "Choose your product's category and write down every Appendix A function-set entry that applies — the list above."
+        },
+        {
+          "title": "2. Assign identifiers",
+          "body": "Build each property identifier from the five segments (version, vendor, major category, subcategory, custom) and record them."
+        },
+        {
+          "title": "3. Declare formats and access modes",
+          "body": "For every property, set the data format and the access modes (read, write, report) the entry demands — no silent extras or omissions."
+        },
+        {
+          "title": "4. Choose JSON or CBOR per device class",
+          "body": "Pick the encoding from the appendix comparison above and encode the payload examples to confirm your schema."
+        },
+        {
+          "title": "5. Align with Part 3 and Part 5",
+          "body": "Match the instruction-set verbs and confirm the payloads ride Part 5's protected transport and credentials."
+        },
+        {
+          "title": "6. Keep watching the draft",
+          "body": "The text is a draft and clauses move: re-check your entries in the [clause library](/clauses/) before each release, and read each interpretation as draft basis."
+        }
+      ]
+    },
+    {
       "id": "draft-status",
       "title": "Draft status",
-      "body": "This part circulates as a draft in the owner's clause archive. Every interpretation here carries the note: draft basis, pending the officially published text. Standard numbers appear as GB XXXXX placeholders until publication."
+      "body": "This part circulates as a draft in the owner's clause archive. Every interpretation here carries the note: draft basis, pending the officially published text. The part receives its GB/T 46456 part number at publication; until then it is read as a numbered draft part."
     },
     {
       "id": "closing",
@@ -164,7 +354,7 @@
     },
     {
       "question": "Is this the officially published standard?",
-      "answer": "No. Part 4 circulates as a draft. Every clause interpretation on this page says so and reads: draft basis, pending the officially published text. Clause numbers stay as GB XXXXX placeholders until publication."
+      "answer": "No. Part 4 circulates as a draft within the GB/T 46456 series and receives its part number when published. Every clause interpretation on this page reads: draft basis, pending the officially published text."
     },
     {
       "question": "Where do I get clause-level English text for Part 4?",

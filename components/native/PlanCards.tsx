@@ -71,7 +71,7 @@ export default function PlanCards({
                   data-shipsite-checkout
                   data-product={plan.tier[cycle]}
                 >
-                  Subscribe — {price.amount} per {price.per}
+                  Get {plan.name} — {price.amount} per {price.per}
                 </a>
               ) : (
                 <p className="plan-card__soon chip">Coming soon</p>

@@ -1,16 +1,16 @@
 {
-  "title": "IISH: China's Smart Home Interconnection Standard Drafts",
-  "description": "China's smart home interconnection standard family (IISH) explained in English: the five mandatory national-standard draft parts, what each covers, and what is still draft.",
-  "h1": "China's Smart Home Interconnection Standard Drafts (IISH)",
+  "title": "GB/T 46456 Explained: China's Smart Home Interconnection Standard Series (IISH)",
+  "description": "The GB/T 46456 series — China's smart home interconnection standard family (IISH) — explained in English: the published 2025 editions, the five mandatory draft parts, the numbering timeline, and how to look up any clause.",
+  "h1": "China's Smart Home Interconnection Standard (IISH): the GB/T 46456 Series",
   "heroText": "",
   "ctas": [],
   "sections": [
     {
       "id": "series-overview",
       "title": "One series, two layers",
-      "body": "the IISH draft series is China's national standard series for smart home interconnection and intercommunication, issued by SAMR and SAC, and the series carries the number GB/T 46456. It now exists in two layers: three published 2025 editions — GB/T 46456.1-2025 (architecture and general requirements), GB/T 46456.2-2025 (test methods) and GB/T 46456.3-2025 (local interconnection general requirements) — and a set of five mandatory draft parts that extend the series and are being finalized. This site tracks both, clause by clause, in English.",
+      "body": "The IISH series is China's national standard series for smart home interconnection and intercommunication, issued by SAMR and SAC, and the series carries the number GB/T 46456. It now exists in two layers. The first layer is published: three recommended national standards released in 2025 — GB/T 46456.1-2025 (architecture and general requirements), GB/T 46456.2-2025 (test methods) and GB/T 46456.3-2025 (local interconnection general requirements). The second layer is still in the making: five mandatory draft parts that extend the same GB/T 46456 series — LAN access requirements, their test methods, the public instruction set, the thing model and security — each of which receives its GB/T 46456 part number when it is published. This site tracks both layers, clause by clause, in English.",
       "table": {
-        "caption": "the mandatory draft series at a glance",
+        "caption": "the GB/T 46456 series at a glance",
         "columns": [
           "Standard",
           "What it covers",
@@ -19,7 +19,37 @@
         "rows": [
           {
             "cells": [
-              "Draft Part 1: LAN access requirements",
+              "GB/T 46456.1-2025 — architecture and general requirements",
+              "The series architecture, terms and the general requirements every edition builds on",
+              "Published 2025"
+            ],
+            "status": "confirmed",
+            "recordKey": "pub-p1",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "GB/T 46456.2-2025 — test methods",
+              "Test methods for the general requirements of the recommended editions",
+              "Published 2025"
+            ],
+            "status": "confirmed",
+            "recordKey": "pub-p2",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "GB/T 46456.3-2025 — local interconnection general requirements",
+              "Local interconnection between smart home devices on the home network",
+              "Published 2025"
+            ],
+            "status": "confirmed",
+            "recordKey": "pub-p3",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Mandatory draft Part 1: LAN access requirements",
               "Device discovery, binding, sharing and session behaviour on the home network",
               "Draft"
             ],
@@ -29,7 +59,7 @@
           },
           {
             "cells": [
-              "Draft Part 2: LAN access test methods",
+              "Mandatory draft Part 2: LAN access test methods",
               "The conformance test cases behind the LAN requirements",
               "Draft"
             ],
@@ -39,7 +69,7 @@
           },
           {
             "cells": [
-              "Draft Part 3: public instruction set",
+              "Mandatory draft Part 3: public instruction set",
               "Common commands shared across device categories",
               "Draft"
             ],
@@ -49,7 +79,7 @@
           },
           {
             "cells": [
-              "Draft Part 4: thing model",
+              "Mandatory draft Part 4: thing model",
               "The data model devices exchange, including JSON and CBOR encodings",
               "Draft"
             ],
@@ -59,7 +89,7 @@
           },
           {
             "cells": [
-              "Draft Part 5: security specifications",
+              "Mandatory draft Part 5: security specifications",
               "Security requirements and their matching test methods",
               "Draft"
             ],
@@ -72,7 +102,7 @@
       },
       "image": {
         "src": "/images/five-parts-devices.png",
-        "alt": "Smart home devices on a wooden surface, the product categories the mandatory draft series covers",
+        "alt": "Smart home devices on a wooden surface, the product categories the GB/T 46456 series covers",
         "credit": "Andrey Matveev via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/modern-smart-home-devices-on-wooden-surface-34241691/"
       }
@@ -80,7 +110,7 @@
     {
       "id": "draft-parts",
       "title": "The five draft parts",
-      "body": "The mandatory drafts under development carry placeholder numbering (GB XXXXX) until officially assigned. They go beyond the published editions:",
+      "body": "The mandatory drafts under development carry placeholder numbering until their GB/T 46456 part numbers are officially assigned. They go beyond the published editions:",
       "items": [
         {
           "title": "A shared instruction set",
@@ -111,6 +141,100 @@
           "body": "When the mandatory parts are published, the family becomes a market-access bar — the [certification guide](/certification/) explains how testing and certification are expected to work and what to prepare now."
         }
       ]
+    },
+    {
+      "id": "part-1",
+      "title": "Part 1: LAN access requirements",
+      "body": "The first mandatory part is the front door of the series: what a device must do to join a home local area network and stay usable there. It specifies discovery on join, binding and unbinding between devices, sharing of control permissions between users, session behaviour on the LAN, and how firmware upgrades are handled once a device is on the network. It distinguishes devices that connect directly from devices that reach the network through a gateway, and it is the part a firmware or compliance engineer reads first when a product category has never shipped against the series. If you ship smart home devices into China, this is the draft whose requirements decide whether a product can join and be controlled at all.",
+      "steps": [
+        {
+          "title": "Join and discovery",
+          "body": "How a device announces itself on the LAN and what a controlling app must be able to find."
+        },
+        {
+          "title": "Binding and permission sharing",
+          "body": "How a device is bound to an owner and how control is shared with other household members."
+        },
+        {
+          "title": "Sessions and upgrades",
+          "body": "How LAN sessions behave, and what is required when firmware is upgraded in place."
+        }
+      ]
+    },
+    {
+      "id": "parts-2-3",
+      "title": "Parts 2 and 3: test methods and the public instruction set",
+      "body": "Draft Part 2 is the mirror of Part 1: for every LAN access requirement there is a matching conformance test case, so a lab can verify a device joins, binds, shares and upgrades the way the text demands. Draft Part 3 defines the public instruction set — the commands that must mean the same thing across ten device categories, from lighting to large appliances — so one controlling app can drive a mixed-home installation without per-vendor command tables. Together the two parts are what turn the series from a description into something testable: Part 3 says what a device must be able to do, and Part 2 says how a lab proves it. Vendors preparing for certification read both alongside the [certification guide](/certification/)."
+    },
+    {
+      "id": "part-4",
+      "title": "Part 4: the thing model",
+      "body": "Draft Part 4 specifies the thing model: the versioned data model a device uses to describe itself, its properties, its events and the roughly 129 function-set entries the series defines, together with the JSON and CBOR encodings that carry them on the wire. It is the part that decides how a device is represented to every app and service in the home, and the part vendors spend the most implementation time on. This site keeps a full reader's guide to it — [the thing model, Part 4](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/) — including the model structure, the function-set entries and the JSON-versus-CBOR appendix comparison."
+    },
+    {
+      "id": "part-5",
+      "title": "Part 5: security specifications",
+      "body": "Draft Part 5 sets the security bar for the whole series: requirements for device access control, credentials and key handling, protected transport on the LAN, and the handling of sensitive data, each matched with test methods so the requirements are verifiable rather than aspirational. Because every other part depends on it — a device that joins per Part 1 and describes itself per Part 4 still has to protect that traffic — Part 5 is where exporters usually find the clauses that need the deepest engineering changes. Security-related clause entries in the [clause library](/clauses/) are tagged so they can be pulled out in one search."
+    },
+    {
+      "id": "numbering-timeline",
+      "title": "Numbering and effective dates",
+      "body": "The numbering of the series follows its publication state, and this page states it as observed, not as forecast. The recommended editions already carry final numbers: GB/T 46456.1-2025, GB/T 46456.2-2025 and GB/T 46456.3-2025, all published in 2025. The five mandatory parts are still drafts: they extend the GB/T 46456 series and receive their part numbers only when each is published, so any part number seen for them before that date is a placeholder and not an official designation. Effective dates are set in each part's publication notice; until a mandatory part is published, the draft text is the only basis for engineering work, and the officially published text prevails once it exists.",
+      "items": [
+        {
+          "title": "Published numbering is final",
+          "body": "GB/T 46456.1/.2/.3-2025 are fixed designations — cite them as published."
+        },
+        {
+          "title": "Draft part numbers are pending",
+          "body": "The five mandatory drafts get their GB/T 46456 part numbers at publication; before that, read them as numbered draft parts."
+        },
+        {
+          "title": "Track the timeline, not rumours",
+          "body": "Publication steps and effective dates are tracked on the site [timeline](/timeline/) with the date each fact was observed."
+        }
+      ]
+    },
+    {
+      "id": "how-to-look-up",
+      "title": "How to look up a clause",
+      "body": "Most readers arrive with one clause in hand — a requirement number quoted in a design review, or a function-set entry named in a test report. The on-site clause search is built for exactly that: find the part here, then search the clause by its number for the English interpretation.",
+      "steps": [
+        {
+          "title": "Locate the part",
+          "body": "Use the table above to decide which of the series' parts your clause belongs to — LAN access, test methods, instruction set, thing model or security."
+        },
+        {
+          "title": "Search the clause number",
+          "body": "Open the [clause library](/clauses/) and type the clause number — for example IF-07 — or a product category such as lighting, or a topic such as security or thing model."
+        },
+        {
+          "title": "Read the English interpretation",
+          "body": "Each result shows the part it comes from, its draft status, and whether the full interpretation is free or paid, with a link to the source draft record."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is GB/T 46456?",
+      "answer": "GB/T 46456 is the national standard series number for China's smart home interconnection and intercommunication standards, issued by SAMR and SAC. The family is often called IISH. It combines the recommended editions published in 2025 — GB/T 46456.1-2025, GB/T 46456.2-2025 and GB/T 46456.3-2025 — with five mandatory draft parts that extend the series."
+    },
+    {
+      "question": "Are the five mandatory parts published yet?",
+      "answer": "No. As observed on 2026-12-09, all five mandatory parts — LAN access requirements, LAN access test methods, the public instruction set, the thing model and security — are still drafts under consultation. They receive their GB/T 46456 part numbers when each is published, and every interpretation on this site is marked as being on a draft basis."
+    },
+    {
+      "question": "What do the mandatory drafts add over the 2025 editions?",
+      "answer": "The 2025 recommended editions define the architecture, general requirements and local interconnection baseline. The mandatory drafts go further: a public instruction set shared across ten device categories, a versioned thing model with roughly 129 function-set entries, and a security specification with its own test methods — the layers products will be certified against once the parts are published."
+    },
+    {
+      "question": "Which part should I read first for my product?",
+      "answer": "Start with the part that matches your question: whether a device can join and be controlled — Part 1; how a lab will test it — Part 2; what commands it must support — Part 3; how it describes itself — Part 4; how it must protect data — Part 5. Each draft part has its own page on this site, and the clause library lets you go straight to a single clause by number."
+    },
+    {
+      "question": "How do I check a single clause in English?",
+      "answer": "Use the clause library search: enter a clause number (for example IF-07), a product category or a topic, and the result shows the part, the draft status and the English interpretation. Every interpretation notes that it is based on the draft text and that the officially published text prevails."
     }
   ]
 }
