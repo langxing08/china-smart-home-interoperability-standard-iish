@@ -299,8 +299,8 @@
     {
       "path": "/clauses/",
       "contentKey": "clause-library",
-      "title": "China Smart Home Standards: Clause Interpretation Library in English | China",
-      "description": "Clause interpretation library for China's smart home standards in English: search by clause number, product category or keyword and get matching clause interpretations with part, status and free-or-paid coverage.",
+      "title": "GB/T 46456 Clause Interpretation in English | China Smart Home",
+      "description": "Plain-English interpretation of GB/T 46456 smart home interoperability clauses, clause by clause — what each clause requires and who it binds.",
       "index": true,
       "canonical": "/clauses/",
       "navLabel": "Clause Library",
@@ -322,7 +322,7 @@
       "copyContractRef": "copy:7cdee3a8befe7f1b02ef0649c075e6c456ef49ca97dd2fbf332bd95737e98755",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-09"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/contact/",

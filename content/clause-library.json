@@ -1,8 +1,8 @@
 {
-  "title": "China Smart Home Standards: Clause Interpretation Library in English | China",
-  "description": "Clause interpretation library for China's smart home standards in English: search by clause number, product category or keyword and get matching clause interpretations with part, status and free-or-paid coverage.",
-  "h1": "Clause Library: English Interpretations of China's Smart Home Standards",
-  "heroText": "Type a clause number, a product category or a keyword — the library lists every matching clause with its part, its status and its free-or-paid coverage.",
+  "title": "GB/T 46456 Clause Interpretation in English | China Smart Home",
+  "description": "Plain-English interpretation of GB/T 46456 smart home interoperability clauses, clause by clause — what each clause requires and who it binds.",
+  "h1": "GB/T 46456 Clause Interpretation in English",
+  "heroText": "GB/T 46456 is the first published part of China's smart home interoperability standard family, and its five mandatory sibling parts are moving through draft. This library interprets the family's clauses in plain English, clause by clause — what each clause requires and who it binds. Type a clause number, a product category or a keyword, and every matching clause appears with its part, its status and its free-or-paid coverage.",
   "ctas": [
     {
       "label": "Find my clause",
@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How the library works",
-      "body": "One search box, three kinds of match. Each result row tells you where the clause lives and what you can read. The archive covers all five draft parts of China's smart home interconnection series, organised clause by clause.",
+      "body": "One search box, three kinds of match. Each result row tells you where the clause lives and what you can read. The archive covers all five draft parts of China's smart home interconnection series, organised clause by clause. GB/T 46456.1, the family's first published part, is already in effect, and the five draft parts carry the family's mandatory requirements — as each part's status moves, the interpretations move with it. For what testing and certification against these clauses will mean, see the [GB/T 46456 certification guide](/certification/).",
       "steps": [
         {
           "title": "Search",
@@ -157,7 +157,7 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "Clause Library: English Interpretations, Clause by Clause",
+        "name": "GB/T 46456 Clause Interpretation in English, Clause by Clause",
         "publisher": {
           "@type": "Organization",
           "name": "China Smart Home Interoperability Standard Iish",
