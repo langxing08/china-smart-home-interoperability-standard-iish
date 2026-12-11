@@ -75,8 +75,8 @@
     {
       "path": "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/",
       "contentKey": "mandatory-drafts",
-      "title": "China's Five Mandatory Smart Home Standards: Draft Guide",
-      "description": "The five mandatory smart home interconnection drafts explained clause group by clause group: LAN access, test methods, the public instruction set, thing model and security.",
+      "title": "China Mandatory Smart Home Standard: The Five Drafts Explained (GB vs GB/T)",
+      "description": "China's mandatory smart home standard, explained: how GB mandatory national standards differ from GB/T recommended ones, what mandatory status means for China market access and exporter compliance, and clause-by-clause English interpretations.",
       "index": true,
       "canonical": "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/",
       "navLabel": "Mandatory Drafts",
@@ -299,8 +299,8 @@
     {
       "path": "/clauses/",
       "contentKey": "clause-library",
-      "title": "Clause Library: English Interpretations, Clause by Clause | China",
-      "description": "Search the clause library for English interpretations of China's smart home interconnection drafts: type a clause number, product category or keyword and get matching clauses with part, status and free-or-paid coverage.",
+      "title": "China Smart Home Standards: Clause Interpretation Library in English | China",
+      "description": "Clause interpretation library for China's smart home standards in English: search by clause number, product category or keyword and get matching clause interpretations with part, status and free-or-paid coverage.",
       "index": true,
       "canonical": "/clauses/",
       "navLabel": "Clause Library",

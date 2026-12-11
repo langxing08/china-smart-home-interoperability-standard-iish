@@ -1,6 +1,6 @@
 {
-  "title": "China's Five Mandatory Smart Home Standards: Draft Guide",
-  "description": "The five mandatory smart home interconnection drafts explained clause group by clause group: LAN access, test methods, the public instruction set, thing model and security.",
+  "title": "China Mandatory Smart Home Standard: The Five Drafts Explained (GB vs GB/T)",
+  "description": "China's mandatory smart home standard, explained: how GB mandatory national standards differ from GB/T recommended ones, what mandatory status means for China market access and exporter compliance, and clause-by-clause English interpretations.",
   "h1": "China's Five Mandatory Smart Home Standards: The Drafts, Explained",
   "heroText": "",
   "ctas": [],
@@ -38,9 +38,19 @@
       ]
     },
     {
+      "id": "gb-vs-gbt",
+      "title": "GB vs GB/T: mandatory versus recommended",
+      "body": "China's national standards carry two prefixes, and the difference decides what a device must do. GB standards are mandatory national standards: once published, meeting them is a legal requirement for products sold in China. GB/T standards are recommended national standards — the T marks a recommendation, useful evidence of good practice but not something a regulator can refuse a product over. The five smart home interconnection drafts sit on the mandatory side of the line: they will carry GB numbering when published (final numbers not yet assigned, so GB XXXXX here), which turns their LAN access, instruction set, thing model and security requirements into binding market requirements rather than guidance. Published recommended work around the family, such as GB/T 46456 and the alliance standard T/CHEAA 0049-2025, guides without compelling. Based on draft texts; the officially published text prevails."
+    },
+    {
       "id": "what-this-means-for-exporters",
       "title": "What the drafts mean for exporters",
       "body": "If you ship smart home devices into China, Draft Parts 3 and 4 decide what your firmware must answer and what data shapes it must speak, which is why the clause library prioritized them first. Parts 1 and 2 govern how devices join and prove themselves on the LAN, and Part 5 sets the security bar certification testing will measure. The timeline page tracks where each draft stands."
+    },
+    {
+      "id": "mandatory-market-access",
+      "title": "What mandatory status means for China market access",
+      "body": "Mandatory status is what turns a standard into China market access. Once the five parts are published as GB standards, products in scope are expected to meet the requirements before sale, and conformance is demonstrated through testing and certification rather than the vendor's word. For exporters the compliance work changes shape: firmware must answer the public instruction set, data structures must match the thing model, and security must clear Part 5's bar. None of that waits on the published text — the clause library gives you each draft requirement in English clause by clause, and the certification guide maps how testing and certification are expected to work. If you already design against cross-platform ecosystems, [GB/T 46456 vs Matter](/vs-matter/) shows how China's approach differs from Matter's."
     }
   ]
 }
