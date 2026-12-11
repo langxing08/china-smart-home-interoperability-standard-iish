@@ -114,7 +114,40 @@
           "title": "Know the boundary",
           "body": "Free: the timeline, the comparison and sample clause entries. Paid: clause interpretations of the five drafts, diff tracking and alerts within 48 hours of a draft change. Prices are on the [plans page](/pricing/)."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What each reader does here",
+        "columns": [
+          "You need to",
+          "Start with"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Check one clause",
+              "[Clause library](/#clause-finder) — search by clause number, keyword or product category; English reading, source, check date"
+            ]
+          },
+          {
+            "cells": [
+              "Compare with Matter interoperability",
+              "[Side-by-side comparison](/vs-matter/) — where the two agree, and where a device that passes one still fails the other"
+            ]
+          },
+          {
+            "cells": [
+              "Track the draft dates",
+              "[Timeline](/timeline/) — the dated milestones, so a mandatory date does not arrive mid-project"
+            ]
+          },
+          {
+            "cells": [
+              "Know what is free, what is paid",
+              "[Plans](/pricing/) — free: timeline, comparison, sample clause entries; paid: interpretations, diff tracking, 48-hour alerts"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "example-rows",

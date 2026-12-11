@@ -53,7 +53,46 @@
           "title": "Group and scene management (IF-16, IF-17)",
           "body": "Device grouping and scene management interfaces, with the QR-code and data-structure annexes applying here as well."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Where each capability lives in Draft Part 1",
+        "columns": [
+          "Capability",
+          "Where in the draft"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Onboard a product into the home network",
+              "Four discovery interfaces plus the QR-code annex (Annex E)"
+            ]
+          },
+          {
+            "cells": [
+              "Bind a device to a controller",
+              "IF-05: binding flows M1 to M9, key agreement through ECDH then HKDF deriving AES-128-CCM session keys, out-of-band (OOB) setup, association query and removal"
+            ]
+          },
+          {
+            "cells": [
+              "Share and revoke permissions",
+              "IF-07: sharing inside and outside the band, proxy scenarios, share copying and transfer, the data structures of Annex F"
+            ]
+          },
+          {
+            "cells": [
+              "Keep sessions alive and update firmware",
+              "IF-08 to IF-15: session establishment, heartbeat, network configuration, business interaction, firmware upgrade, clock, bridge and proxy function interfaces"
+            ]
+          },
+          {
+            "cells": [
+              "Group devices and manage scenes",
+              "IF-16 and IF-17, with the QR-code and data-structure annexes applying here as well"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "testing",

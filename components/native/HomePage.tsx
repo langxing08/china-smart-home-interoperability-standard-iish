@@ -49,6 +49,18 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
     case "who-its-for":
       return (
         <Section id={section.id} title={section.title} lead={section.body}>
+          {section.table ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead><tr>{section.table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                <tbody>
+                  {section.table.rows.map((row, i) => (
+                    <tr key={i}>{rowCells(row).map((cell, j) => <td key={j}><InlineText text={cell} /></td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
           <Cards>
             {(section.items ?? []).map((item) => (
               <div className="card" key={item.title}>
