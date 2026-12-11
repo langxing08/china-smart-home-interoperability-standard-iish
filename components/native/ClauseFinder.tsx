@@ -99,15 +99,14 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
     saveReadIds(next);
   }, [rows, readIds, showResults]);
 
-  // Selling funnel (selling-funnel.v1): when the third free preview clause has
-  // been read and the upgrade card shows, the result and paywall_shown events
-  // fire; when the free allowance runs out, the limit moment fires its own
-  // paywall_shown. Once per tab, so a repeat search does not inflate them.
+  // Selling funnel (selling-funnel.v1): each upgrade card that appears is the
+  // "saw the price" step — the result-moment card first (free previews used
+  // up), the limit card when the whole free allowance runs out. Each fires
+  // its own paywall_shown once per tab, so a repeat search does not inflate
+  // it. "Got a result" is measured at the interpretation moment below, not
+  // here, so step 3 is not a copy of step 4.
   useEffect(() => {
-    // At the limit moment the limit card replaces the upgrade card, so the
-    // result moment only fires while the upgrade card is the one on show.
     if (!showResultCard || showLimitCard || !onceInSession("paywall_result")) return;
-    sendFunnelEvent("result", { tool: "clause-finder", free_preview: FREE_PREVIEW_LIMIT });
     sendFunnelEvent("paywall_shown", { moment: "result", offer: "pro" });
   }, [showResultCard, showLimitCard]);
 
@@ -128,9 +127,16 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
 
   function runSearch(q: string) {
     if (timer.current) clearTimeout(timer.current);
-    // Funnel step "used tool": every non-empty submit counts, whether or not
-    // results come back — a 0-result submit is still a visitor using the tool.
+    // Funnel step "used the tool": every non-empty submit counts, whether or
+    // not results come back — a 0-result submit is still a visitor using the
+    // tool. search_submitted keeps the per-query detail; tool_start is the
+    // funnel's step name (it never fired from the homepage before, because
+    // FunnelTracker only covers the /clauses and /standards pages), once per
+    // tab so a repeat search does not inflate the step.
     sendFunnelEvent("search_submitted", { tool: "clause-finder", query: q.slice(0, 120) });
+    if (onceInSession("tool_start_home")) {
+      sendFunnelEvent("tool_start", { tool: "clause-finder", moment: "home_search" });
+    }
     setSearching(true);
     timer.current = setTimeout(() => {
       setSubmitted(q);
@@ -224,7 +230,15 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
                       className="quiet-link"
                       href={record.sourceUrl}
                       rel="noopener"
-                      onClick={() => sendFunnelEvent("interpretation_opened", { tool: "clause-finder", clause: record.fields["clause-number"] ?? record.name })}
+                      onClick={() => {
+                        sendFunnelEvent("interpretation_opened", { tool: "clause-finder", clause: record.fields["clause-number"] ?? record.name });
+                        // Funnel step "got a result": the visitor got a result
+                        // and opened its clause interpretation. Once per tab,
+                        // so browsing several clauses does not inflate it.
+                        if (onceInSession("result_interpretation")) {
+                          sendFunnelEvent("result", { tool: "clause-finder", moment: "interpretation", clause: record.fields["clause-number"] ?? record.name });
+                        }
+                      }}
                     >{strings.finder.source}</a>
                     {" · "}
                   </>

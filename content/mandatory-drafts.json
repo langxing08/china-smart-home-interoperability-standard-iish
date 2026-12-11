@@ -50,15 +50,15 @@
     {
       "id": "gb-vs-gbt",
       "title": "GB vs GB/T: mandatory versus recommended",
-      "body": "China's national standards carry two prefixes, and the difference decides what a device must do.",
+      "body": "China's national standards carry two prefixes, and the difference decides what a device must do. GB marks a mandatory national standard — the prefix behind a China mandatory smart home standard — while GB/T marks a recommendation. Which prefix a document carries is the first thing to check before you budget compliance work around it.",
       "items": [
         {
           "title": "GB — mandatory national standards",
-          "body": "Once published, meeting a GB standard is a legal requirement for products sold in China."
+          "body": "Once published, meeting a GB standard is a legal requirement for products sold in China, not a best practice a vendor can weigh against cost. China's Standardization Law (revised 2017) is explicit about it: products and services that do not meet a mandatory national standard must not be produced, sold, imported or offered."
         },
         {
           "title": "GB/T — recommended national standards",
-          "body": "The T marks a recommendation: useful evidence of good practice, but not something a regulator can refuse a product over."
+          "body": "The T marks a recommendation (from the Chinese for \"recommended\"): useful evidence of good practice, and the basis much industry work builds on, but not something a regulator can refuse a product over. Adopting one becomes binding only where it is cited — in a contract, a procurement requirement or another regulation."
         },
         {
           "title": "Where the five drafts sit",
@@ -78,15 +78,19 @@
     {
       "id": "mandatory-market-access",
       "title": "What mandatory status means for China market access",
-      "body": "Mandatory status is what turns a standard into China market access.",
+      "body": "Mandatory status is what turns a standard into China market access. A recommended standard is something a vendor weighs against cost; a mandatory one sits on the compliance side of the line, with market surveillance behind it. That is the line the five drafts will cross when they publish as GB standards.",
       "items": [
         {
           "title": "Once the five parts are published as GB standards",
-          "body": "Products in scope are expected to meet the requirements before sale, and conformance is demonstrated through testing and certification rather than the vendor's word."
+          "body": "Products in scope are expected to meet the requirements before sale, and conformance is demonstrated through testing and certification rather than the vendor's word. China's market-surveillance authorities include mandatory national standards in their sampling inspections, so a device that fails the published requirements risks being barred from sale — not just losing points in a review."
+        },
+        {
+          "title": "What a non-conforming device can expect",
+          "body": "The Standardization Law backs the requirement with enforcement: within a mandatory standard's scope, a product that does not meet it can be stopped from production, sale and import. For smart home makers the practical risk is concrete — a device that will not speak the mandatory LAN protocol, instruction set or thing model cannot be shown to conform, and cannot be lawfully sold in scope in China."
         },
         {
           "title": "For exporters, the compliance work changes shape",
-          "body": "Firmware must answer the public instruction set, data structures must match the thing model, and security must clear Part 5's bar."
+          "body": "Firmware must answer the public instruction set, data structures must match the thing model, and security must clear Part 5's bar. Because these requirements reach behaviour your firmware already ships, the cheapest moment to design against the drafts is before release — not after a market-access check fails."
         },
         {
           "title": "None of that waits on the published text",
