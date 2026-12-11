@@ -11,7 +11,8 @@
         "part": "Part 1 · Local Area Network Access Requirements",
         "describes": "Sets out what Draft Part 1 covers: the requirements a smart home product must meet to be discovered, associated and interconnected over a local area network.",
         "topics": "scope, lan, coverage"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
     {
       "name": "Normative references",
@@ -21,7 +22,8 @@
         "part": "Part 1 · Local Area Network Access Requirements",
         "describes": "Lists the documents the draft's requirements depend on. Reference numbers use GB XXXXX placeholders until the officially published text confirms them.",
         "topics": "references, standards"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
     {
       "name": "Terms and definitions",
@@ -31,7 +33,8 @@
         "part": "Part 1 · Local Area Network Access Requirements",
         "describes": "Defines the draft's working vocabulary: management-layer products (configuration, proxy and control units) and execution-layer products (IP execution units, non-IP direct units, bridge units).",
         "topics": "terms, management-layer products, execution-layer products, definitions"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
     {
       "name": "Product discovery and LAN access",
@@ -42,7 +45,8 @@
         "describes": "How a product announces itself on the LAN so a management-layer product can find it: discovery triggers, announcement format and the network interfaces a product may open.",
         "subclauses": "Discovery trigger; announcement content; interface restrictions",
         "topics": "discovery, lan access, announcement"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
     {
       "name": "Association and binding",
@@ -53,7 +57,8 @@
         "describes": "The association procedure between a management-layer product and an execution-layer product: how binding is requested, confirmed and recorded so both sides agree on the relationship.",
         "subclauses": "Association request; user confirmation; association record",
         "topics": "association, binding, pairing"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
     {
       "name": "Authorization and permission control",
@@ -64,7 +69,8 @@
         "describes": "Which interconnection functions a product may call after association, and how permissions are granted: through an authorization option, an application pop-up or a hardware button confirmation, including equivalent-safe near-field interactions such as infrared-remote confirmation.",
         "subclauses": "Permission grant; permission categories; near-field confirmation",
         "topics": "authorization, permission, control, security"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
     {
       "name": "Session management and reconnection",
@@ -75,7 +81,8 @@
         "describes": "How an interconnection session is kept alive, how a product behaves after a network drop, and the reconnection procedure so control resumes without repeating the full association.",
         "subclauses": "Session keep-alive; disconnection handling; reconnection procedure",
         "topics": "session, reconnection, reliability"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
     {
       "name": "Firmware and software upgrade",
@@ -86,7 +93,8 @@
         "describes": "LAN-side upgrade requirements: how an upgrade package is delivered over the interconnection channel, verified before installation, and how the upgrade result is reported back.",
         "subclauses": "Upgrade delivery; package verification; result notification",
         "topics": "ota, upgrade, firmware"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
     {
       "name": "Bridging and protocol conversion",
@@ -97,7 +105,8 @@
         "describes": "What a bridge unit must do to bring non-IP or non-direct products into the interconnection system: conversion duties, sub-device representation and failure reporting.",
         "subclauses": "Bridge duties; sub-device representation; error reporting",
         "topics": "bridge, protocol conversion, gateway"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
     {
       "name": "Interconnection function sharing and revocation",
@@ -108,7 +117,8 @@
         "describes": "How an owner shares a product's interconnection functions with another user, what the shared user may call, and how sharing is revoked so revoked devices lose access promptly.",
         "subclauses": "Sharing grant; shared permissions; revocation and effect",
         "topics": "sharing, family members, revocation, permission"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
     {
       "name": "Proxy access for non-direct products",
@@ -119,7 +129,8 @@
         "describes": "Requirements for a management-layer product acting as proxy for execution-layer products that cannot speak the interconnection protocol directly.",
         "subclauses": "Proxy role; proxied message format; capability reporting",
         "topics": "proxy, gateway, non-direct"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
     {
       "name": "Group control and scene linkage",
@@ -130,7 +141,8 @@
         "describes": "How a single command reaches several products as a group, and how scenes trigger multiple interconnection functions, including consistency requirements for group responses.",
         "subclauses": "Group definition; group invocation; scene execution",
         "topics": "group control, scene, lighting, linkage"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
     {
       "name": "Discovery and access test methods",
@@ -140,7 +152,8 @@
         "part": "Part 2 · Local Area Network Access Test Methods",
         "describes": "Test procedures proving a product's discovery and LAN access behaviour meets Draft Part 1: test topology, message capture and pass criteria.",
         "topics": "test, discovery, verification"
-      }
+      },
+      "sourceUrl": "/clauses/"
     },
     {
       "name": "Association and authorization tests",
@@ -150,7 +163,8 @@
         "part": "Part 2 · Local Area Network Access Test Methods",
         "describes": "Tests for association, binding and permission granting, including refusal cases where a permission was never granted.",
         "topics": "test, association, authorization, security"
-      }
+      },
+      "sourceUrl": "/clauses/"
     },
     {
       "name": "Interconnection function and upgrade tests",
@@ -160,7 +174,8 @@
         "part": "Part 2 · Local Area Network Access Test Methods",
         "describes": "Tests covering each interconnection function in Part 1's coverage table and the upgrade procedure, with expected message sequences.",
         "topics": "test, interconnection functions, upgrade"
-      }
+      },
+      "sourceUrl": "/clauses/"
     },
     {
       "name": "Security capability tests",
@@ -170,7 +185,8 @@
         "part": "Part 2 · Local Area Network Access Test Methods",
         "describes": "Tests checking the transport protection and access controls required for LAN interconnection, referencing Part 5's security specifications.",
         "topics": "test, security, transport"
-      }
+      },
+      "sourceUrl": "/clauses/"
     },
     {
       "name": "Generic command model",
@@ -180,7 +196,8 @@
         "part": "Part 3 · Common Command Set",
         "describes": "The command envelope every interconnection command uses: command identifier, parameters, success and failure replies, so products from different vendors reply in the same shape.",
         "topics": "commands, common command set, message format"
-      }
+      },
+      "sourceUrl": "/clauses/"
     },
     {
       "name": "Lighting commands",
@@ -190,7 +207,8 @@
         "part": "Part 3 · Common Command Set",
         "describes": "The standard command set for lighting products: on and off, brightness, colour temperature and scene recall, with parameter ranges.",
         "topics": "lighting, brightness, colour temperature"
-      }
+      },
+      "sourceUrl": "/clauses/"
     },
     {
       "name": "Environment appliance commands",
@@ -200,7 +218,8 @@
         "part": "Part 3 · Common Command Set",
         "describes": "Commands for air conditioners, air purifiers and similar environment appliances: mode, target temperature and fan settings in the shared format.",
         "topics": "air conditioner, environment appliances, temperature"
-      }
+      },
+      "sourceUrl": "/clauses/"
     },
     {
       "name": "Status and event reporting",
@@ -210,7 +229,8 @@
         "part": "Part 3 · Common Command Set",
         "describes": "How execution-layer products report state changes and events upward so management-layer products and scenes stay in step with reality.",
         "topics": "status reporting, events, state"
-      }
+      },
+      "sourceUrl": "/clauses/"
     },
     {
       "name": "Thing model structure",
@@ -220,7 +240,8 @@
         "part": "Part 4 · Thing Model",
         "describes": "The structure of a thing model document: how a product declares its identity, its capabilities and the version of the model it implements.",
         "topics": "thing model, structure, capabilities"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
     },
     {
       "name": "Capabilities declaration",
@@ -230,7 +251,8 @@
         "part": "Part 4 · Thing Model",
         "describes": "How capabilitiesType declares what a product can do, so a management-layer product can render controls without knowing the vendor's private protocol.",
         "topics": "capabilitiesType, capabilities, thing model"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
     },
     {
       "name": "Properties, commands and events",
@@ -240,7 +262,8 @@
         "part": "Part 4 · Thing Model",
         "describes": "The three kinds of model element and their definitions: readable and writable properties, invocable commands with parameters, and events a product raises.",
         "topics": "properties, commands, events, thing model"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
     },
     {
       "name": "Thing model JSON example",
@@ -250,7 +273,8 @@
         "part": "Part 4 · Thing Model",
         "describes": "Annex B of the draft: complete JSON thing-model examples for an air conditioner and a fan light, showing capabilitiesType in practice.",
         "topics": "json, example, air conditioner, fan light"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
     },
     {
       "name": "CBOR encoding rules",
@@ -260,7 +284,8 @@
         "part": "Part 4 · Thing Model",
         "describes": "Annex C of the draft: how thing-model messages are encoded on the wire following RFC 8949 — major types, key-name dictionary, UTF-8 and deterministic encoding.",
         "topics": "cbor, encoding, rfc 8949, wire format"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
     },
     {
       "name": "Terms and definitions: management-layer and execution-layer products",
@@ -270,7 +295,8 @@
         "part": "Part 5 · Security Specifications",
         "describes": "Management-layer products carry the configuration, proxy or control-unit functions; execution-layer products carry IP execution unit, non-IP direct unit, bridge unit or non-IP non-direct unit functions.",
         "topics": "management-layer products, execution-layer products, terms, definitions"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
     },
     {
       "name": "General security requirements",
@@ -280,7 +306,8 @@
         "part": "Part 5 · Security Specifications",
         "describes": "Baseline hardening every interconnection product must meet: open only the network interfaces and hardware ports the product needs, and keep debug interfaces closed by default.",
         "topics": "security, hardening, debug interface, ports"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
     },
     {
       "name": "Access security",
@@ -290,7 +317,8 @@
         "part": "Part 5 · Security Specifications",
         "describes": "Product discovery and association must be triggered or confirmed by physical contact or an equivalent-safe near-field interaction, so a remote attacker cannot pair with a device they cannot touch.",
         "topics": "security, access, near-field, association"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
     },
     {
       "name": "Identity credentials",
@@ -300,7 +328,8 @@
         "part": "Part 5 · Security Specifications",
         "describes": "Certificate and private-key requirements: how a product proves its identity on the interconnection channel and how keys are generated and stored.",
         "topics": "security, credentials, certificate, private key, identity"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
     },
     {
       "name": "Transport security",
@@ -310,7 +339,8 @@
         "part": "Part 5 · Security Specifications",
         "describes": "Every interconnection transport path must be encrypted, with a minimum of AES-128, so traffic captured on the LAN cannot be read or altered.",
         "topics": "security, encryption, aes, transport"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
     },
     {
       "name": "Application security",
@@ -321,7 +351,8 @@
         "describes": "Application-layer rules: permission checks that pass only compliant requests and reject unauthorized ones, control units must not send abnormal instructions on their own, and execution-layer replies to abnormal instructions follow the Part 3 and Part 4 message formats for permission exceeded, undeclared function and parameter out of range.",
         "subclauses": "Permission enforcement; abnormal instruction handling; verification with Chinese technical documentation and thing-model declaration files",
         "topics": "security, application, abnormal instructions, permissions"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
     },
     {
       "name": "Log requirements",
@@ -331,7 +362,8 @@
         "part": "Part 5 · Security Specifications",
         "describes": "Both management-layer and execution-layer products must keep security-relevant logs of interconnection activity, and the tests in Part 2 verify them.",
         "topics": "security, logs, audit"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
     },
     {
       "name": "Data handling, authorization and user notification",
@@ -341,7 +373,8 @@
         "part": "Part 5 · Security Specifications",
         "describes": "The draft's data rules, written as process steps: products must tell users what interconnection data they collect, its purpose, flow scope, storage period and protection method — through the device manual, the privacy policy, application pop-ups and similar means — wherever data may need to reach a cloud platform. Authorization through the associated control unit includes authorization options, application pop-ups and hardware button confirmation. Sensitive data — biometric, health, financial, identity-authentication information and high-sensitivity execution-layer data such as door-lock passwords and unlock records — needs the strictest handling. Before unlinking, a management-layer product must ask the user whether to keep the execution-layer product's stored data; when deletion is authorized it must push the deletion result to the user and raise an alert if deletion fails. Executable content is protected and upgrade packages are signature-verified with the result reported.",
         "topics": "security, sensitive data, deletion, unlinking, authorization, privacy, notification, cloud"
-      }
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
     }
   ]
 }

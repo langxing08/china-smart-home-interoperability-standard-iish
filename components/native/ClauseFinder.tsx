@@ -128,6 +128,9 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
 
   function runSearch(q: string) {
     if (timer.current) clearTimeout(timer.current);
+    // Funnel step "used tool": every non-empty submit counts, whether or not
+    // results come back — a 0-result submit is still a visitor using the tool.
+    sendFunnelEvent("search_submitted", { tool: "clause-finder", query: q.slice(0, 120) });
     setSearching(true);
     timer.current = setTimeout(() => {
       setSubmitted(q);
@@ -217,7 +220,12 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
               <p className="small">
                 {record.sourceUrl ? (
                   <>
-                    <a className="quiet-link" href={record.sourceUrl} rel="noopener">{strings.finder.source}</a>
+                    <a
+                      className="quiet-link"
+                      href={record.sourceUrl}
+                      rel="noopener"
+                      onClick={() => sendFunnelEvent("interpretation_opened", { tool: "clause-finder", clause: record.fields["clause-number"] ?? record.name })}
+                    >{strings.finder.source}</a>
                     {" · "}
                   </>
                 ) : null}
