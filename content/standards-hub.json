@@ -8,7 +8,7 @@
     {
       "id": "series-overview",
       "title": "One series, two layers",
-      "body": "the IISH draft series is China's national standard series for smart home interconnection and intercommunication, issued by SAMR and SAC. It now exists in two layers: three published 2025 editions covering architecture, testing and local connection, and a set of five mandatory draft parts that extend the series and are being finalized. This site tracks both, clause by clause, in English.",
+      "body": "the IISH draft series is China's national standard series for smart home interconnection and intercommunication, issued by SAMR and SAC, and the series carries the number GB/T 46456. It now exists in two layers: three published 2025 editions — GB/T 46456.1-2025 (architecture and general requirements), GB/T 46456.2-2025 (test methods) and GB/T 46456.3-2025 (local interconnection general requirements) — and a set of five mandatory draft parts that extend the series and are being finalized. This site tracks both, clause by clause, in English.",
       "table": {
         "caption": "the mandatory draft series at a glance",
         "columns": [
@@ -101,6 +101,10 @@
         {
           "title": "Already ship against cross-platform ecosystems",
           "body": "[GB/T 46456 vs Matter](/vs-matter/) puts the published recommended standard beside Matter so you can see where the two diverge."
+        },
+        {
+          "title": "Clause-level reading in English",
+          "body": "The [GB/T 46456 clause interpretation (English)](/clauses/) library covers every part of the series, searchable by clause number, product category or keyword."
         },
         {
           "title": "What publication changes",

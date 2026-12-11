@@ -1,11 +1,11 @@
 {
-  "title": "IISH Drafts vs Matter: Differences That Matter for Export | China",
-  "description": "China's mandatory smart-home interconnection drafts (IISH) vs Matter compared for exporters: scope, network model, instruction sets, certification and market access. Decide where one standard covers you and where you still need the other.",
-  "h1": "IISH Drafts vs Matter: Differences That Matter for Export",
-  "heroText": "If you export smart home devices you will hear one question from every market team: do we build for the IISH draft series, for Matter, or both? The honest answer starts with what each standard governs. They overlap on the goal — devices from different vendors working together — but differ in scope, network model and the market each one unlocks.",
+  "title": "GB/T 46456 vs Matter: Differences That Matter for Export | China Smart Home",
+  "description": "GB/T 46456 vs Matter compared for exporters: scope, network model, instruction sets, certification and market access, plus what users report about Matter today. Decide where one standard covers you and where you still need the other.",
+  "h1": "GB/T 46456 vs Matter: Differences That Matter for Export",
+  "heroText": "GB/T 46456 vs Matter is the question every market team asks an exporter of smart home devices: do we build for China's interconnection standard series, for Matter, or both? The honest answer starts with what each one governs. They overlap on the goal — devices from different vendors working together — but differ in scope, network model and the market each one unlocks.",
   "ctas": [
     {
-      "label": "Check an IISH draft clause",
+      "label": "Check a GB/T 46456 clause",
       "href": "/clauses/",
       "primary": true
     },
@@ -21,17 +21,17 @@
       "title": "Side by side",
       "body": "The rows below are the differences that change an exporter's roadmap.",
       "table": {
-        "caption": "the IISH draft series vs Matter, the differences that decide it",
+        "caption": "GB/T 46456 vs Matter — the differences that decide it",
         "columns": [
           "Dimension",
-          "IISH drafts (China)",
+          "GB/T 46456 (China)",
           "Matter (global)"
         ],
         "rows": [
           {
             "cells": [
               "Governing body",
-              "Chinese national standardisation process, mandatory national standards",
+              "Chinese national standardisation process: recommended editions published, mandatory parts in draft",
               "Connectivity Standards Alliance, industry consortium"
             ],
             "status": "unconfirmed",
@@ -41,7 +41,7 @@
           {
             "cells": [
               "Primary scope",
-              "Five parts: LAN access, testing, instruction set, thing model, security",
+              "A series of eight: three published recommended editions (architecture, test methods, local interconnection) plus five mandatory draft parts — LAN access, testing, instruction set, thing model, security",
               "Application-layer interoperability over IP, device types and data model clusters"
             ],
             "status": "unconfirmed",
@@ -51,7 +51,7 @@
           {
             "cells": [
               "Market it unlocks",
-              "China market access once parts are published as mandatory",
+              "China market access once the mandatory parts publish",
               "Markets where Matter certification is a retail expectation"
             ],
             "status": "unconfirmed",
@@ -71,7 +71,7 @@
           {
             "cells": [
               "Instruction set",
-              "Fixed public instruction set per product category (Part 3)",
+              "Fixed public instruction set per product category (draft Part 3)",
               "Cluster-based data model defined by the specification"
             ],
             "status": "unconfirmed",
@@ -81,7 +81,7 @@
           {
             "cells": [
               "Certification",
-              "Interoperability certification under the national scheme as parts publish",
+              "Interoperability certification under the national scheme as the mandatory parts publish",
               "Matter certification through authorised test labs and the CSA program"
             ],
             "status": "unconfirmed",
@@ -89,13 +89,108 @@
             "observedAt": "2026-12-09"
           }
         ],
-        "lastCheckedAt": "2026-12-09"
+        "lastCheckedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "matter-today",
+      "title": "Matter today: what users report",
+      "body": "Matter is certified and shipped at scale, and that is where its friction shows. The four points below are drawn from public user feedback — device owners and installers in forums and product reviews — not from lab measurements, and they describe today's Matter experience rather than the specification's intent.",
+      "items": [
+        {
+          "title": "A functional subset",
+          "body": "Device owners repeatedly report a gap between what a product does in its native app and what it exposes through Matter: the certified interoperability surface is a functional subset, with device-specific capabilities left outside it."
+        },
+        {
+          "title": "Pairing that stops halfway",
+          "body": "Commissioning is the most reported pain point: devices that pair partially, drop off after a hub update or a move, and need resets before they settle. User feedback describes the flow as half-finished more often than broken outright."
+        },
+        {
+          "title": "Certified devices ship with features cut",
+          "body": "Certification proves the mandatory conformance surface, not the product's full feature set. Owners of certified devices commonly report that features they bought the device for are missing once it runs through the Matter layer."
+        },
+        {
+          "title": "Debugging is a black box",
+          "body": "When an interaction fails, users report there is little to inspect: error states are opaque, and the cause sits somewhere between the app, the ecosystem and the device. By contrast, GB/T 46456's test methods are published standard text with explicit pass criteria."
+        }
+      ]
+    },
+    {
+      "id": "side-46456",
+      "title": "The GB/T 46456 side: what each part requires",
+      "body": "GB/T 46456 is a national standard series. Three subparts are published as recommended national standards — GB/T 46456.1-2025 (architecture and general requirements), GB/T 46456.2-2025 (test methods) and GB/T 46456.3-2025 (local interconnection general requirements), all effective 2026-02-01 — and five mandatory draft parts extend the series. What each part requires, and where to read more:",
+      "table": {
+        "caption": "the five mandatory draft parts of GB/T 46456 and their status",
+        "columns": [
+          "Part",
+          "What it requires",
+          "Status",
+          "Guide"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Part 1: LAN access requirements",
+              "Discovery, binding, permission sharing and sessions on the home network",
+              "Draft, number to be confirmed",
+              "[Part 1 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/)"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "vs46456-part-1",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Part 2: LAN access test methods",
+              "The conformance test cases behind Part 1's requirements",
+              "Draft, number to be confirmed",
+              "[Draft parts guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/)"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "vs46456-part-2",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Part 3: public instruction set",
+              "Common commands across ten device categories",
+              "Draft, working revision dated 2026-11-20",
+              "[Draft parts guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/)"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "vs46456-part-3",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Part 4: thing model",
+              "The versioned data model devices exchange, in JSON and CBOR",
+              "Draft, number to be confirmed",
+              "[Part 4 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/)"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "vs46456-part-4",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Part 5: security specifications",
+              "Security requirements and matching test methods",
+              "Draft, older text, reference only",
+              "[Part 5 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/)"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "vs46456-part-5",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-12"
       }
     },
     {
       "id": "not-competitors",
       "title": "They are not substitutes",
-      "body": "One covers market access in China; the other covers retail expectations in much of the rest of the world. Most exporters planning for both markets will implement both stacks, and the engineering question is how much the two share.",
+      "body": "GB/T 46456 covers market access in China; Matter covers retail expectations in much of the rest of the world. Most exporters planning for both markets will implement both stacks, and the engineering question is how much the two share.",
       "items": [
         {
           "title": "Where they share",
@@ -109,27 +204,49 @@
     },
     {
       "id": "decide",
-      "title": "A decision rule for exporters",
-      "body": "Sell in China, or into channels that require it? the IISH draft series is not optional once the parts publish as mandatory. Sell where Matter is the retail gate? That certification stays on the plan. Doing both? Design the data schema once, then implement each standard's framing on top. The [certification guide](/certification/) explains how China's testing and certification step is expected to work."
+      "title": "A dual-track plan for exporters",
+      "body": "Sell in China, or into channels that require it? GB/T 46456's mandatory parts are not optional once they publish. Sell where Matter is the retail gate? That certification stays on the plan. Most exporters planning for both markets run a dual track, and the [certification guide](/certification/) explains how China's testing and certification step is expected to work.",
+      "items": [
+        {
+          "title": "Track one: design once, implement twice",
+          "body": "Design the product's data schema once, then implement GB/T 46456's framing and Matter's clusters on top. Concept transfer is real; clause-level requirements are not one to one."
+        },
+        {
+          "title": "Track two: rehearse conformance now",
+          "body": "The published test methods (GB/T 46456.2-2025) and the draft parts' test annexes let you dry-run conformance while the mandatory parts finish, so publication becomes a checklist item, not a scramble."
+        },
+        {
+          "title": "When both are unavoidable",
+          "body": "Selling in China and into Matter-first retail at the same time means both stacks, each with its own conformance pass; neither substitutes for the other."
+        },
+        {
+          "title": "The timeline to plan against",
+          "body": "Watch the [timeline](/timeline/): official numbers first, then publication, then an effective date. Each is a gate you can plan a firmware sprint against — and when a Chinese publication and a Matter retail deadline land in the same quarter, that is the moment you must be doing both."
+        }
+      ]
     },
     {
       "id": "draft-caveat",
-      "title": "Status caveat",
-      "body": "IISH's parts beyond Part 1 (Draft Part 1 (GB XXXXX, number to be confirmed)) still circulate as drafts; every clause interpretation on this site says draft basis, pending the officially published text. Plan against the published part, watch the drafts for direction."
+      "title": "Honest boundary",
+      "body": "GB/T 46456's published editions are recommended national standards: conformance is not compulsory today, and the five mandatory draft parts are still drafts awaiting official numbers. Nothing yet forces a product to comply, and every clause interpretation on this site says draft basis, pending the officially published text. Plan against the published text, watch the drafts for direction."
     },
     {
       "id": "closing",
       "title": "Next step",
-      "body": "One line: put clause numbers behind the plan."
+      "body": "Put clause numbers behind the plan: [search the clause library](/clauses/) by clause number, category or keyword, and read each clause's English interpretation in place."
     }
   ],
   "faq": [
     {
-      "question": "Is the IISH draft series China's version of Matter?",
-      "answer": "Loosely, in goal: both make devices from different vendors interoperate. In detail they differ in governing body, instruction model, pairing and certification, and the IISH draft series is a mandatory national standard while Matter is an industry consortium specification."
+      "question": "Is GB/T 46456 China's version of Matter?",
+      "answer": "Loosely, in goal: both make devices from different vendors interoperate. In detail they differ in governing body, instruction model, pairing and certification, and GB/T 46456 is a national standard series with mandatory draft parts while Matter is an industry consortium specification."
     },
     {
-      "question": "Do I need both the IISH draft series and Matter certification?",
+      "question": "Which ecosystem is bigger or more stable, GB/T 46456 or Matter?",
+      "answer": "Matter's ecosystem is larger and older today: certified devices from many vendors are already on retail shelves worldwide — and that scale is also where the reported pain above comes from. GB/T 46456's device ecosystem is still forming around the Chinese market; its published editions are recommended standards and the mandatory parts are drafts. Bigger is not the same as better fit: a China market-access roadmap runs through GB/T 46456 regardless of Matter's size."
+    },
+    {
+      "question": "Do I need both GB/T 46456 and Matter certification?",
       "answer": "If you sell in China and in Matter-first retail markets, yes in practice: one is market access, the other a retail expectation. They do not substitute for each other and each carries its own conformance work."
     },
     {
@@ -137,8 +254,8 @@
       "answer": "Partly. Both use structured device descriptions over IP with local control, so a shared data layer saves work. Pairing, permission sharing, gateway bridging and security tests differ, so budget separate conformance passes."
     },
     {
-      "question": "Which the IISH draft series parts are published?",
-      "answer": "Part 1, LAN access requirements, is published as Draft Part 1 (GB XXXXX, number to be confirmed). The other parts circulate as drafts; this site's clause library marks each clause's status and reads draft clauses as draft basis, pending the officially published text."
+      "question": "Which GB/T 46456 parts are published?",
+      "answer": "Three subparts are published as recommended national standards, effective 2026-02-01: GB/T 46456.1-2025 (architecture and general requirements), GB/T 46456.2-2025 (test methods) and GB/T 46456.3-2025 (local interconnection general requirements). The five mandatory draft parts circulate as drafts; this site's clause library marks each clause's status and reads draft clauses as draft basis, pending the officially published text."
     },
     {
       "question": "Where do I track both standards' progress?",
@@ -150,7 +267,7 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "the IISH draft series vs Matter: Differences That Matter for Export",
+        "headline": "GB/T 46456 vs Matter: Differences That Matter for Export",
         "author": {
           "@type": "Organization",
           "name": "China Smart Home Interoperability Standard Iish"
@@ -166,10 +283,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is the IISH draft series China's version of Matter?",
+            "name": "Is GB/T 46456 China's version of Matter?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Loosely, in goal: both make devices from different vendors interoperate. In detail they differ in governing body, instruction model, pairing and certification."
+              "text": "Loosely, in goal: both make devices from different vendors interoperate. In detail they differ in governing body, instruction model, pairing and certification, and GB/T 46456 is a national standard series with mandatory draft parts while Matter is an industry consortium specification."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which ecosystem is bigger or more stable, GB/T 46456 or Matter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Matter's ecosystem is larger and older today: certified devices from many vendors are already on retail shelves worldwide — and that scale is also where the reported pain above comes from. GB/T 46456's device ecosystem is still forming around the Chinese market. Bigger is not the same as better fit: a China market-access roadmap runs through GB/T 46456 regardless of Matter's size."
             }
           }
         ]
