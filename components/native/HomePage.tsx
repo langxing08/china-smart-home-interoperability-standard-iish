@@ -12,7 +12,7 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
   switch (section.id) {
     case "answer":
       return (
-        <Section id={section.id} title={section.title} lead={section.body} aside={
+        <Section id={section.id} title={section.title} lead={<InlineText text={section.body} />} aside={
           section.image ? (
             <figure className="figure">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -31,7 +31,7 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
       );
     case "standards-map":
       return (
-        <Section id={section.id} title={section.title} lead={section.body} band>
+        <Section id={section.id} title={section.title} lead={<InlineText text={section.body} />} band>
           {section.table ? (
             <div className="table-wrap">
               <table className="data-table">
@@ -48,7 +48,7 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
       );
     case "who-its-for":
       return (
-        <Section id={section.id} title={section.title} lead={section.body}>
+        <Section id={section.id} title={section.title} lead={<InlineText text={section.body} />}>
           <Cards>
             {(section.items ?? []).map((item) => (
               <div className="card" key={item.title}>
@@ -61,7 +61,7 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
       );
     default:
       return (
-        <Section id={section.id} title={section.title} lead={section.body}>
+        <Section id={section.id} title={section.title} lead={<InlineText text={section.body} />}>
           {section.items?.length ? (
             <ul className="ss-points">
               {section.items.map((item) => (
@@ -122,7 +122,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <Closing
           id="start-here"
           title={content.sections.find((s) => s.id === "start-here")?.title ?? "Start with a clause"}
-          line={content.description}
+          line={<InlineText text={content.sections.find((s) => s.id === "start-here")?.body ?? content.description ?? ""} />}
           action={<a className="btn" href="#clause-finder">{content.ctas?.find((c) => c.primary)?.label ?? "Search the clause library"}</a>}
         />
       </main>

@@ -48,7 +48,7 @@ export default function VsMatterPage({ content, config }: { content: PageContent
           ) : null}
         </Section>
         {tableSection ? (
-          <Section id={tableSection.id} title={tableSection.title} lead={tableSection.body} band>
+          <Section id={tableSection.id} title={tableSection.title} lead={<InlineText text={tableSection.body} />} band>
             <div className="table-wrap">
               <table className="data-table">
                 <thead><tr>{headers.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
@@ -66,7 +66,7 @@ export default function VsMatterPage({ content, config }: { content: PageContent
           </Section>
         ) : null}
         {rest.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          <Section key={section.id} id={section.id} title={section.title} lead={<InlineText text={section.body} />}>
             {section.items?.length ? (
               <ul className="ss-points">
                 {section.items.map((item, i) => (
