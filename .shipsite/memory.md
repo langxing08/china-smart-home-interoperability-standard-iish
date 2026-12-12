@@ -41,7 +41,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-09 · 【草案条款结构·第2部分 msg-012/25 已存档】IF-06 收尾：查询子网产品关联信息＝配置单元查桥单元下属子网产品关联的配置/控制/代理单元个数及名称。◆05 权限分享撤消测试（IF-07 控制权限分享与撤消）：带外＝二维码加密交付〈Sc,CT〉（临时ECDH密钥对、pn为Nonce、AppID‖cfg_eph_pk为附加认证数据的CCM加密，PolicyMode=NONE 的 ControlPolicyData，StdD 与 — why: 五份草案条款结构素材之第2部分续段，供条款库扩充与条款级英文解读规划使用；不上页面。 (from dijiang:turn_c8efbafa6f2b4bb1bdf3)
 
 ## Open issues
-- 2026-12-12 · QA keeps finding: honest-selling:price-shown-not-charged: /pricing/: "Professional 5 seats, one shared interpretation Coming soon then $79/month, cancel any time Dr" shows Professional at $79 a month, but the approved pl — why: it blocked 12 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 12×] (from run_0a408c68-30a-infra-qa)
+- 2026-12-12 · QA keeps finding: honest-selling:price-shown-not-charged: /pricing/: "Professional 5 seats, one shared interpretation Coming soon then $79/month, cancel any time Dr" shows Professional at $79 a month, but the approved pl — why: it blocked 12 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 12×] (from run_99c84921-d45-infra-qa)
 - 2026-12-12 · Waffo live store STO_5O4nauY2OPtYQ4RiXXobRI is NOT approved for production payments: live checkout creation answers "Store is not approved for production payments" (site surfaces checkout_failed / ?payment=failed). Test- — why: Reproduced 2026-12 via anonymous checkout create with the live keys for both active monthly products; both failed with that provider error — it is store approval, not site code. (from run_69efc22d-b66)
 
 ## Lessons

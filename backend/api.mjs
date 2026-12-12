@@ -3,10 +3,14 @@
 // its own /api/pay routes on the owner's Waffo account: until the payment
 // keys for this environment are bound the pay routes answer their honest
 // payments_not_ready state, and once they are bound checkout opens the
-// provider's hosted page. Google sign-in is not connected (free-first
-// launch): the auth routes answer their honest not-configured states.
-// Contact and change-alert signups are stored in the site's own D1
-// database (binding DB).
+// provider's hosted page. Google sign-in (the pricing contract's visitor
+// accounts) is a real OAuth 2.0 authorization-code flow through Google's
+// own endpoints: /api/auth/google/start sends the visitor to
+// accounts.google.com, /api/auth/google/callback exchanges the code and
+// stores a signed session cookie, /api/auth/me reads it. Until the
+// GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET pair is on the Worker the auth
+// routes answer their honest not-configured states. Contact and
+// change-alert signups are stored in the site's own D1 database (binding DB).
 
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 
@@ -41,6 +45,241 @@ async function hashIp(env, request) {
 
 function authReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
+// ---- Google sign-in (OAuth 2.0 authorization-code flow) --------------------
+// A visitor the pricing contract sells accounts to signs in with Google:
+// start sends them to Google's own authorization endpoint, callback trades
+// the code for an id_token and stores the identity in an HMAC-signed
+// session cookie. The cookie is verified on every read; nothing about the
+// visitor's identity is trusted from the request itself.
+
+const SESSION_COOKIE = "shipsite_session";
+const SESSION_HINT_COOKIE = "shipsite_session_hint";
+const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+const GOOGLE_AUTH_ENDPOINT = "https://accounts.google.com/o/oauth2/v2/auth";
+const GOOGLE_TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token";
+const GOOGLE_SCOPE = "openid email profile";
+
+// P51: a redirect target is never taken from user-controlled data. The only
+// place a query value is honoured is the literal same-site relative path
+// signed into the state row; anything else falls back to the home page.
+function sameSitePath(value, fallback = "/") {
+  const path = String(value ?? "");
+  if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\")) return fallback;
+  if (path.length > 512) return fallback;
+  return path;
+}
+
+function b64urlEncodeString(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function b64urlDecodeToString(text) {
+  let padded = String(text ?? "").replace(/-/g, "+").replace(/_/g, "/");
+  while (padded.length % 4) padded += "=";
+  return atob(padded);
+}
+
+async function sessionHmac(env, body) {
+  const key = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(env.GOOGLE_CLIENT_SECRET),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+  );
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(body));
+  return [...new Uint8Array(signature)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function issueSessionToken(env, user) {
+  const body = b64urlEncodeString(JSON.stringify({ ...user, exp: Date.now() + SESSION_MAX_AGE * 1000 }));
+  return `${body}.${await sessionHmac(env, body)}`;
+}
+
+function sessionCookie(value, maxAge) {
+  return `${SESSION_COOKIE}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
+}
+
+function hintCookie(maxAge) {
+  // Readable (no HttpOnly): the page asks /api/auth/me only when the hint
+  // says a session is stored, so a signed-out visit logs no 401.
+  return `${SESSION_HINT_COOKIE}=1; Path=/; Max-Age=${maxAge}; Secure; SameSite=Lax`;
+}
+
+function clearSessionCookies() {
+  return [sessionCookie("", 0), hintCookie(0)];
+}
+
+async function readSession(request, env) {
+  const header = request.headers.get("Cookie") ?? "";
+  const match = header.match(/(?:^|;\s*)shipsite_session=([^;]+)/);
+  if (!match) return null;
+  const dot = match[1].lastIndexOf(".");
+  if (dot < 1) return null;
+  const body = match[1].slice(0, dot);
+  const expected = await sessionHmac(env, body);
+  const given = match[1].slice(dot + 1);
+  if (given.length !== expected.length) return null;
+  let diff = 0;
+  for (let i = 0; i < expected.length; i += 1) diff |= expected.charCodeAt(i) ^ given.charCodeAt(i);
+  if (diff !== 0) return null;
+  try {
+    const payload = JSON.parse(b64urlDecodeToString(body));
+    if (typeof payload.exp !== "number" || payload.exp < Date.now()) return null;
+    if (typeof payload.email !== "string") return null;
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+// The sign-in hand-off state lives in the site's own D1: the visitor's
+// callback must present the same random state the start route stored, so a
+// forged callback cannot mint a session. Rows expire after 15 minutes.
+async function storeAuthState(env, state, returnTo) {
+  await env.DB.prepare(
+    "INSERT INTO auth_states (id, return_to, created_at) VALUES (?, ?, ?)"
+  ).bind(state, returnTo, Date.now()).run();
+  await env.DB.prepare("DELETE FROM auth_states WHERE created_at < ?").bind(Date.now() - 15 * 60_000).run();
+}
+
+async function takeAuthState(env, state) {
+  const row = await env.DB.prepare("SELECT id, return_to, created_at FROM auth_states WHERE id = ?").bind(state).first();
+  if (!row) return null;
+  await env.DB.prepare("DELETE FROM auth_states WHERE id = ?").bind(state).run();
+  if (row.created_at < Date.now() - 15 * 60_000) return null;
+  return row;
+}
+
+function cookieHeader(headers) {
+  const existing = headers.get("Set-Cookie");
+  return existing ? `${existing}, ${headers.get("Set-Cookie")}` : headers.get("Set-Cookie");
+}
+
+async function handleGoogleStart(request, env) {
+  const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
+  if (!authReady(env)) {
+    if (wantsHtml) {
+      return new Response(null, { status: 302, headers: { Location: "/?sign_in=google_auth_not_configured" } });
+    }
+    return json({ error: "google_auth_not_configured" }, 409);
+  }
+  const url = new URL(request.url);
+  const returnTo = sameSitePath(url.searchParams.get("returnTo"));
+  const state = crypto.randomUUID().replace(/-/g, "");
+  await storeAuthState(env, state, returnTo);
+  const authorizeUrl = new URL(GOOGLE_AUTH_ENDPOINT);
+  authorizeUrl.searchParams.set("response_type", "code");
+  authorizeUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+  authorizeUrl.searchParams.set("redirect_uri", `${url.origin}/api/auth/google/callback`);
+  authorizeUrl.searchParams.set("scope", GOOGLE_SCOPE);
+  authorizeUrl.searchParams.set("state", state);
+  authorizeUrl.searchParams.set("prompt", "select_account");
+  return new Response(null, { status: 302, headers: { Location: authorizeUrl.toString(), "Cache-Control": "no-store" } });
+}
+
+async function handleGoogleCallback(request, env) {
+  const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
+  const land = (path, extraHeaders = []) => {
+    const headers = new Headers({ Location: path, "Cache-Control": "no-store" });
+    for (const cookie of extraHeaders) headers.append("Set-Cookie", cookie);
+    return new Response(null, { status: 303, headers });
+  };
+  if (!authReady(env)) return land("/?sign_in=google_auth_not_configured");
+  const url = new URL(request.url);
+  const code = url.searchParams.get("code") ?? "";
+  const state = url.searchParams.get("state") ?? "";
+  if (url.searchParams.get("error") || !code || !state) {
+    return land("/?sign_in=google_auth_failed");
+  }
+  const stored = await takeAuthState(env, state);
+  if (!stored) return land("/?sign_in=google_auth_failed");
+  const returnTo = sameSitePath(stored.return_to);
+  let tokenResponse;
+  try {
+    tokenResponse = await fetch(GOOGLE_TOKEN_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: `${url.origin}/api/auth/google/callback`,
+        grant_type: "authorization_code",
+      }),
+    });
+  } catch (error) {
+    console.warn(`google-token-exchange-failed: ${error?.message ?? error}`);
+    return land(`${returnTo}${returnTo.includes("?") ? "&" : "?"}sign_in=google_auth_failed`);
+  }
+  if (!tokenResponse.ok) {
+    console.warn(`google-token-exchange-status: ${tokenResponse.status}`);
+    return land(`${returnTo}${returnTo.includes("?") ? "&" : "?"}sign_in=google_auth_failed`);
+  }
+  const tokens = await tokenResponse.json().catch(() => ({}));
+  const idToken = String(tokens.id_token ?? "");
+  const parts = idToken.split(".");
+  let claims = null;
+  try {
+    claims = JSON.parse(b64urlDecodeToString(parts[1]));
+  } catch { claims = null; }
+  const email = typeof claims?.email === "string" ? claims.email : "";
+  const subject = typeof claims?.sub === "string" ? claims.sub : "";
+  if (!email || !subject || claims.email_verified === false) {
+    return land(`${returnTo}${returnTo.includes("?") ? "&" : "?"}sign_in=google_auth_failed`);
+  }
+  const user = {
+    sub: subject,
+    email,
+    name: typeof claims.name === "string" ? claims.name : null,
+    picture: typeof claims.picture === "string" ? claims.picture : null,
+  };
+  const token = await issueSessionToken(env, user);
+  return land(returnTo, [sessionCookie(token, SESSION_MAX_AGE), hintCookie(SESSION_MAX_AGE)]);
+}
+
+// {signedIn: true, user, plan, subscription} for a session (the shape the
+// header's account area reads); 401 without one — a signed-out visitor is
+// not signed in, never silently "free".
+async function handleAuthMe(request, env) {
+  const user = await readSession(request, env);
+  if (!user) return json({ signedIn: false, sign_in_ready: authReady(env) }, 401);
+  let plan = "free";
+  let subscription = false;
+  try {
+    const row = await env.DB.prepare(
+      "SELECT tier_id, status FROM orders WHERE email = ? ORDER BY created_at DESC LIMIT 1"
+    ).bind(user.email).first();
+    if (row && row.status === "paid") {
+      plan = String(row.tier_id ?? "free");
+      subscription = true;
+    }
+  } catch (error) {
+    console.warn(`auth-me-plan-lookup-failed: ${error?.message ?? error}`);
+  }
+  return json({
+    signedIn: true,
+    user: { email: user.email, name: user.name ?? null, picture: user.picture ?? null },
+    plan,
+    subscription,
+  });
+}
+
+// A fetch (the account menu's Sign out button sends X-Requested-With: fetch)
+// keeps the JSON answer; a browser navigation (form post or link) is sent
+// home with 303, never left on a raw JSON page.
+async function handleLogout(request) {
+  const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
+  const isFetch = request.headers.get("X-Requested-With") === "fetch";
+  const headers = new Headers();
+  for (const cookie of clearSessionCookies()) headers.append("Set-Cookie", cookie);
+  if (wantsHtml && !isFetch) {
+    headers.set("Location", "/");
+    return new Response(null, { status: 303, headers });
+  }
+  return json({ ok: true, signedIn: false }, 200, { "Set-Cookie": cookieHeader(headers) ?? "" });
 }
 
 // The paid plans sell through the owner's Waffo account. The Worker picks
@@ -404,26 +643,16 @@ export async function handleApi(request, env) {
     return json({ sign_in_ready: authReady(env) });
   }
   if (pathname === "/api/auth/google/start") {
-    if (authReady(env)) return json({ error: "unexpected_ready_state" }, 500);
-    if (wantsHtml) {
-      return new Response(null, { status: 302, headers: { Location: "/?sign_in=google_auth_not_configured" } });
-    }
-    return json({ error: "google_auth_not_configured" }, 409);
+    return await handleGoogleStart(request, env);
   }
   if (pathname === "/api/auth/google/callback") {
-    // A visitor opening the callback directly gets sent home (there is no
-    // sign-in entry on the free-first site); a script gets an honest JSON
-    // answer, never a raw 5xx.
-    if (wantsHtml) {
-      return new Response(null, { status: 302, headers: { Location: "/?sign_in=google_auth_not_configured" } });
-    }
-    return json({ error: "google_auth_not_configured", ok: false }, 409);
+    return await handleGoogleCallback(request, env);
   }
   if (pathname === "/api/auth/me") {
-    return json({ signed_in: false, sign_in_ready: authReady(env) });
+    return await handleAuthMe(request, env);
   }
   if (pathname === "/api/auth/logout" && request.method === "POST") {
-    return json({ ok: true, signed_in: false });
+    return await handleLogout(request, env);
   }
 
   if (pathname === "/api/pay/checkout") return await handlePayCheckout(request, env);
