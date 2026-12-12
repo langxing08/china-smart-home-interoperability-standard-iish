@@ -1,7 +1,7 @@
 {
   "collection": "clause-library",
   "observedAt": "2026-12-12T00:00:00.000Z",
-  "recordCount": 43,
+  "recordCount": 59,
   "records": [
     {
       "name": "Scope",
@@ -247,6 +247,40 @@
       "sourceUrl": "/clauses/"
     },
     {
+      "name": "Test methods scope",
+      "fields": {
+        "clause-number": "TM-05",
+        "clause-title": "TM-05 · Scope",
+        "part": "Part 2 · Local Area Network Access Test Methods",
+        "describes": "Draft Part 2's 范围 chapter: what the test-methods part covers — the test cases that verify each Part 1 requirement, from discovery and association through permission sharing, interconnection functions, upgrade and the security capabilities — and the test environment and instruments the cases assume.",
+        "topics": "scope, test methods, coverage, 范围"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "DUT requirements",
+      "fields": {
+        "clause-number": "TM-06",
+        "clause-title": "TM-06 · DUT requirements",
+        "part": "Part 2 · Local Area Network Access Test Methods",
+        "describes": "What the device under test must satisfy before a test run: the DUT is placed in the defined test environment with its management-layer counterpart, its firmware and configuration fixed, and its interconnection message output readable by the test tool; the DUT returns to a defined initial state between cases so each result is attributable.",
+        "topics": "DUT, device under test, test setup, test environment, DUT要求"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "StdD packet capture constraints",
+      "fields": {
+        "clause-number": "TM-07",
+        "clause-title": "TM-07 · StdD packet capture auxiliary to the test tool",
+        "part": "Part 2 · Local Area Network Access Test Methods",
+        "describes": "Packet capture (StdD) is auxiliary to the test tool, never a substitute for it: frames whose payloads the Part 5 transport protection encrypts (AES-128 CCM) cannot be verified from a capture alone and need the test tool or instrumented DUT logs. Capture may complement the externally observable steps — discovery announcements, association request and confirmation triggers, session keep-alive timing. The data segments to capture for verification, mapped against Part 1's data segment definition table: discovery announcement; association request and confirmation; permission grant; session keep-alive and reconnection; upgrade delivery, verification and result; group control and scene execution; and provisioning credential handover (directed scan, NS-WLAN AP/STA, auxiliary hotspot).",
+        "subclauses": "Capture auxiliary to the test tool; encrypted frames not verifiable by capture alone; externally observable steps where capture complements; data segments to capture against Part 1's data segment definition table",
+        "topics": "packet capture, stdd, data segments, test tool, aes-128-ccm, 抓包, 数据段, 测试工具"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
       "name": "Generic command model",
       "fields": {
         "clause-number": "CC-01",
@@ -291,13 +325,123 @@
       "sourceUrl": "/clauses/"
     },
     {
+      "name": "Common command set scope",
+      "fields": {
+        "clause-number": "CC-05",
+        "clause-title": "CC-05 · Scope",
+        "part": "Part 3 · Common Command Set",
+        "describes": "Draft Part 3's 范围 chapter: what the common command set defines — the shared instruction vocabulary of generic properties, methods and events, plus the per-category command appendices — that management-layer and execution-layer products use so one command works across vendors.",
+        "topics": "scope, common command set, 范围, 通用指令"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "Common commands: generic properties",
+      "fields": {
+        "clause-number": "CC-06",
+        "clause-title": "CC-06 · Common commands: generic properties",
+        "part": "Part 3 · Common Command Set",
+        "describes": "The 通用指令 chapter's 通用属性 block: the generic properties every compliant product carries in the shared command envelope, each with its read and write rules and the reply shape a read or write returns, declared per the thing model so a management-layer product reads them without vendor-specific knowledge.",
+        "topics": "generic properties, 通用指令, 通用属性, properties, common commands"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "Common commands: generic methods",
+      "fields": {
+        "clause-number": "CC-07",
+        "clause-title": "CC-07 · Common commands: generic methods",
+        "part": "Part 3 · Common Command Set",
+        "describes": "The 通用指令 chapter's 通用方法 block: the generic methods every compliant product implements in the shared envelope, each with its parameter list, success reply and the standard failure codes — undeclared function, parameter out of range, permission exceeded — it returns on a failed invocation.",
+        "topics": "generic methods, 通用指令, 通用方法, methods, common commands"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "Common events",
+      "fields": {
+        "clause-number": "CC-08",
+        "clause-title": "CC-08 · Common events",
+        "part": "Part 3 · Common Command Set",
+        "describes": "The 通用事件 block of the generic command chapter: the events a compliant product raises in the shared envelope, each with its parameter list and reporting rules, so management-layer products and scenes stay in step with the device's real state.",
+        "topics": "generic events, 通用事件, 通用指令, events"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "Category-common commands",
+      "fields": {
+        "clause-number": "CC-09",
+        "clause-title": "CC-09 · Category-common commands",
+        "part": "Part 3 · Common Command Set",
+        "describes": "The 品类通用指令 chapter: how the per-category command appendices extend the generic set — each product category declares the extra properties, methods and events specific to it, in the same envelope and reply rules as the generic commands.",
+        "topics": "category commands, 品类通用指令, categories, appendices"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "Smart home appliance commands",
+      "fields": {
+        "clause-number": "CC-10",
+        "clause-title": "CC-10 · Smart home appliance commands",
+        "part": "Part 3 · Common Command Set",
+        "describes": "The 智能家用电器指令 appendix: the category command set for smart home appliances — the appliance-category properties, methods and events layered on the generic set, in the same envelope and reply rules, so one management product controls appliances from different vendors alike.",
+        "topics": "home appliances, 智能家用电器指令, 品类通用指令, category commands, appliances"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "Smart furniture commands",
+      "fields": {
+        "clause-number": "CC-11",
+        "clause-title": "CC-11 · Smart furniture commands",
+        "part": "Part 3 · Common Command Set",
+        "describes": "The 智能家具指令 appendix: the category command set for smart furniture — the furniture-category properties, methods and events layered on the generic set, in the same envelope and reply rules as the generic commands.",
+        "topics": "smart furniture, 智能家具指令, 品类通用指令, category commands, furniture"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "Smart lighting appliance commands",
+      "fields": {
+        "clause-number": "CC-12",
+        "clause-title": "CC-12 · Smart lighting appliance commands",
+        "part": "Part 3 · Common Command Set",
+        "describes": "The 智能照明电器指令 appendix: the category command set for smart lighting appliances — the lighting-category properties, methods and events layered on the generic set. The library's worked reading of the lighting command set is in the lighting commands entry, CC-02.",
+        "topics": "lighting, 智能照明电器指令, 品类通用指令, category commands, lamps"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "Smart hardware products commands",
+      "fields": {
+        "clause-number": "CC-13",
+        "clause-title": "CC-13 · Smart hardware products commands",
+        "part": "Part 3 · Common Command Set",
+        "describes": "The 智能五金制品指令 appendix: the category command set for smart hardware products — the hardware-category properties, methods and events layered on the generic set, in the same envelope and reply rules as the generic commands.",
+        "topics": "hardware products, 智能五金制品指令, 品类通用指令, category commands, 五金"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "Smart security monitoring product commands",
+      "fields": {
+        "clause-number": "CC-14",
+        "clause-title": "CC-14 · Smart security monitoring product commands",
+        "part": "Part 3 · Common Command Set",
+        "describes": "The 智能安防监控产品指令 appendix: the category command set for smart security and monitoring products — the security-category properties, methods and events layered on the generic set, in the same envelope and reply rules as the generic commands.",
+        "topics": "security monitoring, 智能安防监控产品指令, 品类通用指令, category commands, security"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
       "name": "Thing model structure",
       "fields": {
         "clause-number": "TH-01",
         "clause-title": "TH-01 · Thing model structure",
         "part": "Part 4 · Thing Model",
         "describes": "The structure of a thing model document: how a product declares its identity, its capabilities and the version of the model it implements.",
-        "topics": "thing model, structure, capabilities"
+        "topics": "thing model, structure, capabilities, 物模型结构"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
     },
@@ -342,6 +486,39 @@
         "part": "Part 4 · Thing Model",
         "describes": "Annex C of the draft: how thing-model messages are encoded on the wire following RFC 8949 — major types, key-name dictionary, UTF-8 and deterministic encoding.",
         "topics": "cbor, encoding, rfc 8949, wire format"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Thing model scope",
+      "fields": {
+        "clause-number": "TH-06",
+        "clause-title": "TH-06 · Scope",
+        "part": "Part 4 · Thing Model",
+        "describes": "Draft Part 4's 范围 chapter: what the thing-model part defines — the structure, data formats and encoding a product's thing model follows so management-layer products can read any compliant product's capabilities — and where it stops.",
+        "topics": "scope, thing model, 范围"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Method description",
+      "fields": {
+        "clause-number": "TH-07",
+        "clause-title": "TH-07 · Method description",
+        "part": "Part 4 · Thing Model",
+        "describes": "The 方法说明 chapter: how a thing model declares each invocable method — its identifier, its parameters with types and ranges, the success reply and the failure codes — so a management-layer product can render and invoke it without the vendor's documentation.",
+        "topics": "method description, 方法说明, methods, commands, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Property description",
+      "fields": {
+        "clause-number": "TH-08",
+        "clause-title": "TH-08 · Property description",
+        "part": "Part 4 · Thing Model",
+        "describes": "The 属性说明 chapter: how a thing model declares each property — its identifier, its data type, whether it is readable, writable or both, and the value constraints a management-layer product must honour when reading or setting it.",
+        "topics": "property description, 属性说明, properties, thing model"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
     },
