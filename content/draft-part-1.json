@@ -81,7 +81,7 @@
   {
    "id": "testing",
    "title": "How Part 1 is tested",
-   "body": "Draft Part 2 is the conformance test counterpart to these requirements: it defines the test environment and case suites for discovery, binding, sharing and revocation (more than 80 cases), sessions, heartbeat, network configuration, business interaction, OTA, clock, bridging, proxying, and group and scene management. Reading the two together is how a firmware team turns a requirement into a test plan."
+   "body": "Draft Part 2 is the conformance test counterpart to these requirements: it defines the test environment and case suites for discovery, binding, sharing and revocation (more than 80 cases), sessions, heartbeat, network configuration, business interaction, OTA, clock, bridging, proxying, and group and scene management. [The Draft Part 2 explainer](/standards/interconnection-and-intercommunication-of-smart-home-part-2-lan-access-test-methods/) walks its full document structure chapter by chapter — scope, test principles, architecture, interfaces, security, environmental conditions and completeness. Reading the two together is how a firmware team turns a requirement into a test plan."
   }
  ]
 }

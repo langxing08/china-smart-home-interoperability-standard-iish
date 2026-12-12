@@ -1,0 +1,301 @@
+{
+  "title": "Smart Home LAN Access Test Methods: Draft Part 2 Explained | China Smart Home",
+  "description": "Draft Part 2 defines the conformance test methods behind China's smart home LAN access requirements: scope, normative references, abbreviations, overview, test principles, system architecture, system interfaces, security, environmental conditions and completeness, explained in English.",
+  "h1": "Smart Home LAN Access Test Methods: Draft Part 2 Explained",
+  "heroText": "Draft Part 2 of China's smart home interconnection series is the test-method counterpart to the LAN access requirements: it fixes the test environment, the case suites and the pass criteria a lab applies to each requirement. This page walks through its full document structure in English, chapter by chapter, and shows how each test case is written. Search any interface or clause in the [clause library](/clauses/) to see where it sits.",
+  "ctas": [
+    {
+      "label": "Look up a Part 2 clause",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "See all five draft parts",
+      "href": "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-part-2-covers",
+      "title": "What Draft Part 2 covers",
+      "body": "Draft Part 2 is the conformance test counterpart to [Draft Part 1](/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/), the LAN access requirements. Where Part 1 states what a product must do — discover, bind, share and revoke permissions, keep sessions, upgrade firmware — Part 2 states how each of those requirements is verified: the test environment a lab sets up, the case suites that exercise each interface, and the message-level pass criteria for each case. More than 80 cases cover discovery, binding, association queries, sharing and revocation alone. Based on draft texts; the officially published text prevails. The series numbering (GB XXXXX) is not assigned yet.",
+      "items": [
+        {
+          "title": "One requirement, one verification",
+          "body": "Every case traces back to a requirement clause in Part 1, so a failing case names the exact requirement the product does not yet meet."
+        },
+        {
+          "title": "Message-level pass criteria",
+          "body": "Pass and fail are judged on captured network messages, not on a product's own log or a tester's impression."
+        },
+        {
+          "title": "A single Part 2 document",
+          "body": "All test methods for LAN access live in this one document; submissions extend it as revisions rather than adding separate test-method documents."
+        }
+      ]
+    },
+    {
+      "id": "document-structure",
+      "title": "The document structure, chapter by chapter",
+      "body": "The draft follows the structure of a Chinese national standard's test-method part. Each row below states what the chapter governs and where a firmware or test team meets it first.",
+      "table": {
+        "caption": "Draft Part 2 (LAN access test methods) chapter map, per the owner's clause archive",
+        "columns": [
+          "Chapter",
+          "What it governs"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Scope",
+              "What the part covers: the test methods for LAN access of smart home products across the interconnection series"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p2-scope",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Normative references",
+              "The documents the cases build on, led by the Part 1 requirements draft itself"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p2-references",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Abbreviations",
+              "The terms used through the suites — configuration unit, proxy unit, STA, OOB and the rest"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p2-abbreviations",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Overview",
+              "How the part is organized and how the case suites relate to Part 1's interface list"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p2-overview",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Test principles",
+              "The rules every case follows: setup, capture, judgment and reporting"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p2-principles",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "System architecture (overall architecture)",
+              "The reference topology the tests run in: which units sit where and what the capture point sees"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p2-architecture",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "System interfaces (interface list)",
+              "The interfaces under test, keyed to Part 1's interface numbering (IF-05 through IF-17 and the discovery interfaces before it)"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p2-interfaces",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Security",
+              "The security checks the suites carry, including how authorization and association must be surfaced to the user"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p2-security",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Environmental conditions",
+              "The conditions the test environment must meet so a pass in one lab means the same in another"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p2-environment",
+            "observedAt": "2026-12-09"
+          },
+          {
+            "cells": [
+              "Completeness",
+              "The rule that each interface's case set covers every requirement Part 1 states for that interface"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "p2-completeness",
+            "observedAt": "2026-12-09"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "overview-and-principles",
+      "title": "Overview and test principles",
+      "body": "The overview chapter sets out how the part is organized: the case suites follow Part 1's interface list, so a team reading a requirement clause can walk straight to the case that verifies it. The test principles chapter then fixes the rules that make results comparable between labs.",
+      "items": [
+        {
+          "title": "Traceability first",
+          "body": "Each case names the requirement it verifies. A suite that no requirement calls for does not belong in the document; a requirement with no case breaks completeness."
+        },
+        {
+          "title": "One factor per case",
+          "body": "A case changes one condition at a time, so a failure points at one cause instead of a tangle of settings."
+        },
+        {
+          "title": "Judge on captured messages",
+          "body": "The capture point records the traffic between the units; the pass criteria are written against those messages, not against the device under test's own report."
+        }
+      ]
+    },
+    {
+      "id": "case-format",
+      "title": "How each interface's test cases are written",
+      "body": "Each interface's chapter follows one fixed template, and it opens with a worked example: a full case written out end to end that every later case in the chapter imitates. The template keeps format and granularity uniform across the whole document — a submission adds or revises cases inside this one document, following the example's framework, rather than bringing a separately formatted test-method file.",
+      "items": [
+        {
+          "title": "Preconditions carry the complete flow",
+          "body": "The precondition field of each case describes the complete flow that puts the device under test into the state the case needs: which unit connects first, which interface is called, which messages must have been exchanged. Reading the preconditions in order reconstructs the whole procedure."
+        },
+        {
+          "title": "Test steps stay lean",
+          "body": "Because the preconditions already tell the full story, the steps list only what the case itself does and observes — the operation performed and the message or state checked. No case re-describes the flow its preconditions carry."
+        },
+        {
+          "title": "The example leads",
+          "body": "The first case of every interface is the reference example. Later cases inherit its wording conventions, its granularity and its field order, which is what keeps the document uniform."
+        }
+      ]
+    },
+    {
+      "id": "numbering-status",
+      "title": "Draft status: numbering left as drafted",
+      "body": "Part 1's interface list is not finalized yet, so Part 2's figure and table numbers are deliberately left as drafted — they are not renumbered until the interfaces they refer to settle. Until publication, interpretations read as draft basis, pending the officially published text, and the series number stays the GB XXXXX placeholder. This page takes no position on renumbering; it reports the document as it stands.",
+      "items": [
+        {
+          "title": "Why the numbers stay",
+          "body": "Renumbering figures and tables while the interfaces underneath them are still moving would only create a second round of churn once Part 1 is final."
+        },
+        {
+          "title": "One document, revised in place",
+          "body": "Future updates to the test methods arrive as revisions to this single Part 2 document, keeping one numbering sequence and one case format."
+        }
+      ]
+    },
+    {
+      "id": "security-and-consent",
+      "title": "Security: authorization and association must be visible to the user",
+      "body": "Beyond the transport and credential checks the suites inherit from the security specifications, Part 2 tests how authorization and association behave toward the user. The rule the cases verify: when products on a local network authorize, control or associate with each other, the user must be told — through an app notification, a display on the product's own interface, or another human-interaction means — and must be able to undo it.",
+      "items": [
+        {
+          "title": "Informed consent",
+          "body": "The establishment of an authorization, a control relationship or an association between LAN products must be surfaced to the user through app notification or on-product interface display — the user learns of it through a human-interaction channel, not only from a silent network change."
+        },
+        {
+          "title": "Revocation must exist",
+          "body": "The user can revoke an authorization or undo an association. A suite checks that the revoking path works and that the relationship is genuinely gone afterwards, including the refusal cases where no permission was granted in the first place."
+        },
+        {
+          "title": "Logs where necessary",
+          "body": "Where necessary, relevant records are kept so an authorization change can be traced afterwards — who authorized what, and when it was revoked."
+        }
+      ]
+    },
+    {
+      "id": "environment-and-completeness",
+      "title": "Environmental conditions and completeness",
+      "body": "Two chapters close the loop on whether a result can be trusted and whether the document itself is finished.",
+      "items": [
+        {
+          "title": "Environmental conditions",
+          "body": "This chapter fixes the conditions the test environment must satisfy — the network setup, the units in their reference roles and the capture point in place — so a pass recorded in one lab is reproducible in another. A case run outside these conditions is not a valid result."
+        },
+        {
+          "title": "Completeness",
+          "body": "The completeness rule: an interface's case set is complete only when it covers every requirement Part 1 states for that interface. Completeness is checked against Part 1's clause list, interface by interface, which is why the suites track Part 1's numbering so closely."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Read the cases clause by clause",
+      "body": "One line: the [clause library](/clauses/) holds Draft Part 2's test-method entries in English alongside Part 1's requirements, so a team can walk from requirement to verification in one place."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is Draft Part 2 of China's smart home interconnection series?",
+      "answer": "It is the LAN access test-method part: the conformance counterpart to the requirements draft. It defines the test environment, the case suites and the message-level pass criteria used to verify discovery, binding, permission sharing and revocation, sessions, heartbeat, network configuration, business interaction, OTA, clock, bridging, proxying, and group and scene management."
+    },
+    {
+      "question": "How are Part 2's test cases written?",
+      "answer": "Every interface's chapter opens with a worked example case, and the cases that follow it keep the same format and granularity. Preconditions carry the complete flow that sets up the case, while the test steps themselves stay lean: only the operation performed and the message or state checked."
+    },
+    {
+      "question": "What does the informed-consent requirement in Part 2 cover?",
+      "answer": "When products on a local network authorize, control or associate with each other, the user must be told through app notification or the product's interface display, the user must be able to revoke the authorization or undo the association, and relevant logs are kept where necessary. The test suites verify each of these."
+    },
+    {
+      "question": "Why do Part 2's figure and table numbers look unchanged?",
+      "answer": "Because Part 1's interface list is not finalized yet, the document leaves its figure and table numbering as drafted. Renumbering now would only have to be redone once the interfaces settle, so the numbers stay put until publication."
+    },
+    {
+      "question": "Is this the officially published standard?",
+      "answer": "No. Part 2 circulates as a draft in the owner's clause archive. Every interpretation here reads: draft basis, pending the officially published text. The series number appears as the GB XXXXX placeholder until publication."
+    },
+    {
+      "question": "Where do I get clause-level English text for Part 2?",
+      "answer": "The [clause library](/clauses/) lists each test-method entry with its part, status and free-or-paid coverage. Search an interface number such as IF-07 or a topic such as association, and open the entry you need."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Smart Home LAN Access Test Methods: Draft Part 2 Explained",
+        "author": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "China Smart Home Interoperability Standard Iish",
+          "url": "https://iish.homes/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Draft Part 2 of China's smart home interconnection series?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is the LAN access test-method part: the conformance counterpart to the requirements draft. It defines the test environment, the case suites and the message-level pass criteria used to verify discovery, binding, sharing and revocation, sessions and the other LAN interfaces."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the informed-consent requirement in Part 2 cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When products on a local network authorize, control or associate with each other, the user must be told through app notification or the product's interface display, must be able to revoke the authorization or undo the association, and relevant logs are kept where necessary."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

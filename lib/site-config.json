@@ -129,6 +129,34 @@
       "lastModified": "2026-12-09"
     },
     {
+      "path": "/standards/interconnection-and-intercommunication-of-smart-home-part-2-lan-access-test-methods/",
+      "contentKey": "draft-part-2",
+      "title": "Smart Home LAN Access Test Methods: Draft Part 2 Explained | China Smart Home",
+      "description": "Draft Part 2 is the conformance test-method counterpart of Part 1: scope, normative references, abbreviations, overview, test principles, system architecture, system interfaces, security, environmental conditions and completeness, explained in English.",
+      "index": true,
+      "canonical": "/standards/interconnection-and-intercommunication-of-smart-home-part-2-lan-access-test-methods/",
+      "navLabel": "Draft Part 2",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8d2f442108e9b30e89b7ff34ed918650cf0f4c5f9d574072a48ffad2a7a981b7",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
       "path": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/",
       "contentKey": "draft-part-4",
       "title": "Smart Home Thing Model: Draft Part 4 Explained | China Smart Home",
@@ -2289,6 +2317,10 @@
         {
           "label": "Draft Part 1",
           "href": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+        },
+        {
+          "label": "Draft Part 2",
+          "href": "/standards/interconnection-and-intercommunication-of-smart-home-part-2-lan-access-test-methods/"
         },
         {
           "label": "Draft Part 4",

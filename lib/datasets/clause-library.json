@@ -219,8 +219,8 @@
         "clause-number": "TM-02",
         "clause-title": "TM-02 · Association and authorization tests",
         "part": "Part 2 · Local Area Network Access Test Methods",
-        "describes": "Tests for association, binding and permission granting, including refusal cases where a permission was never granted.",
-        "topics": "test, association, authorization, security"
+        "describes": "Tests for association, binding and permission granting, including refusal cases where a permission was never granted, plus the informed-consent checks: when LAN products authorize, control or associate with each other, the user must be told through human-interaction means such as an app notification or the product's own interface display; authorization or association must be revocable; and relevant logs are kept where necessary.",
+        "topics": "test, association, authorization, security, informed consent, revocation, logs"
       },
       "sourceUrl": "/clauses/"
     },
