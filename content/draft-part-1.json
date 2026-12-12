@@ -158,6 +158,96 @@
    }
   },
   {
+   "id": "chapter8-association",
+   "title": "Chapter 8 · Configuration association: the M1-M8 flow",
+   "body": "Chapter 8 gives each interface its messages and parameters. The configuration association interface is how a configuration initiator (C) and an unassociated device (D) agree keys and exchange provisioning data across eight messages, guarded by an out-of-band (OOB) check. The table reads the flow; the entries below take the steps that carry the security. C_Confirm and D_Confirm are the two sides' confirmation values, each computed with an HMAC from that side's random value, and together they salt the final key derivation.",
+   "table": {
+    "caption": "Configuration association messages (M1-M8)",
+    "columns": [
+     "Message",
+     "Direction",
+     "What it carries"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "M1",
+       "Initiator → Device",
+       "The association request, carrying the initiator's ephemeral public key C_PubKey"
+      ]
+     },
+     {
+      "cells": [
+       "M2",
+       "Device → Initiator",
+       "{ErrorCode, D_PubKey, Sign, DeviceCertificate}: an error code when the request is refused, otherwise the device's ephemeral public key, its signature made with the device certificate's private key, and the device certificate"
+      ]
+     },
+     {
+      "cells": [
+       "M4",
+       "Device → Initiator",
+       "D_Confirm, the device's HMAC confirmation value computed from its random"
+      ]
+     },
+     {
+      "cells": [
+       "M5",
+       "Initiator → Device",
+       "The initiator's own random value, disclosed once M4 arrives"
+      ]
+     },
+     {
+      "cells": [
+       "M6",
+       "Device → Initiator",
+       "The device's random value (D_Random), for the initiator to recompute and compare D_Confirm"
+      ]
+     },
+     {
+      "cells": [
+       "M7",
+       "Initiator → Device",
+       "Enc(ProvData): the provisioning data, encrypted with the session key SK"
+      ]
+     },
+     {
+      "cells": [
+       "M8",
+       "Device → Initiator",
+       "The result report: success, or ERR_DECRYPT_FAILED when decryption fails its MIC check"
+      ]
+     }
+    ]
+   },
+   "items": [
+    {
+     "title": "Request-time guards (M1 → M2)",
+     "body": "On receiving M1, the device first checks its association-record (ACL) count: when the cap is reached it replies ERR_ACL_FULL in M2 and ends the flow. It then decompresses and validates C_PubKey, answering M2 with an error code when the key is invalid."
+    },
+    {
+     "title": "Key agreement and device proof (M2)",
+     "body": "The device generates an ephemeral key pair (D_PubKey, D_PrivKey) and derives the shared secret as secret = ECDH(pk=C_PubKey, sk=D_PrivKey). It signs the M2 reply with its device certificate's private key, and the initiator verifies the device certificate — its VendorID included — before trusting the message."
+    },
+    {
+     "title": "OOB verification (M4-M6)",
+     "body": "On top of device authentication, both sides confirm each other against the out-of-band data: the device sends D_Confirm in M4, the initiator discloses its own random in M5, the device's random comes back in M6, and the initiator recomputes D_Confirm with the same HMAC algorithm to compare against the value received in M4. Matching values prove both sides hold the same OOB secret."
+    },
+    {
+     "title": "Where the OOB value comes from",
+     "body": "Static OOB ships with the product: a 16-byte random value written at production time, made into a QR code to scan or written to an NFC tag to read."
+    },
+    {
+     "title": "Key derivation and provisioning data (M7)",
+     "body": "The initiator derives the long-term key LTK and the session key SK from the agreed secret: key_material = HKDF-SHA256(ikm=secret, salt=C_Confirm || D_Confirm). The device derives the same keys with the same algorithm, decrypts Enc(ProvData) with SK, and reports ERR_DECRYPT_FAILED in M8 when the MIC check fails."
+    },
+    {
+     "title": "Interfaces that build on it",
+     "body": "The subnet association interface (8.6.1) is the association flow between a bridge unit and an SLB product. A Zigbee execution unit about to join completes its exchange with the bridge unit (TC) before the NWK Key is transferred. Permission sharing's ControlPolicyData and ControlTarget parameter value rules are defined in 8.7.1, with the ControlPolicyData encoding rules in Annex F. Message parameters are tabulated per message — the M1 parameter table opens the series."
+    }
+   ]
+  },
+  {
    "id": "testing",
    "title": "How Part 1 is tested",
    "body": "Draft Part 2 is the conformance test counterpart to these requirements: it defines the test environment and case suites for discovery, binding, sharing and revocation (more than 80 cases), sessions, heartbeat, network configuration, business interaction, OTA, clock, bridging, proxying, and group and scene management. Reading the two together is how a firmware team turns a requirement into a test plan."

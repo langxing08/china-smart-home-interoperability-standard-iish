@@ -1,7 +1,7 @@
 {
   "collection": "clause-library",
   "observedAt": "2026-12-12T00:00:00.000Z",
-  "recordCount": 58,
+  "recordCount": 65,
   "records": [
     {
       "name": "Scope",
@@ -656,6 +656,83 @@
         "part": "Part 1 · Local Area Network Access Requirements",
         "describes": "The security session layer frame format is described in Table 7-6.",
         "topics": "security session layer, frame format, table 7-6, 安全会话层帧格式"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Configuration association flow",
+      "fields": {
+        "clause-number": "8.6",
+        "clause-title": "8.6 · Configuration association (M1-M8)",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "How a configuration initiator (C) and an unassociated device (D) associate in eight messages. On M1 the device first checks its association-record (ACL) cap and replies ERR_ACL_FULL in M2 when it is full, then decompresses and validates C_PubKey, answering M2 with an error code when the key is invalid. The device generates an ephemeral pair (D_PubKey, D_PrivKey), derives secret = ECDH(pk=C_PubKey, sk=D_PrivKey) and signs its M2 reply {ErrorCode, D_PubKey, Sign, DeviceCertificate} with the device certificate's private key; the initiator verifies the device certificate, its VendorID included, before trusting M2.",
+        "topics": "configuration association, 配置关联, association, ecdh, key agreement, acl, err_acl_full, device certificate, vendorid, m1, m2, provisioning"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Subnet association interface",
+      "fields": {
+        "clause-number": "8.6.1",
+        "clause-title": "8.6.1 · Subnet association (bridge unit and SLB product)",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The interface a bridge unit uses to establish its association with an SLB product. Its interface parameters follow the configuration association interface's definitions, including the M1 parameter table for the association request messages.",
+        "topics": "subnet association, 子网关联, bridge unit, slb, 8.6.1, association, m1 parameter table"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Permission sharing data structure parameters",
+      "fields": {
+        "clause-number": "8.7.1",
+        "clause-title": "8.7.1 · ControlPolicyData and ControlTarget value rules",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The parameter value rules the permission sharing data structures follow: this interface's ControlPolicyData and each kind of ControlTarget take the values defined in 8.7.1, and the ControlPolicyData encoding rules live in Annex F.",
+        "topics": "permission sharing, 权限分享, controlpolicydata, controltarget, annex f, encoding, data structure"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "ControlPolicyData encoding rules",
+      "fields": {
+        "clause-number": "Annex F",
+        "clause-title": "Annex F · ControlPolicyData encoding rules",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "How ControlPolicyData is encoded on the wire: the annex defines the encoding rules the permission sharing interface's ControlPolicyData parameter uses, so a share created by one implementation parses identically at every other.",
+        "topics": "annex f, encoding, controlpolicydata, 编码规则, permission sharing"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "OOB verification and static OOB",
+      "fields": {
+        "clause-number": "CA-01",
+        "clause-title": "CA-01 · OOB verification: confirm and random values, static OOB",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "On top of device authentication, both sides verify each other against out-of-band (OOB) data: the device sends its confirmation value D_Confirm (M4), the initiator discloses its own random (M5), the device's random returns in M6, and the initiator recomputes D_Confirm with the same HMAC algorithm and compares it with the value received in M4. Matching values prove both sides hold the same OOB secret. Static OOB ships in the product: a 16-byte random value written at production time, made into a QR code to scan or written to an NFC tag to read.",
+        "topics": "oob, out-of-band, 带外, static oob, qr code, nfc, d_confirm, c_confirm, hmac, verification, 二维码, m4, m5, m6"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Key derivation and provisioning data",
+      "fields": {
+        "clause-number": "CA-02",
+        "clause-title": "CA-02 · Key derivation (LTK, SK) and encrypted provisioning data",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "Once the OOB check passes, the initiator derives the long-term key LTK and the session key SK from the shared secret: key_material = HKDF-SHA256(ikm=secret, salt=C_Confirm || D_Confirm). It sends the provisioning data encrypted with SK (Enc(ProvData)) in M7; the device derives the same keys with the same algorithm, decrypts ProvData, and replies ERR_DECRYPT_FAILED in M8 when decryption fails its MIC check.",
+        "topics": "key derivation, hkdf, sha256, ltk, sk, session key, provdata, enc, m7, m8, err_decrypt_failed, mic, 密钥派生"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Zigbee execution unit NWK Key pre-transfer",
+      "fields": {
+        "clause-number": "CA-03",
+        "clause-title": "CA-03 · Zigbee execution unit and bridge unit (TC) before the NWK Key transfer",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The interface covering the exchange between a Zigbee execution unit waiting to join and the bridge unit (TC), run before the NWK Key is transferred: the network key reaches the joining unit only over this established exchange.",
+        "topics": "zigbee, nwk key, bridge unit, tc, execution unit, key transfer, 执行单元"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     }
