@@ -660,19 +660,21 @@ async function handleAuthMe(request, env) {
 
 async function handleLogout(request, env) {
   const token = readCookie(request, SESSION_COOKIE);
+  const clearHeaders = { "Set-Cookie": [clearedCookie(SESSION_COOKIE, true), clearedCookie(SESSION_HINT_COOKIE, false)] };
   if (token) {
     try {
       await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(await sha256Hex(token)).run();
     } catch (error) {
       console.warn(`session-delete-failed: ${error?.message ?? error}`);
     }
-  }
-  const clearHeaders = { "Set-Cookie": [clearedCookie(SESSION_COOKIE, true), clearedCookie(SESSION_HINT_COOKIE, false)] };
-  // The page's fetch sign-out (it marks itself x-requested-with: fetch) keeps
-  // its JSON answer; a browser navigation lands on the home page signed out.
-  const isFetch = (request.headers.get("x-requested-with") ?? "").toLowerCase() === "fetch";
-  if (!isFetch) {
-    return new Response(null, { status: 303, headers: { Location: "/", ...clearHeaders } });
+    // The page's fetch sign-out (it marks itself x-requested-with: fetch) keeps
+    // its JSON answer; a browser navigation with a session cookie lands on the
+    // home page signed out. A tokenless call (no session to end) answers JSON
+    // in place — a redirect to / would 500 in an assets-less environment.
+    const isFetch = (request.headers.get("x-requested-with") ?? "").toLowerCase() === "fetch";
+    if (!isFetch) {
+      return new Response(null, { status: 303, headers: { Location: "/", ...clearHeaders } });
+    }
   }
   return json({ ok: true, signed_in: false }, 200, clearHeaders);
 }
