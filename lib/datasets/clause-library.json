@@ -54,9 +54,9 @@
         "clause-number": "IF-02",
         "clause-title": "IF-02 · Association and binding",
         "part": "Part 1 · Local Area Network Access Requirements",
-        "describes": "The association procedure between a management-layer product and an execution-layer product: how binding is requested, confirmed and recorded so both sides agree on the relationship.",
-        "subclauses": "Association request; user confirmation; association record",
-        "topics": "association, binding, pairing"
+        "describes": "The association procedure between a management-layer product and an execution-layer product: how binding is requested, confirmed and recorded so both sides agree on the relationship. The M1–M6 exchange carries ephemeral keys (C_PubKey, D_PubKey), the ECDH shared secret, device-certificate verification (root → intermediate → device, VendorID check), the C_Confirm and D_Confirm HMAC-SHA256 confirm values, OOB verification with a dynamic 6-byte ASCII PIN (ERR_OOB_MISMATCH invalidates it), and a delivery stage that derives LTK and SK and sends TLV8 provision data encrypted with AES-128-CCM under SK, nonce 0x43 || 0x00[11].",
+  "subclauses": "Association request; user confirmation; association record",
+  "topics": "association, binding, pairing, M1, M2, M3, M4, M5, M6, ECDH, C_Confirm, D_Confirm, OOB, PIN, TLV8, ERR_OOB_MISMATCH, AES-128-CCM, LTK, provision data"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },

@@ -36,7 +36,7 @@
      {
       "cells": [
        "System architecture",
-       "Three logical layers of units that divide discovery, control and execution responsibilities on the home network."
+       "Three layers — the cloud service layer, the management layer and the execution layer — divide discovery, control and execution responsibilities. Figure 6-1 of the draft draws the system architecture and the logical units of each layer; Chapter 6 turns them into interface duties."
       ]
      },
      {
@@ -154,6 +154,104 @@
      ["SEQ", "The sequence number the acknowledgement refers to"],
      ["Length", "Must be 0"],
      ["Total", "4 bytes"]
+    ]
+   }
+  },
+  {
+   "id": "association-flow",
+   "title": "Configuration association · the M1–M6 exchange, OOB verification and delivery",
+   "body": "Configuration association runs between an initiator (the management-layer configuration unit) and a receiver (the execution-layer device) as a six-message exchange, M1 to M6. Device authentication comes first; on top of it, the OOB verification phase has both sides check each other's confirmation values and random values against the shared out-of-band (OOB) data, proving that each side holds the same OOB data. Once the confirm values verify, a delivery stage provisions the association information.",
+   "items": [
+    {
+     "title": "M1 and M2 · keys and certificates",
+     "body": "The initiator opens with M1, carrying its public key C_PubKey. The receiver generates a temporary public–private key pair (D_PubKey, D_PrivKey), derives the shared secret secret = ECDH(pk=C_PubKey, sk=D_PrivKey), and signs the exchange with the device certificate's private key. After receiving M2, the initiator verifies the certificate chain — root certificate, intermediate certificate, then device certificate — and the VendorID in the device certificate."
+    },
+    {
+     "title": "An error code ends the flow",
+     "body": "An M2 whose ErrorCode is not 0x00 terminates the association at once — for instance ERR_CERT_NOT_FOUND, when the certificate the initiator needs cannot be found, along with the other M2 error codes the draft defines. The initiator does not proceed to M3."
+    },
+    {
+     "title": "Confirm values (M3 and M4)",
+     "body": "The initiator generates a 16-byte random number C_Random and computes C_Confirm = HMAC-SHA256(k=secret, x=\"c\" || C_Random || OOB)[16:31], sent as M3. After receiving M3, the receiver generates a 16-byte random number D_Random and computes D_Confirm = HMAC-SHA256(k=secret, x=\"d\" || D_Random || OOB)[16:31], sent as M4."
+    },
+    {
+     "title": "M4 to M5 · reveal the random",
+     "body": "On receiving M4 (D_Confirm), the initiator sends M5, publishing its own random number C_Random so the receiver can check the confirm value it stored from M3."
+    },
+    {
+     "title": "The receiver checks C_Confirm (M6)",
+     "body": "After receiving M5, the receiver recomputes C_Confirm from C_Random with the same HMAC algorithm and compares it against the stored value. When the check fails, M6 returns the error code."
+    },
+    {
+     "title": "Dynamic OOB · the PIN",
+     "body": "In the dynamic OOB mode, the configuration unit generates a 6-digit random number, converts it per ASCII into a 6-byte PIN, and synchronizes it out of band with the receiver: OOB[16] = PIN[6]."
+    },
+    {
+     "title": "A failure invalidates the OOB",
+     "body": "When the OOB check fails with ERR_OOB_MISMATCH, the current dynamic OOB is invalidated. A further attempt must generate a new PIN and synchronize it again — the failed value is never retried."
+    },
+    {
+     "title": "Delivery · LTK, SK and encrypted provision data",
+     "body": "In the delivery stage, both sides derive the long-term key LTK and the session key SK from the shared secret. The initiator builds the association information (provision data) out of multiple TLV8 structures — the TLV8 data definition sits in the draft's interface parameters — and encrypts it as Enc(ProvData) = AES128-CCM-Enc(k=SK, n=0x43 || 0x00[11], m=provision data), sending it to the receiver under SK."
+    }
+   ],
+   "table": {
+    "caption": "The association exchange, message by message",
+    "columns": [
+     "Message",
+     "Direction",
+     "What it carries"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "M1",
+       "Initiator → receiver",
+       "C_PubKey, the initiator's public key"
+      ]
+     },
+     {
+      "cells": [
+       "M2",
+       "Receiver → initiator",
+       "D_PubKey, the device certificate chain and signature, ErrorCode (0x00 on success)"
+      ]
+     },
+     {
+      "cells": [
+       "M3",
+       "Initiator → receiver",
+       "C_Confirm = HMAC-SHA256(k=secret, x=\"c\" || C_Random || OOB)[16:31]"
+      ]
+     },
+     {
+      "cells": [
+       "M4",
+       "Receiver → initiator",
+       "D_Confirm = HMAC-SHA256(k=secret, x=\"d\" || D_Random || OOB)[16:31]"
+      ]
+     },
+     {
+      "cells": [
+       "M5",
+       "Initiator → receiver",
+       "C_Random, revealed for the receiver's check"
+      ]
+     },
+     {
+      "cells": [
+       "M6",
+       "Receiver → initiator",
+       "The result — an error code such as ERR_OOB_MISMATCH when a check failed"
+      ]
+     },
+     {
+      "cells": [
+       "Delivery",
+       "Initiator → receiver",
+       "Provision data as TLV8 structures, AES-128-CCM encrypted under SK, nonce 0x43 || 0x00[11]"
+      ]
+     }
     ]
    }
   },
