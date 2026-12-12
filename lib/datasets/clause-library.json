@@ -1,7 +1,7 @@
 {
   "collection": "clause-library",
   "observedAt": "2026-12-12T00:00:00.000Z",
-  "recordCount": 43,
+  "recordCount": 58,
   "records": [
     {
       "name": "Scope",
@@ -10,7 +10,7 @@
         "clause-title": "Scope",
         "part": "Part 1 · Local Area Network Access Requirements",
         "describes": "Sets out what Draft Part 1 covers: the requirements a smart home product must meet to be discovered, associated and interconnected over a local area network.",
-        "topics": "scope, lan, coverage"
+        "topics": "scope, lan, coverage, 范围, 范围和排除"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
@@ -176,7 +176,7 @@
         "part": "Part 1 · Local Area Network Access Requirements",
         "describes": "The interface function, parameters and flow for discovering a device in NS-WLAN STA mode during provisioning: once the device has received the credentials it joins the home network and announces itself, so the configuration unit can confirm the join and finish provisioning.",
         "subclauses": "Interface function; interface parameters; flow diagram",
-        "topics": "ns-wlan, sta discovery, sta mode, provisioning, station mode, STA发现"
+        "topics": "ns-wlan, sta discovery, sta mode, provisioning, station mode, STA发现, NS-WLAN STA发现, 接口功能, 接口功能说明, interface function"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
@@ -199,6 +199,180 @@
         "part": "Part 1 · Local Area Network Access Requirements",
         "describes": "How the draft's provisioning methods fit together: directed scanning through a proxy unit, NS-WLAN AP and STA discovery, and the auxiliary provisioning hotspot — what each method is for and when a configuration unit uses it.",
         "topics": "provisioning methods, method description, onboarding, network configuration, 配网, 方法说明"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Abbreviations",
+      "fields": {
+        "clause-number": "AB-01",
+        "clause-title": "AB-01 · Abbreviations",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The draft's abbreviations list: each short form used across the draft's chapters with its expansion, collected in one place so the clause text — NS-WLAN discovery modes, ACK frames, provisioning terms — can be read without hunting for definitions.",
+        "topics": "abbreviations, acronyms, 缩略语, terms, short forms"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Basic principles",
+      "fields": {
+        "clause-number": "GP-01",
+        "clause-title": "GP-01 · Basic principles",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The draft's basic-principles chapter: the design rules the rest of the standard is built on — openness, completeness, compatibility and reliability, one principle each — written so every later interface and requirement chapter can be traced back to them. The draft carries the working note that this chapter is being consolidated once the interface chapters (6 to 8) settle.",
+        "subclauses": "Openness; completeness; compatibility; reliability",
+        "topics": "basic principles, principles, 基本原则, 开放性, 完备性, 兼容性, 可靠性, design rules"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Openness principle",
+      "fields": {
+        "clause-number": "GP-02",
+        "clause-title": "GP-02 · Openness",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The openness principle of the basic-principles chapter: the interconnection system is open to any product that implements the standard's discovery, association, command and thing-model requirements, whatever vendor makes it — the published interfaces and data formats, not a vendor's private protocol, are what a product meets to interoperate.",
+        "topics": "openness, 开放性, basic principles, interoperability, vendor neutral"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Completeness principle",
+      "fields": {
+        "clause-number": "GP-03",
+        "clause-title": "GP-03 · Completeness",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The completeness principle of the basic-principles chapter: the requirement set a product implements is carried complete inside the standard — discovery, association, interfaces, commands, thing model and security — so an implementation does not depend on undocumented behaviour to interconnect.",
+        "topics": "completeness, 完备性, basic principles, requirement set"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Compatibility principle",
+      "fields": {
+        "clause-number": "GP-04",
+        "clause-title": "GP-04 · Compatibility",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The compatibility principle of the basic-principles chapter: interconnection is defined so products from different vendors, and products implementing different stages of the standard's evolution, work together — established interconnection behaviour is what later versions build on, not break. Like the whole principles chapter it is marked as pending consolidation in the draft.",
+        "topics": "compatibility, 兼容性, coexistence, basic principles, versioning"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Reliability principle",
+      "fields": {
+        "clause-number": "GP-05",
+        "clause-title": "GP-05 · Reliability",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The reliability principle of the basic-principles chapter: interconnection behaviour must keep working under the imperfect conditions of a real home network — command delivery, status reporting and session recovery after a network drop. The interface chapters' session management, acknowledgement and retransmission mechanisms are the draft's answer to this principle.",
+        "topics": "reliability, 可靠性, basic principles, reconnection, robustness"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Management layer",
+      "fields": {
+        "clause-number": "AR-01",
+        "clause-title": "AR-01 · Management layer",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The management layer of the interconnection architecture. It carries three logical units — the configuration unit, the proxy unit and the control unit — and the draft's table 6-2 gives each logical unit's function. The library's IF-10, IF-08 and IF-11/IF-12 entries walk the interfaces these units call during provisioning and proxy access.",
+        "subclauses": "Configuration unit; proxy unit; control unit; logical-unit functions in table 6-2",
+        "topics": "management layer, 管理层, configuration unit, proxy unit, control unit, 配置单元, 代理单元, 控制单元, table 6-2, logical units, architecture"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Cloud service layer",
+      "fields": {
+        "clause-number": "AR-02",
+        "clause-title": "AR-02 · Cloud service layer",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The cloud service layer of the interconnection architecture: the layer above the local network that carries cloud-side interconnection services. The security specification's data rules govern anything that flows through it — what users are told, what they authorize, and how sensitive data is handled before it may reach a cloud platform.",
+        "topics": "cloud service layer, 云服务层, cloud, architecture, layer, remote access"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Security session layer",
+      "fields": {
+        "clause-number": "AR-03",
+        "clause-title": "AR-03 · Security session layer",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The security session layer of the interconnection protocol architecture: the layer that establishes and maintains the secured session between a management-layer product and an execution-layer product, so interconnection commands travel inside an encrypted channel rather than in the clear — the channel the draft's transport security requirements protect.",
+        "subclauses": "Session establishment; session maintenance; protected channel",
+        "topics": "security session layer, 安全会话层, session, encryption, architecture, layer"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Application transport layer",
+      "fields": {
+        "clause-number": "AR-04",
+        "clause-title": "AR-04 · Application transport layer",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The application transport layer of the interconnection protocol architecture: the layer that carries the application messages between products — discovery announcements, interconnection commands, status reports — as frames, and where the draft's acknowledgement and retransmission rules apply so a frame lost on the LAN is recovered rather than dropped.",
+        "subclauses": "Frame format; message carriage; acknowledgement and retransmission",
+        "topics": "application transport layer, 应用传输层, transport, frames, ack, retransmission, architecture"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Interface requirements",
+      "fields": {
+        "clause-number": "IN-01",
+        "clause-title": "IN-01 · Interface requirements",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The draft's interface-requirements chapter: for each interface in the standard, the requirements a product must meet — opening with product discovery and the discovery of IP-based execution units, before the paired-interface definitions between logical units that chapters 6 to 8 carry.",
+        "subclauses": "Product discovery; discovery of IP-based execution units; paired interface requirements",
+        "topics": "interface requirements, 接口要求, product discovery, 产品发现, ip execution unit discovery, 基于IP协议的执行单元发现, interfaces"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "IP-based execution unit discovery",
+      "fields": {
+        "clause-number": "IN-02",
+        "clause-title": "IN-02 · Discovery of IP-based execution units",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "How an IP-based execution unit is discovered on the LAN, as the interface-requirements chapter's first discovery case: the unit announces itself over IP so a management-layer product can find it, before association and control begin. Non-IP products reach the same system through a bridge or proxy unit instead.",
+        "subclauses": "Announcement over IP; discovery by a management-layer product; relation to bridge and proxy access",
+        "topics": "ip-based execution unit discovery, 基于IP协议的执行单元发现, ip execution unit, product discovery, 产品发现, discovery, lan"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Interface list",
+      "fields": {
+        "clause-number": "AR-05",
+        "clause-title": "AR-05 · Interface list",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The draft's list of the interfaces the standard involves, given in table 6-4: one row per interface with the logical units at each end and what the interface does. The library's IF-01 to IF-14 entries interpret the LAN-access interfaces of that list, one entry per interface.",
+        "subclauses": "One row per interface; logical units at each end; interface function",
+        "topics": "interface list, 接口列表, table 6-4, interfaces, logical units"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Interface matrix",
+      "fields": {
+        "clause-number": "AR-06",
+        "clause-title": "AR-06 · Interface matrix",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The draft's interface matrix for the smart-home interconnection architecture: which pairs of logical units must implement an interface connection between them, given in table 6-5. The concrete definition of each interface in the matrix is given in the standard's chapter 8, which the library covers through its interface entries.",
+        "subclauses": "Logical-unit pairs; required interface connections; concrete definitions in chapter 8",
+        "topics": "interface matrix, 接口矩阵, table 6-5, chapter 8, logical units, architecture, interface connection"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Acknowledgement and retransmission",
+      "fields": {
+        "clause-number": "FR-01",
+        "clause-title": "FR-01 · Acknowledgement and retransmission",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The draft's acknowledgement and retransmission rules on the application transport layer: the acknowledgement frame (frame type 11) is a pure control frame made of three fields — Flag, SEQ and Length — 4 bytes in total, with Length set to 0: the ACK carries no business data. Frames the sender receives no acknowledgement for are retransmitted, so a command lost on the LAN is recovered instead of silently dropped.",
+        "subclauses": "ACK frame — frame type 11; fields Flag, SEQ, Length; total 4 bytes; Length = 0, no business data; retransmission of unacknowledged frames",
+        "topics": "ack, acknowledgement, retransmission, frame type 11, flag, seq, length, control frame, 确认与重传, 确认帧, 控制帧, reliability"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
