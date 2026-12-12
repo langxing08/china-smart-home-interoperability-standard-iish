@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { onceInSession, sendFunnelEvent } from "@/lib/funnel";
+import { track } from "@/lib/shipsite-events";
 
 export type ClauseRecord = {
   name: string;
@@ -126,11 +127,24 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
     sendFunnelEvent("clause_search", { tool: "clause-finder", results: rows.length });
   }, [showResults, submitted, rows]);
 
+  // Measurement: the run completes at the moment the tool gives its result —
+  // a result list or a defined empty state both count — through the site's one
+  // event helper (track, lib/shipsite-events.ts), never on page load. An empty
+  // submit (the hint path) never reaches here: submitted stays "" and no run
+  // started.
+  useEffect(() => {
+    if (!submitted || searching) return;
+    track("task_complete", { tool: "clause-finder", results: rows.length });
+  }, [submitted, searching, rows]);
+
   function runSearch(q: string) {
     if (timer.current) clearTimeout(timer.current);
     // Funnel step "used tool": every non-empty submit counts, whether or not
     // results come back — a 0-result submit is still a visitor using the tool.
     sendFunnelEvent("search_submitted", { tool: "clause-finder", query: q.slice(0, 120) });
+    // Measurement: the run starts the moment the visitor starts the tool (this
+    // submit), through the site's one event helper (track) — never on page load.
+    track("task_start", { tool: "clause-finder" });
     setSearching(true);
     timer.current = setTimeout(() => {
       setSubmitted(q);

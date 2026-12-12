@@ -1,7 +1,7 @@
 {
   "collection": "clause-library",
   "observedAt": "2026-12-12T00:00:00.000Z",
-  "recordCount": 65,
+  "recordCount": 95,
   "records": [
     {
       "name": "Scope",
@@ -342,6 +342,336 @@
         "part": "Part 4 · Thing Model",
         "describes": "Annex C of the draft: how thing-model messages are encoded on the wire following RFC 8949 — major types, key-name dictionary, UTF-8 and deterministic encoding.",
         "topics": "cbor, encoding, rfc 8949, wire format"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Feature sets",
+      "fields": {
+        "clause-number": "Table 1",
+        "clause-title": "Table 1 · What a feature set is",
+        "part": "Part 4 · Thing Model",
+        "describes": "A feature set (功能集) is a collection of interrelated function units. The draft defines the feature-set specification in Table 1.",
+        "topics": "feature set, 功能集, definition, function units, table 1"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Properties",
+      "fields": {
+        "clause-number": "Table 2",
+        "clause-title": "Table 2 · Property specification",
+        "part": "Part 4 · Thing Model",
+        "describes": "A property represents one persistent quality or state of a product, and supports read, write and report operations. Table 2 defines the property specification.",
+        "topics": "property, 属性, read, write, report, state, table 2"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Methods",
+      "fields": {
+        "clause-number": "Table 3",
+        "clause-title": "Table 3 · Method specification",
+        "part": "Part 4 · Thing Model",
+        "describes": "A method represents a transient operation of one kind: it executes only through a method call. Table 3 defines the method specification.",
+        "topics": "method, 方法, operation, method call, table 3"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Events",
+      "fields": {
+        "clause-number": "Table 4",
+        "clause-title": "Table 4 · Event specification",
+        "part": "Part 4 · Thing Model",
+        "describes": "An event is a transient signal raised when a state changes, reported one-way by the product. Table 4 defines the event specification.",
+        "topics": "event, 事件, transient signal, state change, report, table 4"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Data formats",
+      "fields": {
+        "clause-number": "Table 5",
+        "clause-title": "Table 5 · Data format (format) definitions",
+        "part": "Part 4 · Thing Model",
+        "describes": "The data format (format) definition: Table 5 of the draft lists the formats a thing-model property, method parameter or event payload may declare.",
+        "topics": "format, data format, 数据格式, definition, table 5"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Units",
+      "fields": {
+        "clause-number": "Table 6",
+        "clause-title": "Table 6 · Common unit (unit) definitions",
+        "part": "Part 4 · Thing Model",
+        "describes": "The common units: Table 6 of the draft defines the unit (单位) values a thing-model property may declare, so two vendors' devices report the same quantity the same way.",
+        "topics": "unit, 单位, units, definition, table 6"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Module definition",
+      "fields": {
+        "clause-number": "Table 9",
+        "clause-title": "Tables 9-10 · Module definition",
+        "part": "Part 4 · Thing Model",
+        "describes": "For a complex product type whose feature sets are divided into modules, the thing-model dataset carries module information: the module entry names the list of feature sets the module contains (Table 9). Table 10 gives the fan light module as a naming example.",
+        "topics": "module, 模块, module definition, fan light, 风扇灯, table 9, table 10"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "General feature-set types",
+      "fields": {
+        "clause-number": "Table A.1",
+        "clause-title": "Table A.1 · General feature-set types",
+        "part": "Part 4 · Thing Model",
+        "describes": "How the general feature sets work: a general feature set (see Table A.1) sits under more than one product category, and its CID for a category follows that category's definition. The DeviceInfo feature set is included by every category, so its feature-set CID is 1 for all categories, and the PIDs beneath it are numbered in the order the definition gives them.",
+        "topics": "general feature set, 通用功能集, CID, PID, DeviceInfo, category, table a.1"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Thing model general requirement",
+      "fields": {
+        "clause-number": "General requirements",
+        "clause-title": "General requirement · Describe the product as a thing-model dataset",
+        "part": "Part 4 · Thing Model",
+        "describes": "The draft's general requirement: a smart home product shall describe its own feature sets, properties, methods and events through a thing-model dataset.",
+        "topics": "general requirements, 一般要求, thing model, dataset, feature set, property, method, event"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Floor heating feature set",
+      "fields": {
+        "clause-number": "A.01",
+        "clause-title": "A.01 · Floor heating feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (地暖功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "floor heating, 地暖, heating, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Household bathroom electric heater feature set",
+      "fields": {
+        "clause-number": "A.02",
+        "clause-title": "A.02 · Household bathroom electric heater feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (家用浴室电加热器功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "bathroom electric heater, 浴室电加热器, heater, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Household indoor electric heater feature set",
+      "fields": {
+        "clause-number": "A.03",
+        "clause-title": "A.03 · Household indoor electric heater feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (家用室内电加热器功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "indoor electric heater, 室内电加热器, heater, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Electric kettle feature set",
+      "fields": {
+        "clause-number": "A.04",
+        "clause-title": "A.04 · Electric kettle feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (电水壶（瓶）功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "electric kettle, 电水壶, kettle, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Coffee machine feature set",
+      "fields": {
+        "clause-number": "A.05",
+        "clause-title": "A.05 · Coffee machine feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (咖啡机功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "coffee machine, 咖啡机, coffee maker, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Water dispenser feature set",
+      "fields": {
+        "clause-number": "A.06",
+        "clause-title": "A.06 · Water dispenser feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (饮水机功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "water dispenser, 饮水机, dispenser, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Heat pump water heater feature set",
+      "fields": {
+        "clause-number": "A.07",
+        "clause-title": "A.07 · Heat pump water heater feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (热泵热水器功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "heat pump water heater, 热泵热水器, water heater, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Electric water heater feature set",
+      "fields": {
+        "clause-number": "A.08",
+        "clause-title": "A.08 · Electric water heater feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (电热水器功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "electric water heater, 电热水器, water heater, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Food waste disposer feature set",
+      "fields": {
+        "clause-number": "A.09",
+        "clause-title": "A.09 · Food waste disposer feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (废弃食物处理机功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "food waste disposer, 废弃食物处理机, disposer, garbage disposal, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Electric rice cooker feature set",
+      "fields": {
+        "clause-number": "A.10",
+        "clause-title": "A.10 · Electric rice cooker feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (电饭锅（煲）功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "rice cooker, 电饭锅, 电饭煲, cooker, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Electric griddle feature set",
+      "fields": {
+        "clause-number": "A.11",
+        "clause-title": "A.11 · Electric griddle feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (煎烤机功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "griddle, 煎烤机, baking, grill, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Electric stove feature set",
+      "fields": {
+        "clause-number": "A.12",
+        "clause-title": "A.12 · Electric stove feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (电灶台功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "electric stove, 电灶台, cooktop, hob, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Disinfection cabinet feature set",
+      "fields": {
+        "clause-number": "A.13",
+        "clause-title": "A.13 · Disinfection cabinet feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (消毒柜功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "disinfection cabinet, 消毒柜, sterilizer, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Food processor feature set",
+      "fields": {
+        "clause-number": "A.14",
+        "clause-title": "A.14 · Food processor feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (料理机功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "food processor, 料理机, blender, mixer, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Induction cooker feature set",
+      "fields": {
+        "clause-number": "A.15",
+        "clause-title": "A.15 · Induction cooker feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (电磁灶功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "induction cooker, 电磁灶, induction hob, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Range hood feature set",
+      "fields": {
+        "clause-number": "A.16",
+        "clause-title": "A.16 · Range hood feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (吸油烟机功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "range hood, 吸油烟机, extractor hood, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Electric pressure cooker feature set",
+      "fields": {
+        "clause-number": "A.17",
+        "clause-title": "A.17 · Electric pressure cooker feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (电压力锅功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "electric pressure cooker, 电压力锅, pressure cooker, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Washing machine feature set (pulsator and drum)",
+      "fields": {
+        "clause-number": "A.18",
+        "clause-title": "A.18 · Washing machine feature set (pulsator and drum)",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (波轮洗衣机、滚筒洗衣机功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "washing machine, 波轮洗衣机, 滚筒洗衣机, pulsator, drum, laundry, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Ice maker feature set",
+      "fields": {
+        "clause-number": "A.19",
+        "clause-title": "A.19 · Ice maker feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (制冰机功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "ice maker, 制冰机, ice machine, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Wine cooler feature set",
+      "fields": {
+        "clause-number": "A.20",
+        "clause-title": "A.20 · Wine cooler feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (葡萄酒冷藏柜功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "wine cooler, 葡萄酒冷藏柜, wine cabinet, feature set, appendix a, category, thing model"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "Refrigerator and freezer feature set",
+      "fields": {
+        "clause-number": "A.21",
+        "clause-title": "A.21 · Refrigerator and freezer feature set",
+        "part": "Part 4 · Thing Model",
+        "describes": "Appendix A of the draft (冷藏箱、冷冻箱、冷藏冷冻箱、冷柜功能集): the feature-set catalogue for this product category. Each category declares its feature sets with a CID, and the properties, methods and events beneath each feature set; the DeviceInfo general feature set (CID 1) is included by every category. This entry carries the catalogue's place in the draft — the officially published text remains the draft basis.",
+        "topics": "refrigerator, freezer, 冷藏箱, 冷冻箱, 冷藏冷冻箱, 冷柜, fridge, feature set, appendix a, category, thing model"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
     },
