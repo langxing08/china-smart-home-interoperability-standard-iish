@@ -71,6 +71,26 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
           </Cards>
         </Section>
       );
+    case "sources":
+      return (
+        <Section id={section.id} title={section.title} lead={section.body} band>
+          {section.items?.length ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead><tr><th scope="col">Source</th><th scope="col">What it is checked against</th></tr></thead>
+                <tbody>
+                  {section.items.map((item) => (
+                    <tr key={item.title}>
+                      <th scope="row">{item.title}</th>
+                      <td><InlineText text={item.body} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </Section>
+      );
     default:
       return (
         <Section id={section.id} title={section.title} lead={section.body}>
