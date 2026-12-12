@@ -1,7 +1,7 @@
 {
   "collection": "clause-library",
   "observedAt": "2026-12-12T00:00:00.000Z",
-  "recordCount": 65,
+  "recordCount": 77,
   "records": [
     {
       "name": "Scope",
@@ -735,6 +735,147 @@
         "topics": "zigbee, nwk key, bridge unit, tc, execution unit, key transfer, 执行单元"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "TH-06 · General requirements of the thing model",
+      "fields": {
+        "clause-number": "TH-06",
+        "clause-title": "General requirements of the thing model",
+        "part": "Part 4 · Thing Model",
+        "subclauses": "Thing-model dataset; overview (Figure 1); identifier layout (Figure 2)",
+        "describes": "The draft's general requirement: a smart home product shall describe its own function set, properties, methods and events through the thing-model dataset, so the management layer can read a product's full capability set from the dataset alone. The thing model consists of an identifier and function sets (Figure 1); the identifier lays out 1 byte of standard version code, 3 bytes of vendor code, 1 byte of product type code, 1 byte of product major-category code, 1 byte of product minor-category code and vendor-defined code, and its total length shall not exceed 32 bytes (Figure 2).",
+        "topics": "general requirements, thing-model dataset, identifier, standard version code, vendor code, product type code, major category, minor category, 总则, 标识, 概述"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "TH-07 · Function sets (Table 1)",
+      "fields": {
+        "clause-number": "TH-07",
+        "clause-title": "Function sets (Table 1)",
+        "part": "Part 4 · Thing Model",
+        "subclauses": "Function-set definition; composition requirements",
+        "describes": "A function set is a collection of mutually related function units, defined in the draft's Table 1. A function set shall consist of properties, methods and/or events, and the requirements that follow the definition state what each of those elements must declare.",
+        "topics": "function set, Table 1, function units, properties, methods, events, 功能集"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "TH-08 · Properties (Table 2)",
+      "fields": {
+        "clause-number": "TH-08",
+        "clause-title": "Properties (Table 2)",
+        "part": "Part 4 · Thing Model",
+        "describes": "A property is a persistent nature or state of the product, supporting read, write and report operations; the draft defines the property in Table 2.",
+        "topics": "property, Table 2, read, write, report, persistent state, 属性"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "TH-09 · Methods (Table 3)",
+      "fields": {
+        "clause-number": "TH-09",
+        "clause-title": "Methods (Table 3)",
+        "part": "Part 4 · Thing Model",
+        "describes": "A method is an instantaneous operation, executed only via method invocation; the draft defines the method in Table 3.",
+        "topics": "method, Table 3, method invocation, instantaneous operation, 方法"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "TH-10 · Events (Table 4)",
+      "fields": {
+        "clause-number": "TH-10",
+        "clause-title": "Events (Table 4)",
+        "part": "Part 4 · Thing Model",
+        "describes": "An event is an instantaneous signal emitted when a state changes, reported by the product one-way; the draft defines the event in Table 4.",
+        "topics": "event, Table 4, state change, one-way report, instantaneous signal, 事件"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "TH-11 · Common function-set types (Annex A, Table A.1)",
+      "fields": {
+        "clause-number": "TH-11",
+        "clause-title": "Common function-set types (Annex A, Table A.1)",
+        "part": "Part 4 · Thing Model",
+        "subclauses": "Common function sets; category CIDs; DeviceInfo",
+        "describes": "Common function sets (Table A.1) appear under different product categories, each with its own function-set CID per the category definitions. DeviceInfo is included in every category, so its function-set CID is 1 for all categories, and its property PIDs encode in definition order.",
+        "topics": "common function sets, Table A.1, CID, DeviceInfo, product category, 公共功能集"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "TH-12 · Module-divided function sets (Tables 9 and 10)",
+      "fields": {
+        "clause-number": "TH-12",
+        "clause-title": "Module-divided function sets (Tables 9 and 10)",
+        "part": "Part 4 · Thing Model",
+        "subclauses": "Module info; fan-light module naming example",
+        "describes": "For complex types that need module-divided function sets, the thing-model dataset shall include module info listing the function sets in the module (Table 9); the fan-light module naming example in Table 10 shows how a module is named.",
+        "topics": "module, Table 9, Table 10, fan light module, module-divided function sets, 模块"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
+    },
+    {
+      "name": "TM-05 · Bridge unit and BLE product association flow",
+      "fields": {
+        "clause-number": "TM-05",
+        "clause-title": "Bridge unit and BLE product association flow",
+        "part": "Part 2 · Local Area Network Access Test Methods",
+        "subclauses": "Interface purpose",
+        "describes": "Bridge-interface test item. Interface purpose: establishes the association flow between a bridge unit and a BLE product, so the BLE execution unit and the bridge unit complete association before further configuration is exchanged.",
+        "topics": "bridge unit, BLE, association flow, interface purpose, test item, 桥单元"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "TM-06 · Bridge unit and SLE product association flow",
+      "fields": {
+        "clause-number": "TM-06",
+        "clause-title": "Bridge unit and SLE product association flow",
+        "part": "Part 2 · Local Area Network Access Test Methods",
+        "subclauses": "Interface purpose",
+        "describes": "Bridge-interface test item. Interface purpose: establishes the association flow between a bridge unit and an SLE product, so the SLE execution unit and the bridge unit complete association before further configuration is exchanged.",
+        "topics": "bridge unit, SLE, association flow, interface purpose, test item, 桥单元"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "TM-07 · Scene join tests",
+      "fields": {
+        "clause-number": "TM-07",
+        "clause-title": "Scene join tests",
+        "part": "Part 2 · Local Area Network Access Test Methods",
+        "subclauses": "Join via bridge; direct join; resource-full rejection (0x02); second scene; result capture and parsing",
+        "describes": "How the join-scene flow is tested. The configuration unit as DUT assigns a globally unique 8-byte scene_id, prepares the execution unit's target-state parameters (scene_payload), sets T_report_window and transition_time, and sends the join-scene request by unicast — directly to IP or non-IP direct execution units, or through the bridge unit to non-IP non-direct execution units, where the bridge validates dev_list, forwards the request, persists the scene configuration and aggregates the subnet devices' results for reporting. An execution unit whose scene resources are full rejects the request with error status 0x02 (insufficient scene resources); a unit that has joined one scene and has resources left joins a second scene and answers each scene's activation command separately. The DUT's join-scene result report is read from the packets StdD captures and parsed field by field per Part 1 clause 8.17.1.4; a worked example tests the DUT as an IP execution unit responding to a join-scene request.",
+        "topics": "scene join, 加入场景, scene_id, scene_payload, T_report_window, transition_time, dev_list, 0x02, 8.17.1.4, bridge unit, StdD"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "TM-08 · Scene exit tests",
+      "fields": {
+        "clause-number": "TM-08",
+        "clause-title": "Scene exit tests",
+        "part": "Part 2 · Local Area Network Access Test Methods",
+        "subclauses": "Exit via bridge; direct exit; exit result report (OpCode 0x53); post-exit activation silence",
+        "describes": "How the exit-scene flow is tested. The configuration unit sends the exit-scene request by unicast: directly to IP or non-IP direct execution units, which delete their local scene configuration, report the exit result and afterwards no longer respond to that scene's activation command; or through the bridge unit to non-IP non-direct execution units, where the bridge forwards the request, aggregates the subnet devices' results and deletes its local scene member record. StdD reports the exit-scene result within the [0, T_report_window] time window by unicast (OpCode=0x53), carrying scene_id and result_list with status=0x00, and the DUT verifies the report delay stays within the window.",
+        "topics": "scene exit, 退出场景, OpCode 0x53, result_list, status 0x00, T_report_window, scene member list, bridge unit, StdD"
+      },
+      "sourceUrl": "/clauses/"
+    },
+    {
+      "name": "TM-09 · Group management tests",
+      "fields": {
+        "clause-number": "TM-09",
+        "clause-title": "Group management tests",
+        "part": "Part 2 · Local Area Network Access Test Methods",
+        "subclauses": "Disband group (OpCode 0x41); exit-group result (OpCode 0x40); query joined groups; multicast T_report_window update; group control reporting",
+        "describes": "How group membership is tested. The configuration unit disbands a group by multicast (OpCode=0x41) encrypted with the GroupKey, carrying Group_Flag=1 and DstDID=GroupID, and aggregates the members' reported disband results; each member deletes its local group configuration (group_id, GroupKey, T_report_window) and reports the exit-group result (OpCode=0x40) carrying group_id and result_list after a random delay within [0, T_report_window], completing the disband when every member responds normally. A query of the groups an execution unit has joined returns the current group count and the full group_id list. A multicast T_report_window update reaches all group members, each of which updates its local T_report_window and reports state with a random delay inside the new window; under group control a member executes the command and reports its device status by unicast with a random delay inside [0, T_report_window].",
+        "topics": "disband group, 解散组, OpCode 0x41, OpCode 0x40, GroupKey, Group_Flag, DstDID, group_id, result_list, T_report_window, query groups, 组播, 组控"
+      },
+      "sourceUrl": "/clauses/"
     }
   ]
 }
