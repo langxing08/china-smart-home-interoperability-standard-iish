@@ -20,6 +20,15 @@
       "id": "what-it-is",
       "title": "What the standard actually requires",
       "body": "Strip away the document numbers and the standard asks four things of a device.",
+      "table": {
+        "columns": ["The four requirements", "Where the drafts fix them"],
+        "rows": [
+          ["Join the home network by the rules", "Draft Part 1 — discovery, pairing, permissions, sessions, upgrades"],
+          ["Speak the shared commands", "Part 3's public instruction set — the same verbs per category"],
+          ["Describe yourself in the thing model", "Part 4 — machine-readable identifier, properties, formats"],
+          ["Meet the security floor", "Part 5 — access, credential, transport and privacy requirements, each with a test method"]
+        ]
+      },
       "steps": [
         {
           "title": "Join the home network by the rules",
@@ -48,6 +57,14 @@
       "id": "reading-order",
       "title": "How to read the standard without drowning",
       "body": "Three passes cover most teams' needs.",
+      "table": {
+        "columns": ["Pass", "What you read", "Why"],
+        "rows": [
+          ["One: your category", "Thing model rows and instruction-set clauses", "80 percent of your design input"],
+          ["Two: access and pairing", "Part 1's discovery, association and permission-sharing clauses", "Your device pairs directly with apps or gateways"],
+          ["Three: the tests", "Part 2's test cases", "Finding failures yourself is cheaper than a retest"]
+        ]
+      },
       "items": [
         {
           "title": "Pass one: your category",

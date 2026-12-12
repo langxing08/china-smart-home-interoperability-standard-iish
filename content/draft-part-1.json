@@ -1,103 +1,87 @@
 {
-  "title": "Smart Home LAN Access Requirements: Draft Part 1 Explained",
-  "description": "Draft Part 1 of China's smart home interconnection series, clause group by clause group in English: architecture, discovery, binding, sharing, sessions, OTA and scene management.",
-  "h1": "Smart Home LAN Access Requirements: Draft Part 1, Explained",
-  "heroText": "",
-  "ctas": [],
-  "sections": [
-    {
-      "id": "what-part-1-covers",
-      "title": "What Draft Part 1 covers",
-      "body": "Draft Part 1 defines how a smart home device joins and behaves on the local home network: how it is discovered, how it binds to a controller, how permissions are shared and revoked, and how sessions, updates and scenes work once it is connected. The official series numbering (GB XXXXX) is not assigned yet; this draft specifies the LAN access behaviour devices must implement. Based on draft texts; the officially published text prevails.",
-      "image": {
-        "src": "/images/clause-reading-desk.png",
-        "alt": "A reader working through a standards document at a desk",
-        "credit": "Alexander Suhorucov via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/black-woman-reading-information-of-important-document-6457522/"
-      }
-    },
-    {
-      "id": "clause-groups",
-      "title": "The clause groups",
-      "body": "The draft organizes into eight groups. The clause library interprets each group entry by entry, with the clause number, a short Chinese summary, an English reading, and the check date.",
-      "items": [
-        {
-          "title": "Scope, terms and principles",
-          "body": "Scope and definitions, plus the five basic principles the draft states for LAN access: openness, compatibility, security, scalability and economy."
-        },
-        {
-          "title": "System architecture",
-          "body": "Three logical layers of units that divide discovery, control and execution responsibilities on the home network."
-        },
-        {
-          "title": "LAN communication protocols",
-          "body": "Protocol requirements for each layer, default parameters, and rules for non-directly-connected protocol versions."
-        },
-        {
-          "title": "Product discovery (IF-05 and before)",
-          "body": "Four discovery interfaces plus a QR-code annex (Annex E) for onboarding a product into the home network."
-        },
-        {
-          "title": "Configuration and binding (IF-05)",
-          "body": "Binding flows M1 to M9, key agreement through ECDH then HKDF deriving AES-128-CCM session keys, out-of-band (OOB) setup, exception handling, and association query and removal."
-        },
-        {
-          "title": "Permission sharing and revocation (IF-07)",
-          "body": "Sharing inside and outside the band, proxy scenarios, share copying and transfer, and the data structures of Annex F."
-        },
-        {
-          "title": "Sessions, network and OTA (IF-08 to IF-15)",
-          "body": "Session establishment, heartbeat, network configuration, business interaction, firmware upgrade, clock, bridge function and proxy function interfaces."
-        },
-        {
-          "title": "Group and scene management (IF-16, IF-17)",
-          "body": "Device grouping and scene management interfaces, with the QR-code and data-structure annexes applying here as well."
-        }
-      ],
-      "table": {
-        "caption": "Where each capability lives in Draft Part 1",
-        "columns": [
-          "Capability",
-          "Where in the draft"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Onboard a product into the home network",
-              "Four discovery interfaces plus the QR-code annex (Annex E)"
-            ]
-          },
-          {
-            "cells": [
-              "Bind a device to a controller",
-              "IF-05: binding flows M1 to M9, key agreement through ECDH then HKDF deriving AES-128-CCM session keys, out-of-band (OOB) setup, association query and removal"
-            ]
-          },
-          {
-            "cells": [
-              "Share and revoke permissions",
-              "IF-07: sharing inside and outside the band, proxy scenarios, share copying and transfer, the data structures of Annex F"
-            ]
-          },
-          {
-            "cells": [
-              "Keep sessions alive and update firmware",
-              "IF-08 to IF-15: session establishment, heartbeat, network configuration, business interaction, firmware upgrade, clock, bridge and proxy function interfaces"
-            ]
-          },
-          {
-            "cells": [
-              "Group devices and manage scenes",
-              "IF-16 and IF-17, with the QR-code and data-structure annexes applying here as well"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "testing",
-      "title": "How Part 1 is tested",
-      "body": "Draft Part 2 is the conformance test counterpart to these requirements: it defines the test environment and case suites for discovery, binding, sharing and revocation (more than 80 cases), sessions, heartbeat, network configuration, business interaction, OTA, clock, bridging, proxying, and group and scene management. Reading the two together is how a firmware team turns a requirement into a test plan."
-    }
-  ]
+ "title": "Smart Home LAN Access Requirements: Draft Part 1 Explained",
+ "description": "Draft Part 1 of China's smart home interconnection series, clause group by clause group in English: architecture, discovery, binding, sharing, sessions, OTA and scene management.",
+ "h1": "Smart Home LAN Access Requirements: Draft Part 1, Explained",
+ "heroText": "",
+ "ctas": [],
+ "sections": [
+  {
+   "id": "what-part-1-covers",
+   "title": "What Draft Part 1 covers",
+   "body": "Draft Part 1 defines how a smart home device joins and behaves on the local home network: how it is discovered, how it binds to a controller, how permissions are shared and revoked, and how sessions, updates and scenes work once it is connected. The official series numbering (GB XXXXX) is not assigned yet; this draft specifies the LAN access behaviour devices must implement. Based on draft texts; the officially published text prevails.",
+   "image": {
+    "src": "/images/clause-reading-desk.png",
+    "alt": "A reader working through a standards document at a desk",
+    "credit": "Alexander Suhorucov via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/black-woman-reading-information-of-important-document-6457522/"
+   }
+  },
+  {
+   "id": "clause-groups",
+   "title": "The clause groups",
+   "body": "The draft organizes into eight groups. The clause library interprets each group entry by entry, with the clause number, a short Chinese summary, an English reading, and the check date.",
+   "table": {
+    "caption": "The eight clause groups of Draft Part 1",
+    "columns": [
+     "Clause group",
+     "What it specifies"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "Scope, terms and principles",
+       "Scope and definitions, plus the five basic principles the draft states for LAN access: openness, compatibility, security, scalability and economy."
+      ]
+     },
+     {
+      "cells": [
+       "System architecture",
+       "Three logical layers of units that divide discovery, control and execution responsibilities on the home network."
+      ]
+     },
+     {
+      "cells": [
+       "LAN communication protocols",
+       "Protocol requirements for each layer, default parameters, and rules for non-directly-connected protocol versions."
+      ]
+     },
+     {
+      "cells": [
+       "Product discovery (IF-05 and before)",
+       "Four discovery interfaces plus a QR-code annex (Annex E) for onboarding a product into the home network."
+      ]
+     },
+     {
+      "cells": [
+       "Configuration and binding (IF-05)",
+       "Binding flows M1 to M9, key agreement through ECDH then HKDF deriving AES-128-CCM session keys, out-of-band (OOB) setup, exception handling, and association query and removal."
+      ]
+     },
+     {
+      "cells": [
+       "Permission sharing and revocation (IF-07)",
+       "Sharing inside and outside the band, proxy scenarios, share copying and transfer, and the data structures of Annex F."
+      ]
+     },
+     {
+      "cells": [
+       "Sessions, network and OTA (IF-08 to IF-15)",
+       "Session establishment, heartbeat, network configuration, business interaction, firmware upgrade, clock, bridge function and proxy function interfaces."
+      ]
+     },
+     {
+      "cells": [
+       "Group and scene management (IF-16, IF-17)",
+       "Device grouping and scene management interfaces, with the QR-code and data-structure annexes applying here as well."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "testing",
+   "title": "How Part 1 is tested",
+   "body": "Draft Part 2 is the conformance test counterpart to these requirements: it defines the test environment and case suites for discovery, binding, sharing and revocation (more than 80 cases), sessions, heartbeat, network configuration, business interaction, OTA, clock, bridging, proxying, and group and scene management. Reading the two together is how a firmware team turns a requirement into a test plan."
+  }
+ ]
 }

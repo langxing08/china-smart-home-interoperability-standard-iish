@@ -1,7 +1,7 @@
 {
   "collection": "clause-library",
-  "observedAt": "2026-12-09T00:00:00.000Z",
-  "recordCount": 33,
+  "observedAt": "2026-12-12T00:00:00.000Z",
+  "recordCount": 43,
   "records": [
     {
       "name": "Scope",
@@ -141,6 +141,64 @@
         "describes": "How a single command reaches several products as a group, and how scenes trigger multiple interconnection functions, including consistency requirements for group responses.",
         "subclauses": "Group definition; group invocation; scene execution",
         "topics": "group control, scene, lighting, linkage"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Directed scan for network provisioning",
+      "fields": {
+        "clause-number": "IF-10",
+        "clause-title": "IF-10 · Directed scan for network provisioning (config unit → proxy unit)",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The provisioning interface a configuration unit calls on a proxy unit to start a directed scan for devices waiting to join the home network. The entry walks the interface requirements, the interface function, its parameters, the message-flow diagram and the method notes, and it applies once the proxy unit has completed its own network configuration and enabled its proxy service.",
+        "subclauses": "Interface requirements; interface function; interface parameters; flow diagram; method description; precondition — proxy configured, proxy service enabled",
+        "topics": "network provisioning, directed scan, config unit, proxy unit, wifi provisioning, 配网, 定向扫描"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "NS-WLAN AP discovery",
+      "fields": {
+        "clause-number": "IF-11",
+        "clause-title": "IF-11 · NS-WLAN AP discovery",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The interface function, parameters and flow for discovering a device in NS-WLAN AP mode during provisioning: the waiting device opens its own hotspot and the configuration unit finds and joins it to hand over the home network credentials.",
+        "subclauses": "Interface function; interface parameters; flow diagram",
+        "topics": "ns-wlan, ap discovery, ap mode, hotspot, provisioning, softap, AP发现"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "NS-WLAN STA discovery",
+      "fields": {
+        "clause-number": "IF-12",
+        "clause-title": "IF-12 · NS-WLAN STA discovery",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The interface function, parameters and flow for discovering a device in NS-WLAN STA mode during provisioning: once the device has received the credentials it joins the home network and announces itself, so the configuration unit can confirm the join and finish provisioning.",
+        "subclauses": "Interface function; interface parameters; flow diagram",
+        "topics": "ns-wlan, sta discovery, sta mode, provisioning, station mode, STA发现"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Auxiliary provisioning hotspot requirements",
+      "fields": {
+        "clause-number": "IF-13",
+        "clause-title": "IF-13 · Auxiliary provisioning hotspot requirements",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "What the auxiliary hotspot a device opens for network provisioning must do: be findable and joinable by a configuration unit, carry the provisioning exchange, and be released once provisioning completes.",
+        "topics": "auxiliary hotspot, softap, provisioning hotspot, wifi setup, 辅助配网热点"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Provisioning methods overview",
+      "fields": {
+        "clause-number": "IF-14",
+        "clause-title": "IF-14 · Provisioning method description",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "How the draft's provisioning methods fit together: directed scanning through a proxy unit, NS-WLAN AP and STA discovery, and the auxiliary provisioning hotspot — what each method is for and when a configuration unit uses it.",
+        "topics": "provisioning methods, method description, onboarding, network configuration, 配网, 方法说明"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     },
@@ -288,6 +346,28 @@
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/"
     },
     {
+      "name": "Introduction",
+      "fields": {
+        "clause-number": "0",
+        "clause-title": "Introduction (Part 5)",
+        "part": "Part 5 · Security Specifications",
+        "describes": "Why the series carries a dedicated security specification: the baseline applies to management-layer and execution-layer products alike and sits alongside Parts 1 to 4, which define the discovery, association, commands and thing model the security requirements protect.",
+        "topics": "introduction, security baseline, part 5, purpose, 引言"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
+    },
+    {
+      "name": "Scope and exclusion",
+      "fields": {
+        "clause-number": "1",
+        "clause-title": "Scope of the security specifications",
+        "part": "Part 5 · Security Specifications",
+        "describes": "What the security specifications cover and where they stop: the security requirements for product discovery, association and interconnection data. The requirements do not apply to product discovery and configuration association in configuration-permission-sharing scenarios.",
+        "topics": "scope, exclusion, configuration permission sharing, discovery, association, 配置权限分享"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
+    },
+    {
       "name": "Terms and definitions: management-layer and execution-layer products",
       "fields": {
         "clause-number": "3",
@@ -304,8 +384,8 @@
         "clause-number": "SE-01",
         "clause-title": "SE-01 · General security requirements",
         "part": "Part 5 · Security Specifications",
-        "describes": "Baseline hardening every interconnection product must meet: open only the network interfaces and hardware ports the product needs, and keep debug interfaces closed by default.",
-        "topics": "security, hardening, debug interface, ports"
+        "describes": "Baseline hardening every interconnection product must meet: open only the network interfaces and hardware ports the product needs, keep debug interfaces closed by default, and never transmit the interconnection security keys used by management-layer and execution-layer products — or leave them readable without authorization.",
+        "topics": "security, hardening, debug interface, ports, security keys"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
     },
@@ -326,7 +406,7 @@
         "clause-number": "SE-03",
         "clause-title": "SE-03 · Identity credentials",
         "part": "Part 5 · Security Specifications",
-        "describes": "Certificate and private-key requirements: how a product proves its identity on the interconnection channel and how keys are generated and stored.",
+        "describes": "Identity-credential requirements: an execution-layer product's identity credentials are a certificate and its corresponding private key — how the product proves its identity on the interconnection channel and how the keys are generated and stored.",
         "topics": "security, credentials, certificate, private key, identity"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
@@ -337,8 +417,8 @@
         "clause-number": "SE-04",
         "clause-title": "SE-04 · Transport security",
         "part": "Part 5 · Security Specifications",
-        "describes": "Every interconnection transport path must be encrypted, with a minimum of AES-128, so traffic captured on the LAN cannot be read or altered.",
-        "topics": "security, encryption, aes, transport"
+        "describes": "Every interconnection transport path must be encrypted, supporting at least the AES-128 CCM mode, so traffic captured on the LAN cannot be read or altered.",
+        "topics": "security, encryption, aes-128-ccm, ccm, transport"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
     },
@@ -373,6 +453,41 @@
         "part": "Part 5 · Security Specifications",
         "describes": "The draft's data rules, written as process steps: products must tell users what interconnection data they collect, its purpose, flow scope, storage period and protection method — through the device manual, the privacy policy, application pop-ups and similar means — wherever data may need to reach a cloud platform. Authorization through the associated control unit includes authorization options, application pop-ups and hardware button confirmation. Sensitive data — biometric, health, financial, identity-authentication information and high-sensitivity execution-layer data such as door-lock passwords and unlock records — needs the strictest handling. Before unlinking, a management-layer product must ask the user whether to keep the execution-layer product's stored data; when deletion is authorized it must push the deletion result to the user and raise an alert if deletion fails. Executable content is protected and upgrade packages are signature-verified with the result reported.",
         "topics": "security, sensitive data, deletion, unlinking, authorization, privacy, notification, cloud"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
+    },
+    {
+      "name": "Security requirements chapter map",
+      "fields": {
+        "clause-number": "SE-08",
+        "clause-title": "SE-08 · Security requirements chapter map",
+        "part": "Part 5 · Security Specifications",
+        "describes": "The map of the security requirements chapter: general requirements, access security, identity credentials, communication and network security, application security, log requirements and data handling. The library interprets each area in its own entries; this entry shows which requirement lives where.",
+        "subclauses": "General requirements; access security; identity credentials; communication and network security; application security; log requirements; data handling",
+        "topics": "security requirements, chapter overview, map, 安全要求"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
+    },
+    {
+      "name": "Communication and network security",
+      "fields": {
+        "clause-number": "SE-09",
+        "clause-title": "SE-09 · Communication and network security",
+        "part": "Part 5 · Security Specifications",
+        "describes": "The communication and network security rules beyond the baseline: a configuration unit must authenticate every execution-layer product it associates with; interconnection data paths are encrypted with at least AES-128 in CCM mode; and sensitive data is carried over an out-of-band (OOB) channel with encryption. Discovery and association are still triggered or confirmed by physical contact or an equivalent-safe near-field interaction.",
+        "subclauses": "Configuration-unit authentication; AES-128 CCM transport; OOB encrypted transfer of sensitive data; near-field access trigger",
+        "topics": "communication security, network security, aes-128-ccm, oob, authentication, encryption, 通信与网络安全"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
+    },
+    {
+      "name": "Data deletion",
+      "fields": {
+        "clause-number": "SE-10",
+        "clause-title": "SE-10 · Data deletion",
+        "part": "Part 5 · Security Specifications",
+        "describes": "The deletion duty when an execution-layer product is unlinked: the management-layer product asks the user whether to keep the product's stored data; when deletion is authorized it carries the deletion out, pushes the deletion result to the user, and raises an alert if the deletion fails. The notification and authorization steps around it are covered in the data-handling entry.",
+        "topics": "data deletion, unlinking, deletion result, alert, 数据删除"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
     }

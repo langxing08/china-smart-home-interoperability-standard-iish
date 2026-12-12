@@ -140,7 +140,15 @@
     {
       "id": "draft-status",
       "title": "How to use this page",
-      "body": "Read the structure, plan your security design around it, and verify nothing against the old text. When the published part lands, the library updates its rows and drops the reference-only flag."
+      "body": "Read the structure, plan your security design around it, and verify nothing against the old text. When the published part lands, the library updates its rows and drops the reference-only flag.",
+      "table": {
+        "columns": ["Do now, on the draft basis", "When the published part lands"],
+        "rows": [
+          ["Read the structure of the requirements", "The library updates its rows"],
+          ["Plan your security design around the structure", "The reference-only flag drops"],
+          ["Verify nothing against the old text", "Conformance claims can rest on the published text"]
+        ]
+      }
     },
     {
       "id": "closing",

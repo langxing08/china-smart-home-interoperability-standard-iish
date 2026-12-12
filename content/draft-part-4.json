@@ -2,7 +2,7 @@
   "title": "Smart Home Thing Model: Draft Part 4 Explained | China Smart Home",
   "description": "Draft Part 4 defines the smart home thing model behind China's interoperability standard: identifier structure, data formats, function sets and CBOR encoding, explained clause by clause in English.",
   "h1": "Smart Home Thing Model: Draft Part 4 Explained",
-  "heroText": "Draft Part 4 of China's smart home interconnection series defines the thing model: the shared data vocabulary every compliant device must publish. This page walks through its structure, data formats and function-set appendices in English, clause by clause. Draft basis, pending the officially published text. Search any clause number or category in the [clause library](/clauses/) to see where each clause sits and what covers it.",
+  "heroText": "Draft Part 4 of China's smart home interconnection series defines the thing model: the shared data vocabulary every compliant device must publish. This page walks through its structure, data formats and function-set appendices in English, clause by clause. Search any clause number or category in the [clause library](/clauses/) to see where each clause sits and what covers it.",
   "ctas": [
     {
       "label": "Look up a Part 4 clause",
@@ -19,7 +19,7 @@
     {
       "id": "what-it-defines",
       "title": "What the thing model is for",
-      "body": "A thing model is the machine-readable description of what a device can do: its properties, methods and events. Part 4 fixes how that description is written so that any compliant app can operate any compliant device without the vendor's own cloud. Based on draft texts; the officially published text prevails.",
+      "body": "A thing model is the machine-readable description of what a device can do: its properties, methods and events. Part 4 fixes how that description is written so that any compliant app can operate any compliant device without the vendor's own cloud.",
       "items": [
         {
           "title": "One identifier scheme",
@@ -108,6 +108,14 @@
       "id": "why-exporters-care",
       "title": "Why exporters care about this part",
       "body": "A device that speaks the thing model can be operated by any compliant Chinese app over local interconnection, with no vendor cloud in the path. That is the layer where most integration work lands.",
+      "table": {
+        "columns": ["Your role", "What Part 4 decides for you"],
+        "rows": [
+          ["Firmware team", "Which properties the product must expose — the exact clause text, not a summary"],
+          ["Data-schema designer", "Part 3's public instruction set calls the same properties: read the two together before locking a schema"],
+          ["App integrator", "A device that speaks the thing model works with any compliant app over the local network, no vendor cloud"]
+        ]
+      },
       "items": [
         {
           "title": "Design input, not marketing copy",

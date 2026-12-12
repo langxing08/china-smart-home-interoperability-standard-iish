@@ -84,6 +84,14 @@
       "id": "how-they-fit",
       "title": "How the parts fit together",
       "body": "Part 1's access rules depend on Part 4's thing model for self-description and on Part 5 for the security floor. Part 3's instructions ride on all three.",
+      "table": {
+        "columns": ["Part", "Depends on", "For"],
+        "rows": [
+          ["Part 1 — LAN access", "Part 4", "The device's self-description"],
+          ["Part 1 — LAN access", "Part 5", "The security floor"],
+          ["Part 3 — public instructions", "Parts 1, 4 and 5", "The commands ride on all three"]
+        ]
+      },
       "steps": [
         {
           "title": "Design against Part 4 and Part 3",
