@@ -74,6 +74,18 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
     default:
       return (
         <Section id={section.id} title={section.title} lead={section.body}>
+          {section.table ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead><tr>{section.table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                <tbody>
+                  {section.table.rows.map((row, i) => (
+                    <tr key={i}>{rowCells(row).map((cell, j) => <td key={j}><InlineText text={cell} /></td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
           {section.items?.length ? (
             <ul className="ss-points">
               {section.items.map((item) => (
@@ -106,8 +118,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <main id="main">
         <Section id="top" level={1}>
           <h1>{content.h1}</h1>
-          {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
           <ClauseFinder records={records} strings={UI_STRINGS} />
+          {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
           {ctas.length ? (
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
               {ctas.map((cta) => (
@@ -134,7 +146,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <Closing
           id="start-here"
           title={content.sections.find((s) => s.id === "start-here")?.title ?? "Start with a clause"}
-          line={content.description}
+          line={content.sections.find((s) => s.id === "start-here")?.body ?? content.description}
           action={<a className="btn" href="#clause-finder">{content.ctas?.find((c) => c.primary)?.label ?? "Search the clause library"}</a>}
         />
       </main>

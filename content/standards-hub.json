@@ -81,6 +81,14 @@
       "id": "draft-parts",
       "title": "The five draft parts",
       "body": "The mandatory drafts under development carry placeholder numbering (GB XXXXX) until officially assigned. They go beyond the published editions:",
+      "table": {
+        "columns": ["Draft part", "What it adds beyond the published editions"],
+        "rows": [
+          ["Draft Part 3", "A public instruction set shared across ten device categories"],
+          ["Draft Part 4", "A versioned thing model with roughly 129 function-set entries"],
+          ["Draft Part 5", "A security specification with requirements and matching test methods"]
+        ]
+      },
       "items": [
         {
           "title": "A shared instruction set",

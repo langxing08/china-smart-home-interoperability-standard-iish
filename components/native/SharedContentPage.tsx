@@ -35,6 +35,18 @@ export default function SharedContentPage({ route, content, config }: NativeRout
         </Section>
         {content.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            {section.table ? (
+              <div className="table-wrap">
+                <table className="data-table">
+                  <thead><tr>{section.table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                  <tbody>
+                    {section.table.rows.map((row, i) => (
+                      <tr key={i}>{rowCells(row).map((cell, j) => <td key={j}><InlineText text={cell} /></td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
             {section.steps?.length ? (
               <ol className="ss-points">
                 {section.steps.map((step) => (
@@ -58,18 +70,6 @@ export default function SharedContentPage({ route, content, config }: NativeRout
                   </li>
                 ))}
               </ul>
-            ) : null}
-            {section.table ? (
-              <div className="table-wrap">
-                <table className="data-table">
-                  <thead><tr>{section.table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
-                  <tbody>
-                    {section.table.rows.map((row, i) => (
-                      <tr key={i}>{rowCells(row).map((cell, j) => <td key={j}><InlineText text={cell} /></td>)}</tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
             ) : null}
             {section.image ? (
               <figure className="figure">

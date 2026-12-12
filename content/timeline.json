@@ -61,6 +61,14 @@
       "id": "what-to-watch",
       "title": "What to watch next",
       "body": "Three signals move a product roadmap, and each one arrives with a date you can plan against.",
+      "table": {
+        "columns": ["Signal", "What you can plan against"],
+        "rows": [
+          ["Official numbers for the drafts", "Consultation status and later effective dates become trackable"],
+          ["Draft text revisions", "A clause your design depends on can change between versions — paid plans alert within 48 hours"],
+          ["Interoperability certification rules", "They attach to the mandatory parts once published, not before"]
+        ]
+      },
       "items": [
         {
           "title": "Official numbers for the drafts",

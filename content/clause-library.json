@@ -105,6 +105,14 @@
       "id": "what-each-entry-gives",
       "title": "What each interpretation gives you",
       "body": "Every entry follows the same structure, so once you have read one you can read any of them at speed.",
+      "table": {
+        "columns": ["Entry field", "What it gives you"],
+        "rows": [
+          ["Clause number + Chinese gist", "The original clause's number and a one-line gist, so you can match it against the source document"],
+          ["English interpretation", "What the clause requires, in working English, terms explained where the draft assumes them"],
+          ["Draft-basis note + check date", "The standing note — draft basis, pending the officially published text — and the date it was last checked"]
+        ]
+      },
       "items": [
         {
           "title": "Clause number plus short Chinese summary",
