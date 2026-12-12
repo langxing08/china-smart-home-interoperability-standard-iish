@@ -42,7 +42,7 @@
      {
       "cells": [
        "LAN communication protocols",
-       "Protocol requirements for each layer, default parameters, and rules for non-directly-connected protocol versions."
+       "Protocol requirements for each layer, default parameters, and rules for non-directly-connected protocol versions. The chapter 6 and chapter 7 sections below read the interface tables and the frame-level rules in detail."
       ]
      },
      {
@@ -75,6 +75,85 @@
        "Device grouping and scene management interfaces, with the QR-code and data-structure annexes applying here as well."
       ]
      }
+    ]
+   }
+  },
+  {
+   "id": "chapter6-interfaces",
+   "title": "Chapter 6 · Interfaces between logical units",
+   "body": "Chapter 6 of Draft Part 1 turns the architecture into interface duties: the draft explains the functions of each execution-layer logical unit (Table 6-3), lists the interfaces this standard involves (Table 6-4), and sets an interface matrix (Table 6-5) showing which interface connections the logical units of the smart home interconnection architecture must implement between each other. The concrete definition of every interface then lives in Chapter 8 — the clause library's IF entries interpret them one by one.",
+   "items": [
+    {
+     "title": "Execution layer (Table 6-3)",
+     "body": "The execution layer receives and executes the instructions the management layer issues, and reports status and fault information back to it. Table 6-3 of the draft explains the function of each execution-layer logical unit — the IP execution unit, the non-IP direct unit and the bridge unit — so an implementer can place every duty on the right unit."
+    },
+    {
+     "title": "Interface list (Table 6-4)",
+     "body": "Table 6-4 lists the interfaces implemented under this standard. Treat it as the checklist for a Part 1 implementation: every interface it names must exist in the product, and Chapter 8 supplies each interface's message and parameter definitions."
+    },
+    {
+     "title": "Interface matrix (Table 6-5)",
+     "body": "Table 6-5 is the interface matrix of the smart home interconnection architecture: read a cell to learn whether two given logical units must implement that interface connection between them. The interface definitions themselves are in Chapter 8 of the draft."
+    }
+   ]
+  },
+  {
+   "id": "chapter7-lan-protocol",
+   "title": "Chapter 7 · LAN direct-connection application communication protocol",
+   "body": "Chapter 7 defines the protocol that carries application messages between directly connected products on the home LAN. The draft places this LAN direct-connection application communication protocol at the application layer of the protocol stack in Figure 7-1, built on an application transport layer with a security session layer above it. Each entry below reads one requirement of the chapter.",
+   "items": [
+    {
+     "title": "Where it sits (Figure 7-1)",
+     "body": "The LAN direct-connection application communication protocol occupies the application layer of the stack drawn in Figure 7-1: the application transport layer beneath it moves messages between the two communicating parties, and the security session layer above it manages logical sessions for the business layer."
+    },
+    {
+     "title": "Application transport layer overview",
+     "body": "The application transport layer transports upper-layer messages between the two communicating parties. Transmission state is maintained per peer identifier (the peer's IP address), so each pair of endpoints tracks its own delivery state independently."
+    },
+    {
+     "title": "Frame format (Table 7-1)",
+     "body": "Table 7-1 defines the application transport layer frame: a Flag field whose bits carry the frame type and the reliable flag, a sequence number (SEQ), a Length field, and the Payload that carries the message. Reliable frames set the reliable bit in Flag; non-reliable frames leave it 0."
+    },
+    {
+     "title": "Non-reliable transport",
+     "body": "Non-reliable transport supports no fragmentation: every non-reliable message must fit in a single frame. The reliable bit in Flag is 0, the frame type is 00, and the payload must not exceed the MSS. Delivery and ordering are not guaranteed — the receiver hands a non-reliable data frame straight to the upper layer, sends no acknowledgement and performs no retransmission."
+    },
+    {
+     "title": "Reliable transport",
+     "body": "Reliable transport delivers messages in order and without error, frame by frame — the draft describes its working model in 7.1.2.1. Frames carry the reliable bit set in Flag, the receiver acknowledges what it has received, and the sender retransmits until the acknowledgement arrives."
+    },
+    {
+     "title": "Acknowledgement and retransmission",
+     "body": "The acknowledgement frame (frame type 11) is a pure control frame: it consists of only Flag, SEQ and Length — four bytes in total. Length must be 0, and the frame carries no business data."
+    },
+    {
+     "title": "Sequence numbers and sliding window",
+     "body": "Sequence numbers and transmission state follow the numbered requirements the draft states under this heading: reliable frames carry sequence numbers, both sides track the sliding window of frames in flight, and their transmission state advances as acknowledgements arrive."
+    },
+    {
+     "title": "Parameter synchronization",
+     "body": "Before reliable transport starts, the two nodes synchronize their reliable-transport parameters through three interactions: a synchronization request, a synchronization response and a synchronization confirmation. All three frames are non-reliable frames — Flag's reliable bit is 0."
+    },
+    {
+     "title": "Fragmentation and reassembly",
+     "body": "Fragmentation and reassembly apply only in the reliable transport mode — the reliable bit in Flag set to 1 — and only between nodes that have completed parameter synchronization. A message too large for one frame is split into fragments, carried as reliable frames, and reassembled in order at the receiver."
+    },
+    {
+     "title": "Return codes (Table 7-5)",
+     "body": "The application transport layer reports the result of processing to the upper layer through the return codes of Table 7-5. The table is the contract between the transport layer and the business logic above it: a firmware team maps each code to its own error handling."
+    },
+    {
+     "title": "Security session layer",
+     "body": "The security session layer sits above the application transport layer and below the business layer. Over the data channel the application transport layer provides, it manages the complete lifecycle of logical sessions; its frame format is specified in Table 7-6 of the draft."
+    }
+   ],
+   "table": {
+    "columns": ["ACK frame field", "Requirement"],
+    "rows": [
+     ["Flag", "Frame type 11 — a pure control frame that carries no business data"],
+     ["SEQ", "The sequence number the acknowledgement refers to"],
+     ["Length", "Must be 0"],
+     ["Total", "4 bytes"]
     ]
    }
   },
