@@ -33,20 +33,26 @@ export default function SharedContentPage({ route, content, config }: NativeRout
             </div>
           ) : null}
         </Section>
-        {content.sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-            {section.table ? (
-              <div className="table-wrap">
-                <table className="data-table">
-                  <thead><tr>{section.table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
-                  <tbody>
-                    {section.table.rows.map((row, i) => (
-                      <tr key={i}>{rowCells(row).map((cell, j) => <td key={j}><InlineText text={cell} /></td>)}</tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : null}
+        {content.sections.map((section) => {
+          // A section whose items run long gets its table beside them: the
+          // Section's aside column gives the eye a landing point instead of a
+          // bare list in a reading column with an empty half beside it.
+          const tableBeside = Boolean(section.table && section.items?.length);
+          const table = section.table ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead><tr>{section.table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                <tbody>
+                  {section.table.rows.map((row, i) => (
+                    <tr key={i}>{rowCells(row).map((cell, j) => <td key={j}><InlineText text={cell} /></td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null;
+          return (
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={tableBeside ? table : undefined}>
+            {!tableBeside ? table : null}
             {section.steps?.length ? (
               <ol className="ss-points">
                 {section.steps.map((step) => (
@@ -79,7 +85,8 @@ export default function SharedContentPage({ route, content, config }: NativeRout
               </figure>
             ) : null}
           </Section>
-        ))}
+          );
+        })}
         {content.faq?.length ? (
           <Section id="faq" title="Frequently asked questions">
             <div className="faq">

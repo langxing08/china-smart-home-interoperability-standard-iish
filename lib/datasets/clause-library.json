@@ -1,7 +1,7 @@
 {
   "collection": "clause-library",
   "observedAt": "2026-12-12T00:00:00.000Z",
-  "recordCount": 43,
+  "recordCount": 58,
   "records": [
     {
       "name": "Scope",
@@ -490,6 +490,174 @@
         "topics": "data deletion, unlinking, deletion result, alert, 数据删除"
       },
       "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
+    },
+    {
+      "name": "Execution layer functions",
+      "fields": {
+        "clause-number": "6.1",
+        "clause-title": "6.1 · Execution layer",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The execution layer receives and executes the instructions the management layer issues, and reports status and fault information back to the management layer. Table 6-3 sets out the functions of each execution-layer logical unit.",
+        "subclauses": "Instruction execution; status reporting; fault reporting",
+        "topics": "execution layer, logical units, table 6-3, status reporting, fault reporting, 执行层"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Interface list",
+      "fields": {
+        "clause-number": "6.2",
+        "clause-title": "6.2 · Interface list",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The interfaces this standard involves and where each one is implemented, listed in Table 6-4.",
+        "topics": "interfaces, interface list, table 6-4, 接口列表"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Interface matrix",
+      "fields": {
+        "clause-number": "6.3",
+        "clause-title": "6.3 · Interface matrix",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The interface connections the logical units in the smart home interconnection architecture must implement with each other, shown in Table 6-5; the interfaces themselves are defined in detail in Chapter 8.",
+        "topics": "interfaces, interface matrix, table 6-5, logical units, 接口矩阵"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "LAN direct-connection protocol overview",
+      "fields": {
+        "clause-number": "7.1",
+        "clause-title": "7.1 · LAN direct-connection application communication protocol",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The smart home LAN direct-connection application communication protocol sits at the application layer of the protocol stack shown in Figure 7-1.",
+        "topics": "protocol stack, figure 7-1, application layer, lan, direct connection, 协议栈"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Application transport layer overview",
+      "fields": {
+        "clause-number": "7.2",
+        "clause-title": "7.2 · Application transport layer overview",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The application transport layer carries upper-layer messages between the two communicating sides; transport state is maintained per peer identity (IP address).",
+        "topics": "application transport layer, transport state, peer identity, ip, 应用传输层"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Application transport layer frame format",
+      "fields": {
+        "clause-number": "7.3",
+        "clause-title": "7.3 · Application transport layer frame format",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The application transport layer frame format is set out in Table 7-1.",
+        "topics": "frame format, table 7-1, application transport layer, 帧格式"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Non-reliable transport",
+      "fields": {
+        "clause-number": "7.4",
+        "clause-title": "7.4 · Non-reliable transport",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "Non-reliable transport does not support fragmentation: each non-reliable message is carried in a single frame, with the Flag field's reliable bit set to 0, the frame type set to 00, and a Payload that does not exceed the MSS. Delivery and ordering are not guaranteed; the receiver hands a non-reliable data frame straight to the upper layer, sends no acknowledgement and performs no retransmission.",
+        "topics": "non-reliable transport, frame type 00, mss, payload, fragmentation, 非可靠传输"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Reliable transport",
+      "fields": {
+        "clause-number": "7.5",
+        "clause-title": "7.5 · Reliable transport",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "Reliable transport delivers messages in order and without error, frame by frame; the working model is given in clause 7.1.2.1 of the draft.",
+        "topics": "reliable transport, in-order delivery, 7.1.2.1, 可靠传输"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Acknowledgement and retransmission",
+      "fields": {
+        "clause-number": "7.6",
+        "clause-title": "7.6 · Acknowledgement and retransmission",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The acknowledgement frame (frame type 11) is a pure control frame made up of three fields — Flag, SEQ and Length — 4 bytes in total. Length must be set to 0, so the ACK frame carries no business data.",
+        "subclauses": "Flag; SEQ; Length; total 4 bytes",
+        "topics": "ack, acknowledgement frame, frame type 11, retransmission, 4 bytes, control frame, 确认与重传"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Sequence numbers and sliding window",
+      "fields": {
+        "clause-number": "7.7",
+        "clause-title": "7.7 · Sequence numbers and sliding window",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "Sequence numbers and transport state must follow the draft's numbered requirements for the sliding-window model.",
+        "topics": "sequence numbers, sliding window, transport state, 序号, 滑动窗口"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Parameter synchronization",
+      "fields": {
+        "clause-number": "7.8",
+        "clause-title": "7.8 · Parameter synchronization",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "Reliable-transport parameters are synchronized through three interactions — synchronization request, synchronization response and synchronization acknowledgement. All three frames are non-reliable frames (reliable bit 0).",
+        "subclauses": "Synchronization request; synchronization response; synchronization acknowledgement",
+        "topics": "parameter synchronization, sync request, sync response, sync ack, three-way, 参数同步"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Fragmentation and reassembly",
+      "fields": {
+        "clause-number": "7.9",
+        "clause-title": "7.9 · Fragmentation and reassembly",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "Fragmentation and reassembly apply only in reliable transport mode — when the Flag field's reliable bit is set to 1 — and may be used only between nodes that have completed parameter synchronization.",
+        "topics": "fragmentation, reassembly, reliable bit, parameter synchronization, 分片与重组"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Return codes",
+      "fields": {
+        "clause-number": "7.10",
+        "clause-title": "7.10 · Return codes",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The return codes the application transport layer uses to report processing results to the upper layer are defined in Table 7-5.",
+        "topics": "return codes, table 7-5, application transport layer, error reporting, 返回码"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Security session layer functions",
+      "fields": {
+        "clause-number": "7.11",
+        "clause-title": "7.11 · Security session layer functions",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The security session layer sits above the application transport layer and below the business layer, and manages the complete lifecycle of logical sessions over the data channel the application transport layer provides.",
+        "topics": "security session layer, session lifecycle, logical session, business layer, 安全会话层"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
+    },
+    {
+      "name": "Security session layer frame format",
+      "fields": {
+        "clause-number": "7.12",
+        "clause-title": "7.12 · Security session layer frame format",
+        "part": "Part 1 · Local Area Network Access Requirements",
+        "describes": "The security session layer frame format is described in Table 7-6.",
+        "topics": "security session layer, frame format, table 7-6, 安全会话层帧格式"
+      },
+      "sourceUrl": "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/"
     }
   ]
 }
