@@ -121,12 +121,25 @@ export default {
     // API routes answer as themselves: never slash-redirected, never the
     // 404 page (backend/api.mjs, per the backend contract).
     if (pathname.startsWith("/api/")) {
-      const apiResponse = await handleApi(request, env);
+      let apiResponse;
+      try {
+        apiResponse = await handleApi(request, env);
+      } catch (error) {
+        console.error(`api-handler-crash: ${error?.stack ?? error}`);
+        return new Response(JSON.stringify({ error: "api_error", detail: String(error?.stack ?? error) }), { status: 500, headers: { "Content-Type": "application/json" } });
+      }
       const apiHeaders = new Headers(apiResponse.headers);
       apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
       apiHeaders.set("X-Content-Type-Options", "nosniff");
       if (preview) apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers: apiHeaders });
+    }
+    // The assets binding is declared for every real deploy ([assets] in
+    // wrangler.toml). Where it is absent (a sandbox that mounts the worker
+    // alone), serve a minimal page instead of throwing: a followed redirect
+    // from an /api route must not surface as a 5xx.
+    if (!env.ASSETS?.fetch) {
+      return new Response("This page is served from the site's static assets, which are not mounted in this environment.", { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
