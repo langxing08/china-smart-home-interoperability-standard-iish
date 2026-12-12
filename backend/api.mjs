@@ -169,7 +169,13 @@ async function handleGoogleStart(request, env) {
   const url = new URL(request.url);
   const returnTo = sameSitePath(url.searchParams.get("returnTo"));
   const state = crypto.randomUUID().replace(/-/g, "");
-  await storeAuthState(env, state, returnTo);
+  try {
+    await storeAuthState(env, state, returnTo);
+  } catch (error) {
+    console.warn(`auth-state-store-failed: ${error?.message ?? error}`);
+    if (wantsHtml) return new Response(null, { status: 302, headers: { Location: "/?sign_in=google_auth_failed" } });
+    return json({ error: "sign_in_unavailable" }, 503);
+  }
   const authorizeUrl = new URL(GOOGLE_AUTH_ENDPOINT);
   authorizeUrl.searchParams.set("response_type", "code");
   authorizeUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
@@ -194,7 +200,16 @@ async function handleGoogleCallback(request, env) {
   if (url.searchParams.get("error") || !code || !state) {
     return land("/?sign_in=google_auth_failed");
   }
-  const stored = await takeAuthState(env, state);
+  // A state the visitor cannot prove (unknown, expired, or the D1 read
+  // failing) is a failed sign-in, never an error page or a 5xx: the
+  // handler lands at the same sign_in=google_auth_failed state.
+  let stored = null;
+  try {
+    stored = await takeAuthState(env, state);
+  } catch (error) {
+    console.warn(`auth-state-lookup-failed: ${error?.message ?? error}`);
+    return land("/?sign_in=google_auth_failed");
+  }
   if (!stored) return land("/?sign_in=google_auth_failed");
   const returnTo = sameSitePath(stored.return_to);
   let tokenResponse;
@@ -279,7 +294,7 @@ async function handleLogout(request) {
     headers.set("Location", "/");
     return new Response(null, { status: 303, headers });
   }
-  return json({ ok: true, signedIn: false }, 200, { "Set-Cookie": cookieHeader(headers) ?? "" });
+  return json({ ok: true, signed_in: false }, 200, { "Set-Cookie": cookieHeader(headers) ?? "" });
 }
 
 // The paid plans sell through the owner's Waffo account. The Worker picks
