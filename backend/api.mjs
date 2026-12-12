@@ -3,10 +3,13 @@
 // its own /api/pay routes on the owner's Waffo account: until the payment
 // keys for this environment are bound the pay routes answer their honest
 // payments_not_ready state, and once they are bound checkout opens the
-// provider's hosted page. Google sign-in is not connected (free-first
-// launch): the auth routes answer their honest not-configured states.
-// Contact and change-alert signups are stored in the site's own D1
-// database (binding DB).
+// provider's hosted page. Google sign-in runs the OAuth code flow directly
+// with the owner's own client (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET,
+// owner-accounts.md, "Sign-in") whenever the pair is on the Worker, and
+// keeps the visitors' sessions in this site's D1; without the pair the auth
+// routes keep their honest not-configured state and the header shows the
+// coming-soon state. Contact and change-alert signups are stored in the
+// site's own D1 database (binding DB).
 
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 
@@ -150,11 +153,14 @@ async function handlePayPlan(request, env) {
     try { entitlements = JSON.parse(row.entitlements); } catch { entitlements = {}; }
     plans[row.id] = { name: row.name, priceCents: row.price_cents, billingPeriod: row.billing_period ?? null, entitlements };
   }
-  // Free reading needs no account: a signed-out visitor (there is no
-  // sign-in on this site) reads on the free tier. The answer keeps the
-  // contract's response schema (tier, entitlements, plans, sign_in_ready);
-  // the free tier's own entitlements carry what reading allows.
-  const tier = "free";
+  // Free reading needs no account: a signed-out visitor reads on the free
+  // tier. A signed-in visitor reads on their plan (owner-accounts.md:
+  // every route that answers entitlements answers them from the session).
+  // The answer keeps the contract's response schema (tier, entitlements,
+  // plans, sign_in_ready).
+  const session = await readSession(env, request);
+  const { plan } = await visitorPlan(env, session?.email ?? "");
+  const tier = plans[plan] ? plan : "free";
   const entitlements = plans[tier]?.entitlements ?? {};
   return json({
     tier,
@@ -393,6 +399,284 @@ async function handleEvents(request, env) {
   return json({ ok: true, id });
 }
 
+// ---------------------------------------------------------------------------
+// Google sign-in (owner-accounts.md, "Sign-in"): the site's own OAuth 2.0
+// authorization-code flow with the owner's own client (GOOGLE_CLIENT_ID /
+// GOOGLE_CLIENT_SECRET). When the pair is on the Worker the routes run it;
+// visitors' accounts and sessions live in this site's D1 (shipsite_accounts,
+// shipsite_sessions, shipsite_auth_states). Without the pair the routes keep
+// their honest not-configured state and the header shows coming soon — the
+// same code turns Google sign-in on by itself once the owner's client lands
+// on the Worker as secrets.
+
+const SESSION_COOKIE = "shipsite_session";
+const SESSION_HINT_COOKIE = "shipsite_session_hint";
+const SESSION_MAX_AGE_S = 30 * 24 * 3600;
+const AUTH_STATE_MAX_AGE_S = 10 * 60;
+
+// P51: every redirect target is a literal same-site relative path. A
+// returnTo that is not one falls back to "/".
+function safeReturnTo(value) {
+  const raw = String(value ?? "");
+  if (!raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\") || raw.includes("://") || raw.length > 512) {
+    return "/";
+  }
+  return raw;
+}
+
+function randomToken() {
+  return [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function nowIso() {
+  return new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+}
+
+function readCookie(request, name) {
+  const header = request.headers.get("Cookie") ?? "";
+  for (const part of header.split(/;\s*/)) {
+    const eq = part.indexOf("=");
+    if (eq > 0 && part.slice(0, eq) === name) return part.slice(eq + 1);
+  }
+  return "";
+}
+
+function sessionCookie(token) {
+  return `${SESSION_COOKIE}=${token}; Path=/; Max-Age=${SESSION_MAX_AGE_S}; HttpOnly; Secure; SameSite=Lax`;
+}
+
+function sessionHintCookie() {
+  // Readable by the page (no HttpOnly): a fallback when /api/auth/me 401s.
+  return `${SESSION_HINT_COOKIE}=1; Path=/; Max-Age=${SESSION_MAX_AGE_S}; Secure; SameSite=Lax`;
+}
+
+function clearedCookie(name, httpOnly) {
+  return `${name}=; Path=/; Max-Age=0; ${httpOnly ? "HttpOnly; " : ""}Secure; SameSite=Lax`;
+}
+
+// The session the request's cookie names, if it exists and has not expired.
+// The row joins to shipsite_accounts for the profile fields; a session row
+// written without an account still signs the visitor in (email only).
+async function readSession(env, request) {
+  const token = readCookie(request, SESSION_COOKIE);
+  if (!token) return null;
+  try {
+    const tokenHash = await sha256Hex(token);
+    const row = await env.DB.prepare(
+      "SELECT user_sub, user_email FROM shipsite_sessions WHERE token_hash = ? AND expires_at > ?"
+    ).bind(tokenHash, nowIso()).first();
+    if (!row) return null;
+    const account = await env.DB.prepare(
+      "SELECT email, name, picture FROM shipsite_accounts WHERE user_sub = ?"
+    ).bind(row.user_sub).first();
+    return {
+      userSub: row.user_sub,
+      email: account?.email || row.user_email || "",
+      name: account?.name || "",
+      picture: typeof account?.picture === "string" && account.picture.startsWith("https://") ? account.picture : "",
+    };
+  } catch (error) {
+    console.warn(`session-read-failed: ${error?.message ?? error}`);
+    return null;
+  }
+}
+
+// The visitor's plan: the latest paid order on their email, or free. The
+// one-time SKUs stay removed; an order row on a removed tier answers free.
+async function visitorPlan(env, email) {
+  if (!email) return { plan: "free", subscription: false };
+  try {
+    const row = await env.DB.prepare(
+      "SELECT tier_id, status FROM orders WHERE email = ? AND status = 'paid' ORDER BY created_at DESC LIMIT 1"
+    ).bind(email).first();
+    if (!row) return { plan: "free", subscription: false };
+    const tier = resolveTier(row.tier_id) ?? "free";
+    return { plan: tier, subscription: true };
+  } catch (error) {
+    console.warn(`plan-read-failed: ${error?.message ?? error}`);
+    return { plan: "free", subscription: false };
+  }
+}
+
+async function handleGoogleStart(request, env) {
+  const url = new URL(request.url);
+  const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
+  if (!authReady(env)) {
+    if (wantsHtml) return redirect("/?sign_in=google_auth_not_configured");
+    return json({ error: "google_auth_not_configured" }, 409);
+  }
+  const state = randomToken();
+  const nonce = randomToken();
+  const returnTo = safeReturnTo(url.searchParams.get("returnTo"));
+  const now = nowIso();
+  try {
+    await env.DB.prepare("DELETE FROM shipsite_auth_states WHERE expires_at <= ?").bind(now).run();
+    await env.DB.prepare(
+      "INSERT INTO shipsite_auth_states (state, nonce, return_to, created_at, expires_at) VALUES (?, ?, ?, ?, ?)"
+    ).bind(state, nonce, returnTo, now, new Date(Date.now() + AUTH_STATE_MAX_AGE_S * 1000).toISOString().replace(/\.\d{3}Z$/, "Z")).run();
+  } catch (error) {
+    console.warn(`auth-state-write-failed: ${error?.message ?? error}`);
+    if (wantsHtml) return redirect("/?sign_in=google_failed");
+    return json({ error: "google_auth_unavailable", ok: false }, 503);
+  }
+  const authorizeUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  authorizeUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+  authorizeUrl.searchParams.set("redirect_uri", `${url.origin}/api/auth/google/callback`);
+  authorizeUrl.searchParams.set("response_type", "code");
+  authorizeUrl.searchParams.set("scope", "openid email profile");
+  authorizeUrl.searchParams.set("state", state);
+  authorizeUrl.searchParams.set("nonce", nonce);
+  return new Response(null, { status: 302, headers: { Location: authorizeUrl.toString() } });
+}
+
+// Google's code-flow token answer arrives over TLS straight from the token
+// endpoint (the code was exchanged with the client secret), so per Google's
+// guidance the id_token is checked on its claims — issuer, audience, expiry
+// and the nonce bound to the state row — not re-fetched against the JWKS.
+function decodeIdTokenPayload(idToken) {
+  const parts = String(idToken ?? "").split(".");
+  if (parts.length !== 3) return null;
+  const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+  const pad = b64.length % 4 ? "=".repeat(4 - (b64.length % 4)) : "";
+  try {
+    return JSON.parse(atob(b64 + pad));
+  } catch {
+    return null;
+  }
+}
+
+async function handleGoogleCallback(request, env) {
+  const url = new URL(request.url);
+  const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
+  if (!authReady(env)) {
+    if (wantsHtml) return redirect("/?sign_in=google_auth_not_configured");
+    return json({ error: "google_auth_not_configured", ok: false }, 409);
+  }
+  // A visitor opening the callback directly (or a cancelled consent) is sent
+  // home quietly; a script gets an honest JSON answer, never a raw 5xx.
+  const fail = (reason, status = 401) => {
+    if (wantsHtml) return redirect(`/?sign_in=${reason}`);
+    return json({ error: reason, ok: false }, status);
+  };
+  const error = url.searchParams.get("error");
+  if (error) return fail(error === "access_denied" ? "google_cancelled" : "google_failed");
+  const code = url.searchParams.get("code");
+  const state = url.searchParams.get("state");
+  if (!code || !state) return fail("google_failed");
+  let stateRow;
+  try {
+    stateRow = await env.DB.prepare(
+      "SELECT nonce, return_to FROM shipsite_auth_states WHERE state = ? AND expires_at > ?"
+    ).bind(state, nowIso()).first();
+    if (stateRow) {
+      await env.DB.prepare("DELETE FROM shipsite_auth_states WHERE state = ?").bind(state).run();
+    }
+  } catch (stateError) {
+    console.warn(`auth-state-read-failed: ${stateError?.message ?? stateError}`);
+    return fail("google_failed", 503);
+  }
+  if (!stateRow) return fail("google_state_expired");
+
+  let tokenData;
+  try {
+    const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: `${url.origin}/api/auth/google/callback`,
+        grant_type: "authorization_code",
+      }),
+    });
+    if (!tokenResponse.ok) throw new Error(`token endpoint answered ${tokenResponse.status}`);
+    tokenData = await tokenResponse.json();
+  } catch (tokenError) {
+    console.warn(`google-token-exchange-failed: ${tokenError?.message ?? tokenError}`);
+    return fail("google_failed", 502);
+  }
+  const claims = decodeIdTokenPayload(tokenData?.id_token);
+  if (!claims) return fail("google_failed");
+  const issuedAtMs = Number(claims.exp) * 1000;
+  if (
+    claims.aud !== env.GOOGLE_CLIENT_ID ||
+    !["https://accounts.google.com", "accounts.google.com"].includes(String(claims.iss ?? "")) ||
+    !Number.isFinite(issuedAtMs) ||
+    issuedAtMs < Date.now() ||
+    String(claims.nonce ?? "") !== String(stateRow.nonce)
+  ) {
+    return fail("google_token_invalid");
+  }
+  const email = String(claims.email ?? "").trim();
+  if (!email || claims.email_verified === false) return fail("google_email_unverified");
+  const userSub = String(claims.sub ?? "");
+  if (!userSub) return fail("google_failed");
+
+  const token = randomToken();
+  const expiresAt = new Date(Date.now() + SESSION_MAX_AGE_S * 1000).toISOString().replace(/\.\d{3}Z$/, "Z");
+  try {
+    await env.DB.prepare(
+      `INSERT INTO shipsite_accounts (user_sub, email, name, picture, updated_at) VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT (user_sub) DO UPDATE SET email = excluded.email, name = excluded.name,
+         picture = excluded.picture, updated_at = excluded.updated_at`
+    ).bind(userSub, email, String(claims.name ?? "").slice(0, 200), String(claims.picture ?? "").slice(0, 500), nowIso()).run();
+    await env.DB.prepare(
+      "INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?)"
+    ).bind(crypto.randomUUID(), await sha256Hex(token), userSub, email, nowIso(), expiresAt).run();
+    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE expires_at <= ?").bind(nowIso()).run();
+  } catch (sessionError) {
+    console.warn(`session-write-failed: ${sessionError?.message ?? sessionError}`);
+    return fail("google_failed", 503);
+  }
+  // 303: the browser ends up on the page it started from, signed in.
+  return new Response(null, {
+    status: 303,
+    headers: {
+      Location: safeReturnTo(stateRow.return_to),
+      "Set-Cookie": [sessionCookie(token), sessionHintCookie()],
+    },
+  });
+}
+
+async function handleAuthMe(request, env) {
+  const session = await readSession(env, request);
+  if (!session) {
+    return json({ signedIn: false, sign_in_ready: authReady(env) }, 401, { "Cache-Control": "no-store" });
+  }
+  const { plan, subscription } = await visitorPlan(env, session.email);
+  return json({
+    signedIn: true,
+    user: { email: session.email, name: session.name || null, picture: session.picture || null },
+    plan,
+    subscription,
+  }, 200, { "Cache-Control": "no-store" });
+}
+
+async function handleLogout(request, env) {
+  const token = readCookie(request, SESSION_COOKIE);
+  if (token) {
+    try {
+      await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(await sha256Hex(token)).run();
+    } catch (error) {
+      console.warn(`session-delete-failed: ${error?.message ?? error}`);
+    }
+  }
+  const clearHeaders = { "Set-Cookie": [clearedCookie(SESSION_COOKIE, true), clearedCookie(SESSION_HINT_COOKIE, false)] };
+  // The page's fetch sign-out (it marks itself x-requested-with: fetch) keeps
+  // its JSON answer; a browser navigation lands on the home page signed out.
+  const isFetch = (request.headers.get("x-requested-with") ?? "").toLowerCase() === "fetch";
+  if (!isFetch) {
+    return new Response(null, { status: 303, headers: { Location: "/", ...clearHeaders } });
+  }
+  return json({ ok: true, signed_in: false }, 200, clearHeaders);
+}
+
 export async function handleApi(request, env) {
   const { pathname } = new URL(request.url);
   const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
@@ -403,28 +687,10 @@ export async function handleApi(request, env) {
   if (pathname === "/api/auth/config") {
     return json({ sign_in_ready: authReady(env) });
   }
-  if (pathname === "/api/auth/google/start") {
-    if (authReady(env)) return json({ error: "unexpected_ready_state" }, 500);
-    if (wantsHtml) {
-      return new Response(null, { status: 302, headers: { Location: "/?sign_in=google_auth_not_configured" } });
-    }
-    return json({ error: "google_auth_not_configured" }, 409);
-  }
-  if (pathname === "/api/auth/google/callback") {
-    // A visitor opening the callback directly gets sent home (there is no
-    // sign-in entry on the free-first site); a script gets an honest JSON
-    // answer, never a raw 5xx.
-    if (wantsHtml) {
-      return new Response(null, { status: 302, headers: { Location: "/?sign_in=google_auth_not_configured" } });
-    }
-    return json({ error: "google_auth_not_configured", ok: false }, 409);
-  }
-  if (pathname === "/api/auth/me") {
-    return json({ signed_in: false, sign_in_ready: authReady(env) });
-  }
-  if (pathname === "/api/auth/logout" && request.method === "POST") {
-    return json({ ok: true, signed_in: false });
-  }
+  if (pathname === "/api/auth/google/start") return handleGoogleStart(request, env);
+  if (pathname === "/api/auth/google/callback") return handleGoogleCallback(request, env);
+  if (pathname === "/api/auth/me") return handleAuthMe(request, env);
+  if (pathname === "/api/auth/logout" && request.method === "POST") return handleLogout(request, env);
 
   if (pathname === "/api/pay/checkout") return await handlePayCheckout(request, env);
   if (pathname === "/api/pay/return") return handlePayReturn(request, env);

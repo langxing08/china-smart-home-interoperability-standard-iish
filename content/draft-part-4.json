@@ -152,6 +152,35 @@
       "body": "This part circulates as a draft in the owner's clause archive. Every interpretation here carries the note: draft basis, pending the officially published text. Standard numbers appear as GB XXXXX placeholders until publication."
     },
     {
+      "id": "dataset-composition",
+      "title": "Thing model dataset composition",
+      "body": "The thing model dataset shall contain the thing model identifier, the product description and the function set list. The draft defines the three elements in detail in its Table 11.",
+      "table": {
+        "caption": "What each dataset element carries (Draft Part 4, Table 11 — draft basis, pending the officially published text)",
+        "columns": ["Dataset element", "What it carries"],
+        "rows": [
+          { "cells": ["Thing model identifier", "The identifier that names the thing model itself"], "status": "unconfirmed", "observedAt": "2026-12-09" },
+          { "cells": ["Product description", "The description of the product the model describes"], "status": "unconfirmed", "observedAt": "2026-12-09" },
+          { "cells": ["Function set list", "The list of function sets — properties, methods and events — the model exposes"], "status": "unconfirmed", "observedAt": "2026-12-09" }
+        ]
+      }
+    },
+    {
+      "id": "vendor-test-prerequisites",
+      "title": "Property and event reporting tests · what the vendor provides first",
+      "body": "The reporting tests do not start from nothing: their precondition is the vendor's own documentation of the DUT thing model.",
+      "items": [
+        {
+          "title": "Unit property reporting test",
+          "body": "Precondition: the vendor provides the DUT thing model documentation, stating the supported reported property definitions — what each cid and pid means and the conditions that trigger a change."
+        },
+        {
+          "title": "Unit event reporting test",
+          "body": "Precondition: the vendor likewise provides the DUT thing model documentation, stating the supported event definitions (eid) and their parameter definitions."
+        }
+      ]
+    },
+    {
       "id": "closing",
       "title": "Read the clauses",
       "body": "One line: the library holds Part 4 clause by clause in English."

@@ -256,6 +256,44 @@
    }
   },
   {
+   "id": "interface-parameters",
+   "title": "Interface parameter descriptions · what changes on top of Zigbee 3.0",
+   "body": "The interface parameter chapter states the command parameter formats this draft adds or modifies on top of Zigbee 3.0 and above. Each interface entry names the command it belongs to, the parameters the command carries, their formats and encodings, and where the draft's definition differs from the base Zigbee 3.0 definition — so a firmware team can see at a glance which structures are new and which are inherited unchanged."
+  },
+  {
+   "id": "subnet-product-association",
+   "title": "Subnet product association · the flow steps",
+   "body": "Each flow-step description in this part opens with its preconditions: the state that must already hold between the units before step 1 runs.",
+   "items": [
+    {
+     "title": "The request",
+     "body": "The flow opens with the configuration unit sending a subnet product association request to the bridge unit, carrying the DeviceID and the optional OOB information."
+    },
+    {
+     "title": "What the request carries",
+     "body": "In the other variant of the flow, the configuration unit sends the subnet product association request to the bridge unit carrying the association information that is allowed."
+    },
+    {
+     "title": "Proxy-side precondition",
+     "body": "In the proxy-side flow the precondition is that the configuration unit has already established a configuration association and a security session with the proxy unit; the flow steps only begin once that state exists."
+    }
+   ]
+  },
+  {
+   "id": "network-configuration",
+   "title": "Network configuration interfaces",
+   "items": [
+    {
+     "title": "NS-WLAN STA network configuration",
+     "body": "Opens with (a) the interface function description: what the network configuration interface does for the WLAN STA module — bringing the STA onto the network and the state the interface reports as it progresses."
+    },
+    {
+     "title": "Network configuration self-synchronisation",
+     "body": "Opens with (a) the interface function description as well: how the network configuration result is synchronised by itself between the units, so every unit ends up with the same configuration state without a further exchange."
+    }
+   ]
+  },
+  {
    "id": "testing",
    "title": "How Part 1 is tested",
    "body": "Draft Part 2 is the conformance test counterpart to these requirements: it defines the test environment and case suites for discovery, binding, sharing and revocation (more than 80 cases), sessions, heartbeat, network configuration, business interaction, OTA, clock, bridging, proxying, and group and scene management. Reading the two together is how a firmware team turns a requirement into a test plan."
