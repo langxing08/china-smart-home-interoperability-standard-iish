@@ -1,0 +1,193 @@
+{
+  "title": "Smart Security Monitoring Product Test Instruction: Structure, DUT and StdD Rules",
+  "description": "The required structure of a smart security monitoring product test instruction under China's smart home interconnection drafts: environmental conditions, test environment, DUT and StdD requirements, interface testing, capture-tool constraints, figure and format rules.",
+  "h1": "Smart Security Monitoring Product Test Instruction",
+  "heroText": "How a test instruction for smart security monitoring products — cameras, doorbells, sensors and their gateways — is structured under the five mandatory draft parts of China's smart home interconnection standard series (GB XXXXX, numbers pending), and the review rules each section must pass.",
+  "ctas": [
+    {
+      "label": "Read the mandatory drafts",
+      "href": "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/",
+      "primary": true
+    },
+    {
+      "label": "Browse the clause library",
+      "href": "/clauses/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "purpose",
+      "title": "What this instruction is for",
+      "body": "The instruction defines **black-box conformance testing** of smart security monitoring products against the mandatory draft parts of the interconnection standard series. Two rules govern every case. First, the test purpose must state exactly which chapter and section of which draft part it verifies — for example, \"verify against Part 1, clause 6.3 (association management) that the DUT completes association with a StdD\". A purpose that names no clause is not a conformance test; it is a demonstration, and it will be sent back. Second, testing is black-box: the DUT is observed from the outside, through its own interfaces, exactly as a peer device would see it.",
+      "items": [
+        {
+          "title": "Cite the clause",
+          "body": "Every test purpose names the draft part, chapter and section it corresponds to (\"Part 1, 6.3\" style), so a reviewer can check the case against the clause without guessing."
+        },
+        {
+          "title": "Black-box only",
+          "body": "No source review, no debug logs, no instrumented firmware. A result that only an opened or instrumented device could produce does not count as evidence."
+        },
+        {
+          "title": "One flow per case",
+          "body": "Each case exercises one interface behaviour end to end and states the expected observable result — a status code, a message on the wire, a visible change on the StdD."
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "title": "Required document structure",
+      "body": "A compliant instruction carries five standing sections before the per-case list. Each has its own heading and numbered content — a section that is a heading over an empty page does not exist.",
+      "table": {
+        "columns": ["Document section", "What it must contain"],
+        "rows": [
+          ["Environmental conditions", "Ambient temperature and humidity ranges, power supply tolerance, and any lighting or mounting conditions the monitoring functions need to run."],
+          ["Test environment", "The dedicated laboratory LAN or subnet, where the StdD and the DUT sit on it, the capture point, and how clocks are synchronised to one time source."],
+          ["DUT requirements", "Firmware release under test, reset state before each case, product information the DUT must expose, and the accounts or PIN labels supplied with it."],
+          ["StdD requirements", "The reference device's firmware, the roles it plays in the case set, its tooling — including the packet capture tool, which belongs to the StdD — and its configuration baseline."],
+          ["Interface testing", "The per-case list: every case with a clause-citing test purpose, preconditions that carry the complete flow, and lean numbered steps."]
+        ]
+      }
+    },
+    {
+      "id": "environment",
+      "title": "Environmental conditions and test environment",
+      "body": "The two environment sections are written so a second lab can reproduce the case set without asking questions.",
+      "items": [
+        {
+          "title": "Environmental conditions",
+          "body": "State the ranges, not the day's weather: ambient temperature and relative humidity the cases ran in, mains power within the DUT's rated tolerance, and for monitoring products the lighting and field-of-view conditions the sensor needs."
+        },
+        {
+          "title": "Test environment",
+          "body": "A dedicated laboratory LAN, isolated from production networks, with the DUT and the StdD on the same subnet; DHCP addressing with recorded leases; the capture point on the same switch (port mirroring or an inline tap); and all devices synchronised to one NTP source so captures and logs line up."
+        }
+      ]
+    },
+    {
+      "id": "dut",
+      "title": "DUT requirements",
+      "body": "What the device under test must be and show before a single case runs.",
+      "items": [
+        {
+          "title": "Release and identity",
+          "body": "The exact firmware release under test, recorded by version; product information (device identifiers, model, firmware version) readable through the standard discovery interface."
+        },
+        {
+          "title": "Known state",
+          "body": "Factory or documented reset state before each case, and the reset procedure itself written into the preconditions."
+        },
+        {
+          "title": "Monitoring functions reachable",
+          "body": "The functions that make it a monitoring product — live view, playback, event push — reachable through the standard interfaces the case set exercises, with any device account and PIN or OOB label supplied by the submitter."
+        }
+      ]
+    },
+    {
+      "id": "stdd",
+      "title": "StdD requirements and packet capture",
+      "body": "The StdD (standard device) is the reference counterpart in every role. Its tooling — the packet capture tool included — is part of the StdD, drawn inside the StdD in the topology figure, never as a separate actor beside it. Capture is constrained: it is allowed where the check is on the wire, and replaced by other evidence where it cannot see the channel under test. The table below states, per interface, whether a capture tool may be used and which data segments the capture must show, each cross-checked against the data-segment definition table of [draft Part 1](/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/). Captures are submitted in PCAP form with the filter for each case named.",
+      "image": {
+        "src": "/images/testing-stdd-topology.svg",
+        "alt": "Test topology: the StdD box containing the configuration unit, control unit and packet capture tool, connected over the laboratory LAN to the DUT",
+        "caption": "Test topology — the packet capture tool is a component of the StdD, merged into its box, not a separate test object."
+      },
+      "table": {
+        "columns": ["Interface (Part 1)", "Capture tool allowed?", "Data segments to capture", "Checked against"],
+        "rows": [
+          ["IF-05 Discovery and association", "Yes", "Discovery/advertising frames; association request and response; OOB payload (PIN padded to the OOB segment defined in Part 1); device identifiers (cid, pid)", "Part 1 data-segment definition table — product information"],
+          ["IF-05 Out-of-band credential delivery", "No — capture cannot see the out-of-band channel", "Verified from the harness record and the QR or label payload itself, not from the wire", "Part 1 OOB definition"],
+          ["IF-07 Sharing and revocation", "On the wire only", "PolicyMode; validity window; sharing credential reference; bridge access credential fields", "Part 1 data-segment definition table — sharing"],
+          ["IF-08 Session management", "Yes", "Session identifiers; key identifier; key-derivation inputs and outputs; session lifetime bound; replay-protection counters", "Part 1 data-segment definition table — security"],
+          ["IF-09 Heartbeat and status", "Yes", "Heartbeat packets; heartbeat period as reported in product information (Part 1 product information segments, seconds)", "Part 1 product information data segments"],
+          ["IF-10–IF-15 Provisioning, method calls, upgrade", "Yes", "Directed scan and subnet discovery exchanges; method call opcode with parameters (for example the validity time of a temporary authorisation); attribute and event reports with their identifiers; upgrade package verification and result notification", "Part 1 data-segment definition table — corresponding clause"]
+        ]
+      }
+    },
+    {
+      "id": "interface",
+      "title": "Interface testing: no dangling paragraphs",
+      "body": "Every interface test case is a numbered subsection carrying a clause-citing purpose, preconditions and steps. **Never leave an explanatory paragraph hanging between a section heading and the first numbered subsection.** The interface-testing explanation belongs in the preconditions, in the case's first subsection (\"Scope\"), or in an appendix — not floating after the heading. Preconditions carry the complete flow: association established, session keys derived, roles assigned, prior state reset. The steps then stay lean — each numbered step is one action and its expected observable result, with no background story folded into it.",
+      "steps": [
+        {
+          "title": "Write the flow into preconditions",
+          "body": "Anything the case depends on — reset state, association, session, role assignment — is a precondition line, so a failing case is diagnosed from a known starting point."
+        },
+        {
+          "title": "Keep steps to action and expectation",
+          "body": "\"Send the association request from the StdD configuration unit; expect the DUT to respond within the timeout Part 1 defines.\" No rationale, no clause quotes inside steps — those live in the test purpose."
+        },
+        {
+          "title": "Put shared explanation in an appendix",
+          "body": "Material that applies to many cases (message formats, capture filters) goes into an appendix and is referenced from the preconditions."
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "title": "Figures: test objects, roles, monochrome",
+      "body": "Every figure shows the test objects and the role each one plays — and covers the cases where the roles differ. The role set follows the drafts: on the management layer the DUT may sit as a configuration unit, a control unit or a proxy unit; on the execution layer as an IP execution unit, a non-IP direct unit or a bridge unit. A topology drawn only for one role is incomplete. Figures are **black-and-white**, line-drawn, and legible at print size: no colour-only coding, no grey fills finer than two steps.",
+      "image": {
+        "src": "/images/testing-roles.svg",
+        "alt": "Role matrix of six panels: the DUT as configuration unit, control unit and proxy unit on the management layer, and as IP execution unit, non-IP direct unit and bridge unit on the execution layer, each paired with the StdD role it talks to",
+        "caption": "Role matrix — one topology per role case; the capture tool stays inside the StdD box in every panel."
+      }
+    },
+    {
+      "id": "numbering",
+      "title": "Figure and table numbering",
+      "body": "Part 1's interface set is not final, so figure and table numbers in the instruction keep their present sequence and are **not renumbered for now**. Do not submit review comments whose only substance is renumbering figures and tables; the numbering is settled once, when Part 1's interfaces are final.",
+      "note": "This page follows the same rule it states: the figures and tables above keep the instruction's numbering."
+    },
+    {
+      "id": "submission",
+      "title": "Format compliance and submission",
+      "body": "Submissions that do not follow this format may be **returned and required to resubmit** — the risk rises when review time is short. Check the list before submitting.",
+      "steps": [
+        {
+          "title": "Purpose cites the clause",
+          "body": "Every test purpose names the part, chapter and section of the draft it verifies."
+        },
+        {
+          "title": "Five standing sections present",
+          "body": "Environmental conditions, test environment, DUT requirements, StdD requirements and interface testing are all present and populated."
+        },
+        {
+          "title": "Black-box throughout",
+          "body": "No case relies on opened hardware, debug output or instrumented firmware."
+        },
+        {
+          "title": "Figures complete and monochrome",
+          "body": "Each figure shows its test objects and roles, covers the role-different cases, and is black-and-white and legible."
+        },
+        {
+          "title": "Capture table complete",
+          "body": "The capture-constraint table states per interface whether capture is allowed and which data segments to capture, cross-referenced to Part 1's data-segment definition table."
+        },
+        {
+          "title": "No dangling paragraphs",
+          "body": "Explanations live in preconditions, first subsections or appendices; preconditions carry the flow; steps stay lean."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why must the packet capture tool be drawn inside the StdD?",
+      "answer": "Because capture is instrumentation of the standard device, not a third peer on the network. Drawn as a separate box, it reads as another test object with its own role — which the role matrix does not define. Inside the StdD box it is unambiguous: two actors, the DUT and the StdD, and one of them records the wire."
+    },
+    {
+      "question": "Which cases cannot use a packet capture tool?",
+      "answer": "Cases whose check is on the out-of-band channel: capture on the LAN cannot see a QR code or label passing from the submitter to the StdD. Those cases take their evidence from the harness record and the OOB payload itself, as the capture-constraint table states."
+    },
+    {
+      "question": "Will the figure and table numbers change?",
+      "answer": "Yes, once. Part 1's interface set is not final; when it is, the numbering is settled in one pass. Until then numbers stay as they are, and renumber-only review comments are not submitted."
+    },
+    {
+      "question": "What gets a submission returned?",
+      "answer": "A test purpose that cites no clause, a missing standing section, a case that is not black-box, a topology drawn for one role only, a capture table that names no data segments, or an explanation left dangling after a heading. When review time is short, non-conforming material is returned for resubmission rather than corrected by the reviewer."
+    }
+  ]
+}

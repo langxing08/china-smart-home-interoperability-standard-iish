@@ -40,6 +40,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/standards/smart-home-interconnection-standard/": SharedContentPage,
   "/standards/unified-smart-home-interconnection-series-standards-oneconnect/": SharedContentPage,
   "/terms/": SharedContentPage,
+  "/testing/": SharedContentPage,
   "/timeline/": SharedContentPage,
   "/vs-matter/": VsMatterPage,
 };

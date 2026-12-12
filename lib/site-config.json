@@ -558,6 +558,17 @@
       "navLabel": "Certification",
       "lastModified": "2026-12-10",
       "canonical": "/certification/"
+    },
+    {
+      "path": "/testing/",
+      "contentKey": "testing",
+      "role": "guide",
+      "title": "Smart Security Monitoring Product Test Instruction: Structure, DUT and StdD Rules",
+      "description": "The required structure of a smart security monitoring product test instruction under China's smart home interconnection drafts: environmental conditions, test environment, DUT and StdD requirements, interface testing, capture-tool constraints, figure and format rules.",
+      "index": true,
+      "navLabel": "Testing",
+      "lastModified": "2026-12-11",
+      "canonical": "/testing/"
     }
   ],
   "nav": [
@@ -2326,6 +2337,10 @@
         {
           "label": "Clause Library",
           "href": "/clauses/"
+        },
+        {
+          "label": "Testing",
+          "href": "/testing/"
         }
       ]
     },
