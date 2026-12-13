@@ -100,14 +100,13 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
   }, [rows, readIds, showResults]);
 
   // Selling funnel (selling-funnel.v1): when the third free preview clause has
-  // been read and the upgrade card shows, the result and paywall_shown events
-  // fire; when the free allowance runs out, the limit moment fires its own
-  // paywall_shown. Once per tab, so a repeat search does not inflate them.
+  // been read and the upgrade card shows, the paywall_shown event fires; when
+  // the free allowance runs out, the limit moment fires its own paywall_shown.
+  // (task_start/task_complete fire where they happen, on the search itself.)
   useEffect(() => {
     // At the limit moment the limit card replaces the upgrade card, so the
     // result moment only fires while the upgrade card is the one on show.
     if (!showResultCard || showLimitCard || !onceInSession("paywall_result")) return;
-    sendFunnelEvent("result", { tool: "clause-finder", free_preview: FREE_PREVIEW_LIMIT });
     sendFunnelEvent("paywall_shown", { moment: "result", offer: "pro" });
   }, [showResultCard, showLimitCard]);
 
@@ -115,6 +114,15 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
     if (!showLimitCard || !onceInSession("paywall_limit")) return;
     sendFunnelEvent("paywall_shown", { moment: "limit", offer: "pro" });
   }, [showLimitCard]);
+
+  // task_complete (owner-accounts.md "Events"): the search finished and its
+  // result — a result list or a measured empty state — is on screen. Sent at
+  // the moment it happens, once per finished search, with the site's one
+  // helper; the kit defers to this report.
+  useEffect(() => {
+    if (submitted === null || searching) return;
+    sendFunnelEvent("task_complete", { tool: "clause-finder", results: rows.length });
+  }, [submitted, searching]);
 
   // Real proof for the pricing page (owner, 2026-12): every submitted search
   // that comes back with results is one real result, recorded as a
@@ -128,9 +136,11 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
 
   function runSearch(q: string) {
     if (timer.current) clearTimeout(timer.current);
-    // Funnel step "used tool": every non-empty submit counts, whether or not
-    // results come back — a 0-result submit is still a visitor using the tool.
-    sendFunnelEvent("search_submitted", { tool: "clause-finder", query: q.slice(0, 120) });
+    // task_start (owner-accounts.md "Events"): every non-empty submit is the
+    // visitor starting the tool, whether or not results come back — a 0-result
+    // submit is still a visitor using the tool. Sent at the moment it happens
+    // with the site's one helper; the kit defers to this report.
+    sendFunnelEvent("task_start", { tool: "clause-finder", query: q.slice(0, 120) });
     setSearching(true);
     timer.current = setTimeout(() => {
       setSubmitted(q);
