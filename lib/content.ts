@@ -102,6 +102,9 @@ export type PageContent = {
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];
+  /** Overrides the FAQ section's heading ("Frequently asked questions") when a
+   *  page's approved copy names its own FAQ section. */
+  faqTitle?: string;
   faq?: { question: string; answer: string }[];
   schema?: Record<string, unknown>;
   hero?: PageImage;

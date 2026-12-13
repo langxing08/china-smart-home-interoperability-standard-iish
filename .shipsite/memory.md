@@ -19,6 +19,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-09 · IISH（互联互通）与 GB/T 46456 完全无关，全站和研究结论不得出现 GB/T 46456 及其编号、链接、状态节点；五个强制部分一律用 GB XXXXX 占位（编号待定），条款来源标注写对应草案部分 — why: 站长明确纠正：此前调研把 GB/T 46456.1-2025 误当作 IISH 体系的已发布推荐性标准，是错误关联 (from dijiang:turn_b53bf0c62e054979be52)
 
 ## Product decisions
+- 2026-12-13 · 草案片段存档（B1）：「前置条件：」逐字存档备查，作为条款库扩充素材；草案依据、以正式发布文本为准；页面不做任何改动。 — why: 站长逐字引用草案片段（orq_r1x5r2c9sz），按既定存档工作流逐条记录。 [seen 8×] (from run_00bf5ad4-84c)
 - 2026-12-13 · 第2部分草案测试片段存档（B21–B23，环境与工具）：按本文件第5章要求搭建测试环境，DUT经CDT接入网络，确认可访问 StdD（企业云服务）（B21 orq_rk56ciptnn）；StdD为企业云服务（baseURL + /baseinfo），测试期间可达且存有该 VendorID 下已登记的产品列表（B22 orq_r12vnnihkf）；TT为支持HTTPS请求/响应记录或应用层日志采集的工具，可记录DUT发出的HTTPS请 — why: 同 B1–B30 补遗存档工作流：草案依据、以正式发布文本为准；页面不做任何改动。 (from run_0a94cbc3-fe9)
 - 2026-12-13 · 第2部分草案测试片段存档（B16、B19、B25，products[] 结构与解析）：products[] 每个元素均含 ProductID（4字节）、modelID（16字节，含版本信息）、productName（变长）、categoryCode（2字节）四个必选字段，productIconUrl（可选）（B16 orq_rb9umsvtta）；各元素字段齐备且取值合法，productIconUrl 为可选字段（B25 orq_r1n — why: 同 B1–B30 补遗存档工作流：草案依据、以正式发布文本为准；页面不做任何改动。 (from run_0a94cbc3-fe9)
 - 2026-12-13 · 第2部分草案测试片段存档（B15–B20、B24、B26，厂商产品列表查询流程）：DUT启动产品发现/配网流程，进入厂商产品列表查询，输入或选定目标 VendorID（B20 orq_r10g9auzzq）；请求URL为 baseURL + /baseinfo，serverType 取值为固定字符串 baseinfo，请求体仅含 VendorID（3字节），不含 ProductID 与 DID（B17 orq_r1igy7o5r7、B2 — why: 同 B1–B30 补遗存档工作流：逐条存档备查，作为条款库扩充与条款级英文解读的权威素材；草案依据、以正式发布文本为准，页面不做任何改动。 (from run_0a94cbc3-fe9)
@@ -38,7 +39,6 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-09 · 转化埋点 selling-funnel.v1 全部在客户端 lib/funnel.ts + FunnelTracker（挂 SiteFooter）实现，事件 POST /api/_site/events；first_paid_use 依赖支付回传分支（backend/api.mjs handlePayReturn html 分支）设置的 shipsite_paid cookie，目前收款未接通该分支不可达，但埋线已就位，收款接通后自动生 — why: 免费首发规则禁止 checkout 控件与 /api/pay 页面链接；埋点只需记线不改变免费/付费边界，业主 orq_r1oacn5xjd 要求开通后立刻能读数。 (from run_8f053f33-cee)
 - 2026-12-09 · 设计方向定为 Sealed Draft：深松绿档案馆底（#10231f/#1a332d）、纸白衬线标题（Source Serif 4/Public Sans）、印章红条款号章为全站唯一签名母题；拒绝奶油纸+赤陶与蓝门户两种走向。 — why: check_design 通过的最终契约与首页渲染所定；与三个竞品（PDF 付费墙、蓝轮播门户、会员表）区分开。 (from run_d76811d3-98d-design)
 - 2026-12-09 · msg-025/25（第5部分《安全规范》测试方法收尾段）要点已存档：删除关联数据结果测试；应用安全测试（权限管理合规放行/越权拒绝、控制单元不得主动发异常指令、执行层异常指令反馈按 GB XXXXX.3/.4 格式核验权限超限/功能未声明/参数越界三类报文，厂家须交中文技术文档与物模型声明文件）；管理层与执行层日志测试；可执行内容防护；升级包验签与升级结果告知；引用 GB/T 35273、GB/T 37092、GB/T 41479、G — why: 25 段条款结构要点是条款库扩充与条款级英文解读的唯一权威素材；此为最后一段，收齐后出具条款分组概览。 (from dijiang:turn_db0de303ef09487295f7)
-- 2026-12-09 · msg-024/25（第5部分《安全规范 V8.0 旧版仅供参考》安全要求+测试方法主体段）要点已存档：术语（管理层产品=承担配置/代理/控制单元功能的产品；执行层产品=承担IP执行单元/非IP直连单元/桥单元/非IP非直连单元功能的产品）。01安全要求：通用（仅开放必要网络接口和硬件端口、默认关闭调试接口）；接入（物理接触或等效安全近场交互触发/确认产品发现与配置关联）；身份凭据（证书及私钥要求）；传输（传输通路加密、至少AES-12 — why: 站长分25段贴入的五份草案条款结构要点是条款库扩充与条款级英文解读的唯一权威素材；凡涉及 IISH 内容与进度一律以草案为准，网络二手结论冲突时草案赢。 (from dijiang:turn_0e2dab9a6c3442ebba1d)
 
 ## Open issues
 _(none yet)_

@@ -88,7 +88,7 @@ export default function SharedContentPage({ route, content, config }: NativeRout
           );
         })}
         {content.faq?.length ? (
-          <Section id="faq" title="Frequently asked questions">
+          <Section id="faq" title={content.faqTitle ?? "Frequently asked questions"}>
             <div className="faq">
               {content.faq.map((qa) => (
                 <details key={qa.question}>
