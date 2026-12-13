@@ -87,7 +87,7 @@
     {
       "id": "keep-watching",
       "title": "Keep the timeline close",
-      "body": "When a draft moves, this page moves with it. For clause-level reading in English, open the [GB/T 46456 clause interpretation (English)](/clauses/) library, searchable by clause number, category or keyword."
+      "body": "When a draft moves, this page moves with it. For clause-level reading in English, open the [clause interpretation (English)](/clauses/) library, searchable by clause number, category or keyword."
     }
   ],
   "faq": [
@@ -97,7 +97,7 @@
     },
     {
       "question": "Is IISH Draft Part 1 binding on my product today?",
-      "answer": "GB/T 46456.1-2025, the published architecture-and-general-requirements edition, is a recommended national standard, so conformance is not compulsory by law the way a mandatory standard is. It matters commercially anyway: it defines the architecture and general requirements the mandatory draft parts build on, and buyers and platforms in China increasingly reference it in procurement. The five mandatory draft parts bind only once they are published."
+      "answer": "IISH Draft Part 1 defines the architecture and general requirements the mandatory draft parts build on. As a draft it binds only once the mandatory parts are published, so conformance is not compulsory by law the way a mandatory standard is. It matters commercially anyway: buyers and platforms in China increasingly reference the series in procurement. Based on draft texts; the officially published text prevails."
     },
     {
       "question": "How will I know when a date changes?",

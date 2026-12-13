@@ -68,7 +68,7 @@
      [
       "This standard family",
       "The five drafts carry GB numbering when published (GB XXXXX until then)",
-      "GB/T 46456 and T/CHEAA 0049-2025 guide without compelling"
+      "T/CHEAA 0049-2025 guides without compelling"
      ]
     ]
    },
@@ -87,7 +87,7 @@
     },
     {
      "title": "Published recommended work around the family",
-     "body": "Such as GB/T 46456 and the alliance standard T/CHEAA 0049-2025: it guides without compelling. Based on draft texts; the officially published text prevails."
+     "body": "Such as the published alliance standard T/CHEAA 0049-2025: it guides without compelling. Based on draft texts; the officially published text prevails."
     }
    ]
   },
@@ -111,7 +111,7 @@
     },
     {
      "title": "None of that waits on the published text",
-     "body": "The clause library gives you each draft requirement in English clause by clause, and the certification guide maps how testing and certification are expected to work. If you already design against cross-platform ecosystems, [GB/T 46456 vs Matter](/vs-matter/) shows how China's approach differs from Matter's."
+     "body": "The clause library gives you each draft requirement in English clause by clause, and the certification guide maps how testing and certification are expected to work. If you already design against cross-platform ecosystems, [IISH Drafts vs Matter](/vs-matter/) shows how China's approach differs from Matter's."
     }
    ],
    "table": {

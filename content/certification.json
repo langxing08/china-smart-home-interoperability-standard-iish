@@ -1,8 +1,8 @@
 {
-  "title": "China Smart Home Interoperability Certification: GB/T 46456 Guide",
-  "description": "How GB/T 46456 conformity assessment and certification will work for exporters: timeline, testing labs, and what to prepare, in plain English.",
-  "h1": "China Smart Home Interoperability Certification: How GB/T 46456 Testing and Certification Will Work",
-  "heroText": "GB/T 46456 is the first published part of China's smart home interoperability standard family, and five mandatory sibling parts are moving toward publication — which for exporters means a conformity-assessment and certification step before devices can be sold into China. This guide explains how that step is expected to work, what to have ready now, and how to use this site's clause library and timeline to prepare.",
+  "title": "China Smart Home Interoperability Certification: IISH Draft Series Guide",
+  "description": "How China's smart home interconnection drafts' conformity assessment and certification will work for exporters: timeline, testing labs, and what to prepare, in plain English.",
+  "h1": "China Smart Home Interoperability Certification: How IISH Testing and Certification Will Work",
+  "heroText": "China's smart home interoperability standard family is moving toward publication as five mandatory draft parts — which for exporters means a conformity-assessment and certification step before devices can be sold into China. This guide explains how that step is expected to work, what to have ready now, and how to use this site's clause library and timeline to prepare.",
   "ctas": [
     {
       "label": "Search the clause library",
@@ -18,7 +18,7 @@
     {
       "id": "why-certification",
       "title": "Why a mandatory standard series implies a certification step",
-      "body": "Mandatory national standards are market-access rules, not best practice: once they take effect, a device sold into China has to demonstrate it conforms, and demonstrating conformity is testing plus certification. China's smart home interconnection family is on exactly that path. GB/T 46456.1, the family's first published part covering local interconnection, is already in effect as a national standard. The five mandatory parts — access, testing, instructions, thing model and security — are still drafts, with their official numbers not yet assigned (they appear as GB XXXXX placeholders). Mandatory status arrives when those parts are published and take effect, and that is when certification becomes the gate. What each part requires is explained in the [smart home interconnection standard guide](/standards/smart-home-interconnection-standard/)."
+      "body": "Mandatory national standards are market-access rules, not best practice: once they take effect, a device sold into China has to demonstrate it conforms, and demonstrating conformity is testing plus certification. China's smart home interconnection family is on exactly that path. The five mandatory parts — access, testing, instructions, thing model and security — are drafts, with their official numbers not yet assigned (they appear as GB XXXXX placeholders). Mandatory status arrives when those parts are published and take effect, and that is when certification becomes the gate. What each part requires is explained in the [smart home interconnection standard guide](/standards/smart-home-interconnection-standard/)."
     },
     {
       "id": "who-runs-it",
@@ -42,7 +42,7 @@
     {
       "id": "timeline",
       "title": "How certification lines up with the effective dates",
-      "body": "Certification demand follows the standard family's calendar, not a separate one: each mandatory part's publication and effective date is the moment its requirements move from design input to market-access bar. The family's own dates — which parts are published, which are draft, what is next on the standardization path — are what determine when you must be ready. This site keeps a [dated timeline](/timeline/) of the family's milestones, from GB/T 46456.1 through each draft stage of the five mandatory parts, so you can place your product roadmap against it instead of monitoring Chinese-language announcements yourself."
+      "body": "Certification demand follows the standard family's calendar, not a separate one: each mandatory part's publication and effective date is the moment its requirements move from design input to market-access bar. The family's own dates — which parts are published, which are draft, what is next on the standardization path — are what determine when you must be ready. This site keeps a [dated timeline](/timeline/) of the family's milestones, through each stage of the five mandatory draft parts, so you can place your product roadmap against it instead of monitoring Chinese-language announcements yourself."
     },
     {
       "id": "checklist",
@@ -88,7 +88,7 @@
       "answer": "No. They are different standards with different requirements, and China's certification will assess conformity to its own series. A Matter-certified device still needs to meet the local interconnection, instruction-set, thing model and security requirements of the Chinese family. The [Matter comparison](/vs-matter/) walks through where the two overlap and where they diverge."
     },
     {
-      "question": "Can I buy an English copy of GB/T 46456 on this site?",
+      "question": "Can I buy an English copy of the standard on this site?",
       "answer": "No. This site does not sell or resell standard texts. It publishes its own clause-level English interpretations in the [clause library](/clauses/), each tied to the clause it explains, so you can work in English against the official Chinese text."
     },
     {
