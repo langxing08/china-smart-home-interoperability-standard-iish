@@ -123,14 +123,14 @@ small, .small { font-size: .875rem; color: var(--text-muted); }
 .paywall-card .btn { justify-self: start; }
 .tool__empty { padding: 20px; border: 1px dashed var(--line-strong); border-radius: var(--radius-s); color: var(--text-muted); }
 .tool__idle { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
-.tool__idle-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.tool__idle-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
 .result-jump {
-  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
-  background: transparent; border: 1px solid var(--line); border-radius: var(--radius-s);
-  padding: 10px 14px; font: inherit; color: var(--text); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; width: auto; text-align: left;
+  background: transparent; border: 0; padding: 0; font: inherit; font-size: .875rem;
+  color: var(--text); cursor: pointer;
 }
-.result-jump:hover { border-color: var(--secondary); }
-.result-jump__title { flex: 1; font-weight: 600; min-width: 0; }
+.result-jump__title { font-weight: 600; min-width: 0; text-decoration: underline; text-underline-offset: 3px; }
+.result-jump:hover .result-jump__title { color: var(--secondary); }
 
 /* Anchor targets for the frozen section ids a page's copy links to. */
 .anchor-target { display: block; height: 0; overflow: hidden; scroll-margin-top: 84px; }

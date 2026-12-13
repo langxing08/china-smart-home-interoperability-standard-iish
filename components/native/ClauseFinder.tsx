@@ -200,7 +200,7 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
           {searching ? strings.finder.searching : strings.finder.submit}
         </button>
       </form>
-      <details className="tool__more" open>
+      <details className="tool__more">
         <summary>{strings.finder.moreOptions}</summary>
         <div className="tool__hint">
           <span>{strings.finder.tryExample}</span>{" "}
@@ -238,7 +238,6 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
                 >
                   <span className="chip chip--seal">{record.fields.part ?? record.fields.standard ?? ""}</span>
                   <span className="result-jump__title">{record.fields["clause-title"] ?? record.name}</span>
-                  <span className="chip">{strings.finder.free}</span>
                 </button>
               </li>
             ))}
