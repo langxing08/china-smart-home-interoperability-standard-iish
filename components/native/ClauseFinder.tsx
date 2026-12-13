@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { onceInSession, sendFunnelEvent } from "@/lib/funnel";
+import { track } from "@/lib/shipsite-events";
 
 export type ClauseRecord = {
   name: string;
@@ -131,10 +132,17 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
     // Funnel step "used tool": every non-empty submit counts, whether or not
     // results come back — a 0-result submit is still a visitor using the tool.
     sendFunnelEvent("search_submitted", { tool: "clause-finder", query: q.slice(0, 120) });
+    // Measurement (owner-accounts "Events"): the visitor starts the tool's job
+    // here; the helper assigns the attempt_id shared with task_complete.
+    track("task_start", { tool: "clause-finder" });
     setSearching(true);
     timer.current = setTimeout(() => {
       setSubmitted(q);
       setSearching(false);
+      // The tool gives its result here; results is the full match count
+      // (the rows shown are capped at 30).
+      const resultCount = records.filter((record) => matches(record, q.toLowerCase().trim())).length;
+      track("task_complete", { tool: "clause-finder", results: resultCount });
     }, 350);
   }
 
