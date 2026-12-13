@@ -248,6 +248,136 @@
    ]
   },
   {
+   "id": "chapter8-later-interfaces",
+   "title": "Chapter 8 · After association: the later interfaces",
+   "body": "Association is only the start of a device's life on the LAN. Chapter 8 continues past the configuration association flow with the interfaces that run the network day to day: network configuration over BLE/SLE and for the S-WLAN G node, business interaction on the thing model, time request and time sync, the bridge function's BLE and SLE product association flows, the proxy function, and the leave-network operation and notification for subnet products. The table lists each interface's function; the entries below take the rules an implementer codes against. As everywhere on this page, the draft texts are the basis and the officially published text prevails.",
+   "table": {
+    "caption": "The later Chapter 8 interfaces and their functions",
+    "columns": [
+     "Interface",
+     "Function"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "BLE/SLE network configuration",
+       "The configuration unit delivers wireless LAN credentials to the execution unit or the bridge unit over the BLE/SLE channel, so the device can join the home LAN."
+      ]
+     },
+     {
+      "cells": [
+       "S-WLAN G-node network configuration",
+       "Brings the S-WLAN G node onto the home LAN through its own Chapter 8 interface, alongside the BLE/SLE network configuration."
+      ]
+     },
+     {
+      "cells": [
+       "Business interaction",
+       "Property query, property setting, method invocation, property reporting and event reporting between the control unit and the execution unit on the thing model."
+      ]
+     },
+     {
+      "cells": [
+       "Time request",
+       "A unit asks for the current time over the LAN."
+      ]
+     },
+     {
+      "cells": [
+       "Time sync",
+       "Synchronizes a unit's clock to the time the network gives it, guarded so the local clock never moves backwards."
+      ]
+     },
+     {
+      "cells": [
+       "Bridge function · BLE association",
+       "The flow that establishes the association between a bridge unit and a BLE product."
+      ]
+     },
+     {
+      "cells": [
+       "Bridge function · SLE association",
+       "The flow that establishes the association between a bridge unit and an SLE product."
+      ]
+     },
+     {
+      "cells": [
+       "Enable proxy unit",
+       "Brings a unit into service as the proxy unit."
+      ]
+     },
+     {
+      "cells": [
+       "Proxy configuration",
+       "Configures the proxy unit's behaviour."
+      ]
+     },
+     {
+      "cells": [
+       "Proxy control",
+       "Controls the proxy unit."
+      ]
+     },
+     {
+      "cells": [
+       "Query managed execution units",
+       "After the control unit joins the proxy unit, it queries the execution units the proxy unit manages: each device's basic information and its current link status."
+      ]
+     },
+     {
+      "cells": [
+       "Subnet product leave-network operation",
+       "The operation a subnet product runs to leave the network."
+      ]
+     },
+     {
+      "cells": [
+       "Subnet product leave-network notification",
+       "The notification that tells the other units a subnet product has left the network."
+      ]
+     }
+    ]
+   },
+   "items": [
+    {
+     "title": "Network configuration over BLE/SLE",
+     "body": "The configuration unit sends the wireless LAN credentials to the execution unit or the bridge unit over the BLE/SLE channel, and the device then uses them to join the home LAN. This is how a device with no screen and no keyboard gets onto the home network: the credentials arrive over the radio channel the configuration flow already established."
+    },
+    {
+     "title": "Business interaction: the thing model in use",
+     "body": "Business interaction is the exchange between the control unit and the execution unit over the thing model: the control unit queries properties, sets properties and invokes methods, while the execution unit reports properties and reports events back."
+    },
+    {
+     "title": "Time: request and sync",
+     "body": "Two clock interfaces keep the devices on one time: the time request interface, where a unit asks for the current time, and the time sync interface, which synchronizes a unit's clock to the time the network gives it."
+    },
+    {
+     "title": "The local clock never moves backwards",
+     "body": "The local clock accepts only synchronization that moves forward: when the new UTC a device receives is not greater than its current local time, the device does not update, and the rollback is rejected."
+    },
+    {
+     "title": "Time-sync protection in session establishment (M3)",
+     "body": "Session establishment is protected against a poisoned clock as well: in the session's M3 message, an initiator that holds configuration permission carries the local UTC in its C_Finished message, so the time a device accepts is tied to an authenticated, permissioned session."
+    },
+    {
+     "title": "Bridge function: BLE and SLE product association",
+     "body": "The bridge unit carries short-range radio products onto the home network, and the draft gives it one association flow per radio: the flow that establishes the association between the bridge unit and a BLE product, and the flow that establishes the association between the bridge unit and an SLE product."
+    },
+    {
+     "title": "Proxy function: enable, configure, control",
+     "body": "The proxy function comes in three interfaces: one enables a unit as the proxy unit, one configures it, and one controls it once it is in service."
+    },
+    {
+     "title": "What the proxy unit manages",
+     "body": "Once the control unit has joined the proxy unit, it can query the information of the execution units the proxy unit manages — each device's basic information and its current link status — without addressing those devices directly."
+    },
+    {
+     "title": "Leaving the network",
+     "body": "A subnet product's exit is two interfaces: the leave-network operation the product runs to leave, and the leave-network notification that tells the rest of the network it has gone."
+    }
+   ]
+  },
+  {
    "id": "testing",
    "title": "How Part 1 is tested",
    "body": "Draft Part 2 is the conformance test counterpart to these requirements: it defines the test environment and case suites for discovery, binding, sharing and revocation (more than 80 cases), sessions, heartbeat, network configuration, business interaction, OTA, clock, bridging, proxying, and group and scene management. Reading the two together is how a firmware team turns a requirement into a test plan."
