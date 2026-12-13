@@ -13,6 +13,7 @@ function rowCells(row: unknown): string[] {  if (Array.isArray(row)) return row.
 }
 
 export default function SharedContentPage({ route, content, config }: NativeRouteProps) {
+  const lastUpdated = (content as { lastUpdated?: string }).lastUpdated;
   const draftBasis =
     route.path.startsWith("/standards/") ||
     route.path === "/timeline/" ||
@@ -25,6 +26,7 @@ export default function SharedContentPage({ route, content, config }: NativeRout
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
           {draftBasis ? <p className="small"><InlineText text={UI_STRINGS.finder.draftNote} /></p> : null}
+          {lastUpdated ? <p className="small">Last updated: <time dateTime={lastUpdated}>{lastUpdated}</time></p> : null}
           {content.ctas?.length ? (
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
               {content.ctas.map((cta) => (

@@ -173,6 +173,12 @@ small, .small { font-size: .875rem; color: var(--text-muted); }
 .figure img { width: 100%; height: auto; border-radius: var(--radius-m); border: 1px solid var(--line); display: block; }
 .figure figcaption { margin-top: 8px; font-size: .8125rem; color: var(--text-muted); }
 
+/* ---------- chrome ---------- */
+/* The mobile menu drawer takes its inline-size from the container query in the
+   layout kit but inherits content-box sizing there; border-box keeps its
+   padding inside that size so the open panel never pokes past the viewport. */
+.ss-header-drawer { box-sizing: border-box; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 720px) {
   .tool__search { flex-direction: column; }
