@@ -304,11 +304,12 @@ async function handleLogout(request) {
 // Product ids are created once by scripts/waffo-setup.mjs (each tagged with
 // this project's and the tier's id) and carried to the Worker as
 // WAFFO_PRODUCT_* vars in wrangler.toml.
-// Owner's final pricing (2026-12-10): Basic (tier pro) $19 monthly / $190
-// yearly, Pro (tier team) $79 monthly / $790 yearly. Tier ids stay pro/team;
-// display names changed 2026-12-10 (orq_r12e1mig14). The one-time SKUs
+// Owner's final pricing (2026-12-10): Basic $19 monthly / $190 yearly, Pro
+// $79 monthly / $790 yearly. Tier ids renamed with the tiers (migration
+// 0009): the old pro/team ids ($19/$79) are now basic/pro, so the page's
+// tier id always resolves to the product the page prices. The one-time SKUs
 // (single-part, all-five-parts) stay removed and Free needs no checkout.
-const SUBSCRIPTION_TIERS = new Set(["pro", "pro-annual", "team", "team-annual"]);
+const SUBSCRIPTION_TIERS = new Set(["basic", "basic-annual", "pro", "pro-annual"]);
 
 function paymentClient(env) {
   const preview = env.SHIPSITE_ENVIRONMENT === "preview";
@@ -320,23 +321,24 @@ function paymentClient(env) {
 
 function productTierMap(env) {
   return {
+    basic: env.WAFFO_PRODUCT_BASIC ?? "",
+    "basic-annual": env.WAFFO_PRODUCT_BASIC_YEARLY ?? "",
     pro: env.WAFFO_PRODUCT_PRO ?? "",
     "pro-annual": env.WAFFO_PRODUCT_PRO_YEARLY ?? "",
-    team: env.WAFFO_PRODUCT_TEAM ?? "",
-    "team-annual": env.WAFFO_PRODUCT_TEAM_YEARLY ?? "",
   };
 }
 
 // plan id -> the tier (and so the product) being bought. Yearly billing is a
-// contract tier (owner, 2026-12-10): pro-annual and team-annual are their own
-// tiers, and the removed one-time SKUs (single-part, all-five-parts) resolve
-// to null and are rejected.
+// contract tier (owner, 2026-12-10): basic-annual and pro-annual are their
+// own tiers, and the removed one-time SKUs (single-part, all-five-parts)
+// resolve to null and are rejected. Pre-rename ids keep resolving by what
+// they charged (professional -> basic, team -> pro), never by their name.
 function resolveTier(plan) {
   const id = String(plan ?? "").trim();
-  if (id === "pro" || id === "professional") return "pro";
-  if (id === "pro-annual" || id === "pro-yearly" || id === "professional-annual") return "pro-annual";
-  if (id === "team") return "team";
-  if (id === "team-annual" || id === "team-yearly") return "team-annual";
+  if (id === "basic" || id === "professional") return "basic";
+  if (id === "basic-annual" || id === "basic-yearly" || id === "professional-annual") return "basic-annual";
+  if (id === "pro" || id === "team") return "pro";
+  if (id === "pro-annual" || id === "pro-yearly" || id === "team-annual" || id === "team-yearly") return "pro-annual";
   return SUBSCRIPTION_TIERS.has(id) ? id : null;
 }
 
