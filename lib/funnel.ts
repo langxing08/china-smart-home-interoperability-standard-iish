@@ -7,6 +7,8 @@
 // regardless of the free-first launch state — a paid button carries its marks
 // now, so cta_click reads correctly the moment checkout opens.
 
+import { automated } from "./shipsite-events";
+
 export type FunnelProps = Record<string, string | number | boolean>;
 
 const SID_KEY = "shipsite_sid";
@@ -38,10 +40,15 @@ export function funnelSessionId(): string {
 export function sendFunnelEvent(name: string, props: FunnelProps = {}, path?: string): void {
   if (typeof window === "undefined") return;
   try {
+    // An automated browser (QA, agents, bots) is nobody's visit: its events carry
+    // probe: 1 exactly like the kit's own sends, so the counted record on
+    // production never holds a probe or test run as a visitor.
+    // probe rides in props (the backend stores only props), exactly like the kit's own sends.
+    const sentProps = automated() ? { ...props, probe: 1 } : props;
     void fetch("/api/_site/events", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ name, path: path ?? window.location.pathname, props, sid: funnelSessionId() }),
+      body: JSON.stringify({ name, path: path ?? window.location.pathname, props: sentProps, sid: funnelSessionId() }),
       keepalive: true,
     }).catch(() => {});
   } catch {
