@@ -96,6 +96,13 @@ small, .small { font-size: .875rem; color: var(--text-muted); }
 .tool__input:hover { border-color: var(--secondary); }
 .tool__input:focus-visible { outline: 2px solid var(--secondary); outline-offset: 1px; }
 .tool__hint { margin-top: 10px; color: var(--text-muted); font-size: .875rem; }
+.tool__more { margin-top: 10px; font-size: .875rem; }
+.tool__more > summary { display: inline-flex; align-items: center; min-height: 24px; cursor: pointer; list-style: none; color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
+.tool__more > summary::-webkit-details-marker { display: none; }
+.tool__more > summary::before { content: "+"; margin-inline-end: 6px; font-weight: 600; }
+.tool__more[open] > summary::before { content: "\2212"; }
+.tool__more[open] > summary { margin-bottom: 8px; }
+.tool__more .tool__hint { margin-top: 0; margin-bottom: 6px; }
 .tool__status { margin: 14px 0 0; min-height: 1.4em; color: var(--text-muted); }
 .tool__results { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
 .result-row {

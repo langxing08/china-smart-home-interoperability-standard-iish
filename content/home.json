@@ -5,7 +5,7 @@
   "heroText": "The English-language map and clause-by-clause interpretation library for China's smart home interoperability standard (IISH).",
   "ctas": [
     {
-      "label": "Browse the clause library",
+      "label": "Search the clause library",
       "href": "/clauses/",
       "primary": true
     },

@@ -16,6 +16,7 @@ export const UI_STRINGS = {
     part: "Part",
     source: "Draft record",
     tryExample: "Try:",
+    moreOptions: "More options",
     needQuery: "Type what to look for first — a clause number (IF-07), a product (gateway) or a topic (security).",
     exampleCredit: "Example terms come from this site's own clause library of the five IISH draft parts.",
     paywallTitle: "That's the end of the free preview",

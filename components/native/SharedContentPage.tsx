@@ -34,10 +34,6 @@ export default function SharedContentPage({ route, content, config }: NativeRout
           ) : null}
         </Section>
         {content.sections.map((section) => {
-          // A section whose items run long gets its table beside them: the
-          // Section's aside column gives the eye a landing point instead of a
-          // bare list in a reading column with an empty half beside it.
-          const tableBeside = Boolean(section.table && section.items?.length);
           const table = section.table ? (
             <div className="table-wrap">
               <table className="data-table">
@@ -51,8 +47,8 @@ export default function SharedContentPage({ route, content, config }: NativeRout
             </div>
           ) : null;
           return (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body} aside={tableBeside ? table : undefined}>
-            {!tableBeside ? table : null}
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            {table}
             {section.steps?.length ? (
               <ol className="ss-points">
                 {section.steps.map((step) => (

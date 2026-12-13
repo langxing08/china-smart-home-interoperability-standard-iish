@@ -37,8 +37,8 @@ export default function ClausesPage({ content, config }: { content: PageContent;
       <main id="main">
         <Section id="top" level={1}>
           <h1>{content.h1}</h1>
-          {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
           <ClauseFinder records={records} strings={UI_STRINGS} />
+          {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
         </Section>
         {content.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
