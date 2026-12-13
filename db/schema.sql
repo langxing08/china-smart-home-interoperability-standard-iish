@@ -56,16 +56,16 @@ CREATE TABLE IF NOT EXISTS alert_subscribers (
 );
 
 -- Plan rows mirror the pricing catalog (prices in USD cents, monthly billing
--- only). Three tiers, per the owner's request: Free $0, Professional $19/month,
--- Team $79/month. The annual SKUs (pro-annual, team-annual) and the one-time
--- draft-series-report were removed from the catalog (migration 0003); the
--- Worker reads these rows for /api/pay/plan.
+-- only). Three tiers, per the owner's request: Free $0, Basic $19/month,
+-- Pro $79/month (5 seats). The annual SKUs (basic-annual, pro-annual) and the
+-- one-time draft-series-report were removed from the catalog (migration 0003);
+-- the Worker reads these rows for /api/pay/plan.
 INSERT OR REPLACE INTO plans (id, name, price_cents, billing_period, entitlements, active) VALUES
   ('free', 'Free reading', 0, NULL,
    '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":false,"changeAlerts":"email"}', 1),
-  ('pro', 'Professional', 1900, 'month',
+  ('basic', 'Basic', 1900, 'month',
    '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of the five IISH mandatory draft parts","changeAlerts":"email","seats":1}', 1),
-  ('team', 'Team', 7900, 'month',
+  ('pro', 'Pro', 7900, 'month',
    '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of the five IISH mandatory draft parts","changeAlerts":"email","seats":5}', 1);
 
 -- shipsite_events: the site's first-party event record (see owner-accounts.md,

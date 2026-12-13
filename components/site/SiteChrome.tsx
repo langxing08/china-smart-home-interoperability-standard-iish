@@ -8,8 +8,8 @@ import { AccountArea } from "@/components/AccountArea";
 import { FunnelTracker } from "@/components/site/FunnelTracker";
 import type { SiteConfig } from "@/lib/site-config";
 
-/** Tier id → the name the pricing page shows (the 2026-12-10 rename: Basic is tier "pro", Pro is tier "team"). */
-const PLAN_NAMES: Record<string, string> = { free: "Free", pro: "Basic", "pro-annual": "Basic", team: "Pro", "team-annual": "Pro" };
+/** Tier id → the name the pricing page shows (the 2026-12-10 rename: Basic, Pro). */
+const PLAN_NAMES: Record<string, string> = { free: "Free", basic: "Basic", "basic-annual": "Basic", pro: "Pro", "pro-annual": "Pro" };
 const planName = (planId: string) => PLAN_NAMES[planId] ?? planId.charAt(0).toUpperCase() + planId.slice(1);
 
 /**
