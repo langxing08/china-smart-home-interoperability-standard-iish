@@ -271,7 +271,7 @@
     {
       "path": "/timeline/",
       "contentKey": "timeline",
-      "title": "China Smart Home Standard Timeline: Drafts, Dates, Watchlist | IISH",
+      "title": "China Smart Home Interoperability Standard Update Timeline | IISH",
       "description": "Every dated milestone for China's smart home interoperability standard: the mandatory draft series in force, the five mandatory drafts, and what to watch next for export planning.",
       "index": true,
       "canonical": "/timeline/",
@@ -355,7 +355,7 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy Policy — China Smart Home Interoperability Standard IISH",
+      "title": "IISH.homes Privacy Policy — Smart Home Interoperability Standard",
       "description": "What iish.homes collects: search queries on the clause library, contact-form messages, account details for paid plans, and the analytics used to improve the site.",
       "index": true,
       "canonical": "/privacy/",

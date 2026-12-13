@@ -9,16 +9,19 @@ export function NavLink({
   href,
   children,
   currentPath,
+  className,
 }: {
   href: string;
   children: ReactNode;
   /** Optional override of usePathname(); the chrome passes it, pages need not. */
   currentPath?: string;
+  /** Extra class for the chrome's kit-styled links (e.g. the header brand). */
+  className?: string;
 }) {
   const pathname = usePathname();
   const current = (currentPath ?? pathname) === href || (href !== "/" && (currentPath ?? pathname)!.startsWith(href));
   return (
-    <Link href={href} aria-current={current ? "page" : undefined}>
+    <Link href={href} className={className} aria-current={current ? "page" : undefined}>
       {children}
     </Link>
   );
