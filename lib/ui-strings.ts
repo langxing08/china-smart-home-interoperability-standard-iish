@@ -26,6 +26,8 @@ export const UI_STRINGS = {
     limitBody: "The free layer covers {n} clause interpretations per browser, including the Part 4 Appendix A feature-set records. The Pro plan removes the limit.",
     limitCta: "See plan options",
     comingSoonNote: "Paid plans are coming soon — checkout is not open yet. Free reading stays free.",
+    idleCoverage: "The library indexes {n} clause records across the five draft parts. Every search is free; the first 3 interpretations per browser are the free preview.",
+    idleListTitle: "Start with a real clause — one click runs the search:",
   },
 } as const;
 

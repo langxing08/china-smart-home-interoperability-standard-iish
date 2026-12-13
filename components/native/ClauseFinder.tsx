@@ -82,6 +82,17 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
       .map((record) => ({ record, part: partLabel(record.fields.part ?? record.fields.standard ?? ""), paid: isPaid(record) }));
   }, [records, submitted]);
 
+  // The idle screen's three starters: real free records from the library, one
+  // click each away from a run search (the tool is the first screen's subject,
+  // so it shows something a visitor can act on before typing).
+  const starters = useMemo(
+    () =>
+      records
+        .filter((record) => !isPaid(record) && (record.fields["clause-title"] ?? "").length >= 20)
+        .slice(0, 3),
+    [records],
+  );
+
   const showResults = submitted !== null && !searching && rows.length > 0;
   const previewExhausted = readIds.length >= FREE_PREVIEW_LIMIT;
   const allowanceReached = readIds.length >= FREE_ALLOWANCE_LIMIT;
@@ -189,7 +200,7 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
           {searching ? strings.finder.searching : strings.finder.submit}
         </button>
       </form>
-      <details className="tool__more">
+      <details className="tool__more" open>
         <summary>{strings.finder.moreOptions}</summary>
         <div className="tool__hint">
           <span>{strings.finder.tryExample}</span>{" "}
@@ -212,8 +223,28 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
       </details>
       {hint && <p className="tool__hint" role="status">{strings.finder.needQuery}</p>}
       <p id="finder-status" className="tool__status" role="status" aria-live="polite" data-tool-output="status">
-        {searching ? strings.finder.searching : submitted ? (rows.length === 1 ? strings.finder.resultsOne : strings.finder.resultsMany.replace("{n}", String(rows.length))) : ""}
+        {searching ? strings.finder.searching : submitted ? (rows.length === 1 ? strings.finder.resultsOne : strings.finder.resultsMany.replace("{n}", String(rows.length))) : strings.finder.idleCoverage.replace("{n}", String(records.length))}
       </p>
+      {!submitted && !searching && starters.length ? (
+        <div className="tool__idle">
+          <p className="small">{strings.finder.idleListTitle}</p>
+          <ul className="tool__idle-list">
+            {starters.map((record) => (
+              <li key={record.name}>
+                <button
+                  type="button"
+                  className="result-jump"
+                  onClick={() => tryExample(record.fields["clause-number"] ?? record.name)}
+                >
+                  <span className="chip chip--seal">{record.fields.part ?? record.fields.standard ?? ""}</span>
+                  <span className="result-jump__title">{record.fields["clause-title"] ?? record.name}</span>
+                  <span className="chip">{strings.finder.free}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       {rows.length ? (
         <ol className="tool__results" id="finder-results" data-tool-output="results">
           {rows.map(({ record, part, paid }, i) => (

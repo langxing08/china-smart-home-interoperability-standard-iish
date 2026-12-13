@@ -18,6 +18,7 @@
   "sections": [
     {
       "id": "mandatory-standard-relation",
+      "anchors": ["why-certification"],
       "title": "Relation to the mandatory standard: how the certification duty arises",
       "body": "The homepage explains what the standard family asks of a product. This page explains how China smart home interoperability certification attaches to it, because the two arrive by different documents. The five mandatory parts — access, testing, instructions, thing model and security — are the technical bar; they are drafts, their official numbers not yet assigned, so they appear as GB XXXXX placeholders. Certification is the conformity proof layered on top: mandatory national standards become market-access rules when published and in force, and the certification rules that name the scheme, the labs and the certificate scope are issued separately, after the texts. Those rules do not exist for this series yet — so the china smart home certification requirements that will bind exporters are knowable today only from the drafts themselves. What each part requires is explained in the [smart home interconnection standard guide](/standards/smart-home-interconnection-standard/)."
     },
@@ -46,6 +47,7 @@
     },
     {
       "id": "exporter-preparation",
+      "anchors": ["checklist"],
       "title": "What exporters need to prepare",
       "body": "No lab engagement is possible before the certification rules name one, so the file that a smart home standard certification for a China export line will ask for is what you assemble now. Each item below maps to a part of the series, and each is covered clause by clause in this site's [standards library](/standards/), where every interpretation cites the clause it is based on. To turn that reading into a checklist, take each item into the [clause library](/clauses/), check the certification requirements for your product categories clause by clause against their interpretations, and record a pass or gap per clause before anything is sent to a lab.",
       "items": [
@@ -78,6 +80,7 @@
     },
     {
       "id": "timeline-channels",
+      "anchors": ["who-runs-it", "how-this-site-helps", "disclaimer"],
       "title": "Certification timeline and official inquiry channels",
       "body": "Certification demand follows the standard family's calendar, not a separate one: each part's publication and effective date is the moment its requirements become binding, and the certification rules follow the texts. This site keeps a [dated timeline](/timeline/) of the family's milestones so you can place your roadmap against it instead of monitoring Chinese-language announcements yourself. Officially, publication announcements and the certification rules that follow them appear through the SAMR and SAC official channels — those are the sources of record, and the officially published text prevails over any draft reading, including every interpretation on this site. This page is a preparation guide: it is not a certification body, it runs no tests, and it does not resell standard texts — what it hands you is the English-language working layer, starting with the [clause library](/clauses/) searchable by clause number, part or product category."
     }

@@ -1,6 +1,6 @@
 import { InlineText } from "@/components/InlineText";
 import { ClauseFinder, type ClauseRecord } from "./ClauseFinder";
-import { Cards, Closing, Section } from "@/components/Layout";
+import { Cards, Closing, HeroTool, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { UI_STRINGS } from "@/lib/ui-strings";
 import clauseLibrary from "@/lib/datasets/clause-library.json";
@@ -26,7 +26,6 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
         }>
           <p><InlineText text={section.items?.[0]?.body ?? ""} /></p>
           <p><InlineText text={section.items?.[1]?.body ?? ""} /></p>
-          <p className="small">{UI_STRINGS.finder.draftNote}</p>
         </Section>
       );
     case "standards-map":
@@ -136,18 +135,24 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <Section id="top" level={1}>
-          <h1>{content.h1}</h1>
+        <HeroTool
+          id="top"
+          title={content.h1}
+          intro={
+            <>
+              {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
+              {ctas.length ? (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+                  {ctas.map((cta) => (
+                    <a key={cta.href} className={cta.primary ? "btn" : "btn btn--ghost"} href={cta.href}>{cta.label}</a>
+                  ))}
+                </div>
+              ) : null}
+            </>
+          }
+        >
           <ClauseFinder records={records} strings={UI_STRINGS} />
-          {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
-          {ctas.length ? (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-              {ctas.map((cta) => (
-                <a key={cta.href} className={cta.primary ? "btn" : "btn btn--ghost"} href={cta.href}>{cta.label}</a>
-              ))}
-            </div>
-          ) : null}
-        </Section>
+        </HeroTool>
         {content.sections.filter((s) => s.id !== "start-here").map((section) => (
           <SectionBody key={section.id} section={section} records={records} />
         ))}

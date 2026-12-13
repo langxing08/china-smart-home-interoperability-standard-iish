@@ -2,7 +2,7 @@
   "title": "Smart Home Security Specifications: Draft Part 5 (English) | China",
   "description": "Draft Part 5 sets the security requirements for compliant smart home devices — access, data, control — each with a matching test method. English interpretation of the smart home security specifications, marked draft, old version reference only.",
   "h1": "Smart Home Security Specifications: Draft Part 5 (English)",
-  "heroText": "Draft Part 5 is the security volume of China's smart home interconnection series. It sets requirements for access, credentials, transport encryption and privacy, plus a matching test method for each. The archived text is an older version kept for reference only — treat it as context, not the compliance bar. Draft basis, pending the officially published text.",
+  "heroText": "Draft Part 5 is the security volume of China's smart home interconnection series. It sets requirements for access, credentials, transport encryption and privacy, plus a matching test method for each. The archived text is an older version kept for reference only — treat it as context, not the compliance bar.",
   "ctas": [
     {
       "label": "Look up a Part 5 clause",
@@ -19,7 +19,7 @@
     {
       "id": "what-part-5-governs",
       "title": "What Part 5 governs: security scope and who it applies to",
-      "body": "Part 5 is the security volume of the smart home interconnection draft series. The archived text is version 8.0 and superseded in the drafting process — the archive keeps it because its structure previews the published part's shape. Use it to see the scope; let the officially published text set the compliance bar when it lands.",
+      "body": "Its requirement areas run from ports and key handling through encryption, upgrade integrity and executable content to electromagnetic safety. The archived text is version 8.0 and superseded in the drafting process — the archive keeps it because its structure previews the published part's shape. Use it to see the scope; let the officially published text set the compliance bar when it lands.",
       "items": [
         {
           "title": "What the security requirements reach",
@@ -58,7 +58,7 @@
         },
         {
           "title": "Micro-isolation between nodes",
-          "body": "Devices on one home network are isolated from each other, so a compromised light bulb cannot reach a security camera. The draft pairs the requirement with a dedicated test method."
+          "body": "It applies to every node role the series defines — configuration, executing, bridge and proxy units — which is why the test-method table below carries one isolation check row for the home network as a whole."
         }
       ],
       "table": {
