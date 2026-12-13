@@ -160,7 +160,7 @@
       "path": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/",
       "contentKey": "draft-part-5",
       "title": "Smart Home Security Specifications: Draft Part 5 (English) | China",
-      "description": "Draft Part 5 sets the security bar for compliant smart home devices: access, credentials, AES-128 CCM transport, micro-isolation and privacy. English clause interpretation, marked draft, old version reference only.",
+      "description": "Draft Part 5 sets the security requirements for compliant smart home devices — access, data, control — each with a matching test method. English interpretation of the smart home security specifications, marked draft, old version reference only.",
       "index": true,
       "canonical": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/",
       "navLabel": "Draft Part 5",
