@@ -18,6 +18,7 @@
   "sections": [
     {
       "id": "scope",
+      "anchors": ["one-time"],
       "title": "What this policy covers",
       "body": "This policy covers every paid plan on iish.homes: the Basic and Pro subscriptions, billed monthly (a yearly billing cycle is available at checkout where offered). It applies from the day of purchase."
     },

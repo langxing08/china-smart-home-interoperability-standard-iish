@@ -79,6 +79,9 @@ export type PlanBilling = {
 
 export type PageSection = {
   id: string;
+  /** Extra in-page anchor ids rendered at this section, for links frozen in
+   *  the approved copy that point at sections a page no longer splits out. */
+  anchors?: string[];
   title: string;
   body: string;
   items?: { title: string; body: string }[];

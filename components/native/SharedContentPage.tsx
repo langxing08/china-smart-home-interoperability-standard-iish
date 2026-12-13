@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Section } from "@/components/Layout";
 import { InlineText } from "@/components/InlineText";
 import { UI_STRINGS } from "@/lib/ui-strings";
@@ -49,7 +50,9 @@ export default function SharedContentPage({ route, content, config }: NativeRout
             </div>
           ) : null;
           return (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          <Fragment key={section.id}>
+          {(section.anchors ?? []).map((a) => <span key={a} id={a} className="anchor-target" aria-hidden="true" />)}
+          <Section id={section.id} title={section.title} lead={section.body}>
             {table}
             {section.steps?.length ? (
               <ol className="ss-points">
@@ -83,6 +86,7 @@ export default function SharedContentPage({ route, content, config }: NativeRout
               </figure>
             ) : null}
           </Section>
+          </Fragment>
           );
         })}
         {content.faq?.length ? (

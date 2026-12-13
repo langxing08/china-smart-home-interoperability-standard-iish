@@ -226,7 +226,7 @@
     },
     {
       "question": "Who runs this site, and is it affiliated with SAMR or any standards body?",
-      "answer": "It is an independent site run by its owner. It is not affiliated with SAMR, SAC, CSA Connectivity Standards Alliance or any manufacturer named on it. Draft-based pages carry the standing note: based on draft texts; the officially published text prevails."
+      "answer": "It is an independent site run by its owner. It is not affiliated with SAMR, SAC, CSA Connectivity Standards Alliance or any manufacturer named on it. Every clause interpretation on this site names the draft part and clause it was read against, with the date it was last checked, so you can re-verify it against the published text when it lands."
     }
   ],
   "schema": {
@@ -269,7 +269,7 @@
             "name": "Who runs this site, and is it affiliated with SAMR or any standards body?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It is an independent site run by its owner. It is not affiliated with SAMR, SAC, CSA Connectivity Standards Alliance or any manufacturer named on it. Draft-based pages carry the standing note: based on draft texts; the officially published text prevails."
+              "text": "It is an independent site run by its owner. It is not affiliated with SAMR, SAC, CSA Connectivity Standards Alliance or any manufacturer named on it. Every clause interpretation on this site names the draft part and clause it was read against, with the date it was last checked, so you can re-verify it against the published text when it lands."
             }
           }
         ]
