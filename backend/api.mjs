@@ -304,14 +304,13 @@ async function handleLogout(request) {
 // Product ids are created once by scripts/waffo-setup.mjs (each tagged with
 // this project's and the tier's id) and carried to the Worker as
 // WAFFO_PRODUCT_* vars in wrangler.toml.
-// Pricing shown on /pricing (honest-selling, repair 2026-12-14): the page
-	// says Pro $19/month / $190/year (≈ $16 a month) and checkout charges
-	// exactly that — QA measured the Pro CTA's checkout at $19 a month. The
-	// four active SKUs carry metadata tier basic / basic-annual / pro /
-	// pro-annual; WAFFO_PRODUCT_PRO / _PRO_YEARLY point at the $19 / $190
-	// products. migration 0014 keeps the DB plans rows on the same numbers.
-	// Never set the Pro card or the DB rows back to $79/$790: those were the
-	// retired Team prices and no longer match what checkout charges.
+// Pricing (owner contract, 2026-12-14 tier rename): the page says Pro
+	// $79/month / $790/year (≈ $66 a month) and checkout charges exactly that.
+	// The four active SKUs carry metadata tier basic / basic-annual / pro /
+	// pro-annual; WAFFO_PRODUCT_PRO / _PRO_YEARLY point at the $79 / $790
+	// products (never at the retired $19/$190 duplicates — those are
+	// archived). migration 0015 keeps the DB plans rows on the same numbers
+	// (migration 0014's $19/$190 Pro rows were wrong and are superseded).
 const SUBSCRIPTION_TIERS = new Set(["basic", "basic-annual", "pro", "pro-annual"]);
 
 function paymentClient(env) {
