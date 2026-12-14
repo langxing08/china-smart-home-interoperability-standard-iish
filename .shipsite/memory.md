@@ -41,7 +41,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-13 · 第2部分《局域网接入测试方法/接口定义》草案片段存档（第2批12条，站长逐条指定，与 msg-012–025 及 B1–B30 补遗同一工作流）：①接口参数：通用接口参考 8.6.1—8.6.6 章节（orq_r73vyw416v 与 orq_rd7xvte1qj 为同一内容重复粘贴，存档一份并互为引用）；②权限分享数据结构参数：ControlPolicyData 及各类 ControlTarget 的通用字段、名称、CredentialBlock（orq_rc6mpd51w0）；③接口参数：接收方=执行单元（orq_rorj0mw1c1）；④公钥有效性校验：收到对端 ECDH 公钥（C_PubKey 等）时的校验要点（orq_r129tgv71l）；⑤密钥管理：密钥管理应满足的要求（orq_r12spc6utv）；⑥接口流程图：图8.11.1 心跳上报接口流程图（orq_r15hkd7115）；⑦概述：配置单元通过已建立的安全会话通道，向基于IP协议的执行单元、桥单 — why: 站长按既定工作流逐条粘贴第2部分草案片段，作为条款库扩充与条款级英文解读的权威素材；标注草案依据、以正式发布文本为准；页面与定价不做任何改动；不得出现 GB/T 46456，五个强制部分仍用 GB XXXXX 占位。 (from owner chat 2026-12-13, orq_r73vyw416v…orq_r1ueddwnkm)
 
 ## Open issues
-_(none yet)_
+- 2026-12-14 · QA keeps finding: commerce:named-plan-cta:checkout:/pricing/ — a checkout link has a missing, unapproved or conflicting plan. Match the control, tier and billing period to the approved contract. Do not default to another — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_944bfc16-26e-infra-qa)
 
 ## Lessons
 - 2026-12-14 · /pricing Pro card must display $19/month and $190/year (≈ $16 a month) because QA honest-selling matches the page to the Waffo products by their shipsite_tier_id metadata: the $19/$190 SKUs carry tier id "pro"/"pro-annua — why: Repair run_dc8d82ed-cd6: turn 4 wrongly raised the Pro card to $79/$790 and had to be reverted; the mismatch is between the page display and the tier metadata, not between the page and the checkout amount. (from run_944bfc16-26e)

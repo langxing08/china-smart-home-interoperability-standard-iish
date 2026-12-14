@@ -50,22 +50,53 @@
     {
       "id": "published-part-1",
       "title": "Published: GB/T 46456.1-2025 — architecture and general requirements",
-      "body": "Issued 2025-10-05, in force since 2026-02-01, status current. Part 1 is the foundation of the series: the reference architecture and the general requirements the other parts build on. It is a GB/T standard, so conformance is voluntary in law — it binds through procurement requirements, retailer gatekeeping and platform compatibility programmes rather than regulation. Read its clauses in English in the [clause interpretation library](/clauses/), searchable by clause number."
+      "body": "Issued 2025-10-05, in force since 2026-02-01, status current. Part 1 is the foundation of the series: the reference architecture and the general requirements the other parts build on. It is a GB/T standard, so conformance is voluntary in law — it binds through procurement requirements, retailer gatekeeping and platform compatibility programmes rather than regulation. Read its clauses in English in the [clause interpretation library](/clauses/), searchable by clause number.",
+      "table": {
+        "caption": "The published parts of the series",
+        "columns": [
+          "Published part",
+          "What it covers",
+          "In force"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "GB/T 46456.1-2025",
+              "Reference architecture and general requirements",
+              "2026-02-01"
+            ]
+          },
+          {
+            "cells": [
+              "GB/T 46456.2-2025",
+              "Test methods for conformance",
+              "2026-02-01"
+            ]
+          },
+          {
+            "cells": [
+              "GB/T 46456.3-2025",
+              "LAN interconnection — general requirements",
+              "2026-02-01"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "published-part-2",
       "title": "Published: GB/T 46456.2-2025 — test methods",
-      "body": "Issued 2025-10-05, in force since 2026-02-01, status current. Part 2 is the test methods part: the conformance procedures a lab runs to demonstrate that a product behaves as the series requires. If your QA team is preparing a test plan against the series, this is the document the test cases hang from — and its clause numbers are the ones the [clause library](/clauses/) explains in English."
+      "body": "Part 2 is the test methods part: the conformance procedures a lab runs to demonstrate that a product behaves as the series requires. If your QA team is preparing a test plan against the series, this is the document the test cases hang from — and its clause numbers are the ones the [clause library](/clauses/) explains in English."
     },
     {
       "id": "published-part-3",
       "title": "Published: GB/T 46456.3-2025 — general requirements for LAN interconnection",
-      "body": "Issued 2025-10-05, in force since 2026-02-01, status current. Part 3 states the general requirements for LAN interconnection — how devices behave on the home local network. This is the published part closest to the LAN access questions exporters ask about most; its clause-by-clause English interpretations live in the [clause library](/clauses/)."
+      "body": "Part 3 states the general requirements for LAN interconnection — how devices behave on the home local network. This is the published part closest to the LAN access questions exporters ask about most; its clause-by-clause English interpretations live in the [clause library](/clauses/)."
     },
     {
       "id": "draft-parts",
       "title": "Still in draft: thing model and security (final numbers follow official publication)",
-      "body": "Two parts you will read about most on this site are still drafts: the thing model — the versioned data schema devices exchange — and the security specifications, with requirements and matching test methods. Neither has a final national standard number: they carry the placeholder GB XXXXX on this site until SAMR assigns real numbers at publication, and the officially published text always prevails over any draft summary. The series itself is also set to grow beyond the published trio: official plan numbers already exist for further parts (LAN interconnection test methods, sensing data classification and description, system intelligence grading, scene requirements, device provisioning), none of which is published yet.",
+      "body": "Two parts you will read about most on this site are still drafts: the thing model — the versioned data schema devices exchange — and the security specifications, with requirements and matching test methods. Neither has a final national standard number: they carry the placeholder GB XXXXX on this site until SAMR assigns real numbers at publication.",
       "table": {
         "caption": "The draft parts this site tracks clause by clause",
         "columns": [
@@ -107,15 +138,25 @@
           "body": "The [Draft Part 5: security specifications guide](/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/) covers the draft security requirements and their test methods."
         },
         {
-          "title": "Every draft clause is marked as draft",
-          "body": "In the [clause library](/clauses/), every interpretation from a draft part carries the note that the officially published text prevails."
+          "title": "The series keeps growing",
+          "body": "Official plan numbers already exist for further parts — LAN interconnection test methods, sensing data classification and description, system intelligence grading, scene requirements, device provisioning — none of which is published yet."
         }
       ]
     },
     {
       "id": "clause-library-how-to",
       "title": "Clause-by-clause English interpretations: how to use the clause library",
-      "body": "The site's own reading tool is the [clause interpretation library](/clauses/). Type a clause number (IF-07 is the worked example), a product category such as lighting or gateway, or a keyword such as security or thing model, and it lists every matching interpretation in English with the part it comes from and its draft or published status. Two habits make it fast: search by clause number when you are holding the Chinese text and want the English reading of one clause, and search by category when you are scoping a product type and want every clause that touches it."
+      "body": "The site's own reading tool is the [clause interpretation library](/clauses/). Type a clause number (IF-07 is the worked example), a product category such as lighting or gateway, or a keyword such as security or thing model, and it lists every matching interpretation in English with the part it comes from and its draft or published status.",
+      "items": [
+        {
+          "title": "Search by clause number",
+          "body": "When you are holding the Chinese text and want the English reading of one clause."
+        },
+        {
+          "title": "Search by category",
+          "body": "When you are scoping a product type and want every clause that touches it."
+        }
+      ]
     },
     {
       "id": "mandatory-series",

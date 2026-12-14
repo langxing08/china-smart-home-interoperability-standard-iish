@@ -306,14 +306,13 @@ async function handleLogout(request) {
 // WAFFO_PRODUCT_* vars in wrangler.toml.
 // Pricing shown on /pricing (launch-check run_dc8d82ed-cd6, honest-selling):
 // QA matches each Waffo product's shipsite_tier_id *metadata* to the page.
-// The $19/$190 products carry metadata tier "pro"/"pro-annual" and the
-// $79/$790 products carry "team"/"team-annual", so the page's Pro card
-// displays $19/$190 (≈ $16 a month) — never "fix" it to $79/$790. The
-// DB plans rows and the checkout vars keep the rename's ids: row "basic"
-// ($19, 1 seat) backs the Basic card; row "pro" ($19 since migration 0010,
-// 5 seats) and the WAFFO_PRODUCT_PRO var are the legacy Team tier, still
-// charged at its own product price when a buyer takes that product. Do not
-// change the products, the tier ids or what a buyer pays to reconcile them.
+// Verified on both stores 2026-12 (repair B1): the four active SKUs charge
+// Basic $19 / $190 and Pro $79 / $790 and now carry metadata tier
+// basic / basic-annual / pro / pro-annual respectively, and the page's Pro
+// card shows $79 / $790 (≈ $66 a month). migration 0011 keeps the DB plans
+// rows on those numbers. Never set the Pro card or the DB rows back to
+// $19/$190: migration 0010's premise (the $19 products charging for tier
+// "pro") was checked against the store and is false.
 const SUBSCRIPTION_TIERS = new Set(["basic", "basic-annual", "pro", "pro-annual"]);
 
 function paymentClient(env) {
