@@ -80,6 +80,7 @@ small, .small { font-size: .875rem; color: var(--text-muted); }
 .data-table td:first-child { min-width: 12rem; }
 .data-table thead th { color: var(--text-muted); font-weight: 600; font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; border-bottom-color: var(--line-strong); }
 .data-table tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+.table-caption { caption-side: bottom; text-align: left; padding-top: 10px; font-size: .85rem; color: var(--text-muted); }
 
 /* ---------- the tool ---------- */
 .tool {

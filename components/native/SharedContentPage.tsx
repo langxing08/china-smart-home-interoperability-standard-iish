@@ -40,6 +40,7 @@ export default function SharedContentPage({ route, content, config }: NativeRout
           const table = section.table ? (
             <div className="table-wrap">
               <table className="data-table">
+                {section.table.caption ? <caption className="table-caption">{section.table.caption}</caption> : null}
                 <thead><tr>{section.table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
                 <tbody>
                   {section.table.rows.map((row, i) => (

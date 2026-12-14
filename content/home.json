@@ -19,7 +19,34 @@
     {
       "id": "answer",
       "title": "What this standard asks of your product",
-      "body": "The five parts are drafted as mandatory national standards for smart home interconnection and interoperability (IISH), developed under SAMR and SAC. Nothing is published yet, and no official numbers or dates have been announced. The search box above is live: type a clause number such as IF-07, a product category such as lighting or a topic such as security, press Search clauses, and each matching row shows its part and whether its interpretation is free or paid. Built for export-compliance engineers and product teams: check what each part demands without reading the Chinese text."
+      "body": "The five parts are drafted as mandatory national standards for smart home interconnection and interoperability (IISH), developed under SAMR and SAC. Nothing is published yet, and no official numbers or dates have been announced.",
+      "items": [
+        {
+          "title": "The search box above is live",
+          "body": "Type a clause number such as IF-07, a product category such as lighting or a topic such as security, press Search clauses, and each matching row shows its part and whether its interpretation is free or paid."
+        },
+        {
+          "title": "Built for export-compliance engineers and product teams",
+          "body": "Check what each part demands without reading the Chinese text — the row below is what a real search of the library returns."
+        }
+      ],
+      "table": {
+        "caption": "What the live search returns — a real row from the clause library",
+        "columns": [
+          "Clause",
+          "Part",
+          "What it governs"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "IF-07",
+              "Part 1 · Local Area Network Access Requirements",
+              "Interconnection function sharing and revocation — how an owner shares a product's interconnection functions with another user, what the shared user may call, and how sharing is revoked so revoked devices lose access promptly."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "standards-map",

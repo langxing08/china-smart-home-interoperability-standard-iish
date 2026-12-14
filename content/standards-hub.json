@@ -7,34 +7,64 @@
   "sections": [
     {
       "id": "series-overview",
-      "title": "What the series is: two layers — published parts and draft parts",
-      "body": "GB/T 46456 is China's recommended (voluntary) national standard series for smart home interconnection and interconnection terminology — the Information Technology Equipment Interconnection / Smart Home Interconnection series, issued by SAMR under SAC. It has two layers. The first layer is already law-of-the-land in name: three parts published as 2025 editions, in force since 2026-02-01. The second layer is still being written: further parts sit in the official plan queue and the thing model and security texts remain consultation drafts, with no final numbers assigned. This page keeps the two layers apart, so you never mistake a draft for a published requirement or quote a placeholder number (GB XXXXX) as if it were real.",
+      "title": "What the series is: five mandatory parts, numbers pending",
+      "body": "The IISH mandatory national-standard series for smart home interconnection is being finalized as five consultation drafts. None of the five has an official national standard number yet: every part carries the placeholder GB XXXXX–xxx on this site, with the note \u201cnumber not yet assigned\u201d, until official publication.",
       "table": {
-        "caption": "The two layers at a glance",
+        "caption": "The five draft parts at a glance",
         "columns": [
-          "Layer",
-          "Parts",
+          "Draft part",
+          "What it covers",
           "Status"
         ],
         "rows": [
           {
             "cells": [
-              "Published: GB/T 46456.1-2025, .2-2025, .3-2025",
-              "Architecture and general requirements; test methods; LAN interconnection general requirements",
-              "Issued 2025-10-05, in force 2026-02-01"
+              "Part 1: LAN access requirements (GB XXXXX–xxx)",
+              "Basic principles, three-layer architecture, LAN communication protocols, discovery, binding with key exchange, sessions, sharing, OTA, bridging and proxying (interfaces IF-05 to IF-17)",
+              "Consultation draft — number not yet assigned"
             ],
-            "status": "confirmed",
-            "recordKey": "gb-t-46456-published",
+            "status": "unconfirmed",
+            "recordKey": "iish-draft-parts",
             "observedAt": "2026-12-14"
           },
           {
             "cells": [
-              "In development: thing model, security and further parts",
-              "Numbering assigned only at official publication (GB XXXXX until then)",
-              "Consultation drafts and plan items — no published text"
+              "Part 2: LAN access test methods (GB XXXXX–xxx)",
+              "The conformance test counterpart: environment setup and case suites for discovery, binding, association queries, sharing and revocation (80+ cases), sessions, heartbeat and more",
+              "Consultation draft — number not yet assigned"
             ],
             "status": "unconfirmed",
-            "recordKey": "gb-t-46456-drafts",
+            "recordKey": "iish-draft-parts",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Part 3: public instruction set (GB XXXXX–xxx)",
+              "Universal attributes, methods and events, then category-level command sets for ten product groups and per-product-type command sets in normative annexes",
+              "Consultation draft — number not yet assigned"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "iish-draft-parts",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Part 4: thing model (GB XXXXX–xxx)",
+              "The versioned thing model with roughly 129 function-set entries, JSON and CBOR encodings",
+              "Consultation draft — number not yet assigned"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "iish-draft-parts",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "Part 5: security specifications (GB XXXXX–xxx)",
+              "Access security, credential handling, transport encryption, data privacy, plus test methods matched to each requirement",
+              "Consultation draft — number not yet assigned"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "iish-draft-parts",
             "observedAt": "2026-12-14"
           }
         ],
@@ -48,24 +78,9 @@
       }
     },
     {
-      "id": "published-part-1",
-      "title": "Published: GB/T 46456.1-2025 — architecture and general requirements",
-      "body": "Issued 2025-10-05, in force since 2026-02-01, status current. Part 1 is the foundation of the series: the reference architecture and the general requirements the other parts build on. It is a GB/T standard, so conformance is voluntary in law — it binds through procurement requirements, retailer gatekeeping and platform compatibility programmes rather than regulation. Read its clauses in English in the [clause interpretation library](/clauses/), searchable by clause number."
-    },
-    {
-      "id": "published-part-2",
-      "title": "Published: GB/T 46456.2-2025 — test methods",
-      "body": "Issued 2025-10-05, in force since 2026-02-01, status current. Part 2 is the test methods part: the conformance procedures a lab runs to demonstrate that a product behaves as the series requires. If your QA team is preparing a test plan against the series, this is the document the test cases hang from — and its clause numbers are the ones the [clause library](/clauses/) explains in English."
-    },
-    {
-      "id": "published-part-3",
-      "title": "Published: GB/T 46456.3-2025 — general requirements for LAN interconnection",
-      "body": "Issued 2025-10-05, in force since 2026-02-01, status current. Part 3 states the general requirements for LAN interconnection — how devices behave on the home local network. This is the published part closest to the LAN access questions exporters ask about most; its clause-by-clause English interpretations live in the [clause library](/clauses/)."
-    },
-    {
       "id": "draft-parts",
       "title": "Still in draft: thing model and security (final numbers follow official publication)",
-      "body": "Two parts you will read about most on this site are still drafts: the thing model — the versioned data schema devices exchange — and the security specifications, with requirements and matching test methods. Neither has a final national standard number: they carry the placeholder GB XXXXX on this site until SAMR assigns real numbers at publication, and the officially published text always prevails over any draft summary. The series itself is also set to grow beyond the published trio: official plan numbers already exist for further parts (LAN interconnection test methods, sensing data classification and description, system intelligence grading, scene requirements, device provisioning), none of which is published yet.",
+      "body": "Two parts you will read about most on this site are still drafts: the thing model — the versioned data schema devices exchange — and the security specifications, with requirements and matching test methods. Neither has a final national standard number: they carry the placeholder GB XXXXX on this site until SAMR assigns real numbers at publication.",
       "table": {
         "caption": "The draft parts this site tracks clause by clause",
         "columns": [
@@ -107,25 +122,35 @@
           "body": "The [Draft Part 5: security specifications guide](/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/) covers the draft security requirements and their test methods."
         },
         {
-          "title": "Every draft clause is marked as draft",
-          "body": "In the [clause library](/clauses/), every interpretation from a draft part carries the note that the officially published text prevails."
+          "title": "The series keeps growing",
+          "body": "Official plan numbers already exist for further parts — LAN interconnection test methods, sensing data classification and description, system intelligence grading, scene requirements, device provisioning — none of which is published yet."
         }
       ]
     },
     {
       "id": "clause-library-how-to",
       "title": "Clause-by-clause English interpretations: how to use the clause library",
-      "body": "The site's own reading tool is the [clause interpretation library](/clauses/). Type a clause number (IF-07 is the worked example), a product category such as lighting or gateway, or a keyword such as security or thing model, and it lists every matching interpretation in English with the part it comes from and its draft or published status. Two habits make it fast: search by clause number when you are holding the Chinese text and want the English reading of one clause, and search by category when you are scoping a product type and want every clause that touches it."
+      "body": "The site's own reading tool is the [clause interpretation library](/clauses/). Type a clause number (IF-07 is the worked example), a product category such as lighting or gateway, or a keyword such as security or thing model, and it lists every matching interpretation in English with the part it comes from and its draft or published status.",
+      "items": [
+        {
+          "title": "Search by clause number",
+          "body": "When you are holding the Chinese text and want the English reading of one clause."
+        },
+        {
+          "title": "Search by category",
+          "body": "When you are scoping a product type and want every clause that touches it."
+        }
+      ]
     },
     {
       "id": "mandatory-series",
-      "title": "How the series relates to the mandatory draft series",
-      "body": "GB/T 46456 is recommended: complying is a market decision, not a legal one. Alongside it, a mandatory national standard series for smart home interconnection is being finalized as five consultation drafts — including the thing model and security parts above — all carrying placeholder GB XXXXX numbers until publication. Mandatory status changes the stakes: once a mandatory part is published, conformance stops being optional for products sold in China. The [mandatory series guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) explains what mandatory status means and what each draft part currently demands, and the [certification guide](/certification/) covers the testing and certification step."
+      "title": "When the series becomes mandatory",
+      "body": "The five draft parts will be mandatory once officially published; conformance becomes compulsory for products sold in China only after publication. Until then each part remains a consultation draft carrying the placeholder GB XXXXX–xxx, with its number not yet assigned. The [mandatory series guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) explains what mandatory status means and what each draft part currently demands, and the [certification guide](/certification/) covers the testing and certification step."
     },
     {
       "id": "vs-matter",
-      "title": "GB/T 46456 vs Matter",
-      "body": "In one sentence: GB/T 46456 is China's national standard family for how smart home devices interconnect — voluntary today, binding where procurement and the mandatory drafts make it so — while Matter is a cross-vendor industry specification with no national standing in China. The full comparison, point by point, is at [GB/T 46456 vs Matter](/vs-matter/)."
+      "title": "IISH (GB XXXXX–xxx drafts) vs Matter",
+      "body": "In one sentence: IISH is China's national smart home interconnection standard family — five mandatory parts in consultation, official numbers (GB XXXXX) not yet assigned — while Matter is a cross-vendor industry specification with no national standing in China. The full comparison is at [IISH (GB XXXXX–xxx drafts) vs Matter](/vs-matter/)."
     }
   ]
 }
