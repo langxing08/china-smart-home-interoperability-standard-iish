@@ -18,7 +18,7 @@
         ]
       },
       "note": "Checkout is live: a plan's button opens Waffo's card checkout for the cycle you picked, at exactly the price shown. Free use needs no account.",
-      "terms": "**Refunds and cancellation:** cancel any time — a plan stays active until the end of the period you paid for, then no further charge. If a plan is not what you expected, ask for a full refund within 14 days of paying; a duplicate or mistaken charge is refunded whenever you report it. Every request is answered within two business days. [Read the full refund policy](/refund-policy/).",
+      "terms": "**Refunds and cancellation:** cancel any time. If a plan is not what you expected, ask for a full refund within 14 days of paying; a duplicate or mistaken charge is refunded whenever you report it. Every request is answered within two business days. [Read the full refund policy](/refund-policy/).",
       "plans": [
         {
           "name": "Free",
@@ -150,11 +150,11 @@
     },
     {
       "question": "How does the yearly discount work?",
-      "answer": "Yearly billing takes about two months free off the monthly price. Basic is billed $190 once a year — about $16 a month instead of $19 — and Pro is billed $190 once a year — about $16 a month instead of $19. Both work out to roughly 17% less than paying monthly. Pick the cycle with the toggle above and the plan's button goes straight to checkout for that price; you can also switch the cycle at checkout. The cards above show the same three plans either way."
+      "answer": "Yearly billing takes about two months free off the monthly price. Basic is billed $190 once a year — about $16 a month instead of $19 — and Pro is billed $790 once a year — about $66 a month instead of $79. Both work out to roughly 17% less than paying monthly. Pick the cycle with the toggle above and the plan's button goes straight to checkout for that price; you can also switch the cycle at checkout. The cards above show the same three plans either way."
     },
     {
       "question": "How do subscriptions renew and how do I cancel?",
-      "answer": "Basic and Pro renew on the billing cycle you picked — monthly or yearly — until you cancel. Cancel any time from the billing portal ([Manage or cancel your subscription](/api/pay/portal), the link under the plan cards on this page); access then runs to the end of the period you paid for."
+      "answer": "Basic and Pro renew on the billing cycle you picked — monthly or yearly — until you cancel. Cancel any time from the billing portal ([Manage or cancel your subscription](/api/pay/portal), the link under the plan cards on this page); the portal stops the next renewal charge itself, no email needed."
   },
   {
     "question": "Can I get a refund?",

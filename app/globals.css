@@ -2,7 +2,7 @@
    writes the components: buttons, chips, tables, cards, forms, prose, chrome. */
 
 /* ---------- base ---------- */
-:root { --line-strong: color-mix(in srgb, var(--text) 55%, var(--background)); }
+:root { --line: color-mix(in srgb, var(--text) 28%, var(--background)); --line-strong: color-mix(in srgb, var(--text) 55%, var(--background)); }
 main:focus-visible { outline: none; }
 
 .ss-skip {
