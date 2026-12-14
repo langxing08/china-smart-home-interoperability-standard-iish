@@ -19,7 +19,7 @@
     {
       "id": "answer",
       "title": "How to read this timeline",
-      "body": "Each row is one dated event, marked confirmed when a published source backs the date and unconfirmed when it comes from a draft working version or is still open. The standing rule for everything draft-based on this site: based on draft texts; the officially published text prevails. Draft standards keep the placeholder GB XXXXX until an official number is announced, so a date you may have seen attached to a GB-numbered mandatory standard does not exist yet."
+      "body": "Each row is one dated event, marked confirmed when a published source backs the date and unconfirmed when it comes from a draft working version or is still open. Draft standards keep the placeholder GB XXXXX until an official number is announced, so a date you may have seen attached to a GB-numbered mandatory standard does not exist yet."
     },
     {
       "id": "dated-events",
