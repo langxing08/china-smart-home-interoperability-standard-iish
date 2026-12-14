@@ -8,7 +8,7 @@
     {
       "id": "series-overview",
       "title": "What the series is: two layers — published parts and draft parts",
-      "body": "GB/T 46456 is China's recommended (voluntary) national standard series for smart home interconnection and interconnection terminology — 信息技术设备互连 智能家居互联互通, issued by SAMR under SAC. It has two layers. The first layer is already law-of-the-land in name: three parts published as 2025 editions, in force since 2026-02-01. The second layer is still being written: further parts sit in the official plan queue and the thing model and security texts remain consultation drafts, with no final numbers assigned. This page keeps the two layers apart, so you never mistake a draft for a published requirement or quote a placeholder number (GB XXXXX) as if it were real.",
+      "body": "GB/T 46456 is China's recommended (voluntary) national standard series for smart home interconnection and interconnection terminology — the Information Technology Equipment Interconnection / Smart Home Interconnection series, issued by SAMR under SAC. It has two layers. The first layer is already law-of-the-land in name: three parts published as 2025 editions, in force since 2026-02-01. The second layer is still being written: further parts sit in the official plan queue and the thing model and security texts remain consultation drafts, with no final numbers assigned. This page keeps the two layers apart, so you never mistake a draft for a published requirement or quote a placeholder number (GB XXXXX) as if it were real.",
       "table": {
         "caption": "The two layers at a glance",
         "columns": [
