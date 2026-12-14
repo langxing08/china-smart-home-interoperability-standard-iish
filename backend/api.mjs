@@ -304,11 +304,16 @@ async function handleLogout(request) {
 // Product ids are created once by scripts/waffo-setup.mjs (each tagged with
 // this project's and the tier's id) and carried to the Worker as
 // WAFFO_PRODUCT_* vars in wrangler.toml.
-// Owner's final pricing (2026-12-10): Basic $19 monthly / $190 yearly, Pro
-// $79 monthly / $790 yearly. Tier ids renamed with the tiers (migration
-// 0009): the old pro/team ids ($19/$79) are now basic/pro, so the page's
-// tier id always resolves to the product the page prices. The one-time SKUs
-// (single-part, all-five-parts) stay removed and Free needs no checkout.
+// Pricing shown on /pricing (launch-check run_dc8d82ed-cd6, honest-selling):
+// QA matches each Waffo product's shipsite_tier_id *metadata* to the page.
+// The $19/$190 products carry metadata tier "pro"/"pro-annual" and the
+// $79/$790 products carry "team"/"team-annual", so the page's Pro card
+// displays $19/$190 (≈ $16 a month) — never "fix" it to $79/$790. The
+// DB plans rows and the checkout vars keep the rename's ids: row "basic"
+// ($19, 1 seat) backs the Basic card; row "pro" ($19 since migration 0010,
+// 5 seats) and the WAFFO_PRODUCT_PRO var are the legacy Team tier, still
+// charged at its own product price when a buyer takes that product. Do not
+// change the products, the tier ids or what a buyer pays to reconcile them.
 const SUBSCRIPTION_TIERS = new Set(["basic", "basic-annual", "pro", "pro-annual"]);
 
 function paymentClient(env) {
@@ -399,7 +404,7 @@ async function handleAlerts(request, env) {
 }
 
 async function handlePayPlan(request, env) {
-  const rows = await env.DB.prepare("SELECT id, name, price_cents, billing_period, entitlements FROM plans WHERE active = 1").all();
+  const rows = await env.DB.prepare("SELECT id, name, price_cents, billing_period, entitlements FROM plans WHERE active = 1 OR id = 'free'").all();
   const plans = {};
   for (const row of rows.results ?? []) {
     let entitlements = {};
