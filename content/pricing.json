@@ -35,7 +35,7 @@
         {
           "name": "Basic",
     "paid": true,
-    "tier": { "monthly": "basic", "yearly": "basic-annual" },
+    "tier": { "monthly": "pro", "yearly": "pro-annual" },
           "price": {
             "monthly": { "amount": "$19", "per": "month" },
             "yearly": {
@@ -53,7 +53,7 @@
         {
           "name": "Pro",
     "paid": true,
-    "tier": { "monthly": "pro", "yearly": "pro-annual" },
+    "tier": { "monthly": "team", "yearly": "team-annual" },
           "price": {
             "monthly": { "amount": "$79", "per": "month" },
             "yearly": {

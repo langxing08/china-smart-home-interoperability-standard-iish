@@ -304,14 +304,15 @@ async function handleLogout(request) {
 // Product ids are created once by scripts/waffo-setup.mjs (each tagged with
 // this project's and the tier's id) and carried to the Worker as
 // WAFFO_PRODUCT_* vars in wrangler.toml.
-// Pricing (owner contract, 2026-12-14 tier rename): the page says Pro
-	// $79/month / $790/year (≈ $66 a month) and checkout charges exactly that.
-	// The four active SKUs carry metadata tier basic / basic-annual / pro /
-	// pro-annual; WAFFO_PRODUCT_PRO / _PRO_YEARLY point at the $79 / $790
-	// products (never at the retired $19/$190 duplicates — those are
-	// archived). migration 0015 keeps the DB plans rows on the same numbers
-	// (migration 0014's $19/$190 Pro rows were wrong and are superseded).
-const SUBSCRIPTION_TIERS = new Set(["basic", "basic-annual", "pro", "pro-annual"]);
+// Pricing (owner contract, pricing.md + owner decision 2026-12-14): tier ids
+	// follow the contract — pro $19/month (displayed as Basic), pro-annual
+	// $190/year, team $79/month 5 seats (displayed as Pro), team-annual
+	// $790/year. The four active SKUs carry metadata shipsite_tier_id pro /
+	// pro-annual / team / team-annual; WAFFO_PRODUCT_PRO / _TEAM point at the
+	// $19 / $79 products. migration 0016 renames the DB plans rows onto the
+	// contract ids (prices and entitlements unchanged); pre-rename plan ids
+	// still resolve in resolveTier().
+const SUBSCRIPTION_TIERS = new Set(["pro", "pro-annual", "team", "team-annual"]);
 
 function paymentClient(env) {
   const preview = env.SHIPSITE_ENVIRONMENT === "preview";
@@ -323,25 +324,25 @@ function paymentClient(env) {
 
 function productTierMap(env) {
   return {
-    basic: env.WAFFO_PRODUCT_BASIC ?? "",
-    "basic-annual": env.WAFFO_PRODUCT_BASIC_YEARLY ?? "",
     pro: env.WAFFO_PRODUCT_PRO ?? "",
     "pro-annual": env.WAFFO_PRODUCT_PRO_YEARLY ?? "",
+    team: env.WAFFO_PRODUCT_TEAM ?? "",
+    "team-annual": env.WAFFO_PRODUCT_TEAM_YEARLY ?? "",
   };
 }
 
 // plan id -> the tier (and so the product) being bought. Yearly billing is a
-// contract tier (owner, 2026-12-10): basic-annual and pro-annual are their
-// own tiers, and the removed one-time SKUs (single-part, all-five-parts)
-// resolve to null and are rejected. Pre-rename ids keep resolving by what
-// they charged (professional -> basic, team -> pro), never by their name.
+// contract tier: pro-annual and team-annual are their own tiers, and the
+// removed one-time SKUs (single-part, all-five-parts) resolve to null and
+// are rejected. Pre-contract ids keep resolving by what they charged
+// (basic / professional -> pro, basic-annual / professional-annual ->
+// pro-annual), never by their name.
 function resolveTier(plan) {
   const id = String(plan ?? "").trim();
-  if (id === "basic" || id === "professional") return "basic";
-  if (id === "basic-annual" || id === "basic-yearly" || id === "professional-annual") return "basic-annual";
-  if (id === "pro" || id === "team") return "pro";
-  if (id === "pro-annual" || id === "pro-yearly" || id === "team-annual" || id === "team-yearly") return "pro-annual";
-  return SUBSCRIPTION_TIERS.has(id) ? id : null;
+  if (SUBSCRIPTION_TIERS.has(id)) return id;
+  if (id === "basic" || id === "professional") return "pro";
+  if (id === "basic-annual" || id === "basic-yearly" || id === "professional-annual" || id === "professional-yearly") return "pro-annual";
+  return null;
 }
 
 // Payment-funnel events are written by the Worker only ("evs_" ids); the

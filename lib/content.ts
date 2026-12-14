@@ -65,7 +65,7 @@ export type PlanCyclePrice = {
 export type PlanTier = {
   name: string;
   paid?: boolean;
-  /** The checkout tier ids this plan charges, per cycle (e.g. monthly "basic", yearly "basic-annual"). */
+  /** The checkout tier ids this plan charges, per cycle (contract ids: monthly "pro"/"team", yearly "pro-annual"/"team-annual"). */
   tier?: { monthly: string; yearly: string };
   price: { monthly: PlanCyclePrice; yearly: PlanCyclePrice };
   bodies: { monthly: string; yearly: string };
