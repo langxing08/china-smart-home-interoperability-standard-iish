@@ -90,6 +90,11 @@ export default function SharedContentPage({ route, content, config }: NativeRout
           </Fragment>
           );
         })}
+        {(content as { faqAnchors?: string[] }).faqAnchors?.length
+          ? (content as { faqAnchors?: string[] }).faqAnchors!.map((a) => (
+              <span key={a} id={a} className="anchor-target" aria-hidden="true" />
+            ))
+          : null}
         {content.faq?.length ? (
           <Section id="faq" title={content.faqTitle ?? "Frequently asked questions"}>
             <div className="faq">

@@ -17,7 +17,8 @@
   ],
   "sections": [
     {
-      "id": "what-part-5-governs",
+   "id": "what-part-5-governs",
+   "anchors": ["old-version-warning"],
       "title": "What Part 5 governs: security scope and who it applies to",
       "body": "Its requirement areas run from ports and key handling through encryption, upgrade integrity and executable content to electromagnetic safety. The archived text is version 8.0 and superseded in the drafting process — the archive keeps it because its structure previews the published part's shape. Use it to see the scope; let the officially published text set the compliance bar when it lands.",
       "items": [
@@ -40,7 +41,8 @@
       ]
     },
     {
-      "id": "part-5-security-requirements",
+   "id": "part-5-security-requirements",
+   "anchors": ["security-requirements"],
       "title": "Part 5 security requirements, clause by clause: access, data, control",
       "body": "The requirements chapters run from general duties down to per-feature rules, in three bands: access, data and control. Each item below is one block of the draft; the clause library holds the clause rows under the same structure, so you can pull any clause by number.",
       "items": [
@@ -141,7 +143,8 @@
       "body": "One boundary to keep straight: Part 4 defines the thing model — the properties, events and actions a device exposes. Part 5 says what must be secured when those are read, triggered or configured. Design against Part 4 for the data model, and against Part 5 for the protections around it. The [Part 4 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/) covers the thing model chapter by chapter; this page does not repeat it."
     },
     {
-      "id": "export-compliance-steps",
+   "id": "export-compliance-steps",
+   "anchors": ["draft-status"],
       "title": "Putting Part 5 into an export compliance plan",
       "body": "The published part has not landed, so the plan is preparation on the draft basis — nothing here is a conformance claim yet.",
       "steps": [
@@ -168,7 +171,8 @@
       ]
     },
     {
-      "id": "common-security-problems",
+   "id": "common-security-problems",
+   "anchors": ["test-methods"],
       "title": "Common security problems the draft targets",
       "body": "Each failure below maps to a requirement block and a test method in the table above — which is why the draft pairs every requirement with its test.",
       "items": [
@@ -200,6 +204,7 @@
     }
   ],
   "faqTitle": "FAQ",
+  "faqAnchors": ["normative-references", "closing"],
   "faq": [
     {
       "question": "Is Draft Part 5 the current security requirement?",
