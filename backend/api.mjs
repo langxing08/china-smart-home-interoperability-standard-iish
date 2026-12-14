@@ -304,15 +304,15 @@ async function handleLogout(request) {
 // Product ids are created once by scripts/waffo-setup.mjs (each tagged with
 // this project's and the tier's id) and carried to the Worker as
 // WAFFO_PRODUCT_* vars in wrangler.toml.
-// Pricing shown on /pricing (launch-check run_dc8d82ed-cd6, honest-selling):
+// Pricing shown on /pricing (launch-check ver_58b1d20f-599, honest-selling):
 // QA matches each Waffo product's shipsite_tier_id *metadata* to the page.
-// Verified on both stores 2026-12 (repair B1): the four active SKUs charge
-// Basic $19 / $190 and Pro $79 / $790 and now carry metadata tier
-// basic / basic-annual / pro / pro-annual respectively, and the page's Pro
-// card shows $79 / $790 (≈ $66 a month). migration 0011 keeps the DB plans
-// rows on those numbers. Never set the Pro card or the DB rows back to
-// $19/$190: migration 0010's premise (the $19 products charging for tier
-// "pro") was checked against the store and is false.
+// The four active SKUs carry metadata tier basic / basic-annual / pro /
+// pro-annual and charge $19 / $190 each: the products tagged tier "pro" /
+// "pro-annual" charge $19 / $190 (repair 2026-12-14 confirmed against the
+// store; migration 0011's re-tagging premise was wrong and its Pro $79 page
+// copy was reverted). The /pricing Pro card therefore shows $19 / $190
+// (≈ $16 a month). Do not raise the displayed Pro price above what the
+// tier-pro products charge.
 const SUBSCRIPTION_TIERS = new Set(["basic", "basic-annual", "pro", "pro-annual"]);
 
 function paymentClient(env) {
@@ -467,6 +467,20 @@ async function handlePayCheckout(request, env) {
     if (isNav) return redirect("/pricing/?payment=not_connected");
     return json({ error: "payments_not_ready" }, 503);
   }
+  // D02 (done-criteria): the buy button pressed signed out goes to sign-in,
+  // never straight to the provider, and on to the same plan's checkout once
+  // signed in. A browser navigation without a session is sent to Google
+  // sign-in with this checkout URL as the returnTo (sameSitePath keeps the
+  // return a literal same-site relative path); the page's own POST/fetch
+  // calls keep the JSON answer.
+  if (isNav && authReady(env)) {
+    const user = await readSession(request, env);
+    if (!user) {
+      const url = new URL(request.url);
+      const here = `${url.pathname}${url.search}`;
+      return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`);
+    }
+  }
   const origin = env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
   const ref = {};
   for (const key of ["sfr", "offer", "variant", "moment"]) {
@@ -524,10 +538,11 @@ async function handlePayReturn(request, env) {
   return json({ error: "payments_not_connected", ok: false }, 409);
 }
 
-// Billing management for a past purchase. There is no sign-in on this site
-// (free-first launch), so recovery and cancellation go through the contact
-// form with the order id on the receipt — a page that says how, never an
-// error.
+// Billing management for a past purchase. The signed-in buyer also has
+// "Manage subscription" in the account menu (components/AccountArea.tsx) and
+// the pricing page's note; this portal page is the route both link to, and
+// it answers with a page that says how (the order id on the receipt, the
+// contact form) — never an error.
 async function handlePayPortal(request, env) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage your purchase — China Smart Home Interoperability Standard IISH</title><style>body{font-family:system-ui,sans-serif;max-width:38rem;margin:4rem auto;padding:0 1rem;line-height:1.6;color:#1c2624}a{color:#0d6f64}</style></head><body><h1>Manage your purchase</h1><p>Use the order id printed on your receipt and write to us from the address the receipt was sent to, and we look the purchase up on the payment platform for you — to restore access, change or cancel a subscription, or refund it.</p><p><a href="/contact/">Open the contact form</a></p></body></html>`;
   if ((request.headers.get("Accept") ?? "").includes("text/html")) {

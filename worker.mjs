@@ -134,6 +134,11 @@ export default {
       if (preview) apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers: apiHeaders });
     }
+    // Legal-page alias: the privacy policy's frozen route is /privacy/; an
+    // older /privacy-policy/ link moves to it (literal, same-site redirect).
+    if (pathname === "/privacy-policy" || pathname === "/privacy-policy/") {
+      return new Response(null, { status: 308, headers: { Location: "/privacy/", "Cache-Control": "public, max-age=3600" } });
+    }
     // The assets binding is declared for every real deploy ([assets] in
     // wrangler.toml). Where it is absent (a sandbox that mounts the worker
     // alone), serve a minimal page instead of throwing: a followed redirect
