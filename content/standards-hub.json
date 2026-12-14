@@ -150,7 +150,7 @@
     {
       "id": "vs-matter",
       "title": "IISH (GB XXXXX–xxx drafts) vs Matter",
-      "body": "In one sentence: IISH is China's national smart home interconnection standard family — five mandatory parts in consultation, official numbers (GB XXXXX) not yet assigned — while Matter is a cross-vendor industry specification with no national standing in China. The full comparison is at [IISH (GB XXXXX–xxx drafts) vs Matter](/vs-matter/)."
+      "body": "In one sentence: IISH is the family whose parts become mandatory for products sold in China, while Matter is a cross-vendor industry specification with no national standing there — conformance to one never satisfies the other by default. The full comparison is at [IISH (GB XXXXX–xxx drafts) vs Matter](/vs-matter/)."
     }
   ]
 }

@@ -200,7 +200,7 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
           {searching ? strings.finder.searching : strings.finder.submit}
         </button>
       </form>
-      <details className="tool__more" open>
+      <details className="tool__more">
         <summary>{strings.finder.moreOptions}</summary>
         <div className="tool__hint">
           <span>{strings.finder.tryExample}</span>{" "}

@@ -113,7 +113,8 @@
       ]
     },
     {
-      "id": "clause-not-found",
+   "id": "clause-not-found",
+   "anchors": ["check-a-clause"],
       "title": "What to do when a clause is missing or unclear",
       "body": "The five parts are consultation drafts, so a clause can move between versions or read differently than you expect. When a clause number comes up empty or a line stays ambiguous, work down this escalation list before you design against a doubtful reading.",
       "steps": [
@@ -155,7 +156,8 @@
       ]
     },
     {
-      "id": "five-parts-and-citation",
+   "id": "five-parts-and-citation",
+   "anchors": ["closing"],
       "title": "How to tell the five mandatory draft parts apart and cite them",
       "body": "The five parts are consulted as one family but govern different layers, and none has an official national standard number yet. On this site every part carries the placeholder GB XXXXX–xxx, number not yet assigned, until publication — cite the placeholder with the part number in the xxx position.",
       "table": {

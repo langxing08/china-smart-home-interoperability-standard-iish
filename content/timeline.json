@@ -93,11 +93,11 @@
   "faq": [
     {
       "question": "When do the five mandatory drafts take effect?",
-      "answer": "No effective dates exist yet. The drafts are consultation texts without official GB numbers, so any date attached to them today is a working assumption, not a published milestone. This page marks every draft row unconfirmed and updates it when SAMR announces numbers and dates. Based on draft texts; the officially published text prevails."
+      "answer": "No effective dates exist yet. The drafts are consultation texts without official GB numbers, so any date attached to them today is a working assumption, not a published milestone. This page marks every draft row unconfirmed and flips it to confirmed — with the announcement that backs the date named in the row — the moment SAMR publishes numbers and dates."
     },
     {
       "question": "Is IISH Draft Part 1 binding on my product today?",
-      "answer": "IISH Draft Part 1 defines the architecture and general requirements the mandatory draft parts build on. As a draft it binds only once the mandatory parts are published, so conformance is not compulsory by law the way a mandatory standard is. It matters commercially anyway: buyers and platforms in China increasingly reference the series in procurement. Based on draft texts; the officially published text prevails."
+      "answer": "IISH Draft Part 1 defines the architecture and general requirements the mandatory draft parts build on. As a draft it binds only once the mandatory parts are published, so conformance is not compulsory by law the way a mandatory standard is. It matters commercially anyway: buyers and platforms in China increasingly reference the series in procurement. For the clause-level detail, open the [Draft Part 1 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/)."
     },
     {
       "question": "How will I know when a date changes?",
