@@ -87,8 +87,8 @@
     },
     {
       "id": "clauses-by-scenario",
-      "title": "Look up clauses by scenario: procurement, acceptance, lab testing",
-      "body": "The five draft parts govern different layers, so the clauses you check depend on why you are checking. Start from your role below, then take the clause into the [clause library](/clauses/) for its china smart home clause interpretation in English.",
+      "title": "Which parts to check by scenario: procurement, acceptance, lab testing",
+      "body": "The five draft parts govern different layers, so the clause set you check depends on the document your role has to hand over: a purchase order, an acceptance checklist or a lab test plan. The table maps each scenario to the parts that decide it; the notes below name the clauses each role carries onto that document. To look up a clause number for its China smart home standard clause interpretation in English, take it to the [clause library](/clauses/).",
       "table": {
         "columns": ["Your scenario", "Which draft part to check", "What that part decides"],
         "rows": [
@@ -99,35 +99,35 @@
       },
       "items": [
         {
-          "title": "Procurement",
-          "body": "Check the thing model rows and instruction-set clauses for the product's category first — they decide what the device must claim and answer. Only then look at access clauses, which matter when the device pairs through a gateway."
+          "title": "Procurement — what goes in the purchase order",
+          "body": "Carry Part 4's thing-model rows for the product's category (identifier, properties, formats) and Part 3's instruction-set verbs the vendor must implement, and write the clause number beside each specification line, so the delivered product is measured against the draft rather than a brochure."
         },
         {
-          "title": "Acceptance",
-          "body": "Check Part 1's pairing and session clauses against what the delivered device actually does, and Part 2's test cases as the acceptance criteria you hold it to."
+          "title": "Acceptance — what goes on the checklist",
+          "body": "Take each Part 2 test case the delivered unit must pass and cite the Part 1 clause it exercises — discovery, association, permission sharing or session handling — as the pass criterion, recording the firmware version beside every result."
         },
         {
-          "title": "Lab testing",
-          "body": "Check Part 2's test cases and Part 5's security requirements — both carry their own test methods — before the lab visit, and re-run failures yourself first."
+          "title": "Lab testing — what goes in the test plan",
+          "body": "Build the plan from Part 5's security requirements with their matched test methods plus Part 2's test cases, list the draft's cited references for the lab, and pre-run the cases most likely to fail — retest fees follow failures the lab finds first."
         }
       ]
     },
     {
       "id": "clause-not-found",
       "title": "What to do when a clause is missing or unclear",
-      "body": "The five parts are consultation drafts, so a clause can move between versions or a term can read differently than you expect. Work down this list before you design against a doubtful reading.",
+      "body": "The five parts are consultation drafts, so a clause can move between versions or read differently than you expect. When a clause number comes up empty or a line stays ambiguous, work down this escalation list before you design against a doubtful reading.",
       "steps": [
         {
-          "title": "Re-search with different words",
-          "body": "Search the [clause library](/clauses/) by clause number first, then by product category, then by a keyword from the clause's own wording — the same clause is often indexed under a broader term."
+          "title": "Re-search before you call it missing",
+          "body": "Try the [clause library](/clauses/) with the bare clause number (drop its suffix), then with the product category, then with one distinctive word from the clause's own text — a clause often sits under a broader entry than its heading suggests."
         },
         {
-          "title": "Read the surrounding clauses",
-          "body": "Draft clauses lean on neighbouring definitions. Read the section heading and the definitions clause before acting on one line in isolation."
+          "title": "Read the neighbouring clauses",
+          "body": "Draft clauses lean on the definitions clause and the section heading above them. Read the clause before and after; a term that reads oddly alone is usually fixed there."
         },
         {
-          "title": "Check the archived consultation text",
-          "body": "If the library has not covered the clause yet, read it in the corresponding part's consultation copy and note which version you read — that version note is what makes the reading checkable later."
+          "title": "Decide whether to wait for draft revision",
+          "body": "If the clause is marked under revision in the consultation copy, record the clause number and the version you read, park the open question, and design to the more conservative reading until the next draft lands. The [/standards overview](/standards/) tracks each part's status, so you know when a re-read is due."
         },
         {
           "title": "Treat doubt as draft basis",
@@ -138,7 +138,7 @@
     {
       "id": "how-pages-work-together",
       "title": "How this guide, the /standards overview and the clause library work together",
-      "body": "Three pages, three jobs. This guide explains the standard once, in plain English. The [/standards overview](/standards/) tracks each part's scope and consultation status, so you know which document a clause belongs to. The [clause library](/clauses/) holds the clause-by-clause readings — the china smart home standard english interpretation for any clause number you bring. Come here for the why, the overview for the which-part, the library for the clause itself.",
+      "body": "Three pages, three jobs: this guide carries the explanation, the [/standards overview](/standards/) tracks each part's scope and consultation status so you know which document a clause belongs to, and the [clause library](/clauses/) holds the clause-by-clause readings — the China smart home standard English interpretation for any clause number you bring. Come here for the why, the overview for the which-part, the library for the clause itself.",
       "items": [
         {
           "title": "This guide — the why",
@@ -150,7 +150,7 @@
         },
         {
           "title": "The clause library — the clause itself",
-          "body": "Search by clause number, category or keyword; each result row shows its part, its draft status and its coverage. The first 3 interpretations per browser are the free preview."
+          "body": "Bring a clause number and get its English interpretation; each result row shows the clause's part, draft status and coverage beside the reading."
         }
       ]
     },
@@ -174,11 +174,15 @@
   "faq": [
     {
       "question": "Are the English interpretations on this page official?",
-      "answer": "No. Each china smart home clause interpretation on this site is a plain-English reading of the consultation draft, marked draft basis — the officially published text prevails. They are working readings to design and test against, not official translations."
+      "answer": "No. Each clause note on this site is a plain-English reading of the consultation draft — a working China smart home standard clause interpretation, not an official translation — and carries the note draft basis: the officially published text prevails. Use it to design and test against."
     },
     {
-      "question": "Is IISH the same as the OneConnect series?",
-      "answer": "OneConnect is the industry shorthand for the same family: the five mandatory draft parts (access, testing, instructions, thing model, security), whose official numbers (GB XXXXX) are not yet assigned."
+      "question": "How do I cite the published standards and the five draft parts differently?",
+      "answer": "Published texts carry their assigned numbers and are cited by them: the draft's normative references (GB/T 35273, GB/T 37092, GB/T 41479 and GB 46864) are published today, as is T/CHEAA 0049-2025. The five interconnection parts are consultation drafts whose national-standard numbers are not yet assigned — cite each as GB XXXXX–xxx with the part number in the xxx position, and mark the citation draft basis until the published text replaces it."
+    },
+    {
+      "question": "How do this guide, the /standards overview and the clause library work together?",
+      "answer": "Come here for the why: the reading order, what each part decides and how to cite the drafts. Go to the [/standards overview](/standards/) for the which-part — one block per draft part with its scope and status, linking to each part's own detail page. Take a clause number to the [clause library](/clauses/) for the clause itself: its China smart home standard English interpretation, with part and draft status beside it."
     },
     {
       "question": "Do I need a gateway to comply?",
@@ -191,10 +195,6 @@
     {
       "question": "Will the interpretations change once the official number is assigned?",
       "answer": "Yes, wherever the published text differs from the consultation draft. Until then every part is cited as GB XXXXX–xxx because the official national-standard number is not yet assigned. When numbering and the final text arrive, this guide and the clause library are re-checked clause by clause against the published version."
-    },
-    {
-      "question": "What can I read for free in the clause library?",
-      "answer": "Searches are always free, and the first 3 interpretations per browser are the free preview — enough to check the clauses that gate one decision. Every result row shows its part, its status and its coverage before you open it."
     }
   ],
   "schema": {
@@ -221,7 +221,39 @@
             "name": "Are the English interpretations on this page official?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Each interpretation on this site is a plain-English reading of the consultation draft, marked draft basis — the officially published text prevails. They are working readings to design and test against, not official translations."
+              "text": "No. Each clause note on this site is a plain-English reading of the consultation draft — a working China smart home standard clause interpretation, not an official translation — and carries the note draft basis: the officially published text prevails. Use it to design and test against."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cite the published standards and the five draft parts differently?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Published texts carry their assigned numbers and are cited by them: the draft's normative references (GB/T 35273, GB/T 37092, GB/T 41479 and GB 46864) are published today, as is T/CHEAA 0049-2025. The five interconnection parts are consultation drafts whose national-standard numbers are not yet assigned — cite each as GB XXXXX–xxx with the part number in the xxx position, and mark the citation draft basis until the published text replaces it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do this guide, the /standards overview and the clause library work together?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Come here for the why: the reading order, what each part decides and how to cite the drafts. Go to the /standards overview for the which-part — one block per draft part with its scope and status, linking to each part's own detail page. Take a clause number to the clause library for the clause itself: its China smart home standard English interpretation, with part and draft status beside it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a gateway to comply?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only for device types that cannot connect directly. Gateway requirements let a hub bridge those products into the standard's local interconnection model, with proxy association and the same security duties. Direct-connect devices skip that path."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is T/CHEAA 0049-2025?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A group standard from the China Household Electric Appliance Association in the same field. It is a reference point on the road to the mandatory national standard, useful context but not the compliance bar."
             }
           },
           {
@@ -230,14 +262,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes, wherever the published text differs from the consultation draft. Until then every part is cited as GB XXXXX–xxx because the official national-standard number is not yet assigned. When numbering and the final text arrive, this guide and the clause library are re-checked clause by clause against the published version."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What can I read for free in the clause library?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Searches are always free, and the first 3 interpretations per browser are the free preview — enough to check the clauses that gate one decision. Every result row shows its part, its status and its coverage before you open it."
             }
           }
         ]
