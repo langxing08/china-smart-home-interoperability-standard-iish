@@ -179,7 +179,7 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
 
   return (
     <div className="tool" id="clause-finder" data-tool="clause-finder" data-capability="clause-finder" data-operation="search" data-tool-output={rows.length ? "results" : searching ? "searching" : submitted ? "empty" : "idle"} data-state={searching ? "working" : submitted ? "success" : "idle"}>
-      <form className="tool__search" role="search" onSubmit={search} aria-controls="finder-results">
+      <form className="tool__search" role="search" onSubmit={search}>
         <div className="tool__field">
           <label htmlFor="finder-input" className="visually-hidden" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
             {strings.finder.label}
