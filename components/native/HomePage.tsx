@@ -24,8 +24,31 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
             </figure>
           ) : undefined
         }>
-          <p><InlineText text={section.items?.[0]?.body ?? ""} /></p>
-          <p><InlineText text={section.items?.[1]?.body ?? ""} /></p>
+          {section.table ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                <thead><tr>{section.table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                <tbody>
+                  {section.table.rows.map((row, i) => (
+                    <tr key={i}>{rowCells(row).map((cell, j) => <td key={j}><InlineText text={cell} /></td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+          {section.items?.length ? (
+            <ul className="ss-points">
+              {section.items.map((item) => (
+                <li key={item.title}>
+                  <div className="ss-point">
+                    <strong className="ss-point-title">{item.title}</strong>
+                    <span><InlineText text={item.body} /></span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </Section>
       );
     case "standards-map":

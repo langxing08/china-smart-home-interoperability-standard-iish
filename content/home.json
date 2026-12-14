@@ -19,7 +19,26 @@
     {
       "id": "answer",
       "title": "What this standard asks of your product",
-      "body": "The five parts are drafted as mandatory national standards for smart home interconnection and interoperability (IISH), developed under SAMR and SAC. Nothing is published yet, and no official numbers or dates have been announced. The search box above is live: type a clause number such as IF-07, a product category such as lighting or a topic such as security, press Search clauses, and each matching row shows its part and whether its interpretation is free or paid. Built for export-compliance engineers and product teams: check what each part demands without reading the Chinese text."
+      "body": "Built for export-compliance engineers and product teams: check what each draft part demands, clause by clause, without reading the Chinese text.",
+      "items": [
+        {
+          "title": "Five drafts, mandatory intent",
+          "body": "The five parts are drafted as mandatory national standards for smart home interconnection and interoperability (IISH), developed under SAMR and SAC."
+        },
+        {
+          "title": "The search box above is live",
+          "body": "Type a clause number such as IF-07, a product category such as lighting or a topic such as security, press Search clauses, and each matching row shows its part and whether its interpretation is free or paid."
+        }
+      ],
+      "table": {
+        "caption": "Draft status at a glance",
+        "columns": ["Question", "Status"],
+        "rows": [
+          { "cells": ["Draft parts", "Five — the GB XXXXX placeholder stands until official numbers are announced"] },
+          { "cells": ["Publication", "Nothing published yet; no official numbers or dates announced"] },
+          { "cells": ["Reading", "Search and browse free; full clause interpretations sit behind the paid plans"] }
+        ]
+      }
     },
     {
       "id": "standards-map",
