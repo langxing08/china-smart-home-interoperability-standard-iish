@@ -17,9 +17,9 @@
   ],
   "sections": [
     {
-      "id": "what-it-defines",
-      "title": "What the thing model is for",
-      "body": "A thing model is the machine-readable description of what a device can do: its properties, methods and events. Part 4 fixes how that description is written so that any compliant app can operate any compliant device without the vendor's own cloud.",
+      "id": "what-part-4-governs",
+      "title": "What Part 4 governs: the thing model",
+      "body": "A thing model is the machine-readable description of what a device can do: its properties, methods and events. Draft Part 4 fixes how that description is written, so that any compliant app can operate any compliant device without the vendor's own cloud. That makes it the layer where most integration work lands: the model decides which properties your product must expose, so firmware teams need the exact clause text, not a summary. Six chapter groups make up the draft; the map below states what each group governs and where exporters meet it first.",
       "items": [
         {
           "title": "One identifier scheme",
@@ -33,12 +33,7 @@
           "title": "Compact wire format",
           "body": "Payloads may be carried as JSON or CBOR, the binary encoding specified in RFC 8949, chosen for low-power devices on a local network."
         }
-      ]
-    },
-    {
-      "id": "structure-table",
-      "title": "Part 4 chapter map",
-      "body": "Six chapter groups make up the draft. Each row below states what the group governs and where exporters meet it first.",
+      ],
       "table": {
         "caption": "Draft Part 4 (thing model) chapter groups, per the owner's clause archive",
         "columns": [
@@ -105,9 +100,14 @@
       }
     },
     {
-      "id": "why-exporters-care",
-      "title": "Why exporters care about this part",
-      "body": "A device that speaks the thing model can be operated by any compliant Chinese app over local interconnection, with no vendor cloud in the path. That is the layer where most integration work lands.",
+      "id": "division-with-part-5",
+      "title": "Division of work with Part 5 security",
+      "body": "Part 4 and Part 5 share no sections, and the split is easy to state. Part 4 owns the data vocabulary: what a device calls its properties and how those are encoded. Part 5 owns the security bar every part assumes: access security, credential handling, transport encryption and data privacy, with test methods matched to each requirement. When a clause reads like a security requirement, it lives in Part 5 — Part 4 only assumes that bar is met and never restates it. Read the two as one pair at design time: the [Draft Part 5: security specifications guide](/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/) covers the security side clause by clause."
+    },
+    {
+      "id": "what-to-write",
+      "title": "What to write: identifier, properties, formats",
+      "body": "Three things go into a thing-model declaration. First the identifier: version + vendor + major category + subcategory + custom segment, so two vendors can never collide on the same property name. Then the properties, each with its data format and its access modes — read, write and report — which decide what an app may ask and what the device must push. Finally the wire format: JSON or CBOR, chosen per device class. The table below maps those decisions to the team that owns them.",
       "table": {
         "columns": ["Your role", "What Part 4 decides for you"],
         "rows": [
@@ -115,22 +115,22 @@
           ["Data-schema designer", "Part 3's public instruction set calls the same properties: read the two together before locking a schema"],
           ["App integrator", "A device that speaks the thing model works with any compliant app over the local network, no vendor cloud"]
         ]
-      },
-      "items": [
-        {
-          "title": "Design input, not marketing copy",
-          "body": "The model decides which properties your product must expose, so firmware teams need the exact clause text, not a summary."
-        },
-        {
-          "title": "Pairs with the instruction set",
-          "body": "Part 3's public instruction set calls the same properties; read the two together before locking a data schema."
-        }
-      ]
+      }
     },
     {
-      "id": "how-to-read-it",
-      "title": "How to read Part 4 efficiently",
-      "body": "Start with the identifier rule, then your category's appendix rows, then the encoding rules. The library mirrors this order.",
+      "id": "connects-to-part-3",
+      "title": "How it connects to the Part 3 command set",
+      "body": "Part 3's public instruction set calls the same properties Part 4 defines: a lighting command in Part 3 reads or writes a lighting property declared under Part 4's identifier and format rules. That is why the two parts are read together before a data schema is locked — a property named or formatted differently in your firmware breaks the Part 3 command that targets it. Practical order: declare the property in Part 4's terms, check which Part 3 category command addresses it, then confirm both against Part 2's test cases."
+    },
+    {
+      "id": "draft-status-numbering",
+      "title": "Draft status and placeholder numbering",
+      "body": "Draft Part 4 circulates as a consultation draft; nothing on this page comes from an officially published text. While it stays unpublished the part carries the placeholder GB XXXXX with the note \u201cnumber not yet assigned\u201d, and every clause reading in the library carries the part, the clause number and the date its interpretation was last checked — so a re-read after publication is a one-line diff. The draft text governs. This page states the draft basis once, here, and does not repeat it section by section."
+    },
+    {
+      "id": "maker-self-check",
+      "title": "Maker self-check in three steps",
+      "body": "The same three passes the clause library mirrors, in this order.",
       "steps": [
         {
           "title": "Find your category",
@@ -145,18 +145,9 @@
           "body": "Decide JSON or CBOR per device class and confirm the payload examples match your schema."
         }
       ]
-    },
-    {
-      "id": "draft-status",
-      "title": "Draft status",
-      "body": "This part circulates as a draft in the owner's clause archive. Each clause row in the library carries the part, clause number and the date its interpretation was last checked, so a re-read after publication is a one-line diff."
-    },
-    {
-      "id": "closing",
-      "title": "Read the clauses",
-      "body": "One line: the library holds Part 4 clause by clause in English."
     }
   ],
+  "faqTitle": "Part-4-specific FAQ",
   "faq": [
     {
       "question": "What is the thing model in IISH Draft Part 4?",
