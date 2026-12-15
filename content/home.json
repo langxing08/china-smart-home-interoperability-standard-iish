@@ -126,9 +126,13 @@
       "body": "Built for one reader: an engineer or compliance lead at a smart home device maker selling outside China, who needs to know what China's interoperability requirements mean for a product in development.",
       "items": [
         {
-          "title": "Check a clause fast",
-          "body": "Search by clause number, keyword or product category and read the English interpretation, with its source and the date it was checked."
-        },
+            "title": "Check a clause fast",
+            "body": "Search by clause number, keyword or product category and read the English interpretation, with its source and the date it was checked."
+          },
+          {
+            "title": "Read the standard in one page",
+            "body": "New here? The [china smart home interconnection standard](/standards/smart-home-interconnection-standard/) guide gives the one-page background before you search clause by clause."
+          },
         {
           "title": "Compare with Matter interoperability",
           "body": "The [side-by-side comparison](/vs-matter/) covers where China's requirement set and the [Matter standard](https://en.wikipedia.org/wiki/Matter_(standard)) agree, and where a device that passes one still fails the other."

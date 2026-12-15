@@ -3,6 +3,8 @@ import { Section } from "@/components/Layout";
 import { InlineText } from "@/components/InlineText";
 import { UI_STRINGS } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { ClauseFinder, type ClauseRecord } from "./ClauseFinder";
+import clauseLibrary from "@/lib/datasets/clause-library.json";
 import type { NativeRouteProps } from "./registry";
 
 /** The placeholder renderer for pages composed later: it renders the page's
@@ -15,6 +17,25 @@ function rowCells(row: unknown): string[] {  if (Array.isArray(row)) return row.
 
 export default function SharedContentPage({ route, content, config }: NativeRouteProps) {
   const lastUpdated = (content as { lastUpdated?: string }).lastUpdated;
+  const clauseSearch = (content as { clauseSearch?: boolean }).clauseSearch;
+  const sidebarLinks = (content as { sidebarLinks?: { label: string; href: string; note?: string }[] })
+    .sidebarLinks;
+  const records = clauseLibrary.records as unknown as ClauseRecord[];
+  const sidebar = sidebarLinks?.length ? (
+    <nav aria-label="Related pages">
+      <h2 className="aside-title">Related pages</h2>
+      <ul className="ss-points">
+        {sidebarLinks.map((link) => (
+          <li key={link.href}>
+            <div className="ss-point">
+              <strong className="ss-point-title"><a href={link.href}>{link.label}</a></strong>
+              {link.note ? <span><InlineText text={link.note} /></span> : null}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  ) : undefined;
   const draftBasis =
     route.path.startsWith("/standards/") ||
     route.path === "/timeline/" ||
@@ -35,8 +56,9 @@ export default function SharedContentPage({ route, content, config }: NativeRout
               ))}
             </div>
           ) : null}
+          {clauseSearch ? <ClauseFinder records={records} strings={UI_STRINGS} /> : null}
         </Section>
-        {content.sections.map((section) => {
+        {content.sections.map((section, index) => {
           const table = section.table ? (
             <div className="table-wrap">
               <table className="data-table">
@@ -53,7 +75,7 @@ export default function SharedContentPage({ route, content, config }: NativeRout
           return (
           <Fragment key={section.id}>
           {(section.anchors ?? []).map((a) => <span key={a} id={a} className="anchor-target" aria-hidden="true" />)}
-          <Section id={section.id} title={section.title} lead={section.body}>
+          <Section id={section.id} title={section.title} lead={section.body} aside={index === 0 ? sidebar : undefined}>
             {table}
             {section.steps?.length ? (
               <ol className="ss-points">

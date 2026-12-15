@@ -3,6 +3,19 @@
   "description": "The unified smart home interconnection series (OneConnect) bundles LAN access, testing, a public instruction set, the thing model and security into one rulebook. See what each part governs and how exporters read them.",
   "h1": "Unified Smart Home Interconnection Series Standards",
   "heroText": "China's unified smart home interconnection series — often shortened to OneConnect in industry discussion — is one rulebook in five parts: how devices join a home network, how that is tested, what they say to each other, how they describe themselves and how they stay secure. This page maps all five parts and the order exporters should read them.",
+  "clauseSearch": true,
+  "sidebarLinks": [
+    {
+      "label": "IISH vs Matter: the full comparison",
+      "href": "/vs-matter/",
+      "note": "Where this series and Matter agree, and where a device that passes one still fails the other."
+    },
+    {
+      "label": "Clause library",
+      "href": "/clauses/",
+      "note": "Search any clause number or keyword for its English interpretation — the search box above runs the same archive."
+    }
+  ],
   "ctas": [
     {
       "label": "Search the clause library",
@@ -17,20 +30,56 @@
   ],
   "sections": [
     {
-      "id": "five-parts",
-      "title": "The five parts at a glance",
-      "body": "Each part answers one question. Together they close the loop from plugging a device in to proving it is compliant. Based on draft texts; the officially published text prevails.",
+      "id": "what-problem-solves",
+      "title": "What problem this series solves",
+      "body": "Before this series, a smart lamp from vendor A spoke vendor A's protocol and answered only vendor A's app, over the vendor's own cloud. The unified smart home interconnection series replaces that with one rulebook in five parts, so a compliant device joins any compliant home network, describes itself in a shared vocabulary and answers shared commands — with no vendor cloud in the path. Each part answers one question, and together they close the loop from plugging a device in to proving it is compliant. Based on draft texts; the officially published text prevails.",
+      "items": [
+        {
+          "title": "OneConnect, the industry shorthand",
+          "body": "Vendors and trade press call the series OneConnect because its goal is one connection standard for the whole home. The official documents do not carry that name; use it in conversation, cite the part numbers in writing."
+        },
+        {
+          "title": "The parts interlock",
+          "body": "Part 1's access rules depend on Part 4's thing model for self-description and on Part 5 for the security floor; Part 3's public instructions ride on all three."
+        },
+        {
+          "title": "Built to be tested",
+          "body": "Part 2 mirrors Part 1 clause for clause with test methods — over a hundred cases for permission sharing alone — so conformance is provable, not asserted."
+        },
+        {
+          "title": "Works over the local network",
+          "body": "Because the thing model and the command set are shared, a compliant app can operate a compliant device directly on the home network, with no round trip through a vendor cloud."
+        }
+      ]
+    },
+    {
+      "id": "mandatory-relationship",
+      "title": "How it relates to the five mandatory standards",
+      "body": "The series is being developed as mandatory national standards for smart home interconnection and interoperability. The five parts on this page are the same five drafts the mandatory series tracks — there is no separate recommended-standard track beside them. Mandatory changes the stakes: once a part is officially published, conformance stops being a marketing choice and becomes a condition for selling the product in China. The dedicated [mandatory series guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) follows that process part by part, with dates — this page stays about the series itself and links there once, so the two pages never drift apart.",
+      "items": [
+        {
+          "title": "Placeholders until publication",
+          "body": "No part has an official national standard number yet; each carries the placeholder GB XXXXX–xxx, with the note \u201cnumber not yet assigned\u201d, until SAMR publishes."
+        }
+      ]
+    },
+    {
+      "id": "files-and-status",
+      "title": "Files in the series and their status",
+      "body": "The series ships as five draft documents, one file per part, and this site tracks each file's state as it moves toward publication. The status below comes from the clause archive's dated records: a working revision means the draft text is still being revised; an unconfirmed reading means it awaits the next official text. Every row carries the date it was last checked, so you can tell how fresh a reading is. Where a part has its own page on this site, start there before searching the [clause library](/clauses/) clause by clause.",
       "table": {
         "caption": "The unified smart home interconnection series, part by part",
         "columns": [
           "Part",
-          "Question it answers"
+          "Question it answers",
+          "Status"
         ],
         "rows": [
           {
             "cells": [
               "Part 1: LAN access requirements",
-              "How a device joins and behaves on the home network"
+              "How a device joins and behaves on the home network",
+              "Draft — working revision"
             ],
             "status": "working",
             "recordKey": "series-p1",
@@ -43,7 +92,8 @@
           {
             "cells": [
               "Part 2: LAN access test methods",
-              "How conformance to Part 1 is proven, test case by test case"
+              "How conformance to Part 1 is proven, test case by test case",
+              "Draft — reading unconfirmed"
             ],
             "status": "unconfirmed",
             "recordKey": "series-p2",
@@ -52,7 +102,8 @@
           {
             "cells": [
               "Part 3: public instruction set",
-              "The shared commands devices send each other"
+              "The shared commands devices send each other",
+              "Draft — reading unconfirmed"
             ],
             "status": "unconfirmed",
             "recordKey": "series-p3",
@@ -61,7 +112,8 @@
           {
             "cells": [
               "Part 4: thing model",
-              "The data vocabulary devices describe themselves with"
+              "The data vocabulary devices describe themselves with",
+              "Draft — reading unconfirmed"
             ],
             "status": "unconfirmed",
             "recordKey": "series-p4",
@@ -70,7 +122,8 @@
           {
             "cells": [
               "Part 5: security specifications",
-              "The security bar every part assumes"
+              "The security bar every part assumes",
+              "Draft — reading unconfirmed"
             ],
             "status": "unconfirmed",
             "recordKey": "series-p5",
@@ -78,20 +131,18 @@
           }
         ],
         "lastCheckedAt": "2026-12-09"
-      }
+      },
+      "items": [
+        {
+          "title": "Part pages on this site",
+          "body": "[Part 1: LAN access requirements](/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/), [Part 4: the thing model](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/) and [Part 5: security specifications](/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/) each have a clause-level English guide; Parts 2 and 3 are covered through the clause library."
+        }
+      ]
     },
     {
-      "id": "how-they-fit",
-      "title": "How the parts fit together",
-      "body": "Part 1's access rules depend on Part 4's thing model for self-description and on Part 5 for the security floor. Part 3's instructions ride on all three.",
-      "table": {
-        "columns": ["Part", "Depends on", "For"],
-        "rows": [
-          ["Part 1 — LAN access", "Part 4", "The device's self-description"],
-          ["Part 1 — LAN access", "Part 5", "The security floor"],
-          ["Part 3 — public instructions", "Parts 1, 4 and 5", "The commands ride on all three"]
-        ]
-      },
+      "id": "maker-self-check",
+      "title": "Maker self-check in three steps",
+      "body": "Three passes, in this order, cover the series for one product. They take an afternoon with the clause library open beside the draft texts.",
       "steps": [
         {
           "title": "Design against Part 4 and Part 3",
@@ -106,23 +157,9 @@
           "body": "Confirm the security requirements and their matching tests are covered by your design."
         }
       ]
-    },
-    {
-      "id": "oneconnect-name",
-      "title": "OneConnect, the industry shorthand",
-      "body": "Vendors and trade press call the series OneConnect because its goal is one connection standard for the whole home. The official documents do not carry that name; use it in conversation, cite the part numbers in writing."
-    },
-    {
-      "id": "mandatory-context",
-      "title": "Mandatory status",
-      "body": "The series is being developed as mandatory national standards for smart home interconnection and interoperability. Mandatory changes the stakes: conformance stops being a marketing choice. The dedicated [draft guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) tracks that process."
-    },
-    {
-      "id": "closing",
-      "title": "Start with a part",
-      "body": "One line: pick your part, then open it in the library."
     }
   ],
+  "faqTitle": "Series-specific FAQ",
   "faq": [
     {
       "question": "What is the unified smart home interconnection series?",
