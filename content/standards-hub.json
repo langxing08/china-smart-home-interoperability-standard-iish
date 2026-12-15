@@ -8,7 +8,7 @@
     {
       "id": "series-overview",
       "title": "What the series is: five mandatory parts, numbers pending",
-      "body": "The IISH mandatory national-standard series for smart home interconnection is being finalized as five consultation drafts. None of the five has an official national standard number yet: every part carries the placeholder GB XXXXX–xxx on this site, with the note \u201cnumber not yet assigned\u201d, until official publication. For the standard in one page, start with the [china smart home interconnection standard](/standards/smart-home-interconnection-standard/) overview, then come back to the part detail below.",
+      "body": "The IISH mandatory national-standard series for smart home interconnection is being finalized as five consultation drafts. None of the five has an official national standard number yet: every part carries the placeholder GB XXXXX–xxx on this site, with the note \u201cnumber not yet assigned\u201d, until official publication. For the standard in one page, start with the [china smart home interconnection standard, explained](/standards/smart-home-interconnection-standard/) overview, then come back to the part detail below.",
       "table": {
         "caption": "The five draft parts at a glance",
         "columns": [
@@ -150,7 +150,7 @@
     {
       "id": "vs-matter",
       "title": "IISH (GB XXXXX–xxx drafts) vs Matter",
-      "body": "In one sentence: IISH is the family whose parts become mandatory for products sold in China, while Matter is a cross-vendor industry specification with no national standing there — conformance to one never satisfies the other by default. The full comparison is at [IISH (GB XXXXX–xxx drafts) vs Matter](/vs-matter/)."
+      "body": "In one sentence: IISH is the family whose parts become mandatory for products sold in China, while Matter is a cross-vendor industry specification with no national standing there — conformance to one never satisfies the other by default. The full comparison is at [iish drafts vs matter](/vs-matter/)."
     }
   ]
 }

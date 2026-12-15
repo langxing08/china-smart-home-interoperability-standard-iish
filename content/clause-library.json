@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How the library works",
-      "body": "One search box, three kinds of match. Each result row tells you where the clause lives and what you can read. The archive covers all five draft parts of China's smart home interconnection series, organised clause by clause. New to the standard itself? The [china smart home interconnection standard](/standards/smart-home-interconnection-standard/) page gives the one-page background first.",
+      "body": "One search box, three kinds of match. Each result row tells you where the clause lives and what you can read. The archive covers all five draft parts of China's smart home interconnection series, organised clause by clause. New to the standard itself? The [china smart home interconnection standard, explained](/standards/smart-home-interconnection-standard/) page gives the one-page background first.",
       "steps": [
         {
           "title": "Search",
@@ -136,7 +136,7 @@
     {
       "id": "who-it-serves",
       "title": "Who the library is for",
-      "body": "Export product managers scoping a China launch, firmware engineers locking a data schema, and test teams preparing conformance runs. Start with the search box at the top of this page: try IF-07, lighting or security and read what comes back. If you live in these documents day to day, the plans cover all five parts. Working out where these clauses end and Matter's spec begins? The [IISH (GB XXXXX–xxx drafts) vs Matter](/vs-matter/) comparison covers the boundary. Questions about access go through the [contact page](/contact/)."
+      "body": "Export product managers scoping a China launch, firmware engineers locking a data schema, and test teams preparing conformance runs. Start with the search box at the top of this page: try IF-07, lighting or security and read what comes back. If you live in these documents day to day, the plans cover all five parts. Working out where these clauses end and Matter's spec begins? The [iish drafts vs matter](/vs-matter/) comparison covers the boundary. Questions about access go through the [contact page](/contact/)."
     },
     {
       "id": "closing",
