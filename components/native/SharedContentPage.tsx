@@ -72,10 +72,25 @@ export default function SharedContentPage({ route, content, config }: NativeRout
               </table>
             </div>
           ) : null;
+          const sectionAside = section.aside?.points?.length ? (
+            <div>
+              <h2 className="aside-title">{section.aside.title}</h2>
+              <ul className="ss-points">
+                {section.aside.points.map((point) => (
+                  <li key={point.title}>
+                    <div className="ss-point">
+                      <strong className="ss-point-title">{point.title}</strong>
+                      <span><InlineText text={point.body} /></span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : undefined;
           return (
           <Fragment key={section.id}>
           {(section.anchors ?? []).map((a) => <span key={a} id={a} className="anchor-target" aria-hidden="true" />)}
-          <Section id={section.id} title={section.title} lead={section.body} aside={index === 0 ? sidebar : undefined}>
+          <Section id={section.id} title={section.title} lead={section.body} aside={index === 0 ? sidebar : sectionAside}>
             {table}
             {section.steps?.length ? (
               <ol className="ss-points">

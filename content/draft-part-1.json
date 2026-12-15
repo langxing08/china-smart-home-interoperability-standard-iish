@@ -102,6 +102,23 @@
    "id": "chapter7-lan-protocol",
    "title": "Chapter 7 · LAN direct-connection application communication protocol",
    "body": "Chapter 7 defines the protocol that carries application messages between directly connected products on the home LAN. The draft places this LAN direct-connection application communication protocol at the application layer of the protocol stack in Figure 7-1, built on an application transport layer with a security session layer above it. Each entry below reads one requirement of the chapter.",
+   "aside": {
+    "title": "Chapter 7 in numbers",
+    "points": [
+     {
+      "title": "4 bytes",
+      "body": "The whole acknowledgement frame — Flag, SEQ, Length — when Length must be 0 and it carries no business data (Table 7-1, frame type 11)."
+     },
+     {
+      "title": "3 interactions before reliable mode",
+      "body": "Reliable transport starts only after the parameter-synchronization request, response and confirmation — all three sent as non-reliable frames."
+     },
+     {
+      "title": "1 frame max, non-reliable",
+      "body": "A non-reliable message must fit a single frame within the MSS; only reliable mode fragments and reassembles."
+     }
+    ]
+   },
    "items": [
     {
      "title": "Where it sits (Figure 7-1)",
@@ -162,6 +179,19 @@
    "id": "chapter8-association",
    "title": "Chapter 8 · Configuration association: the M1-M8 flow",
    "body": "Chapter 8 gives each interface its messages and parameters. The configuration association interface is how a configuration initiator (C) and an unassociated device (D) agree keys and exchange provisioning data across eight messages, guarded by an out-of-band (OOB) check. The table reads the flow; the entries below take the steps that carry the security. C_Confirm and D_Confirm are the two sides' confirmation values, each computed with an HMAC from that side's random value, and together they salt the final key derivation.",
+   "aside": {
+    "title": "M1–M8 at a glance",
+    "points": [
+     {
+      "title": "8 messages",
+      "body": "C and D agree keys and exchange provisioning data across exactly eight messages, M1 through M8."
+     },
+     {
+      "title": "2 HMAC confirm values",
+      "body": "C_Confirm and D_Confirm, each derived from that side's own random; M4 to M6 check them against the shared out-of-band value before any provisioning data is sent."
+     }
+    ]
+   },
    "table": {
     "caption": "Configuration association messages (M1-M8)",
     "columns": [
@@ -252,6 +282,19 @@
    "id": "chapter8-later-interfaces",
    "title": "Chapter 8 · After association: the later interfaces",
    "body": "Association is only the start of a device's life on the LAN. Chapter 8 continues past the configuration association flow with the interfaces that run the network day to day: network configuration over BLE/SLE and for the S-WLAN G node, business interaction on the thing model, time request and time sync, the bridge function's BLE and SLE product association flows, the proxy function, and the leave-network operation and notification for subnet products. The table lists each interface's function; the entries below take the rules an implementer codes against. As everywhere on this page, the draft texts are the basis and the officially published text prevails.",
+   "aside": {
+    "title": "The later interfaces in numbers",
+    "points": [
+     {
+      "title": "13 interfaces, 3 jobs",
+      "body": "Thirteen later interfaces in all: 2 deliver network configuration, 4 proxy for devices that cannot speak the protocol, and the remaining 7 run day-to-day business, time and leave-network."
+     },
+     {
+      "title": "2 time interfaces",
+      "body": "Time request and time sync stay separate — a device asks for the time and is kept in step — so a device that only ever reads never drifts."
+     }
+    ]
+   },
    "table": {
     "caption": "The later Chapter 8 interfaces and their functions",
     "columns": [

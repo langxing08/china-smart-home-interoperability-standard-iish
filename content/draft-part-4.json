@@ -18,6 +18,7 @@
   "sections": [
     {
       "id": "what-part-4-governs",
+      "anchors": ["what-it-defines", "structure-table"],
       "title": "What Part 4 governs: the thing model",
       "body": "A thing model is the machine-readable description of what a device can do: its properties, methods and events. Draft Part 4 fixes how that description is written, so that any compliant app can operate any compliant device without the vendor's own cloud. That makes it the layer where most integration work lands: the model decides which properties your product must expose, so firmware teams need the exact clause text, not a summary. Six chapter groups make up the draft; the map below states what each group governs and where exporters meet it first.",
       "items": [
@@ -106,8 +107,9 @@
     },
     {
       "id": "what-to-write",
+      "anchors": ["why-exporters-care"],
       "title": "What to write: identifier, properties, formats",
-      "body": "Three things go into a thing-model declaration. First the identifier: version + vendor + major category + subcategory + custom segment, so two vendors can never collide on the same property name. Then the properties, each with its data format and its access modes — read, write and report — which decide what an app may ask and what the device must push. Finally the wire format: JSON or CBOR, chosen per device class. The table below maps those decisions to the team that owns them.",
+      "body": "Three things go into a thing-model declaration. First the identifier: settle it once when you lock the schema and reuse it byte-for-byte in the declaration, the firmware and the Part 3 command mapping that targets the property — a mismatch there is the common integration break. Then the properties, each with its data format and its access modes — read, write and report — which decide what an app may ask and what the device must push. Finally the wire format: JSON or CBOR, chosen per device class. The table below maps those decisions to the team that owns them.",
       "table": {
         "columns": ["Your role", "What Part 4 decides for you"],
         "rows": [
@@ -129,6 +131,7 @@
     },
     {
       "id": "maker-self-check",
+      "anchors": ["how-to-read-it"],
       "title": "Maker self-check in three steps",
       "body": "The same three passes the clause library mirrors, in this order.",
       "steps": [
@@ -148,6 +151,7 @@
     }
   ],
   "faqTitle": "Part-4-specific FAQ",
+  "faqAnchors": ["closing"],
   "faq": [
     {
       "question": "What is the thing model in IISH Draft Part 4?",

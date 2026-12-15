@@ -82,6 +82,9 @@ export type PageSection = {
   /** Extra in-page anchor ids rendered at this section, for links frozen in
    *  the approved copy that point at sections a page no longer splits out. */
   anchors?: string[];
+  /** Key numbers composed beside this section's prose (Section's aside),
+   *  when the prose alone would leave the row's right half empty. */
+  aside?: { title: string; points: { title: string; body: string }[] };
   title: string;
   body: string;
   items?: { title: string; body: string }[];
