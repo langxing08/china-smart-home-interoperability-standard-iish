@@ -1,8 +1,8 @@
 {
   "title": "Smart Home Security Specifications: Draft Part 5 (English) | China",
-  "description": "Draft Part 5 sets the security requirements for compliant smart home devices — access, data, control — each with a matching test method. English interpretation of the smart home security specifications, marked draft, old version reference only.",
+  "description": "Draft Part 5 sets the security requirements for compliant smart home devices — access, data, control — each with a matching test method. English interpretation of the smart home security specifications draft part 5, carried under the placeholder GB XXXXX–xxx (number not yet assigned); archived old version, reference only.",
   "h1": "Smart Home Security Specifications: Draft Part 5 (English)",
-  "heroText": "Draft Part 5 is the security volume of China's smart home interconnection series. It sets requirements for access, credentials, transport encryption and privacy, plus a matching test method for each. The archived text is an older version kept for reference only — treat it as context, not the compliance bar.",
+  "heroText": "Draft Part 5 is the security volume of China's smart home interconnection series, carried under the placeholder number GB XXXXX–xxx — number not yet assigned. It sets requirements for access, credentials, transport encryption and privacy, plus a matching test method for each. The archived text (version 8.0) is an older draft kept for reference only — treat it as context, not the compliance bar.",
   "ctas": [
     {
       "label": "Look up a Part 5 clause",
@@ -17,9 +17,11 @@
   ],
   "sections": [
     {
-   "id": "what-part-5-governs",
-   "anchors": ["old-version-warning"],
-      "title": "What Part 5 governs: security scope and who it applies to",
+      "id": "what-part-5-governs",
+      "anchors": [
+        "old-version-warning"
+      ],
+      "title": "Security scope: what the smart home security specifications draft part 5 governs",
       "body": "Its requirement areas run from ports and key handling through encryption, upgrade integrity and executable content to electromagnetic safety. The archived text is version 8.0 and superseded in the drafting process — the archive keeps it because its structure previews the published part's shape. Use it to see the scope; let the officially published text set the compliance bar when it lands.",
       "items": [
         {
@@ -38,12 +40,35 @@
           "title": "What reference only means",
           "body": "You may use the archived text to understand scope and terminology, but no conformance claim can rest on it. Every Part 5 row in the clause library carries the reference-only flag and the draft-basis note."
         }
-      ]
+      ],
+      "aside": {
+        "title": "Draft Part 5 in numbers",
+        "points": [
+          {
+            "title": "3 requirement bands",
+            "body": "Access, data and control run through the whole draft."
+          },
+          {
+            "title": "7 paired test methods",
+            "body": "One test-method row for each requirement area in the table below."
+          },
+          {
+            "title": "4 cited baselines",
+            "body": "GB/T 35273, GB/T 37092, GB/T 41479 and GB 46864."
+          },
+          {
+            "title": "V8.0, reference only",
+            "body": "Archived superseded draft; no conformance claim rests on it."
+          }
+        ]
+      }
     },
     {
-   "id": "part-5-security-requirements",
-   "anchors": ["security-requirements"],
-      "title": "Part 5 security requirements, clause by clause: access, data, control",
+      "id": "part-5-security-requirements",
+      "anchors": [
+        "security-requirements"
+      ],
+      "title": "Security requirements: the access, data and control bands of Draft Part 5",
       "body": "The requirements chapters run from general duties down to per-feature rules, in three bands: access, data and control. Each item below is one block of the draft; the clause library holds the clause rows under the same structure, so you can pull any clause by number.",
       "items": [
         {
@@ -60,7 +85,7 @@
         },
         {
           "title": "Micro-isolation between nodes",
-          "body": "It applies to every node role the series defines — configuration, executing, bridge and proxy units — which is why the test-method table below carries one isolation check row for the home network as a whole."
+          "body": "The draft isolates devices on one home network from each other, so a compromised light bulb cannot reach a security camera; the test-method table below carries one isolation row for exactly that path."
         }
       ],
       "table": {
@@ -143,9 +168,11 @@
       "body": "One boundary to keep straight: Part 4 defines the thing model — the properties, events and actions a device exposes. Part 5 says what must be secured when those are read, triggered or configured. Design against Part 4 for the data model, and against Part 5 for the protections around it. The [Part 4 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/) covers the thing model chapter by chapter; this page does not repeat it."
     },
     {
-   "id": "export-compliance-steps",
-   "anchors": ["draft-status"],
-      "title": "Putting Part 5 into an export compliance plan",
+      "id": "export-compliance-steps",
+      "anchors": [
+        "draft-status"
+      ],
+      "title": "A security compliance plan for the smart home security specifications draft part 5",
       "body": "The published part has not landed, so the plan is preparation on the draft basis — nothing here is a conformance claim yet.",
       "steps": [
         {
@@ -171,9 +198,11 @@
       ]
     },
     {
-   "id": "common-security-problems",
-   "anchors": ["test-methods"],
-      "title": "Common security problems the draft targets",
+      "id": "common-security-problems",
+      "anchors": [
+        "test-methods"
+      ],
+      "title": "Security problems the draft's test methods are built to catch",
       "body": "Each failure below maps to a requirement block and a test method in the table above — which is why the draft pairs every requirement with its test.",
       "items": [
         {
@@ -203,8 +232,11 @@
       ]
     }
   ],
-  "faqTitle": "FAQ",
-  "faqAnchors": ["normative-references", "closing"],
+  "faqTitle": "Draft Part 5 security FAQ",
+  "faqAnchors": [
+    "normative-references",
+    "closing"
+  ],
   "faq": [
     {
       "question": "Is Draft Part 5 the current security requirement?",

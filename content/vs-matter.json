@@ -1,8 +1,8 @@
 {
-  "title": "IISH Drafts vs Matter: Differences That Matter for Export | China",
-  "description": "China's mandatory smart-home interconnection drafts (IISH) vs Matter compared for exporters: scope, network model, instruction sets, certification and market access. Decide where one standard covers you and where you still need the other.",
-  "h1": "IISH Drafts vs Matter: Differences That Matter for Export",
-  "heroText": "If you export smart home devices you will hear one question from every market team: do we build for the IISH draft series, for Matter, or both? The honest answer starts with what each standard governs. They overlap on the goal — devices from different vendors working together — but differ in scope, network model and the market each one unlocks.",
+  "title": "IISH (GB XXXXX–xxx Drafts) vs Matter: Differences That Matter for Export | China",
+  "description": "China's smart home interconnection standard (IISH), five draft parts under placeholder numbers GB XXXXX–xxx, vs Matter compared for exporters: scope, network model, instruction sets, certification and market access. Decide where one standard covers you and where you still need the other.",
+  "h1": "IISH (GB XXXXX–xxx Drafts) vs Matter: Differences That Matter for Export",
+  "heroText": "If you export smart home devices you will hear one question from every market team: do we build for the IISH draft series (GB XXXXX–xxx, numbers not yet assigned), for Matter, or both? The honest answer starts with what each standard governs. They overlap on the goal — devices from different vendors working together — but differ in scope, network model and the market each one unlocks.",
   "ctas": [
     {
       "label": "Check an IISH draft clause",
@@ -10,8 +10,8 @@
       "primary": true
     },
     {
-      "label": "Read the standard explained",
-      "href": "/standards/smart-home-interconnection-standard/",
+      "label": "Plan the certification sequence",
+      "href": "/certification/",
       "primary": false
     }
   ],
@@ -93,29 +93,118 @@
       }
     },
     {
-      "id": "not-competitors",
-      "title": "They are not substitutes",
-      "body": "One covers market access in China; the other covers retail expectations in much of the rest of the world. Most exporters planning for both markets will implement both stacks, and the engineering question is how much the two share.",
+      "id": "matter-only-gaps",
+      "title": "What the Matter route is publicly reported to cover less well",
+      "body": "Matter is a mature, certified ecosystem, and choosing it is the default for many retail channels. Four friction areas recur in publicly reported practitioner experience; they are summarized here as reported gaps, not as a verdict on the specification.",
       "items": [
         {
-          "title": "Where they share",
-          "body": "Both describe devices with a structured data model, both run over IP, and both support local control. Concept transfer is real but clause-level requirements do not map one to one."
+          "title": "A feature subset per device category",
+          "body": "The Matter specification certifies a defined feature subset for each device type; category-specific capabilities beyond that subset often still ride on vendor-specific extensions."
         },
         {
-          "title": "Where they diverge",
-          "body": "Pairing flows, permission sharing, gateway bridging and the mandatory security floor differ in detail. Budget separate conformance work for each."
+          "title": "Distance between launch promises and shipped behaviour",
+          "body": "Public practitioner reports describe cases where marketing claims at launch did not match real-world performance buyers later observed."
+        },
+        {
+          "title": "Certified devices missing advertised features",
+          "body": "Reports describe devices that passed certification against a supported device type, then shipped without features the box or listing advertised."
+        },
+        {
+          "title": "Opaque troubleshooting across layers",
+          "body": "Public reports describe difficulty tracing an interoperability failure to the layer responsible — chip, protocol stack, hub or ecosystem app."
+        }
+      ]
+    },
+    {
+      "id": "smart-lock-example",
+      "title": "One category up close: the smart lock",
+      "body": "A lock is the category where the difference shows most plainly, because it touches identity, permissions and safety at once. What each system covers and exposes for a lock, summarized from the draft texts and the published Matter specification:",
+      "table": {
+        "caption": "Smart lock coverage under the IISH drafts vs Matter",
+        "columns": [
+          "Coverage question",
+          "IISH drafts (China)",
+          "Matter (global)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Unlock and lock command",
+              "A fixed public instruction set for the lock category (Part 3), binding on products sold in China once the parts publish",
+              "Door-lock cluster with lock/unlock primitives, certified per supported device type"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "vs-lock-cmd",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "Who may trigger it",
+              "Permission and credential rules in Draft Part 5's access band, with a paired test method",
+              "Access-control list in the data model; each ecosystem exposes its own sharing and guest UIs on top"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "vs-lock-acl",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "What the label proves",
+              "Interoperability certification under the national scheme, once the parts are published",
+              "The Matter certification mark, per supported device type and certified feature"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "vs-lock-label",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "What it does not prove",
+              "Nothing yet: the draft texts cannot be conformance-tested — numbers not yet assigned",
+              "Features outside the certified device type, such as camera streams or vendor cloud services"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "vs-lock-gap",
+            "observedAt": "2026-12-16"
+          }
+        ],
+        "lastCheckedAt": "2026-12-16"
+      }
+    },
+    {
+      "id": "not-competitors",
+      "title": "Shared ground and separate work",
+      "body": "Most exporters planning for both markets will implement both stacks, and the engineering question is how much the two share. The overlap is real; so is the work that cannot be reused.",
+      "items": [
+        {
+          "title": "What they share",
+          "body": "A structured data model that describes each device, IP as the transport, and local control that keeps basic scenes working without the cloud. Concept transfer between the two is real, though clause-level requirements do not map one to one."
+        },
+        {
+          "title": "Where the work diverges",
+          "body": "Pairing flows, permission sharing between users, bridging to other protocols, and the mandatory security floor each differ in detail. Budget separate conformance passes for those four, and keep one internal data layer underneath."
         }
       ]
     },
     {
       "id": "decide",
-      "title": "A decision rule for exporters",
-      "body": "Sell in China, or into channels that require it? the IISH draft series is not optional once the parts publish as mandatory. Sell where Matter is the retail gate? That certification stays on the plan. Doing both? Design the data schema once, then implement each standard's framing on top. The [certification guide](/certification/) explains how China's testing and certification step is expected to work."
+      "title": "A decision rule for exporters: two questions",
+      "body": "Answer them in order — the market decides whether a standard is mandatory, the channel decides what is expected on the shelf.",
+      "steps": [
+        {
+          "title": "Question 1 — Where does the product sell?",
+          "body": "Market first. Sell in China? The IISH draft series is not optional once the parts publish as mandatory national standards. Sell where Matter is the retail gate? That certification stays on the plan. Selling into both means both stacks, and the market row of the comparison table tells you which market each one unlocks."
+        },
+        {
+          "title": "Question 2 — Which channel demands what?",
+          "body": "Then the channel: retail listings, property developers and telco bundles each name the certification they require, per market and sometimes per product line. Confirm the channel requirement before scheduling either lab engagement, and sequence the two so one contract signing does not wait on the other. The [certification guide](/certification/) explains how China's testing and certification step is expected to work."
+        }
+      ]
     },
     {
       "id": "draft-caveat",
-      "title": "Status caveat",
-      "body": "IISH's parts beyond Part 1 (Draft Part 1 (GB XXXXX, number to be confirmed)) still circulate as drafts; every clause interpretation on this site says draft basis, pending the officially published text. Plan against the published part, watch the drafts for direction."
+      "title": "Status caveat: five drafts, placeholder numbers",
+      "body": "All five IISH parts — LAN access, test methods, public instruction set, thing model, security specifications — remain consultation drafts carried under placeholder numbers GB XXXXX–xxx, number not yet assigned. Nothing here is a compliance gate before publication: no conformance claim rests on a draft, and this page compares scope and structure, not certified behaviour."
     },
     {
       "id": "closing",
@@ -137,8 +226,12 @@
       "answer": "Partly. Both use structured device descriptions over IP with local control, so a shared data layer saves work. Pairing, permission sharing, gateway bridging and security tests differ, so budget separate conformance passes."
     },
     {
-      "question": "Which the IISH draft series parts are published?",
-      "answer": "Part 1, LAN access requirements, is published as Draft Part 1 (GB XXXXX, number to be confirmed). The other parts circulate as drafts; this site's clause library marks each clause's status and reads draft clauses as draft basis, pending the officially published text."
+      "question": "Which should we do first — the IISH drafts or Matter?",
+      "answer": "Neither carries a date that orders them yet: the IISH parts are drafts with placeholder numbers, so nothing can be tested against them today, while Matter certification runs on its own published program. Keep Matter on the plan where retail channels demand it, and use the IISH draft texts now to design one data layer that serves both. When a lab window must be booked first, let channel demand decide — the [certification guide](/certification/) walks the sequencing."
+    },
+    {
+      "question": "Can one lab evaluation be shared between the two?",
+      "answer": "No automatic credit exists between Matter certification and China's future interoperability certification. Some test activities overlap in kind — conformance against a published profile — but the IISH parts are drafts until published, so there is nothing to evaluate them against yet. Budget separate engagements, and re-use your internal test assets where the clause work overlaps."
     },
     {
       "question": "Where do I track both standards' progress?",
@@ -150,7 +243,7 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "the IISH draft series vs Matter: Differences That Matter for Export",
+        "headline": "IISH (GB XXXXX–xxx Drafts) vs Matter: Differences That Matter for Export",
         "author": {
           "@type": "Organization",
           "name": "China Smart Home Interoperability Standard Iish"

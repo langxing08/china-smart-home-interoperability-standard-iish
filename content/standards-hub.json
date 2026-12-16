@@ -1,14 +1,14 @@
 {
-  "title": "IISH: China's Smart Home Interconnection Standard Drafts",
-  "description": "China's smart home interconnection standard family (IISH) explained in English: the five mandatory national-standard draft parts, what each covers, and what is still draft.",
-  "h1": "China's Smart Home Interconnection Standard Drafts (IISH)",
+  "title": "China's Mandatory Smart Home Standard: the Interoperability Standard Series (IISH Drafts) | China Smart Home",
+  "description": "China's mandatory smart home standard explained in English: the smart home interoperability standard series (IISH) in five draft parts — what each governs, how a draft becomes mandatory, related recommended series, and how to verify official status. A smart home interoperability standard English interpretation with placeholder numbers until publication.",
+  "h1": "China's Mandatory Smart Home Standard: the Interoperability Standard Series (IISH Drafts)",
   "heroText": "",
   "ctas": [],
   "sections": [
     {
       "id": "series-overview",
-      "title": "What the series is: five mandatory parts, numbers pending",
-      "body": "The IISH mandatory national-standard series for smart home interconnection is being finalized as five consultation drafts. None of the five has an official national standard number yet: every part carries the placeholder GB XXXXX–xxx on this site, with the note \u201cnumber not yet assigned\u201d, until official publication. For the standard in one page, start with the [china smart home interconnection standard](/standards/smart-home-interconnection-standard/) overview, then come back to the part detail below.",
+      "title": "The five parts at a glance (numbers not yet assigned)",
+      "body": "China's mandatory smart home standard is being written as a series of five national standard parts. Until each part is officially published it carries a placeholder number — GB XXXXX–xxx, number not yet assigned — and none of them is in force today. The table is the whole series on one screen; the sections below explain how a part becomes mandatory and what each one governs.",
       "table": {
         "caption": "The five draft parts at a glance",
         "columns": [
@@ -78,52 +78,128 @@
       }
     },
     {
-      "id": "draft-parts",
-      "title": "Still in draft: thing model and security (final numbers follow official publication)",
-      "body": "Two parts you will read about most on this site are still drafts: the thing model — the versioned data schema devices exchange — and the security specifications, with requirements and matching test methods. Neither has a final national standard number: they carry the placeholder GB XXXXX on this site until SAMR assigns real numbers at publication.",
+      "id": "draft-to-mandatory",
+      "title": "How a draft becomes mandatory: publication to effective",
+      "body": "A Chinese mandatory national standard takes force through one chain, and the smart home interoperability standard series is still at its first step. No part of the five has a published number or an effective date; every date attached to them today is speculation.",
+      "steps": [
+        {
+          "title": "1 · Draft and consultation",
+          "body": "The five parts circulate as consultation drafts under placeholder numbers GB XXXXX–xxx. Comments come back to the drafting group; the text can still change in any part."
+        },
+        {
+          "title": "2 · Publication",
+          "body": "The national standards authority publishes each part with its official GB number. The placeholder falls away, the text is fixed, and a mandatory national standard is mandatory from publication unless a different date is set."
+        },
+        {
+          "title": "3 · Transition period, where one is set",
+          "body": "A part may define a window in which products already on the market may still be sold before conformance is enforced. Exporters read that window as their re-test and re-certification budget."
+        },
+        {
+          "title": "4 · Effective",
+          "body": "Conformance becomes compulsory for products sold in China, and interoperability certification rules attach to the published part. Before this point, no conformance claim rests on the draft."
+        }
+      ],
+      "note": "Until publication, the five parts stay exactly where they are now: consultation drafts with numbers not yet assigned."
+    },
+    {
+      "id": "part-by-part",
+      "title": "Part by part: what each part governs, and where to read it",
+      "body": "Each of the five parts claims one slice of the interoperability problem, so a product usually touches all five. What each governs, and where this site reads it in English:",
       "table": {
-        "caption": "The draft parts this site tracks clause by clause",
+        "caption": "The five mandatory draft parts (GB XXXXX–xxx, numbers not yet assigned)",
         "columns": [
-          "Draft part",
-          "What it covers",
-          "Status"
+          "Part (GB XXXXX–xxx)",
+          "What it governs",
+          "Read it in English"
         ],
         "rows": [
           {
             "cells": [
-              "Thing model (GB XXXXX)",
-              "The versioned thing model with roughly 129 function-set entries, JSON and CBOR encodings",
-              "Consultation draft"
+              "Part 1 · LAN access requirements",
+              "Discovery, joining, binding, sessions, sharing, OTA upgrades and the bridging and proxy roles of the local network",
+              "[Draft Part 1 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/)"
             ],
             "status": "unconfirmed",
-            "recordKey": "draft-thing-model",
-            "observedAt": "2026-12-14"
+            "recordKey": "hub-p1",
+            "observedAt": "2026-12-16"
           },
           {
             "cells": [
-              "Security specifications (GB XXXXX)",
-              "Security requirements and their matching test methods",
-              "Consultation draft"
+              "Part 2 · LAN access test methods",
+              "The conformance test environment and the case suites that prove a product meets Part 1",
+              "[Clause library](/clauses/) — test-method rows"
             ],
             "status": "unconfirmed",
-            "recordKey": "draft-security",
-            "observedAt": "2026-12-14"
+            "recordKey": "hub-p2",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "Part 3 · Public instruction set",
+              "The universal attributes, methods and events, and the per-category command sets every compliant device must expose",
+              "[Clause library](/clauses/) — instruction-set rows"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "hub-p3",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "Part 4 · Thing model",
+              "The versioned thing model: function-set entries, the JSON/CBOR mapping and how versions extend without breaking older devices",
+              "[Draft Part 4 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/)"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "hub-p4",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "Part 5 · Security specifications",
+              "The access, data and control security bands, each requirement paired with a test method",
+              "[Draft Part 5 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/)"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "hub-p5",
+            "observedAt": "2026-12-16"
           }
         ],
-        "lastCheckedAt": "2026-12-14"
-      },
+        "lastCheckedAt": "2026-12-16"
+      }
+    },
+    {
+      "id": "related-series",
+      "title": "Related recommended series: OneConnect",
+      "body": "Alongside the mandatory series, industry groups maintain a recommended (voluntary) family known by the shorthand OneConnect — the unified smart home interconnection series. It covers similar ground in five parts plus an interconnection certificate, and vendors already ship devices built to it. Recommended is the key word: it carries no market-access force in China, and it is unrelated to the mandatory national standard drafts above. Useful as engineering context and as evidence of how the industry reads the same problems — not a substitute for the mandatory parts. The [unified series guide](/standards/unified-smart-home-interconnection-series-standards-oneconnect/) maps it part by part."
+    },
+    {
+      "id": "verify-status",
+      "title": "How to verify official status through official channels",
+      "body": "Publication rumours travel faster than announcements. When a part of the series publishes, these are the places that will show it first — and the only ones worth planning against:",
       "items": [
         {
-          "title": "Thing model, clause by clause",
-          "body": "The [Draft Part 4: thing model guide](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/) walks the draft data model in English."
+          "title": "National standards announcements",
+          "body": "The national standards authority's announcement system lists every published mandatory national standard with its official GB number. A part is official only once it appears there."
         },
         {
-          "title": "Security, clause by clause",
-          "body": "The [Draft Part 5: security specifications guide](/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/) covers the draft security requirements and their test methods."
+          "title": "The drafting authority's notices",
+          "body": "Consultation notices and approval announcements for the series come from the ministry driving it; they carry the draft-stage dates this timeline tracks."
         },
         {
-          "title": "The series keeps growing",
+          "title": "Technical committee news",
+          "body": "The technical committee working the series publishes drafting progress between formal announcements."
+        },
+        {
+          "title": "What you will not find yet",
+          "body": "Official numbers and effective dates. Every part still shows number not yet assigned; a page that names a GB number for any of the five parts today is ahead of the facts."
+        },
+        {
+          "title": "More parts on the official plan",
           "body": "Official plan numbers already exist for further parts — LAN interconnection test methods, sensing data classification and description, system intelligence grading, scene requirements, device provisioning — none of which is published yet."
+        },
+        {
+          "title": "What comes after publication",
+          "body": "Once a part publishes with its official GB number, market access runs through the certification sequence — evaluation, lab testing and type approval. The [certification guide](/certification/) walks that stage part by part."
         }
       ]
     },
@@ -143,14 +219,32 @@
       ]
     },
     {
-      "id": "mandatory-series",
-      "title": "When the series becomes mandatory",
-      "body": "The five draft parts will be mandatory once officially published; conformance becomes compulsory for products sold in China only after publication. Until then each part remains a consultation draft carrying the placeholder GB XXXXX–xxx, with its number not yet assigned. The [mandatory series guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) explains what mandatory status means and what each draft part currently demands, and the [certification guide](/certification/) covers the testing and certification step."
-    },
-    {
       "id": "vs-matter",
       "title": "IISH (GB XXXXX–xxx drafts) vs Matter",
       "body": "In one sentence: IISH is the family whose parts become mandatory for products sold in China, while Matter is a cross-vendor industry specification with no national standing there — conformance to one never satisfies the other by default. The full comparison is at [IISH (GB XXXXX–xxx drafts) vs Matter](/vs-matter/)."
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "Is China's smart home standard mandatory today?",
+      "answer": "No. All five parts of the mandatory smart home interoperability standard series are consultation drafts carried under placeholder numbers GB XXXXX–xxx, number not yet assigned. Mandatory status begins at official publication, and no publication date has been announced for any part."
+    },
+    {
+      "question": "What is the smart home interoperability standard series?",
+      "answer": "It is China's unified smart home interconnection series of five mandatory national standard drafts: LAN access requirements, LAN access test methods, a public instruction set, the thing model, and security specifications. One series, five slices, each with its own part page or clause-library rows on this site."
+    },
+    {
+      "question": "Where can I read a smart home interoperability standard English interpretation?",
+      "answer": "On this site: the clause library carries clause-level English interpretations with each clause's status attached, and the Part 1, Part 4 and Part 5 guides explain each part in English. Every interpretation is marked draft basis, and Part 5's archived text is reference only, pending the officially published text."
+    },
+    {
+      "question": "How is the mandatory series related to OneConnect?",
+      "answer": "OneConnect is the shorthand for a separate, recommended (voluntary) unified smart home interconnection series from industry groups. It covers similar engineering ground but carries no market-access force, and it is not part of the mandatory national standard drafts. Vendors use it as context; the mandatory parts are what China's market access will rest on."
+    },
+    {
+      "question": "How do I confirm a part is officially published?",
+      "answer": "Through official channels only: the national standards announcements system, the drafting authority's notices, or the technical committee's news. Until a part appears there with its GB number, treat every status claim — including anything on this site — as draft-stage information."
+    }
+  ],
+  "faqTitle": "Standards FAQ"
 }
