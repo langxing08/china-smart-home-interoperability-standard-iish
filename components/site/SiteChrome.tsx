@@ -28,7 +28,12 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           <img src={config.brandLogo} alt="" width={28} height={28} />
         </span>
       ) : null}
-      <span className="ss-brand-name">{config.brandName}</span>
+      {/* Header brand text is the owner's choice (orq header brand): "China IISH",
+          with the IISH mark picked out in the theme accent. Titles, meta and h1s
+          keep config.brandName untouched. */}
+      <span className="ss-brand-name">
+        China <span style={{ color: "var(--accent)" }}>IISH</span>
+      </span>
     </NavLink>
   );
 
