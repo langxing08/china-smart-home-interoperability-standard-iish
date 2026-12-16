@@ -1,8 +1,8 @@
 {
-  "title": "China Smart Home Interoperability Standard Update Timeline | IISH",
-  "description": "Every dated milestone for China's smart home interoperability standard: the five mandatory draft parts (IISH), their working versions, and what to watch next for export planning.",
-  "h1": "China Smart Home Standard Timeline: Drafts, Dates, Watchlist",
-  "heroText": "One clock runs, and it is still winding. The five mandatory draft parts of China's smart home interconnection standard have working versions but no official numbers or effective dates yet, so every row below is marked as a draft milestone. This page keeps every dated event in one table and states plainly what is confirmed and what is not.",
+  "title": "China Smart Home Interoperability Standard Timeline: Draft Status and What to Watch | IISH",
+  "description": "The China smart home interoperability standard timeline: five mandatory draft parts under placeholder numbers, working-version milestones, the chain from draft to mandatory, and what changes for exporters at each milestone. Draft status tracked in one place.",
+  "h1": "China Smart Home Interoperability Standard Timeline: Draft Status and What to Watch",
+  "heroText": "Five mandatory national standard drafts will decide how smart home devices join a home network in China. None has an official number yet — all five carry placeholders, GB XXXXX–xxx, number not yet assigned — so this timeline tracks what has actually happened, marks what is still open, and reads the smart home interconnection standard draft status against the milestone chain every part still has to walk.",
   "ctas": [
     {
       "label": "Check a clause now",
@@ -18,8 +18,86 @@
   "sections": [
     {
       "id": "answer",
-      "title": "How to read this timeline",
-      "body": "Each row is one dated event, marked confirmed when a published source backs the date and unconfirmed when it comes from a draft working version or is still open. Draft standards keep the placeholder GB XXXXX until an official number is announced, so a date you may have seen attached to a GB-numbered mandatory standard does not exist yet."
+      "title": "Current status: five drafts, placeholder numbers",
+      "body": "All five mandatory parts — LAN access, LAN access test methods, the public instruction set, the thing model, and the security specifications — are consultation drafts carried under placeholder numbers GB XXXXX–xxx, number not yet assigned. Each row below is one dated event, marked confirmed when a published source backs the date and unconfirmed when it comes from a draft working version or is still open."
+    },
+    {
+      "id": "milestone-chain",
+      "title": "From draft to mandatory: the milestone chain per part",
+      "body": "The chain is the same for each of the five parts; only the dates differ, and no date has been announced for any of them yet. Wherever a part stands today, the next milestone is the one to watch.",
+      "steps": [
+        {
+          "title": "1 · Working draft",
+          "body": "Internal revisions circulate inside the drafting group — the command set's 2026-11-20 revision below is one. Nothing is trackable or testable at this stage; the placeholder number is still in force."
+        },
+        {
+          "title": "2 · Consultation",
+          "body": "The draft opens for comment. This is the stage all five parts are at now: the text is public enough to read and design against, but it is draft basis only."
+        },
+        {
+          "title": "3 · Publication",
+          "body": "The national standards authority publishes the part with its official GB number. The placeholder falls away, and a mandatory national standard is mandatory from publication unless a later date is set."
+        },
+        {
+          "title": "4 · Transition period, where set",
+          "body": "A part may define a window for products already on the market to conform. Exporters read that window as their re-test and re-certification budget."
+        },
+        {
+          "title": "5 · Effective",
+          "body": "Conformance is compulsory for products sold in China, and interoperability certification rules attach. Before this point no conformance claim rests on the draft."
+        }
+      ]
+    },
+    {
+      "id": "exporter-milestones",
+      "title": "What changes for exporters at each milestone",
+      "body": "Each milestone moves something concrete in an export plan. Nothing on this page is a compliance instruction while the parts stay drafts — the certification rules live on the certification page.",
+      "table": {
+        "caption": "Exporter impact by milestone (no milestone has a date yet)",
+        "columns": [
+          "Milestone",
+          "What changes for your export plan"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Working draft and consultation",
+              "No legal change. Use the draft text to de-risk design choices now — clause readings are draft basis, and early alignment is cheap relative to re-work"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tl-exp-consult",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "Official number assigned (publication)",
+              "The part becomes citable: procurement contracts and channel requirements can name it, and product behaviour can be mapped clause by clause against fixed text"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tl-exp-pub",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "Transition period announced",
+              "A concrete re-test window appears: schedule certification and firmware work against its end date, not against a guessed start date"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tl-exp-transition",
+            "observedAt": "2026-12-16"
+          },
+          {
+            "cells": [
+              "Part effective",
+              "Conformance is compulsory for products sold in China; shipping without it risks market access, and channel partners will ask for proof"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "tl-exp-effective",
+            "observedAt": "2026-12-16"
+          }
+        ],
+        "lastCheckedAt": "2026-12-16"
+      }
     },
     {
       "id": "dated-events",
@@ -62,11 +140,23 @@
       "title": "What to watch next",
       "body": "Three signals move a product roadmap, and each one arrives with a date you can plan against.",
       "table": {
-        "columns": ["Signal", "What you can plan against"],
+        "columns": [
+          "Signal",
+          "What you can plan against"
+        ],
         "rows": [
-          ["Official numbers for the drafts", "Consultation status and later effective dates become trackable"],
-          ["Draft text revisions", "A clause your design depends on can change between versions — paid plans alert within 48 hours"],
-          ["Interoperability certification rules", "They attach to the mandatory parts once published, not before"]
+          [
+            "Official numbers for the drafts",
+            "Consultation status and later effective dates become trackable"
+          ],
+          [
+            "Draft text revisions",
+            "A clause your design depends on can change between versions — paid plans alert within 48 hours"
+          ],
+          [
+            "Interoperability certification rules",
+            "They attach to the mandatory parts once published, not before"
+          ]
         ]
       },
       "items": [
@@ -88,12 +178,17 @@
       "id": "keep-watching",
       "title": "Keep the timeline close",
       "body": "When a draft moves, this page moves with it. For clause-level reading in English, open the [clause interpretation (English)](/clauses/) library, searchable by clause number, category or keyword. And for how the draft series sits against the industry's cross-vendor stack, read [IISH (GB XXXXX–xxx drafts) vs Matter](/vs-matter/)."
+    },
+    {
+      "id": "outside-scope",
+      "title": "What stays outside this page: certification rules",
+      "body": "This page tracks the standard series' milestones only. How China's interoperability certification, testing labs and certificate classes work — and how to sequence them once parts publish — is the certification page's job, and this page does not repeat it. Until a part is published with its official number, no certification requirement attaches to it."
     }
   ],
   "faq": [
     {
-      "question": "When do the five mandatory drafts take effect?",
-      "answer": "No effective dates exist yet. The drafts are consultation texts without official GB numbers, so any date attached to them today is a working assumption, not a published milestone. This page marks every draft row unconfirmed and flips it to confirmed — with the announcement that backs the date named in the row — the moment SAMR publishes numbers and dates."
+      "question": "When will China's smart home standard be mandatory?",
+      "answer": "No effective dates exist yet. All five parts are consultation drafts without official GB numbers, so any date attached to them today is speculation. The milestone chain above shows what has to happen first: publication assigns each part its number and makes it mandatory, and a transition period, where one is set, is the exporter's re-test window before enforcement."
     },
     {
       "question": "Is IISH Draft Part 1 binding on my product today?",
