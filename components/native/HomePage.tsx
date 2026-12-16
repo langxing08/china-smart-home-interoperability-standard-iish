@@ -196,7 +196,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           id="start-here"
           title={content.sections.find((s) => s.id === "start-here")?.title ?? "Start with a clause"}
           line={content.sections.find((s) => s.id === "start-here")?.body ?? content.description}
-          action={<a className="btn" href="#clause-finder">{content.ctas?.find((c) => c.primary)?.label ?? "Search the clause library"}</a>}
+          action={
+            <>
+              <a className="btn" href="#clause-finder">{content.ctas?.find((c) => c.primary)?.label ?? "Search the clause library"}</a>
+              <a className="btn btn--ghost" href="/timeline/">Track the timeline</a>
+              <a className="btn btn--ghost" href="/certification/">Read the certification guide</a>
+            </>
+          }
         />
       </main>
       <SiteFooter config={config} />
