@@ -54,10 +54,100 @@ function isPaid(record: ClauseRecord): boolean {
   return /[A-Za-z]-\d+/.test(record.fields["clause-number"] ?? "");
 }
 
-function matches(record: ClauseRecord, q: string): boolean {
-  const haystack = [record.name, ...Object.values(record.fields)].join(" ").toLowerCase();
-  return q.split(/\s+/).every((word) => haystack.includes(word));
+/** Query tokens: lowercase words, keeping clause ids (if-07, 7.2.1) whole. */
+function tokenize(q: string): string[] {
+  return q
+    .toLowerCase()
+    .split(/[^a-z0-9.-]+/)
+    .filter((token) => token.length > 0);
 }
+
+/** Hits in the clause number and clause title weigh double, like the name. */
+const DOUBLE_WEIGHT_KEYS = new Set(["clause-number", "clause-title"]);
+
+/** Weighted tokens of one record: the name, clause number and clause title
+ *  at weight 2, every other field at weight 1. */
+function recordTokens(record: ClauseRecord): { token: string; weight: number }[] {
+  const out: { token: string; weight: number }[] = [];
+  const push = (text: string, weight: number) => {
+    for (const token of tokenize(text)) out.push({ token, weight });
+  };
+  push(record.name, 2);
+  for (const [key, value] of Object.entries(record.fields)) {
+    push(value, DOUBLE_WEIGHT_KEYS.has(key) ? 2 : 1);
+  }
+  return out;
+}
+
+/** Best weight one query word earns in a record: whole word, or a prefix of
+ *  a record token (from 3 characters so "gate" still reaches "gateway"). */
+function wordHit(tokens: { token: string; weight: number }[], word: string): number {
+  let best = 0;
+  for (const { token, weight } of tokens) {
+    if (weight <= best) continue;
+    if (token === word || (word.length >= 3 && token.startsWith(word))) best = weight;
+  }
+  return best;
+}
+
+/** Direct score: one point per query word found, doubled for weighted fields. */
+function scoreRecord(tokens: { token: string; weight: number }[], words: string[]): number {
+  let score = 0;
+  for (const word of words) score += wordHit(tokens, word);
+  return score;
+}
+
+/** Stem fallback: strip a plural "s" and match record tokens by a prefix of
+ *  at least 4 characters ("sensors" → "sensor" → "sensor…", "pairs" → "pair…"). */
+function stemScore(tokens: { token: string; weight: number }[], words: string[]): number {
+  let score = 0;
+  for (const word of words) {
+    const stem = word.length >= 5 ? word.replace(/s$/, "") : word;
+    if (stem.length < 4) continue;
+    for (const { token, weight } of tokens) {
+      if (token.startsWith(stem)) {
+        score += weight;
+        break;
+      }
+    }
+  }
+  return score;
+}
+
+type ScoredRecord = { record: ClauseRecord; score: number };
+
+/** Keep the hits above zero, strongest first; equal scores keep library order
+ *  (Array#sort is stable). */
+function rank(scores: ScoredRecord[]): ClauseRecord[] {
+  return scores
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map(({ record }) => record);
+}
+
+/** Ranked search so a multi-word or paraphrased query still answers with the
+ *  library's relevant clauses: (a) records containing every query word whole
+ *  or as a prefix first; (b) else records scored by how many query words they
+ *  contain (weighted: name/clause number/clause title count double); (c) else
+ *  a token-stem fallback (plural "s" stripped, prefixes of ≥4 chars). Only a
+ *  literal zero overlap across all three reaches the empty state. */
+function rankedMatches(records: ClauseRecord[], q: string): ClauseRecord[] {
+  const words = tokenize(q);
+  if (!words.length) return [];
+  const scored = records.map((record) => {
+    const tokens = recordTokens(record);
+    return { record, tokens, score: scoreRecord(tokens, words) };
+  });
+  const full = scored.filter(({ tokens }) => words.every((word) => wordHit(tokens, word) > 0));
+  if (full.length) return rank(full);
+  const partial = rank(scored);
+  if (partial.length) return partial;
+  return rank(scored.map(({ record, tokens }) => ({ record, score: stemScore(tokens, words) })));
+}
+
+/** Example chips: shown under "More options" and reused by the empty state so
+ *  a visitor can retry immediately. */
+const EXAMPLE_CHIPS = ["IF-07", "gateway", "security", "thing model", "sensitive data"];
 
 export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; strings: UiStrings }) {
   const [query, setQuery] = useState("");
@@ -76,8 +166,7 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
   const rows: Row[] = useMemo(() => {
     if (!submitted) return [];
     const q = submitted.toLowerCase().trim();
-    return records
-      .filter((record) => matches(record, q))
+    return rankedMatches(records, q)
       .slice(0, 30)
       .map((record) => ({ record, part: partLabel(record.fields.part ?? record.fields.standard ?? ""), paid: isPaid(record) }));
   }, [records, submitted]);
@@ -204,7 +293,7 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
         <summary>{strings.finder.moreOptions}</summary>
         <div className="tool__hint">
           <span>{strings.finder.tryExample}</span>{" "}
-          {["IF-07", "gateway", "security", "thing model", "sensitive data"].map((q) => (
+          {EXAMPLE_CHIPS.map((q) => (
             <button
               key={q}
               type="button"
@@ -279,7 +368,24 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
           ))}
         </ol>
       ) : submitted && !searching ? (
-        <p className="tool__empty" role="status" data-tool-output="empty">{strings.finder.empty}</p>
+        <div className="tool__empty" role="status" data-tool-output="empty">
+          <p>{strings.finder.empty.replace("{q}", submitted)}</p>
+          <div className="tool__hint">
+            <span>{strings.finder.retryWith}</span>{" "}
+            {EXAMPLE_CHIPS.slice(0, 3).map((q) => (
+              <button
+                key={q}
+                type="button"
+                className="chip chip--link"
+                data-shipsite-example
+                aria-label={`${strings.finder.tryExample} ${q}`}
+                onClick={() => tryExample(q)}
+              >
+                {q}
+              </button>
+            ))}
+          </div>
+        </div>
       ) : null}
       {showLimitCard ? (
         <aside className="paywall-card" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="team" data-shipsite-variant="a">
