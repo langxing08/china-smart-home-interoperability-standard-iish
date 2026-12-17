@@ -36,6 +36,7 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { createPortal } from "react-dom";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -220,7 +221,7 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
   return (
     <>
-      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} className="paywall-cta" style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -311,9 +312,9 @@ export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, fr
     return (
       <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
         <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <a href={offer.href} rel="nofollow" {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
+        <a href={offer.href} rel="nofollow" {...ctaMarks("wait", offer, marks)} className="paywall-link" style={look.link}>{offer.button}</a>
         {offer.terms ? <span>{offer.terms}</span> : null}
-        {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
+        {dismissLabel ? <button type="button" className="paywall-close" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
       </p>
     );
   }
@@ -502,6 +503,20 @@ export function BottomSheet({ moment, open, onClose, notNowLabel, keepClear, pho
     const onPop = () => close(true);
     const onPointer = (event: PointerEvent) => { if (sheetRef.current && event.target instanceof Node && !sheetRef.current.contains(event.target)) close(false); };
     window.history.pushState({ ...(window.history.state ?? {}), shipsiteSheet: moment }, "");
+    // The background becomes non-interactive while the sheet is open — not just focus-trapped: every
+    // other top-level element is made inert + aria-hidden, and a body attribute lets CSS block pointer
+    // events as a fallback. All of it is restored on close.
+    const sheet = sheetRef.current;
+    let host: HTMLElement = sheet!;
+    while (host.parentElement && host.parentElement !== document.body) host = host.parentElement;
+    const hidden: Array<[HTMLElement, string | null, string | null]> = [];
+    for (const el of Array.from(document.body.children)) {
+      if (!(el instanceof HTMLElement) || el === host) continue;
+      hidden.push([el, el.getAttribute("inert"), el.getAttribute("aria-hidden")]);
+      el.setAttribute("inert", "");
+      el.setAttribute("aria-hidden", "true");
+    }
+    document.body.setAttribute("data-shipsite-sheet-open", moment);
     document.addEventListener("keydown", onKey);
     window.addEventListener("popstate", onPop);
     document.addEventListener("pointerdown", onPointer, true);
@@ -509,6 +524,13 @@ export function BottomSheet({ moment, open, onClose, notNowLabel, keepClear, pho
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("popstate", onPop);
       document.removeEventListener("pointerdown", onPointer, true);
+      for (const [el, inert, ariaHidden] of hidden) {
+        if (inert === null) el.removeAttribute("inert");
+        else el.setAttribute("inert", inert);
+        if (ariaHidden === null) el.removeAttribute("aria-hidden");
+        else el.setAttribute("aria-hidden", ariaHidden);
+      }
+      if (document.body.getAttribute("data-shipsite-sheet-open") === moment) document.body.removeAttribute("data-shipsite-sheet-open");
       if (!closed && (window.history.state as { shipsiteSheet?: string } | null)?.shipsiteSheet === moment) window.history.back();
       before?.focus();
     };
@@ -528,10 +550,14 @@ export function BottomSheet({ moment, open, onClose, notNowLabel, keepClear, pho
   if (shown.mode === "none") return null;
   if (shown.mode === "inline") return <>{children}</>;
   const room = shown.room;
-  return (
+  const sheet = (
     <div ref={sheetRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} data-shipsite-sheet={moment} onKeyDown={trapTab} style={{ ...look.sheet, maxHeight: room === null ? "85vh" : `${room}px` }}>
       <SheetTitleContext.Provider value={titleId}>{children}</SheetTitleContext.Provider>
-      <button type="button" style={look.dismiss} onClick={dismiss}>{notNowLabel}</button>
+      <button type="button" className="paywall-dismiss" style={look.dismiss} onClick={dismiss}>{notNowLabel}</button>
     </div>
   );
+  // Rendered as a direct child of the body so the rest of the page (the app root and anything else
+  // at the top level) can be made inert while the sheet is open; the sheet mode is only reachable
+  // from a browser effect, so this never runs during server rendering.
+  return typeof document === "undefined" ? null : createPortal(sheet, document.body);
 }
