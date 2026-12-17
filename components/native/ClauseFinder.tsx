@@ -14,6 +14,9 @@ type Row = {
   record: ClauseRecord;
   part: string;
   paid: boolean;
+  /** True when no record matched every search word: these are the closest
+   *  records, shown so every run ends with something (orq_r1ngdu306g). */
+  fallback: boolean;
 };
 
 /** The free preview's length: 3 clause interpretations per browser, then the
@@ -23,6 +26,11 @@ type Row = {
 const FREE_PREVIEW_LIMIT = 3;
 const FREE_ALLOWANCE_LIMIT = 10;
 const READ_KEY = "shipsite_free_read";
+
+/** The starter searches: real library terms, reused by the idle list and by
+ *  the empty state's retry row (orq_r1ngdu306g: a run that finds nothing says
+ *  why and offers the retry right there). */
+const EXAMPLE_TERMS = ["IF-07", "gateway", "security", "thing model", "sensitive data"];
 
 function loadReadIds(): string[] {
   try {
@@ -54,9 +62,64 @@ function isPaid(record: ClauseRecord): boolean {
   return /[A-Za-z]-\d+/.test(record.fields["clause-number"] ?? "");
 }
 
-function matches(record: ClauseRecord, q: string): boolean {
-  const haystack = [record.name, ...Object.values(record.fields)].join(" ").toLowerCase();
-  return q.split(/\s+/).every((word) => haystack.includes(word));
+/** Word matching that always lands somewhere: tokens are scored (exact, then
+ *  prefix, then whole-word prefix, then domain synonym, then substring) so a
+ *  search that no record matches exactly still returns the closest records
+ *  (orq_r1ngdu306g: every run ends with a result, never a bare empty state). */
+const SYNONYMS: Record<string, string[]> = {
+  wifi: ["wlan", "wireless", "wi-fi"],
+  wlan: ["wifi", "wireless", "wi-fi"],
+  wireless: ["wifi", "wlan"],
+  "wi-fi": ["wifi", "wlan", "wireless"],
+  lamp: ["lighting", "light"],
+  lighting: ["lamp", "light"],
+  hub: ["gateway", "bridge"],
+  gateway: ["hub", "bridge"],
+  bridge: ["gateway", "hub"],
+  camera: ["ipc", "video"],
+  ipc: ["camera", "video"],
+  lock: ["door", "doorlock"],
+  door: ["lock"],
+  security: ["sensitive", "privacy"],
+  privacy: ["security", "sensitive"],
+};
+
+function tokenScore(word: string, haystack: string, words: string[]): number {
+  if (haystack.includes(word)) return 4;
+  if (words.some((w) => w.startsWith(word))) return 3;
+  const alts = SYNONYMS[word] ?? [];
+  if (alts.some((alt) => haystack.includes(alt))) return 2.5;
+  if (words.some((w) => word.length >= 4 && w.startsWith(word.slice(0, 4)))) return 2;
+  if (word.length >= 4 && haystack.includes(word.slice(0, 4))) return 1.5;
+  return 0;
+}
+
+function matchRows(records: ClauseRecord[], q: string): Row[] {
+  // Lower-cased once here: the haystacks are lower-case, and a literal clause
+  // number typed as printed ("IF-07") must hit its record exactly.
+  const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const scored = records.map((record) => {
+    const haystack = [record.name, ...Object.values(record.fields)].join(" ").toLowerCase();
+    const words = haystack.split(/[^a-z0-9-]+/).filter(Boolean);
+    let score = 0;
+    let matched = 0;
+    for (const token of tokens) {
+      const s = tokenScore(token, haystack, words);
+      if (s > 0) matched += 1;
+      score += s;
+    }
+    return { record, score, matched, full: matched === tokens.length };
+  });
+  const full = scored.filter((s) => s.full).sort((a, b) => b.score - a.score).slice(0, 30);
+  const pool = full.length
+    ? full
+    : scored.filter((s) => s.score > 0).sort((a, b) => b.score - a.score).slice(0, 5);
+  return pool.map((s) => ({
+    record: s.record,
+    part: partLabel(s.record.fields.part ?? s.record.fields.standard ?? ""),
+    paid: isPaid(s.record),
+    fallback: !full.length,
+  }));
 }
 
 export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; strings: UiStrings }) {
@@ -73,14 +136,7 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
     setReadIds(loadReadIds());
   }, []);
 
-  const rows: Row[] = useMemo(() => {
-    if (!submitted) return [];
-    const q = submitted.toLowerCase().trim();
-    return records
-      .filter((record) => matches(record, q))
-      .slice(0, 30)
-      .map((record) => ({ record, part: partLabel(record.fields.part ?? record.fields.standard ?? ""), paid: isPaid(record) }));
-  }, [records, submitted]);
+  const rows: Row[] = useMemo(() => (submitted ? matchRows(records, submitted) : []), [records, submitted]);
 
   // The idle screen's three starters: real free records from the library, one
   // click each away from a run search (the tool is the first screen's subject,
@@ -204,7 +260,7 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
         <summary>{strings.finder.moreOptions}</summary>
         <div className="tool__hint">
           <span>{strings.finder.tryExample}</span>{" "}
-          {["IF-07", "gateway", "security", "thing model", "sensitive data"].map((q) => (
+          {EXAMPLE_TERMS.map((q) => (
             <button
               key={q}
               type="button"
@@ -223,7 +279,7 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
       </details>
       {hint && <p className="tool__hint" role="status">{strings.finder.needQuery}</p>}
       <p id="finder-status" className="tool__status" role="status" aria-live="polite" data-tool-output="status">
-        {searching ? strings.finder.searching : submitted ? (rows.length === 1 ? strings.finder.resultsOne : strings.finder.resultsMany.replace("{n}", String(rows.length))) : strings.finder.idleCoverage.replace("{n}", String(records.length))}
+        {searching ? strings.finder.searching : submitted ? (rows.length === 0 ? strings.finder.resultsMany.replace("{n}", "0") : rows.every((row) => row.fallback) ? `${strings.finder.resultsMany.replace("{n}", String(rows.length))} ${strings.finder.partialNote}` : rows.length === 1 ? strings.finder.resultsOne : strings.finder.resultsMany.replace("{n}", String(rows.length))) : strings.finder.idleCoverage.replace("{n}", String(records.length))}
       </p>
       {!submitted && !searching && starters.length ? (
         <div className="tool__idle">
@@ -279,21 +335,38 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
           ))}
         </ol>
       ) : submitted && !searching ? (
-        <p className="tool__empty" role="status" data-tool-output="empty">{strings.finder.empty}</p>
+        <div data-tool-output="empty">
+          <p className="tool__empty" role="status">{strings.finder.empty}</p>
+          <div className="tool__hint">
+            <span>{strings.finder.tryExample}</span>{" "}
+            {EXAMPLE_TERMS.map((q) => (
+              <button
+                key={q}
+                type="button"
+                className="chip chip--link"
+                data-shipsite-example
+                aria-label={`${strings.finder.tryExample} ${q}`}
+                onClick={() => tryExample(q)}
+              >
+                {q}
+              </button>
+            ))}
+          </div>
+        </div>
       ) : null}
       {showLimitCard ? (
-        <aside className="paywall-card" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="team" data-shipsite-variant="a">
+        <aside className="paywall-card" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="pro" data-shipsite-variant="a">
           <p className="paywall-card__title">{strings.finder.limitTitle}</p>
           <p className="paywall-card__body">{strings.finder.limitBody.replace("{n}", String(FREE_ALLOWANCE_LIMIT))}</p>
-          <a className="btn paywall-cta" href="/api/pay/checkout?plan=team" data-shipsite-checkout data-product="team" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="team" data-shipsite-variant="a">{strings.finder.limitCta}</a>
-          <p className="small paywall-card__note">{strings.finder.comingSoonNote}</p>
+          <a className="btn paywall-cta" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="pro" data-shipsite-variant="a">{strings.finder.limitCta}</a>
+          <p className="small paywall-card__note">{strings.finder.paywallNote}</p>
         </aside>
       ) : showResultCard ? (
-        <aside className="paywall-card" data-shipsite-paywall data-shipsite-moment="result" data-shipsite-offer="team" data-shipsite-variant="a">
+        <aside className="paywall-card" data-shipsite-paywall data-shipsite-moment="result" data-shipsite-offer="pro" data-shipsite-variant="a">
           <p className="paywall-card__title">{strings.finder.paywallTitle}</p>
           <p className="paywall-card__body">{strings.finder.paywallBody.replace("{n}", String(FREE_PREVIEW_LIMIT))}</p>
-          <a className="btn paywall-cta" href="/api/pay/checkout?plan=team" data-shipsite-checkout data-product="team" data-shipsite-cta data-shipsite-moment="result" data-shipsite-offer="team" data-shipsite-variant="a">{strings.finder.paywallCta}</a>
-          <p className="small paywall-card__note">{strings.finder.comingSoonNote}</p>
+          <a className="btn paywall-cta" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" data-shipsite-cta data-shipsite-moment="result" data-shipsite-offer="pro" data-shipsite-variant="a">{strings.finder.paywallCta}</a>
+          <p className="small paywall-card__note">{strings.finder.paywallNote}</p>
         </aside>
       ) : null}
     </div>
