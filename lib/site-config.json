@@ -2373,10 +2373,12 @@
     }
   ],
   "footerNote": "iish.homes is an independent site run by its owner and is not affiliated with MIIT, CHEARI, CESI, CAICT, the Connectivity Standards Alliance or any standards body.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-LHE8QLCFKD",
     "clarity": "zstxu49hnj",
     "cloudflare": "51de541b2a8b4194ab53137155228009",
+    "gtm": "GTM-5MCG35DD",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "iish.homes"
