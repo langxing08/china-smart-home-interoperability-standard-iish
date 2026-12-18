@@ -72,6 +72,7 @@ export default function SharedContentPage({ route, content, config }: NativeRout
               </table>
             </div>
           ) : null;
+          const asideLead = section.asideLead === true;
           const sectionAside = section.aside?.points?.length ? (
             <div>
               <h2 className="aside-title">{section.aside.title}</h2>
@@ -90,7 +91,8 @@ export default function SharedContentPage({ route, content, config }: NativeRout
           return (
           <Fragment key={section.id}>
           {(section.anchors ?? []).map((a) => <span key={a} id={a} className="anchor-target" aria-hidden="true" />)}
-          <Section id={section.id} title={section.title} lead={section.body} aside={index === 0 ? sidebar : sectionAside}>
+          <Section id={section.id} title={section.title} lead={section.body} aside={index === 0 ? sidebar : asideLead ? undefined : sectionAside}>
+            {asideLead && sectionAside ? sectionAside : null}
             {table}
             {section.steps?.length ? (
               <ol className="ss-points">

@@ -102,6 +102,7 @@
    "id": "chapter7-lan-protocol",
    "title": "Chapter 7 · LAN direct-connection application communication protocol",
    "body": "Chapter 7 defines the protocol that carries application messages between directly connected products on the home LAN. The draft places this LAN direct-connection application communication protocol at the application layer of the protocol stack in Figure 7-1, built on an application transport layer with a security session layer above it. Each entry below reads one requirement of the chapter.",
+   "asideLead": true,
    "aside": {
     "title": "Chapter 7 in numbers",
     "points": [
