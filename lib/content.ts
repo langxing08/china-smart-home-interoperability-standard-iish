@@ -85,6 +85,10 @@ export type PageSection = {
   /** Key numbers composed beside this section's prose (Section's aside),
    *  when the prose alone would leave the row's right half empty. */
   aside?: { title: string; points: { title: string; body: string }[] };
+  /** Render this section's aside inside the body column, above the content,
+   *  instead of beside it — for sections whose body runs far longer than the
+   *  aside would, which would otherwise leave an empty column. */
+  asideLead?: boolean;
   title: string;
   body: string;
   items?: { title: string; body: string }[];

@@ -88,7 +88,7 @@
         },
         {
           "title": "2 · Publication",
-          "body": "The national standards authority publishes each part with its official GB number. The placeholder falls away, the text is fixed, and a mandatory national standard is mandatory from publication unless a different date is set."
+          "body": "The placeholder falls away, the text is fixed, and a mandatory national standard is mandatory from publication unless a different date is set."
         },
         {
           "title": "3 · Transition period, where one is set",
@@ -99,6 +99,23 @@
           "body": "Conformance becomes compulsory for products sold in China, and interoperability certification rules attach to the published part. Before this point, no conformance claim rests on the draft."
         }
       ],
+      "aside": {
+        "title": "Where the chain stands today",
+        "points": [
+          {
+            "title": "0 of 5 parts published",
+            "body": "Every part of the series is still at step 1 — a consultation draft under a placeholder number, with no announcement."
+          },
+          {
+            "title": "GB XXXXX–xxx",
+            "body": "The placeholder all five parts carry until the authority assigns each one its official number at publication."
+          },
+          {
+            "title": "No date set",
+            "body": "No part has a publication date or an effective date; any date quoted elsewhere is speculation."
+          }
+        ]
+      },
       "note": "Until publication, the five parts stay exactly where they are now: consultation drafts with numbers not yet assigned."
     },
     {
@@ -201,7 +218,24 @@
           "title": "What comes after publication",
           "body": "Once a part publishes with its official GB number, market access runs through the certification sequence — evaluation, lab testing and type approval. The [certification guide](/certification/) walks that stage part by part."
         }
-      ]
+      ],
+      "aside": {
+        "title": "The official check, in order",
+        "points": [
+          {
+            "title": "Announcement",
+            "body": "The part shows up in the authority's announcement list — the first signal that counts."
+          },
+          {
+            "title": "Official GB number",
+            "body": "The announcement carries the number that replaces GB XXXXX–xxx."
+          },
+          {
+            "title": "Implementation date",
+            "body": "The published text prints the date conformance starts; compliance plans build on that number."
+          }
+        ]
+      }
     },
     {
       "id": "clause-library-how-to",
@@ -216,7 +250,24 @@
           "title": "Search by category",
           "body": "When you are scoping a product type and want every clause that touches it."
         }
-      ]
+      ],
+      "aside": {
+        "title": "What the library gives you",
+        "points": [
+          {
+            "title": "7 worked examples",
+            "body": "Clauses read end to end in English — one from each part of the draft series."
+          },
+          {
+            "title": "Status on every row",
+            "body": "Each interpretation names its part and its draft status, so no row can be mistaken for published text."
+          },
+          {
+            "title": "Free, no account",
+            "body": "Searching needs no sign-in, and no search history is attached to your name."
+          }
+        ]
+      }
     },
     {
       "id": "vs-matter",
