@@ -291,6 +291,7 @@
     {
       "id": "clause-library-how-to",
       "title": "Clause-by-clause English interpretations: how to use the clause library",
+      "asideLead": true,
       "body": "The site's own reading tool is the [clause interpretation library](/clauses/). Type a clause number (IF-07 is the worked example), a product category such as lighting or gateway, or a keyword such as security or thing model, and it lists every matching interpretation in English with the part it comes from and its draft or published status.",
       "items": [
         {
