@@ -101,7 +101,7 @@
   {
    "id": "chapter7-lan-protocol",
    "title": "Chapter 7 · LAN direct-connection application communication protocol",
-   "body": "Chapter 7 defines the protocol that carries application messages between directly connected products on the home LAN. The draft places this LAN direct-connection application communication protocol at the application layer of the protocol stack in Figure 7-1, built on an application transport layer with a security session layer above it. Each entry below reads one requirement of the chapter.",
+   "body": "Chapter 7 defines the protocol that carries application messages between directly connected products on the home LAN. The draft places this LAN direct-connection application communication protocol at the application layer of the protocol stack in Figure 7-1, built on an application transport layer with a security session layer above it. The entries below read the transport layer's requirements; reliable mode's details and the security session layer follow in the next section.",
    "asideLead": true,
    "aside": {
     "title": "Chapter 7 in numbers",
@@ -117,6 +117,14 @@
      {
       "title": "1 frame max, non-reliable",
       "body": "A non-reliable message must fit a single frame within the MSS; only reliable mode fragments and reassembles."
+     },
+     {
+      "title": "3 layers (Figure 7-1)",
+      "body": "Application protocol over an application transport layer, with a security session layer above — the stack Figure 7-1 draws."
+     },
+     {
+      "title": "Type 00 / type 11",
+      "body": "Non-reliable data frames carry frame type 00; the pure acknowledgement frame is type 11 (Table 7-1)."
      }
     ]
    },
@@ -144,7 +152,23 @@
     {
      "title": "Acknowledgement and retransmission",
      "body": "The acknowledgement frame (frame type 11) is a pure control frame: it consists of only Flag, SEQ and Length — four bytes in total. Length must be 0, and the frame carries no business data."
-    },
+    }
+   ],
+   "table": {
+    "columns": ["ACK frame field", "Requirement"],
+    "rows": [
+     ["Flag", "Frame type 11 — a pure control frame that carries no business data"],
+     ["SEQ", "The sequence number the acknowledgement refers to"],
+     ["Length", "Must be 0"],
+     ["Total", "4 bytes"]
+    ]
+   }
+  },
+  {
+   "id": "chapter7-reliable-mode",
+   "title": "Chapter 7 · reliable mode details and the security session layer",
+   "body": "The rest of Chapter 7 covers reliable mode's working details — sequence numbers, parameter synchronisation, fragmentation, return codes — and the security session layer above the transport layer.",
+   "items": [
     {
      "title": "Sequence numbers and sliding window",
      "body": "Sequence numbers and transmission state follow the numbered requirements the draft states under this heading: reliable frames carry sequence numbers, both sides track the sliding window of frames in flight, and their transmission state advances as acknowledgements arrive."
@@ -165,16 +189,7 @@
      "title": "Security session layer",
      "body": "The security session layer sits above the application transport layer and below the business layer. Over the data channel the application transport layer provides, it manages the complete lifecycle of logical sessions; its frame format is specified in Table 7-6 of the draft."
     }
-   ],
-   "table": {
-    "columns": ["ACK frame field", "Requirement"],
-    "rows": [
-     ["Flag", "Frame type 11 — a pure control frame that carries no business data"],
-     ["SEQ", "The sequence number the acknowledgement refers to"],
-     ["Length", "Must be 0"],
-     ["Total", "4 bytes"]
-    ]
-   }
+   ]
   },
   {
    "id": "chapter8-association",
