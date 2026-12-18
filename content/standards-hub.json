@@ -81,6 +81,37 @@
       "id": "draft-to-mandatory",
       "title": "How a draft becomes mandatory: publication to effective",
       "body": "A Chinese mandatory national standard takes force through one chain, and the smart home interoperability standard series is still at its first step. No part of the five has a published number or an effective date; every date attached to them today is speculation.",
+      "table": {
+        "caption": "The milestone chain every part walks — and the step all five are at",
+        "columns": [
+          "Milestone",
+          "What it changes",
+          "The series today"
+        ],
+        "rows": [
+          [
+            "1 · Draft and consultation",
+            "Comments go back to the drafting group; any part's text can still change",
+            "All five parts are here"
+          ],
+          [
+            "2 · Publication",
+            "The text is fixed; the standard is mandatory from publication unless a later date is set",
+            "Not reached by any part"
+          ],
+          [
+            "3 · Transition period, where one is set",
+            "Products already on the market may still be sold before conformance is enforced",
+            "Not reached"
+          ],
+          [
+            "4 · Effective",
+            "Conformance compulsory in China; certification rules attach to the published part",
+            "Not reached"
+          ]
+        ],
+        "lastCheckedAt": "2026-12-16"
+      },
       "steps": [
         {
           "title": "1 · Draft and consultation",
@@ -108,11 +139,23 @@
           },
           {
             "title": "GB XXXXX–xxx",
-            "body": "The placeholder all five parts carry until the authority assigns each one its official number at publication."
+            "body": "The placeholder all five parts carry until publication replaces it."
           },
           {
             "title": "No date set",
             "body": "No part has a publication date or an effective date; any date quoted elsewhere is speculation."
+          },
+          {
+            "title": "5 parts, 1 chain",
+            "body": "Every part walks the same chain; none of the five is ahead of another."
+          },
+          {
+            "title": "Draft basis only",
+            "body": "Until a part is effective, the draft text is the only honest basis for engineering work — no conformance claim rests on it."
+          },
+          {
+            "title": "Dates come from announcements",
+            "body": "Publication and effective dates appear only when the authority announces them; the official channels below are where to watch."
           }
         ]
       },
@@ -233,6 +276,14 @@
           {
             "title": "Implementation date",
             "body": "The published text prints the date conformance starts; compliance plans build on that number."
+          },
+          {
+            "title": "Everything else is draft-stage",
+            "body": "Until the announcement carries a part, treat every status claim — including this site's — as draft-stage information."
+          },
+          {
+            "title": "Then certification",
+            "body": "After publication, market access runs through evaluation, lab testing and type approval — the certification guide's stage."
           }
         ]
       }
@@ -249,6 +300,14 @@
         {
           "title": "Search by category",
           "body": "When you are scoping a product type and want every clause that touches it."
+        },
+        {
+          "title": "Search by keyword",
+          "body": "When you want every clause that mentions a term — heartbeat, OTA, thing model."
+        },
+        {
+          "title": "Free, no account",
+          "body": "Searching needs no sign-in, and no search history is attached to your name."
         }
       ],
       "aside": {
@@ -261,10 +320,6 @@
           {
             "title": "Status on every row",
             "body": "Each interpretation names its part and its draft status, so no row can be mistaken for published text."
-          },
-          {
-            "title": "Free, no account",
-            "body": "Searching needs no sign-in, and no search history is attached to your name."
           }
         ]
       }
