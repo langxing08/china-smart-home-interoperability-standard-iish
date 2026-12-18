@@ -84,7 +84,7 @@ export default function ClausesPage({ content, config }: { content: PageContent;
           </Section>
         ))}
         {content.faq?.length ? (
-          <Section id="faq" title="Frequently asked questions">
+          <Section id="faq">
             <div className="faq">
               {content.faq.map((qa) => (
                 <details key={qa.question}>

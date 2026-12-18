@@ -200,9 +200,7 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
           {searching ? strings.finder.searching : strings.finder.submit}
         </button>
       </form>
-      <details className="tool__more">
-        <summary>{strings.finder.moreOptions}</summary>
-        <div className="tool__hint">
+      <div className="tool__hint">
           <span>{strings.finder.tryExample}</span>{" "}
           {["IF-07", "gateway", "security", "thing model", "sensitive data"].map((q) => (
             <button
@@ -216,11 +214,10 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
               {q}
             </button>
           ))}
-        </div>
         <p className="small" data-shipsite-example-credit>
           {strings.finder.exampleCredit}
         </p>
-      </details>
+      </div>
       {hint && <p className="tool__hint" role="status">{strings.finder.needQuery}</p>}
       <p id="finder-status" className="tool__status" role="status" aria-live="polite" data-tool-output="status">
         {searching ? strings.finder.searching : submitted ? (rows.length === 1 ? strings.finder.resultsOne : strings.finder.resultsMany.replace("{n}", String(rows.length))) : strings.finder.idleCoverage.replace("{n}", String(records.length))}
