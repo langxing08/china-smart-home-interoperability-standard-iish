@@ -227,7 +227,7 @@
   "faq": [
     {
       "question": "Is China's smart home standard mandatory today?",
-      "answer": "No. All five parts of the mandatory smart home interoperability standard series are consultation drafts carried under placeholder numbers GB XXXXX–xxx, number not yet assigned. Mandatory status begins at official publication, and no publication date has been announced for any part."
+      "answer": "No. None of the five parts has reached the publication step of the milestone chain above, and no publication date has been announced for any of them. Mandatory status begins only at official publication, so nothing in the series is enforceable today."
     },
     {
       "question": "What is the smart home interoperability standard series?",
@@ -239,7 +239,7 @@
     },
     {
       "question": "How is the mandatory series related to OneConnect?",
-      "answer": "OneConnect is the shorthand for a separate, recommended (voluntary) unified smart home interconnection series from industry groups. It covers similar engineering ground but carries no market-access force, and it is not part of the mandatory national standard drafts. Vendors use it as context; the mandatory parts are what China's market access will rest on."
+      "answer": "OneConnect is a separate series — the \"Related recommended series\" section above explains what it is, what it covers and why that matters. The short version: it is not one of the five mandatory national standard drafts, and China's market access will rest on the mandatory parts, not on OneConnect."
     },
     {
       "question": "How do I confirm a part is officially published?",

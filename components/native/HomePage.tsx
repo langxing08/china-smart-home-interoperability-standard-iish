@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect } from "react";
 import { InlineText } from "@/components/InlineText";
 import { ClauseFinder, type ClauseRecord } from "./ClauseFinder";
 import { Cards, Closing, HeroTool, Section } from "@/components/Layout";
@@ -155,6 +158,20 @@ function rowCells(row: unknown): string[] {
 export default function HomePage({ content, config }: NativeRouteProps) {
   const records = clauseLibrary.records as unknown as ClauseRecord[];
   const ctas = content.ctas ?? [];
+  // The hero title is prose, not a control — but the finding it sits over is the
+  // clause finder, so a click on it scrolls the tool into view. No pointer or
+  // underline cue: the title never reads as clickable (see globals.css).
+  useEffect(() => {
+    const title = document.querySelector(".ss-hero-head h1");
+    const tool = document.getElementById("clause-finder");
+    if (!title || !tool) return;
+    const onTitleClick = () => {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      tool.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    };
+    title.addEventListener("click", onTitleClick);
+    return () => title.removeEventListener("click", onTitleClick);
+  }, []);
   return (
     <>
       <SiteHeader config={config} />

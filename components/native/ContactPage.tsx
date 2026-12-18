@@ -80,6 +80,7 @@ function ContactForm() {
 
 export default function ContactPage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const [first, ...rest] = content.sections;
+  const lastUpdated = (content as { lastUpdated?: string }).lastUpdated;
   return (
     <>
       <SiteHeader config={config} />
@@ -87,6 +88,7 @@ export default function ContactPage({ content, config }: { content: PageContent;
         <Section id="top" level={1}>
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
+          {lastUpdated ? <p className="small">Last updated: <time dateTime={lastUpdated}>{lastUpdated}</time></p> : null}
         </Section>
         {first ? (
           <Section id={first.id} title={first.title} lead={first.body}>
