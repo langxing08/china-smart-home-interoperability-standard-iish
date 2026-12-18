@@ -17,6 +17,60 @@
   ],
   "sections": [
     {
+      "id": "what-interpretation-means",
+      "title": "What clause interpretation means here",
+      "body": "On this page, a clause interpretation is a working English reading of one numbered clause of China's smart home interconnection drafts: what the clause requires, who it binds, the terms it assumes you already know, and the check you can run against your own product before a lab runs it against you. It is not a translation of the draft and it is not legal advice — every entry says so through its standing draft-basis note: draft basis, pending the officially published text, with the date the reading was last checked against the archived consultation draft. That is what makes the entries usable: you can design to them today, and you know exactly why you must re-verify them when the standards are published under their final GB numbers.",
+      "items": [
+        {
+          "title": "What the clause requires",
+          "body": "The obligation in plain English, split into its parts where the draft bundles several duties into one clause — grant, scope, revocation; encrypt, authenticate, refuse downgrade."
+        },
+        {
+          "title": "The terms it assumes",
+          "body": "Association, permission, deterministic encoding, CCM mode — the vocabulary the draft uses without stopping to define, explained where the reading first leans on it."
+        },
+        {
+          "title": "The practical check",
+          "body": "The question your product must survive: what to confirm in firmware, a schema or a test run so the clause is met by design, not discovered missing in conformance."
+        }
+      ]
+    },
+    {
+      "id": "worked-examples",
+      "title": "Clause interpretation, clause by clause: seven worked examples",
+      "body": "Seven clauses across all five draft parts, read the way every entry in this library reads them — clause number, part, draft-basis note, English reading, and the check that makes it concrete. Type any of these clause numbers into the search box above to pull up the matching row.",
+      "steps": [
+        {
+          "title": "IF-07 · Interconnection function sharing and revocation — Part 1 · LAN access requirements (GB XXXXX–xxx draft)",
+          "body": "Draft-basis note: draft basis, pending the officially published text, checked against the archived consultation draft. English reading: a product's owner can grant another user — a family member, a tenant, a guest — the right to call selected interconnection functions of that product over the LAN. The clause bundles three duties into one rule. First, sharing is granted explicitly: the owner names the user and the functions, and the product records the grant before any shared call is answered. Second, the shared user's permissions are scoped to exactly what was granted — receiving a shared lamp does not hand over the lock or the camera. Third, revocation must take effect promptly: once the owner revokes a share, the revoked user's calls are refused, not merely ignored. Practical check: does your device store per-user function grants, enforce them on every call, and drop them on revoke without requiring the revoked user to power-cycle anything?"
+        },
+        {
+          "title": "IF-03 · Authorization and permission control — Part 1 · LAN access requirements (GB XXXXX–xxx draft)",
+          "body": "Draft-basis note: draft basis, pending the officially published text, checked against the archived consultation draft. English reading: association alone does not give a device free run of the network. After two products complete association, every function call between them is checked against a permission list — which functions this caller may invoke, on which target. The clause makes the permission decision explicit and checkable: an unlisted call is refused with a defined response, not left to time out. Terms explained: association is the pairing step that establishes identity and a secure channel; permission is the separate, later decision about what that identity may do. Practical check: power-cycle one of the two products and confirm the permission list survives the reboot, then confirm a third device that copies captured pairing traffic still cannot invoke anything."
+        },
+        {
+          "title": "TM-01 · Discovery and LAN access tests — Part 2 · LAN access test methods (GB XXXXX–xxx draft)",
+          "body": "Draft-basis note: draft basis, pending the officially published text; the test cases read against the Part 1 draft they measure. English reading: Part 2 is not another set of requirements — it is the measuring stick for Part 1. Each interface defined in Part 1 gets a matching test case set: a defined topology, a message-capture procedure and a pass criterion, so two labs testing the same product reach the same verdict. The interpretation matters most for planning: if Part 1 says discovery must behave a certain way, Part 2 names the frames the lab records and the conditions your product must meet while sending them. Practical check: before booking a conformance run, walk each Part 1 interface your product implements and confirm you can produce the traffic Part 2's case expects to capture — permission sharing alone carries over eighty cases."
+        },
+        {
+          "title": "CC-02 · Lighting commands — Part 3 · Common command set (GB XXXXX–xxx draft)",
+          "body": "Draft-basis note: draft basis, pending the officially published text, checked against the archived consultation draft. English reading: a lighting product does not invent its own commands. The clause fixes the command set for on and off, brightness, colour temperature and scene recall, each with declared parameter ranges — brightness arrives as a bounded value, colour temperature on a defined physical scale with stated endpoints. A command outside the set, or a value outside its range, is a protocol failure, not a quirk for the receiver to guess at. Terms explained: scene recall applies a stored group of commands in one call, and the clause defines what happens when one member of the scene rejects its command. Practical check: map your product's lighting features one-to-one onto the clause's commands; anything that does not fit is either a proprietary extension you must declare or a gap the draft has not filled yet."
+        },
+        {
+          "title": "TH-05 · CBOR encoding rules — Part 4 · Thing model, Annex C",
+          "body": "Draft-basis note: draft basis, pending the officially published text, checked against the archived consultation draft. English reading: thing-model messages on the wire are CBOR, encoded per RFC 8949. The annex pins the choices the RFC leaves open: which major types carry which model elements, the key-name dictionary that keeps messages short, mandatory UTF-8 for text, and deterministic encoding, so the same message always encodes to the same bytes. Why it bites: two encoders that both speak valid CBOR can still disagree on these choices, and a firmware engineer who builds the schema from JSON examples alone will ship messages a conforming decoder refuses. Practical check: encode your model's messages with a deterministic-CBOR library and byte-compare the output against what your own decoder accepts, before the lab does the comparison for you."
+        },
+        {
+          "title": "SE-04 · Transport security — Part 5 · Security specifications (old version, reference only)",
+          "body": "Draft-basis note carries a second flag: the archived Part 5 text is a superseded draft version kept for context — old version, reference only. English reading: every interconnection transport path must be encrypted, supporting at least AES-128 in CCM mode, so traffic captured on the LAN cannot be read or altered. CCM combines encryption and integrity checking in one pass, which is why the draft names the mode rather than any cipher: an encrypted-only scheme without authentication, or the reverse, does not satisfy the clause. Practical check: confirm your link layer negotiates AES-128-CCM at minimum and refuses a downgrade to unencrypted modes. Read this entry for design and planning; base no conformance claim on it until the published text replaces the flagged version."
+        },
+        {
+          "title": "SE-07 · Data handling, authorization and user notification — Part 5 · Security specifications (GB XXXXX–xxx draft)",
+          "body": "Draft-basis note: draft basis, pending the officially published text, checked against the archived consultation draft. English reading: the clause turns data protection into named process steps. A product must tell the user what interconnection data it collects, its purpose, its flow scope, its storage period and its protection method — through the manual, the privacy policy and in-application pop-ups — wherever data may flow toward a cloud platform. Sensitive data gets the strictest handling: biometric, health, financial and identity-authentication information, plus high-sensitivity execution-layer data such as door-lock passwords and unlock records. The clause also closes a gap most products miss: before unlinking, a management-layer product must ask the user whether to keep the execution-layer product's stored data, and when deletion is authorized it must report the deletion result back and raise an alert if deletion fails. Terms explained: management layer is the coordinating product that runs your app's account; execution layer is the device that stores the credential. Practical check: unlink a device from your own account and confirm the app asks about stored data, the deletion path completes or warns, and no door-lock password survives the unlink in any log you can export."
+        }
+      ]
+    },
+    {
       "id": "how-it-works",
       "title": "How the library works",
       "body": "One search box, three kinds of match. Each result row tells you where the clause lives and what you can read. The archive covers all five draft parts of China's smart home interconnection series, organised clause by clause. New to the standard itself? The [china smart home interconnection standard](/standards/smart-home-interconnection-standard/) page gives the one-page background first. For the five mandatory draft parts — GB versus GB/T and what mandatory status means for exporters — the [china mandatory smart home standard](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) guide explains the distinction.",
