@@ -148,11 +148,12 @@ body[data-shipsite-sheet-open] > :not([data-shipsite-sheet]) { pointer-events: n
 .tool__idle-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .result-jump {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; text-align: left;
-  background: transparent; border: 1px solid var(--line); border-radius: var(--radius-s);
+  background: var(--surface-2, transparent); border: 1px solid var(--line-strong); border-radius: var(--radius-s);
   padding: 10px 14px; font: inherit; color: var(--text); cursor: pointer;
 }
 .result-jump:hover { border-color: var(--secondary); }
-.result-jump__title { flex: 1 1 12rem; font-weight: 600; min-width: 0; }
+.result-jump:active { transform: translateY(1px); }
+.result-jump__title { flex: 1 1 12rem; font-weight: 600; min-width: 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--secondary) 55%, transparent); }
 .result-jump .chip { min-width: 0; overflow-wrap: break-word; }
 
 /* Anchor targets for the frozen section ids a page's copy links to. */
