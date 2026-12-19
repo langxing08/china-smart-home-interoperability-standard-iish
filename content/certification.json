@@ -19,37 +19,55 @@
     {
       "id": "mandatory-standard-relation",
       "anchors": ["why-certification"],
-      "title": "Relation to the mandatory standard: how the certification duty arises",
-      "body": "The homepage explains what the standard family asks of a product. This page explains how China smart home interoperability certification attaches to it, because the two arrive by different documents. The five mandatory parts — access, testing, instructions, thing model and security — are the technical bar; they are drafts, their official numbers not yet assigned, so they appear as GB XXXXX placeholders. Certification is the conformity proof layered on top: mandatory national standards become market-access rules when published and in force, and the certification rules that name the scheme, the labs and the certificate scope are issued separately, after the texts. Those rules do not exist for this series yet — so the china smart home certification requirements that will bind exporters are knowable today only from the drafts themselves. What each part requires is explained in the [smart home interconnection standard guide](/standards/smart-home-interconnection-standard/)."
+      "title": "What china smart home standard certification means once the mandatory series lands",
+      "body": "The homepage explains what the standard family asks of a product. This page explains how smart home mandatory standard certification attaches to it, because the two arrive by different documents. The five mandatory parts — access, testing, instructions, thing model and security — are the technical bar; they are drafts, their official numbers not yet assigned, so they appear as GB XXXXX placeholders. Certification is the conformity proof layered on top: mandatory national standards become market-access rules when published and in force, and the certification rules that name the scheme, the labs and the certificate scope are issued separately, after the texts. Those rules do not exist for this series yet — so the china smart home certification requirements that will bind exporters are knowable today only from the drafts themselves. What each part requires is explained in the [smart home interconnection standard guide](/standards/smart-home-interconnection-standard/)."
     },
     {
-      "id": "phasing",
-      "title": "How certification phases in before and after the standard's publication",
-      "body": "Before publication: no certification duty exists, and the drafts are design input — reading them now is preparation, not compliance. At publication and the effective date of each part: its requirements turn from design input into a market-access bar, and devices sold into China must demonstrate conformity against that part. After publication: the accompanying certification rules name the assessment scheme and designated labs, and formal certificates follow those rules — which is why the [timeline](/timeline/), not a certification brochure, is the document to watch. In the interim the useful step is to run the testing part's own cases against your device, because that evidence stays valid whatever the final scheme says."
+      "id": "who-certifies",
+      "anchors": ["who-runs-it"],
+      "title": "Who certifies: the official route, and what this site is not",
+      "body": "Who certifies IISH products is a question with a two-part answer. The scheme part: certification rules accompany mandatory national standards and are issued after the texts, within the SAMR and SAC system — for this series they have not been published, so no designated lab list, scheme or certificate scope can be quoted yet, and anyone quoting one today is ahead of the record. Publication announcements and the certification rules that follow appear through the SAMR and SAC official channels; those are the sources of record, and the officially published text prevails over any draft reading, including every interpretation on this site. The site part: this site is not a certification body, it runs no tests, and it does not resell standard texts — what it hands you is the English-language working layer, starting with the [clause library](/clauses/) and the [dated timeline](/timeline/) of the family's milestones.",
+      "items": [
+        {
+          "title": "Before publication: no certification duty",
+          "body": "The drafts are design input — reading them now is preparation, not compliance, and no lab engagement is possible before the certification rules name one."
+        },
+        {
+          "title": "At each part's effective date",
+          "body": "Its requirements turn from design input into a market-access bar, and devices sold into China must demonstrate conformity against that part."
+        },
+        {
+          "title": "After publication: the rules name the scheme",
+          "body": "The accompanying certification rules name the assessment scheme and designated labs, and formal certificates follow those rules — which is why the [timeline](/timeline/), not a certification brochure, is the document to watch."
+        },
+        {
+          "title": "This site's role, stated plainly",
+          "body": "A preparation guide: not a certification body, no tests, no resold standard texts — clause-level English interpretations and a milestone calendar, so you can prepare against the drafts in English."
+        }
+      ]
     },
     {
-      "id": "product-categories",
-      "title": "Which product categories are affected first",
-      "body": "The drafts set no priority order: any device that claims smart home interconnection falls under the family once a part takes effect, whatever it is. What the drafts do fix is coverage — the instruction-set part defines command sets for ten product-type groups, and the thing model part carries category appendices A to I with roughly 129 function-set entries — so the practical \"first\" is the categories your product claims, because that is where its clause count concentrates. Where each group is touched:",
+      "id": "map-your-product",
+      "anchors": ["how-this-site-helps"],
+      "title": "Map your product to the Part 1–Part 5 clauses",
+      "body": "The practical gb smart home certification pathway you can act on today is mapping, not testing: take the product categories your device claims, find the clause rows each part sets for them, and check your design against those rows clause by clause. The drafts fix where a product's clause count concentrates — the instruction-set part defines command sets for ten product-type groups, and the thing model part carries category appendices A to I with roughly 129 function-set entries — so the mapping table below is where a certification file starts.",
       "table": {
-        "columns": ["Product-type group", "Where the drafts touch it"],
+        "caption": "The five mandatory draft parts (GB XXXXX–xxx, numbers not yet assigned) and what to map for each",
+        "columns": ["Part of the series", "What it sets", "What to map for your product"],
         "rows": [
-          ["Home appliances", "Category command set (Part 3) and thing-model appendix rows (Part 4)"],
-          ["Lighting", "Category command set (Part 3) and thing-model appendix rows (Part 4)"],
-          ["Security and monitoring", "Category command set (Part 3), plus the security part's access and privacy clauses"],
-          ["Environmental sensing", "Category command set (Part 3) and thing-model appendix rows (Part 4)"],
-          ["Audio-visual", "Category command set (Part 3) and thing-model appendix rows (Part 4)"],
-          ["Health services", "Category command set (Part 3), with privacy handling under the security part"],
-          ["Furniture and hardware", "Category command set (Part 3) and thing-model appendix rows (Part 4)"],
-          ["Controllers and related types", "Control-hub command set (Part 3) and the related-types appendices"]
+          ["Part 1 · access and local area network", "How devices join, discover each other and run local sessions", "Your joining, discovery and local-session behaviour against the access clauses"],
+          ["Part 2 · testing", "The conformance cases a conformity assessment will run", "Run the testing part's own cases in-house; that evidence stays valid whatever the final scheme says"],
+          ["Part 3 · instruction sets", "Shared command sets for ten product-type groups", "The shared verbs — on, off, set brightness, report an event — for every category you claim"],
+          ["Part 4 · thing model", "Category appendices A to I, roughly 129 function-set entries", "Your device's thing model files: identifier, properties, formats, exactly as the part requires"],
+          ["Part 5 · security", "Access, data and control bands, each with a matching test method", "A security pre-audit of your device against the three bands, with a pass or gap per clause"]
         ]
       }
     },
     {
-      "id": "exporter-preparation",
-      "anchors": ["checklist"],
-      "title": "What exporters need to prepare",
-      "body": "No lab engagement is possible before the certification rules name one, so the file that a smart home standard certification for a China export line will ask for is what you assemble now. Each item below maps to a part of the series, and each is covered clause by clause in this site's [standards library](/standards/), where every interpretation cites the clause it is based on. To turn that reading into a checklist, take each item into the [clause library](/clauses/), check the certification requirements for your product categories clause by clause against their interpretations, and record a pass or gap per clause before anything is sent to a lab.",
+      "id": "search-before-testing",
+      "anchors": ["checklist", "disclaimer"],
+      "title": "Search the clauses free before you pay for testing",
+      "body": "No lab engagement is possible before the certification rules name one, so the free step comes first: run the search entry at the bottom of this page, take each matching clause into the library, and check the certification requirements for your product categories clause by clause against their interpretations. The file that a china smart home standard certification for an export line will one day ask for is what you assemble now — each item below maps to a part of the series, and each is covered clause by clause in this site's [standards library](/standards/), where every interpretation cites the clause it is based on.",
       "items": [
         {
           "title": "Documentation",
@@ -57,32 +75,17 @@
         },
         {
           "title": "In-house test evidence",
-          "body": "Results from running the testing part's cases yourself — the same cases a lab will run. Failures found in-house are cheaper than failures found in a retest."
+          "body": "Results from running the testing part's cases yourself — the same cases an assessment will run. Failures found in-house are cheaper than failures found in a retest."
         },
         {
           "title": "Thing model conformance",
           "body": "Proof that your device describes itself — identifier, properties, formats — exactly as the thing model part requires, so an app knows what it can do without your documentation."
         },
         {
-          "title": "Instruction-set verbs",
-          "body": "Confirm your device implements the shared verbs — on, off, set brightness, report an event — for your product categories, not vendor-specific variants."
-        },
-        {
-          "title": "Security pre-audit",
-          "body": "Work through the access, credential, transport and privacy requirements, each paired with its test method, as a pre-audit of your device's security posture."
+          "title": "Pass-or-gap clause log",
+          "body": "For each mapped clause, a recorded pass or gap with the interpretation you checked it against — the working file your eventual certification application rests on."
         }
       ]
-    },
-    {
-      "id": "matter-vs-national",
-      "title": "Matter certification vs national certification",
-      "body": "A Matter certificate and China's interoperability certification are different documents from different systems, and neither substitutes for the other. Matter is run by the Connectivity Standards Alliance against its own specification; China's certification will assess conformity to the mandatory national series developed under SAMR and SAC, against its local interconnection, instruction-set, thing model and security requirements. A Matter-certified device still has to pass the Chinese family's own cases, and a device prepared only for the Chinese drafts still needs Matter if its market requires that mark. The [Matter comparison](/vs-matter/) walks through where the two overlap and where they diverge, requirement by requirement."
-    },
-    {
-      "id": "timeline-channels",
-      "anchors": ["who-runs-it", "how-this-site-helps", "disclaimer"],
-      "title": "Certification timeline and official inquiry channels",
-      "body": "Certification demand follows the standard family's calendar, not a separate one: each part's publication and effective date is the moment its requirements become binding, and the certification rules follow the texts. This site keeps a [dated timeline](/timeline/) of the family's milestones so you can place your roadmap against it instead of monitoring Chinese-language announcements yourself. Officially, publication announcements and the certification rules that follow them appear through the SAMR and SAC official channels — those are the sources of record, and the officially published text prevails over any draft reading, including every interpretation on this site. This page is a preparation guide: it is not a certification body, it runs no tests, and it does not resell standard texts — what it hands you is the English-language working layer, starting with the [clause library](/clauses/) searchable by clause number, part or product category."
     }
   ],
   "faq": [
@@ -106,5 +109,13 @@
       "question": "How do I follow certification-related changes once they happen?",
       "answer": "Watch the [timeline](/timeline/): it tracks each official milestone of the standard family, from draft movement through publication to the steps that follow, so a certification-relevant change surfaces there without you reading Chinese-language announcements."
     }
-  ]
+  ],
+  "clauseSearchEntry": {
+    "id": "search-your-clauses",
+    "title": "Search your clauses in the library",
+    "body": "Type your product type, a clause number or a keyword — pairing, thing model, security — and the free search opens in the clause library with every matching clause, its English interpretation, and its free-or-paid coverage attached.",
+    "label": "Search your clauses free",
+    "placeholder": "GB XXXXX clause number, product type or keyword",
+    "cta": "Search clauses"
+  }
 }
