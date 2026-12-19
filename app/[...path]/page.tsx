@@ -6,6 +6,9 @@ import { PageRenderer } from "@/components/PageRenderer";
 
 type Params = { path: string[] };
 
+// Route prefixes whose pages must never be indexed or followed.
+const SENSITIVE_PREFIXES = ["/account", "/api"];
+
 export async function generateStaticParams() {
   // Primary inner pages plus every locale page. The locale homepage is an
   // inner path here ("/es/" -> ["es"]), so it is never filtered out.
@@ -22,6 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const resolved = resolveRoute("/" + (path?.join("/") ?? ""));
   const route = resolved?.route;
   const content = route ? await loadPageContent(route.contentKey, route) : null;
+  // Sensitive routes (accounts, API surface) never enter the index, whatever
+  // the route's own index flag says.
+  const normalizedPath = "/" + (path?.join("/") ?? "");
+  const isSensitive = SENSITIVE_PREFIXES.some((prefix) => normalizedPath === prefix || normalizedPath.startsWith(prefix + "/"));
   return {
     // The same chain PageRenderer uses for pageTitle/pageDescription.
     title: content?.title || route?.title || content?.h1 || siteConfig.title,
@@ -29,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     // Next injects this as the first <meta name="robots">. PageRenderer also
     // emits one. They must agree: a preview that leads with index,follow fails
     // tech-seo (QA reads the first tag) and can leak a preview into the index.
-    robots: isPreviewDeployment()
+    robots: isPreviewDeployment() || isSensitive
       ? { index: false, follow: false }
       : { index: route?.index ?? true, follow: true },
   };
