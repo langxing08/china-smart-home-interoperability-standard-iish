@@ -30,7 +30,12 @@ const page = await context.newPage();
 const consoleErrors = [];
 const failedRequests = [];
 page.on("console", (m) => { if (m.type() === "error" && !m.text().includes("Report Only")) consoleErrors.push(m.text()); });
-page.on("requestfailed", (r) => { if (r.url().includes(new URL(BASE).host) && r.failure()?.errorText !== "net::ERR_ABORTED") failedRequests.push(`${r.url()} ${r.failure()?.errorText}`); });
+// Requests the browser itself cancels or aborts in flight (Next.js RSC
+// prefetches dropped at navigation, an events beacon torn down when the
+// page leaves) never reach the server: transport noise, not site
+// failures. Real network failures still count.
+const dropped = (r) => /(?:net::ERR_ABORTED|load request cancelled|NS_BINDING_ABORTED|cancelled|aborted)/i.test(r.failure()?.errorText || "");
+page.on("requestfailed", (r) => { if (r.url().includes(new URL(BASE).host) && !dropped(r)) failedRequests.push(`${r.url()} ${r.failure()?.errorText}`); });
 page.on("response", (r) => { if (r.url().includes(new URL(BASE).host) && r.status() >= 400) failedRequests.push(`${r.status()} ${r.url()}`); });
 
 async function runFinder(page, query, expect = {}) {
@@ -78,6 +83,8 @@ try {
   const sec = await runFinder(page, "security");
   check("security non-empty", sec.state === "results" && sec.state !== "empty", `state=${sec.state} n=${sec.status.trim()}`);
   check("security shows Part 5", sec.text.includes("Part 5"), "");
+  const paywallCards = await page.locator("[data-shipsite-paywall]").count();
+  check("free preview shows the paywall card", paywallCards >= 1, `n=${paywallCards}`);
   const nomatch = await runFinder(page, "qqzzxx");
   check("no-match honest empty", nomatch.text.includes("No matching clauses"), `state=${nomatch.state}`);
 
@@ -92,8 +99,14 @@ try {
       const real = await runFinder(page, raw.trim());
       const secs = Math.round((Date.now() - started) / 1000);
       const finished = real.state === "results" || real.state === "empty";
+      // The real input must be processed, not bounced: the finder reads a long
+      // text as a document and answers with its key-term reading (state
+      // "results"), so an empty state on the full file means the tool did not
+      // actually read the document.
+      const processed = real.state === "results" && (real.status || "").trim().length > 0;
       check("real input returns an honest state", finished, `state=${real.state}`);
-      results.realInput.push({ tool: "clause-finder", fixtures: [assign.fixture], ok: true, finished, seconds: secs, detail: `full ${fx.file} as query → "${(real.status || "").trim()}" (${real.state})` });
+      check("real input is processed into a result", processed, `state=${real.state} status="${(real.status || "").trim().slice(0, 120)}"`);
+      results.realInput.push({ tool: "clause-finder", fixtures: [assign.fixture], ok: processed, finished, seconds: secs, detail: `full ${fx.file} as query → "${(real.status || "").trim()}" (${real.state})` });
     }
   }
 
@@ -121,11 +134,43 @@ try {
     check("contact form present", false, "form[data-shipsite-contact] missing");
   }
 
+  // --- Pricing page: the contract's three plans, both cycles, checkout links ---
+  await page.goto(`${BASE}/pricing/`, { waitUntil: "networkidle" });
+  const pricingText = (await page.textContent("body")) || "";
+  check("pricing names Free/Basic/Pro", pricingText.includes("Free") && pricingText.includes("Basic") && pricingText.includes("Pro"), "");
+  check("pricing monthly $19 and $79", pricingText.includes("$19") && pricingText.includes("$79"), "");
+  const opts = page.locator(".billing-toggle__option");
+  const labels = await opts.allTextContents();
+  const yearlyIdx = labels.findIndex((l) => /year/i.test(l));
+  check("cycle toggle has a yearly option", (await opts.count()) === 2 && yearlyIdx >= 0, JSON.stringify(labels));
+  const cycleHrefs = () => page.locator("a[data-shipsite-checkout]").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+  const planOf = (h) => { try { return new URL(h ?? "", BASE).searchParams.get("plan"); } catch { return null; } };
+  const monthlyHrefs = await cycleHrefs();
+  check("monthly cards link pro and team checkout", monthlyHrefs.map(planOf).includes("pro") && monthlyHrefs.map(planOf).includes("team"), JSON.stringify(monthlyHrefs));
+  await opts.nth(yearlyIdx).click();
+  await page.waitForFunction(() => (document.body.textContent || "").includes("$790"), null, { timeout: 5000 });
+  const yearlyText = (await page.textContent("body")) || "";
+  check("yearly shows $190/$790 with equivalents", yearlyText.includes("$190") && yearlyText.includes("$790") && yearlyText.includes("≈ $16 a month") && yearlyText.includes("≈ $66 a month"), "");
+  const yearlyHrefs = await cycleHrefs();
+  check("yearly cards link annual checkout", yearlyHrefs.map(planOf).includes("pro-annual") && yearlyHrefs.map(planOf).includes("team-annual"), JSON.stringify(yearlyHrefs));
+  await opts.nth(yearlyIdx === 0 ? 1 : 0).click();
+  await page.waitForFunction(() => (document.body.textContent || "").includes("$19"), null, { timeout: 5000 });
+
+  // --- Account page: signed-out plan card, finder on the first screen ---
+  await page.goto(`${BASE}/account/`, { waitUntil: "networkidle" });
+  // The plan card renders after hydration (the header's account chip carries
+  // the same attribute, so scope to the card's own class) — wait for it.
+  const accountCard = page.locator('.account-card[data-shipsite-account="signed-out"]');
+  await accountCard.waitFor({ state: "visible", timeout: 10000 }).catch(() => null);
+  check("account page shows the plan card", (await accountCard.count()) === 1, `plan=${await accountCard.first().getAttribute("data-shipsite-plan")}`);
+  check("account card states free coverage", ((await accountCard.first().textContent()) || "").includes("3 preview interpretations"), "");
+  check("account first screen carries the finder", (await page.locator("#finder-input").count()) === 1, "");
+
   // --- Phone run of the core flow ---
   const phone = await context.browser().newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const ppage = await phone.newPage();
   ppage.on("console", (m) => { if (m.type() === "error" && !m.text().includes("Report Only")) consoleErrors.push(`phone: ${m.text()}`); });
-  ppage.on("requestfailed", (r) => { if (r.url().includes(new URL(BASE).host) && r.failure()?.errorText !== "net::ERR_ABORTED") failedRequests.push(`phone ${r.url()}`); });
+  ppage.on("requestfailed", (r) => { if (r.url().includes(new URL(BASE).host) && !dropped(r)) failedRequests.push(`phone ${r.url()}`); });
   await ppage.goto(`${BASE}/clauses/`, { waitUntil: "networkidle" });
   await ppage.fill("#finder-input", "security");
   await ppage.locator(".tool__search .btn").tap();
@@ -140,8 +185,9 @@ try {
   for (const route of ["/", "/clauses/", "/standards/", "/pricing/", "/contact/", "/vs-matter/", "/timeline/"]) {
     await ppage.goto(`${BASE}${route}`, { waitUntil: "networkidle" });
     const sw = await ppage.evaluate(() => document.documentElement.scrollWidth);
-    results.overflow.push({ route, scrollWidth: sw, ok: sw <= 390 });
-    if (sw > 390) failed = true;
+    // The overflow list carries only routes that actually overflow, so an
+    // empty list reads "nothing overflows" instead of one line per route.
+    if (sw > 390) { results.overflow.push({ route, scrollWidth: sw, viewport: 390 }); failed = true; }
   }
   await phone.close();
 

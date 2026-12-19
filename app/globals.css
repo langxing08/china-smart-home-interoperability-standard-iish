@@ -53,6 +53,15 @@ small, .small { font-size: .875rem; color: var(--text-muted); }
   font-size: .8125rem; font-weight: 600; letter-spacing: .02em;
 }
 .chip--seal { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* Account summary card: the plan badge in the clause-chip red; a quiet fill,
+   one tone step from the page. */
+.account-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; max-width: 640px; display: grid; gap: 10px; }
+.account-card__head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.account-card__who { color: var(--text-muted); font-size: 0.95em; }
+.account-card__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.account-card__ctas { margin-top: 20px; }
+.btn--disabled { opacity: 0.55; cursor: not-allowed; }
 .chip--gold { background: transparent; border-color: var(--secondary); color: var(--secondary); }
 .chip--link {
   cursor: pointer; display: inline-flex; align-items: center; min-height: 40px;
@@ -110,7 +119,7 @@ small, .small { font-size: .875rem; color: var(--text-muted); }
 .tool__more[open] > summary { margin-bottom: 8px; }
 .tool__more .tool__hint { margin-top: 0; margin-bottom: 6px; }
 .tool__status { margin: 14px 0 0; min-height: 1.4em; color: var(--text-muted); }
-.tool__results { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.tool__results { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 84px; }
 .result-row {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px;
   padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-s);
@@ -144,6 +153,7 @@ small, .small { font-size: .875rem; color: var(--text-muted); }
 /* While a paywall sheet is open the page top-level elements are inert; this blocks pointer events as a fallback. */
 body[data-shipsite-sheet-open] > :not([data-shipsite-sheet]) { pointer-events: none; }
 .tool__empty { padding: 20px; border: 1px dashed var(--line-strong); border-radius: var(--radius-s); color: var(--text-muted); }
+.tool__show-all { margin-top: 4px; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-size: .95rem; }
 .tool__idle { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 .tool__idle-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .result-jump {
@@ -204,6 +214,15 @@ body[data-shipsite-sheet-open] > :not([data-shipsite-sheet]) { pointer-events: n
 .billing-toggle { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .billing-toggle__option { border: 1px solid var(--line-strong); }
 .billing-toggle__option--on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* ---------- document mode (ClauseFinder) ---------- */
+/* A long pasted text is read as a document; its report is one tone step from
+   the tool panel — a fill, no border, like every surface in this system. */
+.doc-report { background: var(--surface-2); border-radius: var(--radius-m); padding: 16px 18px; display: grid; gap: 8px; }
+.doc-report p { margin: 0; }
+.doc-report__title { font-weight: 600; }
+.doc-report__terms { color: var(--secondary); }
+.doc-report .small { font-size: .875rem; color: var(--text-muted); }
 
 /* ---------- images ---------- */
 .figure { margin: 0; }

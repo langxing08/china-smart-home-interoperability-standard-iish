@@ -70,6 +70,9 @@ export default function PlanCards({
                   href={`/api/pay/checkout?plan=${plan.tier[cycle]}`}
                   data-shipsite-checkout
                   data-product={plan.tier[cycle]}
+                  data-shipsite-cta
+                  data-shipsite-moment="page"
+                  data-shipsite-offer={plan.tier[cycle]}
                 >
                   Subscribe — {price.amount} per {price.per}
                 </a>

@@ -22,7 +22,15 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
               <img src={section.image.src} alt={section.image.alt} loading="lazy" />
               <figcaption>
                 {section.image.caption}
-                {section.image.credit ? <span> · {section.image.credit}</span> : null}
+                {(() => {
+                  const sourceUrl = (section.image as { sourceUrl?: string }).sourceUrl;
+                  return section.image.credit ? (
+                    <span>
+                      {" · "}
+                      {sourceUrl ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{section.image.credit}</a> : section.image.credit}
+                    </span>
+                  ) : null;
+                })()}
               </figcaption>
             </figure>
           ) : undefined

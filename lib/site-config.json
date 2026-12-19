@@ -47,8 +47,8 @@
     {
       "path": "/standards/",
       "contentKey": "standards-hub",
-      "title": "the IISH draft series: China's Smart Home Interoperability Standard Series",
-      "description": "The the IISH draft series smart home interconnection series explained in English: which parts are published, which drafts are still in progress, and what each part covers.",
+      "title": "China's Mandatory Smart Home Standard: the Interoperability Standard",
+      "description": "The IISH series explained in English: the five mandatory draft parts, what each one covers, and how they fit together.",
       "index": true,
       "canonical": "/standards/",
       "navLabel": "Standards",
@@ -75,7 +75,7 @@
     {
       "path": "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/",
       "contentKey": "mandatory-drafts",
-      "title": "China Mandatory Smart Home Standard: The Five Drafts Explained (GB vs GB/T)",
+      "title": "China Mandatory Smart Home Standard: The Five Drafts Explained",
       "description": "China's mandatory smart home standard, explained: how GB mandatory national standards differ from GB/T recommended ones, what mandatory status means for China market access and exporter compliance, and clause-by-clause English interpretations.",
       "index": true,
       "canonical": "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/",
@@ -243,7 +243,7 @@
     {
       "path": "/vs-matter/",
       "contentKey": "vs-matter",
-      "title": "the IISH draft series vs Matter: Differences That Matter for Export | China Smart",
+      "title": "IISH Drafts vs Matter: Differences That Matter for Export | China",
       "description": "the IISH draft series vs Matter compared for exporters: scope, network model, instruction sets, certification and market access. Decide where one standard covers you and where you still need the other.",
       "index": true,
       "canonical": "/vs-matter/",
@@ -299,7 +299,7 @@
     {
       "path": "/clauses/",
       "contentKey": "clause-library",
-      "title": "China Smart Home Standards: Clause Interpretation Library in English | China",
+      "title": "China Smart Home Standards: English Clause Interpretation Library",
       "description": "Clause interpretation library for China's smart home standards in English: search by clause number, product category or keyword and get matching clause interpretations with part, status and free-or-paid coverage.",
       "index": true,
       "canonical": "/clauses/",
@@ -522,6 +522,17 @@
       "lastModified": "2026-12-09"
     },
     {
+      "path": "/account/",
+      "contentKey": "account",
+      "role": "feature",
+      "title": "Account — China Smart Home Interoperability Standard Iish",
+      "description": "Your iish.homes account: sign in with Google, see your plan and what your coverage includes, and manage or cancel your Basic or Pro subscription.",
+      "index": false,
+      "navLabel": "Account",
+      "lastModified": "2026-12-19",
+      "canonical": "/account/"
+    },
+    {
       "path": "/refund/",
       "contentKey": "refund",
       "title": "Request a Refund — China Smart Home Interoperability Standard Iish",
@@ -552,7 +563,7 @@
       "path": "/certification/",
       "contentKey": "certification",
       "role": "guide",
-      "title": "China Smart Home Interoperability Certification: IISH Draft Series Guide",
+      "title": "China Smart Home Interoperability Certification: IISH Draft Series",
       "description": "How China's smart home interconnection drafts' conformity assessment and certification will work for exporters: timeline, testing labs, and what to prepare, in plain English.",
       "index": true,
       "navLabel": "Certification",
@@ -2335,6 +2346,10 @@
         {
           "label": "Plans",
           "href": "/pricing/"
+        },
+        {
+          "label": "Account",
+          "href": "/account/"
         },
         {
           "label": "Checkout",

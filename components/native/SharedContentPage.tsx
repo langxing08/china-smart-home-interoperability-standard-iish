@@ -120,6 +120,7 @@ export default function SharedContentPage({ route, content, config }: NativeRout
           <Section id={section.id} title={section.title} lead={section.body} aside={index === 0 ? sidebar : asideLead ? undefined : sectionAside}>
             {asideLead && sectionAside ? sectionAside : null}
             {table}
+            {section.note ? <p className="section-note"><InlineText text={section.note} /></p> : null}
             {section.steps?.length ? (
               <ol className="ss-points">
                 {section.steps.map((step) => (
@@ -149,6 +150,16 @@ export default function SharedContentPage({ route, content, config }: NativeRout
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={section.image.src} alt={section.image.alt} loading="lazy" />
                 {section.image.caption ? <figcaption><InlineText text={section.image.caption} /></figcaption> : null}
+                {(() => {
+                  const credit = (section.image as { credit?: string }).credit;
+                  const sourceUrl = (section.image as { sourceUrl?: string }).sourceUrl;
+                  if (!credit) return null;
+                  return (
+                    <figcaption className="figure-credit">
+                      {sourceUrl ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{credit}</a> : credit}
+                    </figcaption>
+                  );
+                })()}
               </figure>
             ) : null}
           </Section>
