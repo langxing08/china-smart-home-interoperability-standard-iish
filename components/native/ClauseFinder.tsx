@@ -59,7 +59,7 @@ function matches(record: ClauseRecord, q: string): boolean {
   return q.split(/\s+/).every((word) => haystack.includes(word));
 }
 
-export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; strings: UiStrings }) {
+export function ClauseFinder({ records, strings, initialQuery }: { records: ClauseRecord[]; strings: UiStrings; initialQuery?: string }) {
   const [query, setQuery] = useState("");
   const [submitted, setSubmitted] = useState<string | null>(null);
   const [searching, setSearching] = useState(false);
@@ -72,6 +72,19 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
   useEffect(() => {
     setReadIds(loadReadIds());
   }, []);
+
+  // A search handed off from a guide page (/clauses/?q=…): the visitor's
+  // query is prefilled and run once on mount, so the handoff lands on results.
+  const ranInitial = useRef(false);
+  useEffect(() => {
+    if (ranInitial.current) return;
+    const q = initialQuery?.trim();
+    if (!q) return;
+    ranInitial.current = true;
+    setQuery(q);
+    runSearch(q);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialQuery]);
 
   const rows: Row[] = useMemo(() => {
     if (!submitted) return [];

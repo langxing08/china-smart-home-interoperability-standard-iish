@@ -18,6 +18,9 @@ function rowCells(row: unknown): string[] {  if (Array.isArray(row)) return row.
 export default function SharedContentPage({ route, content, config }: NativeRouteProps) {
   const lastUpdated = (content as { lastUpdated?: string }).lastUpdated;
   const clauseSearch = (content as { clauseSearch?: boolean }).clauseSearch;
+  const clauseSearchEntry = (content as {
+    clauseSearchEntry?: { id: string; title: string; body: string; label: string; placeholder: string; cta: string };
+  }).clauseSearchEntry;
   const sidebarLinks = (content as { sidebarLinks?: { label: string; href: string; note?: string }[] })
     .sidebarLinks;
   const records = clauseLibrary.records as unknown as ClauseRecord[];
@@ -144,6 +147,27 @@ export default function SharedContentPage({ route, content, config }: NativeRout
                 </details>
               ))}
             </div>
+          </Section>
+        ) : null}
+        {clauseSearchEntry ? (
+          <Section id={clauseSearchEntry.id} title={clauseSearchEntry.title} lead={clauseSearchEntry.body}>
+            <form className="tool__search" role="search" action="/clauses/" method="get">
+              <div className="tool__field">
+                <label htmlFor={`${clauseSearchEntry.id}-input`} className="visually-hidden" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
+                  {clauseSearchEntry.label}
+                </label>
+                <input
+                  id={`${clauseSearchEntry.id}-input`}
+                  className="tool__input"
+                  type="search"
+                  name="q"
+                  placeholder={clauseSearchEntry.placeholder}
+                  autoComplete="off"
+                />
+              </div>
+              <button className="btn" type="submit">{clauseSearchEntry.cta}</button>
+            </form>
+            <p className="small">The search opens in the clause library, which covers all five draft parts — not just this page's.</p>
           </Section>
         ) : null}
       </main>

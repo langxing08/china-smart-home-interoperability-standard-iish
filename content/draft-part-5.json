@@ -21,8 +21,8 @@
       "anchors": [
         "old-version-warning"
       ],
-      "title": "Security scope: what the smart home security specifications draft part 5 governs",
-      "body": "Its requirement areas run from ports and key handling through encryption, upgrade integrity and executable content to electromagnetic safety. The archived text is version 8.0 and superseded in the drafting process — the archive keeps it because its structure previews the published part's shape. Use it to see the scope; let the officially published text set the compliance bar when it lands.",
+      "title": "What Part 5 governs: scope and the security model",
+      "body": "Draft Part 5 is the china smart home security standard of the mandatory interconnection series: the volume that decides which security requirements a device must satisfy before it may join an interconnected home network once the part is published. Its requirement areas run from ports and key handling through encryption, upgrade integrity and executable content to electromagnetic safety. Its security model is just as specific: every node that joins — a configuration unit, an executing unit, a bridge, a proxy — has to prove what it is, protect its sessions, and stay isolated from the other nodes on the same home network. The archived text is version 8.0 and superseded in the drafting process — the archive keeps it because its structure previews the published part's shape. Use it to see the scope; let the officially published text set the compliance bar when it lands.",
       "items": [
         {
           "title": "What the security requirements reach",
@@ -33,8 +33,8 @@
           "body": "Every node that joins an interconnected home network — a configuration unit, an executing unit, a bridge, a proxy. The clause library tags each Part 5 row with the role it governs."
         },
         {
-          "title": "The baselines it cites",
-          "body": "The draft cites national norms including GB/T 35273, GB/T 37092, GB/T 41479 and GB 46864. Cited references survive into a published text more often than clause wording does, so they are a safe early read."
+          "title": "The security model in one line",
+          "body": "Mutual authentication at joining, encrypted local sessions, and micro-isolation between nodes: a compromised light bulb cannot reach a security camera on the same network."
         },
         {
           "title": "What reference only means",
@@ -64,28 +64,28 @@
       }
     },
     {
-      "id": "part-5-security-requirements",
+      "id": "device-identity-authentication",
       "anchors": [
         "security-requirements"
       ],
-      "title": "Security requirements: the access, data and control bands of Draft Part 5",
-      "body": "The requirements chapters run from general duties down to per-feature rules, in three bands: access, data and control. Each item below is one block of the draft; the clause library holds the clause rows under the same structure, so you can pull any clause by number.",
+      "title": "Device identity and authentication requirements, clause by clause",
+      "body": "This part 5 security specifications interpretation walks the access band clause by clause — the smart home interconnection security requirements in english, each tied to the clause row you can pull from the library. The identity story has four layers, and the draft gives each one a requirement plus a matching test method in the table below.",
       "items": [
         {
-          "title": "Access: joining and proving identity",
-          "body": "Rules for how a device joins the network and proves what it is: mutual authentication, credential handling, and transport protection at AES-128 CCM or stronger."
+          "title": "Mutual authentication at joining",
+          "body": "Both sides of a joining handshake prove who they are before the network accepts the device — the device authenticates the network, and the network authenticates the device. A one-sided login check does not satisfy the clause."
         },
         {
-          "title": "Control: sensitive functions and confirmation",
-          "body": "Sensitive operations need explicit confirmation before they run, and abnormal or malformed instructions are handled and logged rather than executed."
+          "title": "Credentials and key handling",
+          "body": "Identity credentials have to be generated, stored and rotated under the draft's key-handling rules; the ports-and-keys test method checks exactly this surface, including debug interfaces left open."
         },
         {
-          "title": "Data: privacy, app security and disposal",
-          "body": "Data handling and privacy duties, application-layer security, and deletion and disposal rules when a device or account leaves the home."
+          "title": "Transport protection: the AES-128 CCM floor",
+          "body": "Local sessions run at AES-128 CCM or stronger — the same cipher family the LAN access part uses for local sessions. Anything below the floor fails the encryption test, which verifies cipher strength and exercises out-of-band pairing."
         },
         {
-          "title": "Micro-isolation between nodes",
-          "body": "The draft isolates devices on one home network from each other, so a compromised light bulb cannot reach a security camera; the test-method table below carries one isolation row for exactly that path."
+          "title": "Abnormal and replayed instructions",
+          "body": "Malformed or abnormal instructions are handled and logged rather than executed, so a spoofed or replayed command cannot ride an authenticated session; the logs test method checks the retention and handling rules."
         }
       ],
       "table": {
@@ -163,73 +163,78 @@
       }
     },
     {
-      "id": "part-4-boundary",
-      "title": "Where Part 5 ends and Part 4's thing model begins",
-      "body": "One boundary to keep straight: Part 4 defines the thing model — the properties, events and actions a device exposes. Part 5 says what must be secured when those are read, triggered or configured. Design against Part 4 for the data model, and against Part 5 for the protections around it. The [Part 4 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/) covers the thing model chapter by chapter; this page does not repeat it."
+      "id": "sensitive-data-local-processing",
+      "title": "Sensitive data and local data processing clauses",
+      "body": "The data band decides what a device may do with the information it sees — and where that processing has to happen. Three clauses carry most of the weight for an exporter's data design.",
+      "items": [
+        {
+          "title": "Sensitive functions need explicit confirmation",
+          "body": "Locks, cameras and alarms sit in the high-sensitivity band: a sensitive operation runs only after an explicit confirmation, and the trigger-confirmation test exercises the prompt and the authentication flow behind it."
+        },
+        {
+          "title": "Local processing stays local",
+          "body": "The local data processing clauses keep routine control inside the home: device-to-device work on the LAN runs under the local session protection, so day-to-day operation does not depend on shipping raw telemetry to a cloud."
+        },
+        {
+          "title": "Privacy duties and the cited baselines",
+          "body": "The draft's privacy clauses lean on the published national baselines it cites — GB/T 35273 for personal information, GB/T 37092, GB/T 41479 and GB 46864 for security handling — so meeting those today is work Part 5 will not undo."
+        },
+        {
+          "title": "Deletion and disposal",
+          "body": "When a device or an account leaves the home, its data has to be deleted under the disposal rules; the micro-isolation and privacy test method checks the data flows on exactly that path."
+        }
+      ]
     },
     {
-      "id": "export-compliance-steps",
-      "anchors": [
-        "draft-status"
-      ],
-      "title": "A security compliance plan for the smart home security specifications draft part 5",
-      "body": "The published part has not landed, so the plan is preparation on the draft basis — nothing here is a conformance claim yet.",
+      "id": "gateway-cloud-responsibility",
+      "title": "Gateway and cloud: how Part 5 divides security responsibility",
+      "body": "Part 5 does not treat the gateway and the cloud as one security blob — it splits the duties by the role a node plays, and the clause library tags each row with that role.",
+      "items": [
+        {
+          "title": "The gateway (bridge and proxy units)",
+          "body": "A bridge or proxy unit terminates sessions for the devices behind it, so it carries the joining authentication, key handling and micro-isolation duties for them — the gateway is on the hook for the security posture of everything it lets onto the network."
+        },
+        {
+          "title": "Cloud-side control",
+          "body": "Remote control through a cloud rides the same requirement bands: the session into the home is encrypted, sensitive operations still need their confirmation, and abnormal instructions are logged whatever path they arrived by."
+        },
+        {
+          "title": "Configuration units",
+          "body": "The node that onboards other devices holds the credential material those devices start with, so its own storage and rotation duties are the strictest of the four roles."
+        },
+        {
+          "title": "What the draft leaves open",
+          "body": "The archived text fixes the duties per role but not the certification scheme around them; the published text and the certification rules that follow it settle how the duties are assessed — watch the [certification guide](/certification/) for that layer."
+        }
+      ]
+    },
+    {
+      "id": "certification-documents",
+      "title": "What this means for your certification documents",
+      "body": "The requirement bands above translate directly into the file you will one day hand an assessment body. Nothing here is a conformance claim — the published part has not landed — but the document shape is knowable now, and the [certification guide](/certification/) explains how the duty will attach.",
       "steps": [
         {
           "title": "Map your device roles",
           "body": "Work out which Part 5 roles your product plays — configuration unit, executing unit, bridge, proxy — because the security duties attach per role."
         },
         {
-          "title": "Design to the requirement blocks",
-          "body": "Access, control, data, micro-isolation: check each block against your firmware and app before the published text arrives."
+          "title": "Pre-audit against the three bands",
+          "body": "Access, data, control: check each band against your firmware and app, using the test-method table above as the checklist — every requirement in the draft has one."
         },
         {
-          "title": "Check the cited baselines",
-          "body": "GB/T 35273, GB/T 37092, GB/T 41479 and GB 46864 are published today; meeting them now is work Part 5 will not undo."
+          "title": "Meet the cited baselines now",
+          "body": "GB/T 35273, GB/T 37092, GB/T 41479 and GB 46864 are published today; evidence against them stays useful whatever the final text says."
         },
         {
-          "title": "Verify nothing against the old text",
-          "body": "Version 8.0 is reference only. When the published part lands, the clause library updates its rows and drops the reference-only flag, and conformance claims can rest on it."
-        },
-        {
-          "title": "Look up clauses by number",
-          "body": "Use the [clause library](/clauses/) to pull any Part 5 clause by number and read its English interpretation, with the draft and reference-only status attached."
+          "title": "Record pass or gap per clause",
+          "body": "Pull each clause by number from the library, note whether your design meets it, and keep the log — it becomes the working file once the certification rules arrive."
         }
       ]
     },
     {
-      "id": "common-security-problems",
-      "anchors": [
-        "test-methods"
-      ],
-      "title": "Security problems the draft's test methods are built to catch",
-      "body": "Each failure below maps to a requirement block and a test method in the table above — which is why the draft pairs every requirement with its test.",
-      "items": [
-        {
-          "title": "Open ports and exposed debug interfaces",
-          "body": "The ports-and-keys test checks port exposure and key handling; devices that ship with debug access open fail it."
-        },
-        {
-          "title": "Weak or absent transport encryption",
-          "body": "The encryption test verifies cipher strength and exercises out-of-band pairing; anything below the AES-128 CCM floor does not pass."
-        },
-        {
-          "title": "Unconfirmed sensitive actions",
-          "body": "Locks, cameras and alarms that run a sensitive action without an explicit confirmation prompt fail the trigger-confirmation test."
-        },
-        {
-          "title": "Lateral movement after one node is compromised",
-          "body": "Without micro-isolation, a single compromised device reaches the whole LAN; the isolation test checks exactly that path."
-        },
-        {
-          "title": "Unverified firmware upgrades",
-          "body": "The upgrade-integrity test checks the package signature and the result notification, closing the update channel as an entry point."
-        },
-        {
-          "title": "Malicious executables and malformed commands",
-          "body": "Protection against malicious executables, electromagnetic safety, and logged handling of abnormal instructions are all tested directly."
-        }
-      ]
+      "id": "part-4-boundary",
+      "title": "Part 5 and Part 4: which one to read",
+      "body": "One boundary keeps the two volumes straight: Part 4 defines the thing model — the properties, events and actions a device exposes. Part 5 says what must be secured when those are read, triggered or configured. Design against Part 4 for the data model, and against Part 5 for the protections around it. The [Part 4 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/) covers the thing model chapter by chapter; this page does not repeat it, and the Part 4 guide does not repeat the security bands above."
     }
   ],
   "faqTitle": "Draft Part 5 security FAQ",
@@ -256,9 +261,17 @@
     },
     {
       "question": "Where can I read Part 5 clauses in English?",
-      "answer": "The [clause library](/clauses/) carries each clause with its status and free-or-paid coverage. Part 5 rows are marked old version, reference only, plus the draft-basis note."
+      "answer": "The [clause library](/clauses/) carries each clause with its status and free-or-paid coverage. Part 5 rows are marked old version, reference only, plus the draft-basis note — the search entry at the bottom of this page takes you straight there."
     }
   ],
+  "clauseSearchEntry": {
+    "id": "search-part-5-clauses",
+    "title": "Search Part 5 clauses in the library",
+    "body": "Type any clause number or keyword — gateway, credential, encryption, sensitive data, isolation — and the free search opens in the clause library with every matching Part 5 clause, each with its English interpretation and its draft and reference-only status attached.",
+    "label": "Search Part 5 clauses",
+    "placeholder": "GB XXXXX clause number or keyword, e.g. gateway, credential, encryption",
+    "cta": "Search clauses"
+  },
   "schema": {
     "@context": "https://schema.org",
     "@graph": [

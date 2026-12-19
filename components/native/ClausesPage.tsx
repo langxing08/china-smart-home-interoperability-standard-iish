@@ -1,6 +1,7 @@
 import { InlineText } from "@/components/InlineText";
 import { Section } from "@/components/Layout";
-import { ClauseFinder, type ClauseRecord } from "./ClauseFinder";
+import { ClauseFinderParam } from "./ClauseFinderParam";
+import type { ClauseRecord } from "./ClauseFinder";
 import { PageContent } from "@/lib/content";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { UI_STRINGS } from "@/lib/ui-strings";
@@ -37,7 +38,7 @@ export default function ClausesPage({ content, config }: { content: PageContent;
       <main id="main">
         <Section id="top" level={1}>
           <h1>{content.h1}</h1>
-          <ClauseFinder records={records} strings={UI_STRINGS} />
+          <ClauseFinderParam records={records} strings={UI_STRINGS} />
           {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
         </Section>
         {content.sections.map((section) => (
