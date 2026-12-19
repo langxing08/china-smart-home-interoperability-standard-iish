@@ -282,14 +282,14 @@ export function ClauseFinder({ records, strings }: { records: ClauseRecord[]; st
         <aside className="paywall-card" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="team" data-shipsite-variant="a">
           <p className="paywall-card__title">{strings.finder.limitTitle}</p>
           <p className="paywall-card__body">{strings.finder.limitBody.replace("{n}", String(FREE_ALLOWANCE_LIMIT))}</p>
-          <a className="btn paywall-cta" href="/api/pay/checkout?plan=team" data-shipsite-checkout data-product="team" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="team" data-shipsite-variant="a">{strings.finder.limitCta}</a>
+          <a className="btn paywall-cta" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="pro" data-shipsite-variant="a">{strings.finder.limitCta}</a>
           <p className="small paywall-card__note">{strings.finder.comingSoonNote}</p>
         </aside>
       ) : showResultCard ? (
         <aside className="paywall-card" data-shipsite-paywall data-shipsite-moment="result" data-shipsite-offer="team" data-shipsite-variant="a">
           <p className="paywall-card__title">{strings.finder.paywallTitle}</p>
           <p className="paywall-card__body">{strings.finder.paywallBody.replace("{n}", String(FREE_PREVIEW_LIMIT))}</p>
-          <a className="btn paywall-cta" href="/api/pay/checkout?plan=team" data-shipsite-checkout data-product="team" data-shipsite-cta data-shipsite-moment="result" data-shipsite-offer="team" data-shipsite-variant="a">{strings.finder.paywallCta}</a>
+          <a className="btn paywall-cta" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" data-shipsite-cta data-shipsite-moment="result" data-shipsite-offer="pro" data-shipsite-variant="a">{strings.finder.paywallCta}</a>
           <p className="small paywall-card__note">{strings.finder.comingSoonNote}</p>
         </aside>
       ) : null}
