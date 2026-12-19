@@ -39,6 +39,29 @@ export default function SharedContentPage({ route, content, config }: NativeRout
       </ul>
     </nav>
   ) : undefined;
+  const clauseSearchBeforeFaq = (content as { clauseSearchBeforeFaq?: boolean })
+    .clauseSearchBeforeFaq;
+  const clauseSearchSection = clauseSearchEntry ? (
+    <Section id={clauseSearchEntry.id} title={clauseSearchEntry.title} lead={clauseSearchEntry.body}>
+      <form className="tool__search" role="search" action="/clauses/" method="get">
+        <div className="tool__field">
+          <label htmlFor={`${clauseSearchEntry.id}-input`} className="visually-hidden" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
+            {clauseSearchEntry.label}
+          </label>
+          <input
+            id={`${clauseSearchEntry.id}-input`}
+            className="tool__input"
+            type="search"
+            name="q"
+            placeholder={clauseSearchEntry.placeholder}
+            autoComplete="off"
+          />
+        </div>
+        <button className="btn" type="submit">{clauseSearchEntry.cta}</button>
+      </form>
+      <p className="small">The search opens in the clause library, which covers all five draft parts — not just this page's.</p>
+    </Section>
+  ) : null;
   const draftBasis =
     route.path.startsWith("/standards/") ||
     route.path === "/timeline/" ||
@@ -137,6 +160,7 @@ export default function SharedContentPage({ route, content, config }: NativeRout
               <span key={a} id={a} className="anchor-target" aria-hidden="true" />
             ))
           : null}
+        {clauseSearchBeforeFaq ? clauseSearchSection : null}
         {content.faq?.length ? (
           <Section id="faq" title={content.faqTitle ?? "Frequently asked questions"}>
             <div className="faq">
@@ -149,27 +173,7 @@ export default function SharedContentPage({ route, content, config }: NativeRout
             </div>
           </Section>
         ) : null}
-        {clauseSearchEntry ? (
-          <Section id={clauseSearchEntry.id} title={clauseSearchEntry.title} lead={clauseSearchEntry.body}>
-            <form className="tool__search" role="search" action="/clauses/" method="get">
-              <div className="tool__field">
-                <label htmlFor={`${clauseSearchEntry.id}-input`} className="visually-hidden" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
-                  {clauseSearchEntry.label}
-                </label>
-                <input
-                  id={`${clauseSearchEntry.id}-input`}
-                  className="tool__input"
-                  type="search"
-                  name="q"
-                  placeholder={clauseSearchEntry.placeholder}
-                  autoComplete="off"
-                />
-              </div>
-              <button className="btn" type="submit">{clauseSearchEntry.cta}</button>
-            </form>
-            <p className="small">The search opens in the clause library, which covers all five draft parts — not just this page's.</p>
-          </Section>
-        ) : null}
+        {!clauseSearchBeforeFaq ? clauseSearchSection : null}
       </main>
       <SiteFooter config={config} />
     </>
