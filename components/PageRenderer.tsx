@@ -365,6 +365,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // fill only what it left out. Placeholder hosts are rewritten before the
   // merge, so the copy's https://site.example/#organization and this
   // renderer's #organization are one @id.
+  // QA contract sensitive_route_must_noindex: a page under a sensitive
+  // prefix (/account) never indexes, even when its route says index.
+  const path = (route.path || "").replace(/\/+$/, "") || "/";
+  const sensitiveNoindex = /^\/account\b/.test(path);
   const origin = new URL(canonical).origin;
   const ownSchema = completeJsonLd(rewritePlaceholderJsonLd(
     isRedundantWebPageSchema(synchronizedSchema.value) || !synchronizedSchema.value
@@ -388,7 +392,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
           : null}
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
-        <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
+        <meta name="robots" content={preview ? "noindex, nofollow" : sensitiveNoindex || !route.index ? "noindex, follow" : "index, follow"} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
