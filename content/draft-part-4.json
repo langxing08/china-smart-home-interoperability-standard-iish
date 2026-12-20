@@ -2,6 +2,7 @@
   "title": "Smart Home Thing Model: Draft Part 4 Explained | China Smart Home",
   "description": "Draft Part 4 defines the smart home thing model behind China's interoperability standard: identifier structure, data formats, function sets and CBOR encoding, explained clause by clause in English.",
   "h1": "Smart Home Thing Model: Draft Part 4 Explained",
+  "lastUpdated": "2026-12-09",
   "heroText": "Draft Part 4 of China's smart home interconnection series is the smart home thing model draft: it defines the shared data vocabulary every compliant device must publish. This page is the clause-by-clause thing model interpretation — structure, data formats and function-set appendices in English. Search any clause number or category in the [clause library](/clauses/) to see where each clause sits and what covers it.",
   "ctas": [
     {
@@ -70,6 +71,7 @@
     },
     {
       "id": "clause-by-clause-reading",
+      "anchors": ["how-to-read-it"],
       "title": "Clause-by-clause reading",
       "body": "The clause library reads the Part 4 thing model clause by clause in English. Every thing model interpretation carries the part, the clause number and the date it was last checked, so when the official text publishes, re-reading your clauses is a one-line diff, not a re-translation. The three passes below mirror the library's order.",
       "steps": [
@@ -79,7 +81,7 @@
         },
         {
           "title": "Map your properties",
-          "body": "For each entry, write down the property name, its data type and its access modes. Anything your product does that the appendix has no entry for is a vendor extension, not a gap to paper over."
+          "body": "Work entry by entry against the property declarations above, with your firmware's property list as the thing being checked — the appendix is the source of truth. Anything your product does that the appendix has no entry for is a vendor extension, not a gap to paper over."
         },
         {
           "title": "Check the encoding",
@@ -94,6 +96,7 @@
     },
     {
       "id": "what-device-teams-must-prepare",
+      "anchors": ["why-exporters-care", "draft-status"],
       "title": "What device teams must prepare",
       "body": "Draft Part 4 circulates as a consultation draft. While it stays unpublished the part carries the placeholder GB XXXXX with the note \u201cnumber not yet assigned\u201d; the real number lands here the day it is officially published. Prepare against the draft text now and the published diff stays small. The table maps the draft's decisions to the team that owns each.",
       "table": {
@@ -112,7 +115,7 @@
   "faq": [
     {
       "question": "What is the thing model in IISH Draft Part 4?",
-      "answer": "It is the standardised description of a device's properties, methods and events. Any compliant app can read that description and operate the device over the local network without the vendor's cloud, because both sides share the same identifier and data-format rules."
+      "answer": "Draft Part 4's identifier chapter and function-set appendices define it: the machine-readable file a device publishes, naming every property, method and event it exposes in the shapes the draft fixes. Any compliant app can read that file and operate the device over the local network without the vendor's cloud."
     },
     {
       "question": "How many function-set entries does Draft Part 4 define?",
