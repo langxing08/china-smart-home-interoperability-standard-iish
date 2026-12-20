@@ -261,6 +261,55 @@ async function checkoutProbe(ctx, store, productId) {
 
 const arg = (env.WAFFO_SETUP_MODE || process.argv[2] || "").toLowerCase();
 const store = await resolveStore(contexts[0]);
+
+// The live webhook: read the store's webhooks first and add one only when
+// none already points at the live site's own /api/pay/webhook in live mode
+// (owner-accounts.md "Waffo webhooks"). This command never updates or removes
+// a webhook — not ours, not another site's.
+if (arg === "webhooks") {
+  const liveCtx = contexts.find((c) => c.mode === "live");
+  if (!liveCtx) throw new Error("waffo-setup: webhooks needs the live keys");
+  const target = siteOrigin() + "/api/pay/webhook";
+  const queries = [
+    "query($id: String!) { store(id: $id) { storeWebhooks { id url channel testMode enabled status events } } }",
+    "query($id: String!) { store(id: $id) { storeWebhooks { id url channel testMode } } }",
+  ];
+  let hooks = null;
+  for (let attempt = 0; attempt < queries.length; attempt += 1) {
+    try {
+      const data = await graphql(liveCtx, queries[attempt], { id: store.id });
+      hooks = data?.store?.storeWebhooks ?? [];
+      break;
+    } catch (error) {
+      if (!error.graphql || attempt === queries.length - 1) throw error;
+    }
+  }
+  console.log("== storeWebhooks (every mode, listed only) ==");
+  for (const hook of hooks ?? []) {
+    console.log(`${hook.id} ${hook.url} testMode=${hook.testMode} enabled=${hook.enabled ?? "?"} status=${hook.status ?? "?"}`);
+  }
+  const mine = (hooks ?? []).filter((hook) => !hook.testMode && hook.url === target);
+  if (mine.length >= 1) {
+    console.log("LIVE_WEBHOOK=present " + JSON.stringify(mine.map((hook) => hook.id)));
+  } else {
+    // Exactly the events backend/api.mjs's handleWebhook acts on.
+    const events = [
+      "order.completed",
+      "subscription.activated",
+      "subscription.payment_succeeded",
+      "subscription.renewed",
+      "subscription.recovered",
+      "subscription.canceled",
+      "subscription.canceling",
+      "refund.succeeded",
+    ];
+    const { WaffoPancake } = await import("@waffo/pancake-ts");
+    const client = new WaffoPancake({ merchantId: liveCtx.merchant, privateKey: liveCtx.pem.replace(/\\n/g, "\n").trim() });
+    const { webhook } = await client.webhooks.add({ storeId: store.id, channel: "http", url: target, events, testMode: false });
+    console.log(`LIVE_WEBHOOK=added ${webhook?.id ?? "?"} url=${target} events=${events.length}`);
+  }
+  process.exit(0);
+}
 console.log(`WAFFO_STORE_ID=${store.id} (${store.name})`);
 
 if (arg === "list") {
