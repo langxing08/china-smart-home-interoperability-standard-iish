@@ -2,7 +2,7 @@
   "title": "Terms of Use — iish.homes terms | China Smart Home Interoperability Standard IISH",
   "description": "Terms for using iish.homes: what the clause interpretations are, what they are not, and the rules for accounts, subscriptions and acceptable use.",
   "h1": "Terms of Use",
-  "lastUpdated": "2026-12-14",
+  "lastUpdated": "2026-12-20",
   "heroText": "",
   "ctas": [],
   "sections": [
@@ -20,6 +20,11 @@
       "id": "subscriptions",
       "title": "Subscriptions and purchases",
       "body": "Paid plans grant access to the clause interpretations described on the pricing page for the period you paid for. Subscriptions renew until you cancel them — do this any time from the billing portal ([Manage or cancel your subscription](/api/pay/portal), the button under the plan cards on the pricing page), and your access runs to the end of the period you paid for. Refunds follow the refund policy page."
+    },
+    {
+      "id": "breach-and-termination",
+      "title": "Breach and Termination",
+      "body": "If you breach these terms — for example by scraping or crawling the site's content, reselling or republishing the clause interpretations or the clause dataset, or presenting them as official standard text — we may suspend or terminate your account, cancel your subscription (which stops all future billing), and revoke your access to paid content. We may also apply the technical measures necessary to stop a continuing breach. Where an account is terminated for breach, fees already paid for the remaining subscription period are not refunded. This section does not limit your right to cancel voluntarily at any time or the refund rights described on the [refund policy](/refund-policy/) page: those apply when you have not breached these terms."
     }
   ]
 }
