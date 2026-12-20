@@ -13,6 +13,7 @@
 // change-alert signups are stored in the site's own D1 database (binding DB).
 
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
+import { TRIAL_TASK_EVENT } from "./trial-task.mjs";
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
 
@@ -608,8 +609,10 @@ async function handleWebhook(request, env) {
 // "evt_" + 16 lowercase hex. purchase / refund / checkout_started /
 // checkout_completed are payment events only the Worker's own payment code
 // writes (with "evs_" ids), so the browser route refuses them: a page can
-// send anything, and a payment the page reported is no payment.
-const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+// send anything, and a payment the page reported is no payment. trial_task
+// is server-only too (backend/trial-task.mjs): a browser cannot settle a job,
+// so the browser route refuses it.
+const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed", TRIAL_TASK_EVENT]);
 const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 
 // Real proof for the pricing page (owner, 2026-12): how many clause searches
