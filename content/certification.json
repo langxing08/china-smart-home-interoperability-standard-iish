@@ -24,7 +24,7 @@
     },
     {
       "id": "who-certifies",
-      "anchors": ["who-runs-it"],
+      "anchors": ["who-runs-it", "timeline"],
       "title": "Who certifies: the official route, and what this site is not",
       "body": "Who certifies IISH products is a question with a two-part answer. The scheme part: certification rules accompany mandatory national standards and are issued after the texts, within the SAMR and SAC system — for this series they have not been published, so no designated lab list, scheme or certificate scope can be quoted yet, and anyone quoting one today is ahead of the record. Publication announcements and the certification rules that follow appear through the SAMR and SAC official channels; those are the sources of record, and the officially published text prevails over any draft reading, including every interpretation on this site. The site part: this site is not a certification body, it runs no tests, and it does not resell standard texts — what it hands you is the English-language working layer, starting with the [clause library](/clauses/) and the [dated timeline](/timeline/) of the family's milestones.",
       "items": [

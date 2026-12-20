@@ -66,10 +66,11 @@
     {
       "id": "device-identity-authentication",
       "anchors": [
-        "security-requirements"
+        "security-requirements",
+        "test-methods"
       ],
       "title": "Device identity and authentication requirements, clause by clause",
-      "body": "This part 5 security specifications interpretation walks the access band clause by clause — the smart home interconnection security requirements in english, each tied to the clause row you can pull from the library. The identity story has four layers, and the draft gives each one a requirement plus a matching test method in the table below.",
+      "body": "This part 5 security specifications interpretation walks the access band clause by clause — the smart home interconnection security requirements in english, each tied to the clause row you can pull from the library. The identity story runs in layers, and the draft gives each layer a requirement plus a matching test method in the table below.",
       "items": [
         {
           "title": "Mutual authentication at joining",
@@ -210,6 +211,7 @@
     },
     {
       "id": "certification-documents",
+      "anchors": ["draft-status"],
       "title": "What this means for your certification documents",
       "body": "The requirement bands above translate directly into the file you will one day hand an assessment body. Nothing here is a conformance claim — the published part has not landed — but the document shape is knowable now, and the [certification guide](/certification/) explains how the duty will attach.",
       "steps": [
@@ -249,7 +251,7 @@
     },
     {
       "question": "What transport encryption does Part 5 require?",
-      "answer": "The archived draft requires transport protection of AES-128 CCM or stronger, the same cipher family the LAN access part uses for local sessions. The published text will state the final floor."
+      "answer": "Read it in the access band: the transport-protection clause row in the [clause library](/clauses/) carries the current draft wording with its reference-only status and last-checked date, and the published text will state the final floor."
     },
     {
       "question": "What is micro-isolation in this standard?",
