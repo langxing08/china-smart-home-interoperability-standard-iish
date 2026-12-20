@@ -158,9 +158,11 @@ function rowCells(row: unknown): string[] {
 export default function HomePage({ content, config }: NativeRouteProps) {
   const records = clauseLibrary.records as unknown as ClauseRecord[];
   const ctas = content.ctas ?? [];
-  // The hero title is prose, not a control — but the finding it sits over is the
-  // clause finder, so a click on it scrolls the tool into view. No pointer or
-  // underline cue: the title never reads as clickable (see globals.css).
+  // The hero title is prose, not a control — but visitors do click a big
+  // headline, so the click answers visibly: it brings the clause finder to
+  // view and focuses its query input (caret + focus ring), so the click is
+  // never a dead one. No pointer or underline cue: the title never reads as
+  // clickable (see globals.css).
   useEffect(() => {
     const title = document.querySelector(".ss-hero-head h1");
     const tool = document.getElementById("clause-finder");
@@ -168,6 +170,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     const onTitleClick = () => {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       tool.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      const input = tool.querySelector<HTMLInputElement>("input[data-tool-input='query'], input, textarea");
+      if (input) input.focus({ preventScroll: true });
     };
     title.addEventListener("click", onTitleClick);
     return () => title.removeEventListener("click", onTitleClick);
