@@ -466,7 +466,14 @@ async function handlePayCheckout(request, env) {
     if (isNav) return redirect("/pricing/?payment=not_connected");
     return json({ error: "payments_not_ready" }, 503);
   }
-  const origin = env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
+  // The return origin: on the preview the configured NEXT_PUBLIC_SITE_URL is a
+  // placeholder domain, so the buyer must come back to the request's own
+  // (verified preview) origin. Production keeps the configured site origin,
+  // falling back to the request's.
+  const requestOrigin = new URL(request.url).origin;
+  const origin = env.SHIPSITE_ENVIRONMENT === "preview"
+    ? requestOrigin
+    : (env.NEXT_PUBLIC_SITE_URL || requestOrigin);
   const ref = {};
   for (const key of ["sfr", "offer", "variant", "moment"]) {
     const value = String(body[key] ?? "").trim().slice(0, 64);
@@ -477,6 +484,7 @@ async function handlePayCheckout(request, env) {
       productId,
       currency: "USD",
       successUrl: `${origin}/api/pay/return`,
+      cancelUrl: `${origin}/pricing/?payment=cancelled`,
       metadata: {
         shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
         shipsite_tier_id: tier,
