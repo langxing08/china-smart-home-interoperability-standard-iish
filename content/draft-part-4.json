@@ -22,12 +22,8 @@
       "id": "part-4-at-a-glance",
       "title": "Part 4 at a glance",
       "anchors": ["what-it-defines", "structure-table"],
-      "body": "The Part 4 thing model is the machine-readable description of what a device can do — its properties, methods and events — written in a fixed shape so that any compliant app can operate any compliant device without the vendor's cloud. The smart home thing model draft circulates for consultation; nothing on this page comes from an officially published text. Six chapter groups make up the draft, and the map below states what each governs and where a device team meets it first.",
+      "body": "The smart home thing model draft circulates for consultation; nothing on this page comes from an officially published text. Six chapter groups make up the draft, and the map below states what each governs and where a device team meets it first.",
       "items": [
-        {
-          "title": "One identifier scheme",
-          "body": "A clause identifier joins version, vendor, major category, subcategory and a custom segment, so two vendors' lights never collide and an app can route a command by the identifier alone."
-        },
         {
           "title": "Ten product categories",
           "body": "The function-set appendices group entries by category — lighting, appliances, security, environment sensing, health services and more — so you read only the clauses your product class touches."
