@@ -30,7 +30,7 @@
         },
         {
           "title": "Who it applies to",
-          "body": "Every node that joins an interconnected home network — a configuration unit, an executing unit, a bridge, a proxy. The clause library tags each Part 5 row with the role it governs."
+          "body": "Every node that joins an interconnected home network — a configuration unit, an executing unit, a bridge, a proxy."
         },
         {
           "title": "The security model in one line",
