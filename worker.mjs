@@ -110,10 +110,71 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// The canonical host is the one NEXT_PUBLIC_SITE_URL names; its www twin (or
+// bare twin, when the canonical host itself carries www) is the only alias.
+// A visitor landing on the twin for a static public page is sent to the
+// canonical host once, permanently, so links, canonical tags and the sitemap
+// all point at one host. The guard refuses anything uncertain or conflicting
+// rather than guessing: non-production environments (the preview never
+// redirects), non-https or port-carrying URLs, a canonical host that is not a
+// plain https apex-or-www hostname (workers.dev, pages.dev, localhost, a bare
+// internal name), and any path or query that is not a plain static page —
+// every /api route, sign-in and OAuth callback, billing, checkout, payment,
+// webhook and admin path, and any query carrying code, token, state or
+// session_id, so an in-flight OAuth or payment round-trip is never bounced.
+// Must stay behavior-identical to the starter's publicHostRedirect.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// A hashed stylesheet that a deploy rotated away can still be requested by a
+// page cached on a visitor's device (or an edge cache that outlived the
+// deploy). The assets layer answers the miss with a 404, and the page renders
+// unstyled. Stylesheet responses on the public hashed paths are therefore
+// kept in the edge Cache API for 30 days, and only on a production 404 for
+// such a path is the exact cached response restored — same URL, so the same
+// bytes the deploy actually served. Writes never block delivery: they run in
+// ctx.waitUntil, and any cache error is swallowed — Cache availability never
+// blocks asset delivery. Must stay behavior-identical to the starter's
+// retainedStyle.
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 import { handleApi } from "./backend/api.mjs";
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
@@ -141,7 +202,22 @@ export default {
     if (!env.ASSETS?.fetch) {
       return new Response("This page is served from the site's static assets, which are not mounted in this environment.", { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }
-    const response = await env.ASSETS.fetch(request);
+    const hostRedirect = publicHostRedirect(request, env);
+    if (hostRedirect) {
+      // One permanent hop twin -> canonical host for a static public page,
+      // never for /api, sign-in, billing or checkout (publicHostRedirect
+      // refuses them) and never in the preview.
+      return new Response(null, { status: 301, headers: {
+        Location: hostRedirect,
+        "Cache-Control": "public, max-age=3600",
+        "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+        "X-Content-Type-Options": "nosniff",
+      } });
+    }
+    let response = await env.ASSETS.fetch(request);
+    // Restores a cached hashed stylesheet on a production 404 (awaited, so a
+    // restore and not the miss is what the headers below are applied to).
+    response = await retainedStyle(request, response, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
