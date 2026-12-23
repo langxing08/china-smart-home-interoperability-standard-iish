@@ -204,7 +204,7 @@
     {
       "id": "draft-caveat",
       "title": "Status caveat: five drafts, placeholder numbers",
-      "body": "All five IISH parts — LAN access, test methods, public instruction set, thing model, security specifications — remain consultation drafts carried under placeholder numbers GB XXXXX–xxx, number not yet assigned. Nothing here is a compliance gate before publication: no conformance claim rests on a draft, and this page compares scope and structure, not certified behaviour. The [china smart home interoperability certification](/certification/) guide explains how that certification step is expected to run once the parts publish."
+      "body": "All five IISH parts — LAN access, test methods, public instruction set, thing model, security specifications — remain consultation drafts carried under placeholder numbers GB XXXXX–xxx, number not yet assigned. Nothing here is a compliance gate before publication: no conformance claim rests on a draft, and this page compares scope and structure, not certified behaviour. The [china smart home interoperability certification](/certification/) guide explains how that certification step is expected to run once the parts publish. The older published national series in this space — recommended, so with none of the market-access force discussed here — is GB/T 38052; the [GB/T 38052 guide](/standards/gb-t-38052/) reads each of its parts in English and maps it onto the drafts compared on this page."
     },
     {
       "id": "closing",
