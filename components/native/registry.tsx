@@ -34,6 +34,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": SharedContentPage,
   "/standards/": SharedContentPage,
   "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/": SharedContentPage,
+  "/standards/interconnection-and-intercommunication-of-smart-home-part-2-test-methods/": SharedContentPage,
   "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/": SharedContentPage,
   "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/": SharedContentPage,
   "/standards/gb-t-38052/": SharedContentPage,

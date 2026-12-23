@@ -1,0 +1,91 @@
+{
+  "title": "Smart Home Interconnection Part 2: Test Methods Draft, Case by Case in English | IISH",
+  "description": "An English walkthrough of the Part 2 draft's 80+ interconnection test cases — setup, discovery, sessions and how each maps to Part 1 — beyond the PDF sellers.",
+  "h1": "Smart Home Interconnection Part 2: Interconnection Test Methods, Explained Case by Case",
+  "heroText": "Search \"smart home interconnection test methods part 2\" in English and you get two things: full-text PDF sellers and the Chinese official draft. Neither gives you a clause-by-clause English reading of what the test cases actually ask your device to do. This page walks the Part 2 draft case by case — setup, discovery, binding, sharing, sessions and heartbeat — and shows how each case maps back to a Part 1 requirement you can look up in the clause library. It covers 80+ test cases from the draft. Based on draft texts; the officially published text prevails.",
+  "ctas": [
+    {
+      "label": "Search the Part 2 test cases",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "Browse the standard series",
+      "href": "/standards/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-part-2-governs",
+      "title": "What Part 2 governs",
+      "body": "Part 2 is the test-methods volume of the interconnection series (the mandatory designation carries the placeholder GB XXXXX–2 until its number is assigned). Part 1 says what a device must do to join a home LAN — discover, pair, share permissions, hold sessions. Part 2 says how you prove it: the test cases, their preconditions, their steps and their expected results. It is the document a test lab executes and the document you should pre-run before paying for a lab visit. Because Part 1's requirement clauses are the text teams already design against while Part 2's methods are still in drafting, the pair is asymmetric: your design targets Part 1's requirement clauses, and your verification targets draft methods that can still move. That asymmetry is why every Part 2 entry in the clause library carries a link to its draft basis and a confirm date, not just a paraphrase. For the requirement side itself, the [Part 1 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/) covers the LAN access requirements in English."
+    },
+    {
+      "id": "test-setup",
+      "title": "Test environment and setup: what the draft requires before any case runs",
+      "body": "The draft's setup requirements come before any individual case, and they decide whether your later results count. In plain terms, the environment has four fixed pieces."
+    },
+    {
+      "id": "setup-items",
+      "title": "The four fixed pieces of the test environment",
+      "body": "",
+      "items": [
+        {
+          "title": "The LAN itself",
+          "body": "A local network meeting the access conditions Part 1 assumes — the cases run against the LAN, not against a vendor cloud path, because local interconnection is exactly what Part 2 is testing."
+        },
+        {
+          "title": "The device under test",
+          "body": "Your device at a firmware version you can name, because every case result is only meaningful against a recorded build. The setup clauses expect you to establish the device's initial state before the first case, not carry one case's leftovers into the next."
+        },
+        {
+          "title": "The other end",
+          "body": "A control app or gateway acting as the counterpart that discovers, binds to and controls the device — the cases are written as interactions between two ends, not as single-device checks."
+        },
+        {
+          "title": "The precondition of each case",
+          "body": "Each case defines its own starting state (bound, unbound, shared, disconnected). Reading the precondition before the steps is the single biggest time-saver when you pre-run cases, because most self-test failures are precondition failures — the case was run from the wrong starting state."
+        }
+      ]
+    },
+    {
+      "id": "discovery-binding-association",
+      "title": "Discovery, binding and association cases, in English",
+      "body": "The draft's first family of cases covers how a device becomes visible and becomes owned. The discovery cases exercise whether the device advertises itself on the LAN in the form Part 1 specifies, and whether a scanning app or gateway finds it and reads its identity. The binding cases walk the pairing flow end to end: initiating binding from the controlling end, the device accepting or refusing, and the state both ends land in afterwards. The association cases cover the relationship between device and network node — including association through a gateway when the device does not connect directly, which matters if your line includes a hub. Across the family, the expected results are stated as observable behaviour: what appears, what responds, and what state is reported after the step. When you pre-run these, record the outcome at each step boundary rather than only at the end — a case can fail in the middle and still leave the device looking normal on its own interface."
+    },
+    {
+      "id": "sharing-sessions-heartbeat",
+      "title": "Sharing, session and heartbeat cases, in English",
+      "body": "The second family covers the relationships that outlive the first pairing. The sharing cases exercise permission sharing: a primary user grants another user access to the device, and the cases check what the shared user can then do locally, and what happens to that access when it is changed or revoked. The session cases exercise how a connection is established, maintained and ended — including behaviour when a session is renewed and when it expires. The heartbeat cases exercise keep-alive: the device and the controlling end exchange liveness signals, and the cases check what each side does when the signals stop — how a dropped device is detected and how reconnection proceeds once the link returns. This family is where most real products leak behaviour differences, because sharing, timeout and reconnect logic is exactly the code each vendor writes differently. Pre-running these cases against two accounts and one deliberately broken connection finds most of it before a lab does."
+    },
+    {
+      "id": "mapping-to-part-1",
+      "title": "How Part 2 cases map to Part 1 requirements",
+      "body": "Every Part 2 test case verifies a requirement stated in Part 1's LAN access provisions, and working the map in that direction is how you turn a draft test into a design input. A worked example, input to checked output: start from a Part 1 requirement you care about — say, that after permission is shared, the shared user can control the device locally. Search that requirement in the [clause library](/clauses/). You get the Part 1 clause entry with its English summary, plus the Part 2 test case or cases mapped to it. Open the mapped case and you get its English summary — the precondition (primary user has shared access), the steps (a second account joins the LAN and issues a control command), and the expected result (the command succeeds). The entry carries its Free/Paid marking and a link to the draft basis it was checked against, so you can audit the summary rather than trust it. Worked backwards this way, the 80+ cases become a checklist over Part 1's requirements instead of a document you buy and never search."
+    },
+    {
+      "id": "status",
+      "title": "Status: a draft, with the mandatory standard number pending",
+      "body": "What is confirmed: Part 2 exists as a draft in the mandatory smart home interconnection series, and its full text is available free of charge in Chinese through the official channel. What is not confirmed: the mandatory standard number and the publication date — the number has not been published, so this site refers to the mandatory designation by its placeholder GB XXXXX rather than guessing. What follows for your planning: you can read the draft's methods today and design against Part 1's requirement clauses, but a case's wording can still change between draft and publication. Every Part 2 entry on this site records the draft basis it was checked against with its confirm date, so when the published text lands, the difference is checkable line by line rather than re-read from scratch."
+    },
+    {
+      "id": "search-part-2-clauses",
+      "title": "Search Part 2's test cases in English yourself",
+      "body": "This page summarised the case families; the clause library lets you look up any individual one. Each of Part 2's 80+ test cases has its own entry with an English summary, a Free/Paid marking, and a link to its draft basis. Search by case topic (discovery, sharing, heartbeat), by the Part 1 requirement it verifies, or by the product category you are shipping. If your product's compliance picture extends past LAN access, the [series index](/standards/) lists every part's guide — including [Part 4's thing model](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/), which decides what your device must say about itself, and [Part 5's security specifications](/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/), which carry their own matching test methods."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When will Part 2's mandatory standard number and publication date be confirmed?",
+      "answer": "Neither is published yet — the site uses the GB XXXXX placeholder until the mandatory designation is official. When publication is announced, the clause library's draft-basis links and confirm dates make it possible to diff the published text against the draft entry by entry rather than re-read it."
+    },
+    {
+      "question": "Are the Part 2 entries free to read here?",
+      "answer": "Each entry shows its Free/Paid marking. Draft-part interpretations sit in the paid layer, but the free layer's published-standard entries let you audit the summary quality first — and every entry links to the official Chinese draft basis, which is free to read, so any paid summary can be checked against the source text."
+    },
+    {
+      "question": "Does Part 2 also contain the security test cases?",
+      "answer": "Part 2's cases test the interconnection behaviour Part 1 requires — discovery, binding, sharing, sessions, heartbeat. Part 5's security requirements carry their own matching test methods, so security testing is read from Part 5 rather than from Part 2."
+    }
+  ]
+}

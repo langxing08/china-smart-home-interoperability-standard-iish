@@ -569,6 +569,17 @@
       "navLabel": "GB/T 38052 guide",
       "lastModified": "2026-12-23",
       "canonical": "/standards/gb-t-38052/"
+    },
+    {
+      "path": "/standards/interconnection-and-intercommunication-of-smart-home-part-2-test-methods/",
+      "contentKey": "standards-interconnection-and-intercommunication-of-smart-home-part-2-",
+      "role": "guide",
+      "title": "Smart Home Interconnection Part 2: Test Methods Draft, Case by Case in English",
+      "description": "An English walkthrough of the Part 2 draft's 80+ interconnection test cases — setup, discovery, sessions and how each maps to Part 1 — beyond the PDF sellers.",
+      "index": true,
+      "navLabel": "Part 2 Test Methods",
+      "lastModified": "2026-12-23",
+      "canonical": "/standards/interconnection-and-intercommunication-of-smart-home-part-2-test-methods/"
     }
   ],
   "nav": [
@@ -592,6 +603,10 @@
         {
           "label": "GB/T 38052 guide",
           "href": "/standards/gb-t-38052/"
+        },
+        {
+          "label": "Part 2 Test Methods",
+          "href": "/standards/interconnection-and-intercommunication-of-smart-home-part-2-test-methods/"
         },
         {
           "label": "Certification",
@@ -2316,6 +2331,10 @@
         {
           "label": "Draft Part 5",
           "href": "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/"
+        },
+        {
+          "label": "Part 2 Test Methods",
+          "href": "/standards/interconnection-and-intercommunication-of-smart-home-part-2-test-methods/"
         },
         {
           "label": "Unified series",

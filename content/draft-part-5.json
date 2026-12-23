@@ -236,7 +236,7 @@
     {
       "id": "part-4-boundary",
       "title": "Part 5 and Part 4: which one to read",
-      "body": "One boundary keeps the two volumes straight: Part 4 defines the thing model — the properties, events and actions a device exposes. Part 5 says what must be secured when those are read, triggered or configured. Design against Part 4 for the data model, and against Part 5 for the protections around it. The [Part 4 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/) covers the thing model chapter by chapter; this page does not repeat it, and the Part 4 guide does not repeat the security bands above."
+      "body": "One boundary keeps the two volumes straight: Part 4 defines the thing model — the properties, events and actions a device exposes. Part 5 says what must be secured when those are read, triggered or configured. Design against Part 4 for the data model, and against Part 5 for the protections around it. The [Part 4 guide](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/) covers the thing model chapter by chapter; this page does not repeat it, and the Part 4 guide does not repeat the security bands above. Part 2's draft pairs each Part 5 requirement band with a test method; the [Part 2 test methods guide](/standards/interconnection-and-intercommunication-of-smart-home-part-2-test-methods/) walks those methods case by case."
     }
   ],
   "faqTitle": "Draft Part 5 security FAQ",
