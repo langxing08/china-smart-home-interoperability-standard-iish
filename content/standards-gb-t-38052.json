@@ -2,6 +2,7 @@
   "title": "GB/T 38052 in English: The Older Smart Home Interop Standard",
   "description": "Plain-English guide to the GB/T 38052 series and GB/T 30995.1-2014, part by part, with each part mapped to the new mandatory draft requirements (GB XXXXX–xxx, numbers not yet assigned).",
   "h1": "GB/T 38052 Explained in English, Part by Part, Mapped to the New Drafts",
+  "lastUpdated": "2026-12-23",
   "heroText": "GB/T 38052 is the recommended national-standard series for smart home device interconnection in China. This guide walks through what the series covers, what each of its five parts asks of a device, and how each part maps to the new mandatory draft series. Hint: once you know which part matters to your product, look up its draft counterpart's English clause summaries in the clause library by clause number, keyword or product category.",
   "ctas": [
     {
@@ -86,7 +87,7 @@
     {
       "id": "search-the-drafts",
       "title": "Now search the new drafts in English",
-      "body": "With the old series and its mapping in mind, the practical next step is checking the draft clauses your product will actually be measured against. The clause library on the homepage holds the five draft parts' English clause summaries and draft rationale, searchable by clause number, keyword or product category — so the GB/T 38052 part you just read about turns into the exact draft clauses to design against. Look up your category's thing-model rows and instruction-set verbs first; they carry most of the design input. Based on draft texts; the officially published text prevails."
+      "body": "With the old series and its mapping in mind, the practical next step is checking the draft clauses your product will actually be measured against. The clause library on the homepage holds the five draft parts' English clause summaries and draft rationale, searchable by clause number, keyword or product category — so the GB/T 38052 part you just read about turns into the exact draft clauses to design against. Look up your category's thing-model rows and instruction-set verbs first; they carry most of the design input. Start with the draft part your 38052 part maps to in the table above, then narrow by clause number or keyword."
     }
   ],
   "faq": [
