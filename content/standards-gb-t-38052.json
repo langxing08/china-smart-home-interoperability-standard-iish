@@ -1,0 +1,102 @@
+{
+  "title": "GB/T 38052 in English: The Older Smart Home Interop Standard",
+  "description": "Plain-English guide to the GB/T 38052 series and GB/T 30995.1-2014, part by part, with each part mapped to the new mandatory draft requirements (GB XXXXX–xxx, numbers not yet assigned).",
+  "h1": "GB/T 38052 Explained in English, Part by Part, Mapped to the New Drafts",
+  "heroText": "GB/T 38052 is the recommended national-standard series for smart home device interconnection in China. This guide walks through what the series covers, what each of its five parts asks of a device, and how each part maps to the new mandatory draft series. Hint: once you know which part matters to your product, look up its draft counterpart's English clause summaries in the clause library by clause number, keyword or product category.",
+  "ctas": [
+    {
+      "label": "Search the draft clauses",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "Read the mandatory drafts guide",
+      "href": "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-get",
+      "title": "What this page gives you that the search results don't",
+      "body": "Searching GB/T 38052 in English lands you on a row of PDF seller pages: each hides the document behind a per-copy purchase and shows you nothing you can read before paying. This page is the walk-through those results don't offer — what the series covers, what each of its five parts asks of a device, and how each part maps to the new mandatory draft series that now defines what your device will be measured against. Everything here is written from our own reading of the official Chinese texts, and the standard's status is kept honest throughout: GB/T 38052 is a recommended standard, not a mandatory one, and we spell out exactly what that difference means below. For the other Chinese smart home standards this site tracks, start from the [standards library](/standards/)."
+    },
+    {
+      "id": "what-it-covers",
+      "title": "What GB/T 38052 covers",
+      "body": "The GB/T 38052 series sets recommended interoperability requirements for interconnected smart home devices: how a device joins a home network, how it describes what it can do, how it answers shared commands, and how conformance to all of that is checked. The scope is device-to-device and device-to-platform interconnection in the home — not a certification scheme and not a radio rule. The \"recommended\" part is visible in the document number itself, and we unpack that in the status section. The reason export teams searching the series in English find only paywalled PDF sellers is simple: the official text is published in Chinese, commercial English translations are sold one document at a time and blind, and the part-by-part English reading was the missing piece. This guide fills it."
+    },
+    {
+      "id": "five-parts",
+      "title": "The five parts of the 2019 series",
+      "body": "The family that matters to export teams is the 2019 series, which begins with GB/T 38052.1-2019 and runs through five parts. Here is each part of the GB/T 38052 series with what it asks of a device, one paragraph each. The labels below are our plain-English names for the parts' roles; the official Chinese titles govern.",
+      "items": [
+        {
+          "title": "Part 1 — general requirements",
+          "body": "GB/T 38052.1-2019 carries the baseline: the overall requirements an interconnected smart home device is expected to satisfy — its role in the home network, how it connects, and the general behaviour that lets devices from different makers coexist in one home. Treat it as the part that defines what \"interoperable\" means for everything that follows."
+        },
+        {
+          "title": "Part 2 — test methods",
+          "body": "The second part tells you how conformance to the series is checked: the methods a test is run against. When your team needs to know what to verify before a customer or a lab asks, this is the part that turns the other parts' requirements into measurable checks."
+        },
+        {
+          "title": "Part 3 — shared commands",
+          "body": "This part addresses how devices express and answer control: the command-level requirements that let one app or platform operate devices from different vendors the same way. If you remember one part for a product that must respond to a common set of verbs, remember this one."
+        },
+        {
+          "title": "Part 4 — the device data model",
+          "body": "The fourth part covers how a device describes itself in data: the model a platform reads to learn what the device can do — its properties and the formats they take. It is the piece that lets software understand your product without your documentation."
+        },
+        {
+          "title": "Part 5 — security requirements",
+          "body": "The fifth part sets the security expectations an interconnected device must meet as part of the series — access, credentials and the protection of data moving through the home system. It is the part a security review of your product should read first."
+        }
+      ]
+    },
+    {
+      "id": "terminology",
+      "title": "GB/T 30995.1-2014 in brief",
+      "body": "GB/T 38052 does not stand alone: the series builds on GB/T 30995.1-2014, the older standard that fixes the shared vocabulary — the terms and their definitions — that the 2019 parts use and assume you share. You rarely need to read it clause by clause; you need it for context. When a 38052 clause leans on a defined term and you want to know exactly what that term commits you to, that is the moment to check it. Our English interpretations of the terms that matter to a compliance decision sit alongside the clause summaries, so you can follow the chain without buying or translating anything."
+    },
+    {
+      "id": "status",
+      "title": "Recommended, not mandatory — and why that changes your compliance work",
+      "body": "GB/T 38052 is a recommended standard. In the Chinese national-standard system that is exactly what the T in GB/T marks — a voluntary standard rather than a market-access condition. (A common misreading treats the T as \"trial\" or \"temporary\"; it is neither.) A recommended standard tells you what good interop practice looks like, but not passing it does not by itself block a product from the market the way a mandatory standard's failure would. That is the key difference from the five mandatory national-standard drafts this site tracks, which are being written precisely to become the market-access conditions the 38052 series never was. We state only the status our records verify — no predicted effective dates — and the [mandatory drafts guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) tracks each draft part's progress as it is confirmed."
+    },
+    {
+      "id": "mapping",
+      "title": "How each part maps to the new mandatory drafts",
+      "body": "This is the part no competitor page does: reading the older recommended series into the new mandatory draft series, part by part. The mapping matters because a device already designed against GB/T 38052 has a head start — the table shows where each old part's work carries forward and where the drafts raise the bar. Based on draft texts; the officially published text prevails.",
+      "table": {
+        "caption": "Working mapping of the 2019 GB/T 38052 parts onto the five mandatory draft parts (GB XXXXX–xxx, numbers not yet assigned)",
+        "columns": ["GB/T 38052 part", "Carries forward to", "Where the drafts raise the bar"],
+        "rows": [
+          ["Part 1 — general requirements", "Draft Part 1 — LAN access requirements", "The general interconnection behaviour becomes concrete, testable LAN access requirements."],
+          ["Part 2 — test methods", "Draft Part 2 — LAN access test methods", "The drafts pair each requirement with its own test method; the drafts' conformance-test part is aligned with GB/T 38052.7-2023, the series' conformance-test document."],
+          ["Part 3 — shared commands", "Draft Part 3 — public instruction set", "Shared commands widen into a public instruction set with defined verbs any platform can call."],
+          ["Part 4 — the device data model", "Draft Part 4 — thing model", "The data model grows into a full thing model — properties, events and the formats a platform reads."],
+          ["Part 5 — security requirements", "Draft Part 5 — security specifications", "Security expectations expand into complete specifications for access, credentials and data protection."]
+        ]
+      }
+    },
+    {
+      "id": "official-text",
+      "title": "Where to read the official text",
+      "body": "The official Chinese text of the GB/T 38052 series is published through the official source, openstd.samr.gov.cn; that is the document of record, and nothing on this site replaces it. What this site publishes is its own written English interpretations — clause summaries, mappings and rationale — not the standard text itself, and we do not resell or reproduce the documents. Read our interpretations here freely in the browser, then verify any decision against the official text on the official site. That split keeps every claim on this page auditable: each interpretation points back to the clause it reads."
+    },
+    {
+      "id": "search-the-drafts",
+      "title": "Now search the new drafts in English",
+      "body": "With the old series and its mapping in mind, the practical next step is checking the draft clauses your product will actually be measured against. The clause library on the homepage holds the five draft parts' English clause summaries and draft rationale, searchable by clause number, keyword or product category — so the GB/T 38052 part you just read about turns into the exact draft clauses to design against. Look up your category's thing-model rows and instruction-set verbs first; they carry most of the design input. Based on draft texts; the officially published text prevails."
+    }
+  ],
+  "faq": [
+    {
+      "question": "I only ship Matter devices — do GB/T 38052 and the new drafts still touch my product?",
+      "answer": "Matter certification and the Chinese interconnection standards are different systems with different scopes, and a Matter-certified device is not automatically aligned with the new mandatory drafts' (GB XXXXX–xxx) access, thing model, instruction set or security requirements. The [Matter comparison](/vs-matter/) walks through where the two routes agree and where they diverge, so you can judge the overlap for your specific product."
+    },
+    {
+      "question": "Where can I see the current status of every standard mentioned here?",
+      "answer": "The [standards library](/standards/) is the index of what this site tracks — the published standards, the five mandatory drafts and their progress — with status stated only as far as our records verify it. When a draft part's text or date changes officially, the library and the clause summaries are updated to match, and we never forecast dates the officials have not confirmed."
+    }
+  ]
+}

@@ -558,6 +558,17 @@
       "navLabel": "Certification",
       "lastModified": "2026-12-10",
       "canonical": "/certification/"
+    },
+    {
+      "path": "/standards/gb-t-38052/",
+      "contentKey": "standards-gb-t-38052",
+      "role": "guide",
+      "title": "GB/T 38052 in English: The Older Smart Home Interop Standard",
+      "description": "Plain-English guide to the GB/T 38052 series and GB/T 30995.1-2014, part by part, with each part mapped to the new mandatory draft requirements (GB XXXXX–xxx, numbers not yet assigned).",
+      "index": true,
+      "navLabel": "GB/T 38052 guide",
+      "lastModified": "2026-12-23",
+      "canonical": "/standards/gb-t-38052/"
     }
   ],
   "nav": [
@@ -577,6 +588,10 @@
         {
           "label": "Standards",
           "href": "/standards/"
+        },
+        {
+          "label": "GB/T 38052 guide",
+          "href": "/standards/gb-t-38052/"
         },
         {
           "label": "Certification",
@@ -2281,6 +2296,10 @@
         {
           "label": "Standards hub",
           "href": "/standards/"
+        },
+        {
+          "label": "GB/T 38052 guide",
+          "href": "/standards/gb-t-38052/"
         },
         {
           "label": "Mandatory drafts",
