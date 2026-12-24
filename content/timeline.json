@@ -22,6 +22,51 @@
       "body": "All five mandatory parts — LAN access, LAN access test methods, the public instruction set, the thing model, and the security specifications — are consultation drafts carried under placeholder numbers GB XXXXX–xxx, number not yet assigned. Each row below is one dated event, marked confirmed when a published source backs the date and unconfirmed when it comes from a draft working version or is still open."
     },
     {
+      "id": "policy-push",
+      "title": "China's smart home policy push, in English: the timeline behind the drafts",
+      "body": "The draft series did not appear on its own: it is the technical half of a wider China smart home policy push that moved through official channels across 2026. This section tracks that policy side in English, in the same confirmed and unconfirmed terms as the rest of this timeline, so an exporter can read the consumption measures and the interoperability drafts as one sequence instead of two separate news streams.",
+      "steps": [
+        {
+          "title": "2026-03 · The interoperability standard enters the national plan",
+          "body": "China's national standardisation plan for 2026 names the smart home interconnection and interoperability standard among the projects to be developed. That listing is what put the five mandatory parts on an official track at all: a project carried in the plan is one a drafting group is resourced to complete, which is why consultation drafts now exist to read. Status: confirmed by the published plan; the parts themselves stay placeholders, GB XXXXX–xxx."
+        },
+        {
+          "title": "2026-09 · Seven measures to grow smart home consumption",
+          "body": "The China smart home seven measures arrived as the consumption half of the 2026 smart home consumption policy: a package aimed at getting more households to buy connected devices and use them together. For the standards work it matters in one specific way — a demand-side push fills homes with mixed-vendor devices, and the interoperability drafts are the supply-side answer to exactly that mix. Status: confirmed as a published policy announcement; it sets no technical requirement on any product and no date for any draft part."
+        },
+        {
+          "title": "What the five mandatory draft parts ask of device makers",
+          "body": "Neither policy event changes what a product must do; that still lives entirely in the five drafts, all still under placeholder GB numbers, number not yet assigned:"
+        }
+      ],
+      "items": [
+        {
+          "title": "LAN access (GB XXXXX–xxx)",
+          "body": "How a device joins the home network directly — discovery, connection and the general requirements a maker builds into the product's network stack. The [LAN access part guide](/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/) reads it clause by clause."
+        },
+        {
+          "title": "LAN access test methods (GB XXXXX–xxx)",
+          "body": "The conformance text that pairs with the LAN access requirements: how a test proves a device meets them, which is what a certification lab will one day run."
+        },
+        {
+          "title": "Public instruction set (GB XXXXX–xxx)",
+          "body": "The common command set every device exposes so any compliant control point can operate it across vendors — the part the ten device categories in the working revision below hang off."
+        },
+        {
+          "title": "Thing model (GB XXXXX–xxx)",
+          "body": "The data model describing each device's functions and properties, so one vendor's app or gateway can describe another vendor's device. The [thing model part guide](/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/) covers it."
+        },
+        {
+          "title": "Security specifications (GB XXXXX–xxx)",
+          "body": "Mutual authentication, sensitive-data handling and lifecycle rules for devices on the network. The [security specifications part guide](/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/) walks the requirements."
+        },
+        {
+          "title": "Where to read the draft text in English",
+          "body": "Every clause of the five draft parts carries an English interpretation in this site's [clause library](/clauses/) — [check a clause now](/clauses/) by number, category or keyword. For how the five parts fit together as one series, read the [draft-parts guide](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/)."
+        }
+      ]
+    },
+    {
       "id": "milestone-chain",
       "title": "From draft to mandatory: the milestone chain per part",
       "body": "The chain is the same for each of the five parts; only the dates differ, and no date has been announced for any of them yet. Wherever a part stands today, the next milestone is the one to watch.",
