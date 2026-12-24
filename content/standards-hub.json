@@ -91,7 +91,7 @@
         "rows": [
           [
             "1 · Draft and consultation",
-            "Comments go back to the drafting group; any part's text can still change",
+            "The five parts circulate as consultation drafts under placeholder numbers GB XXXXX–xxx; comments go back to the drafting group and any part's text can still change",
             "All five parts are here"
           ],
           [
@@ -101,35 +101,17 @@
           ],
           [
             "3 · Transition period, where one is set",
-            "Products already on the market may still be sold before conformance is enforced",
+            "A part may define a window in which products already on the market may still be sold before conformance is enforced; exporters read that window as their re-test and re-certification budget",
             "Not reached"
           ],
           [
             "4 · Effective",
-            "Conformance compulsory in China; certification rules attach to the published part",
+            "The placeholder falls away, the text is fixed, and conformance becomes compulsory for products sold in China; interoperability certification rules attach to the published part. Before this point, no conformance claim rests on the draft",
             "Not reached"
           ]
         ],
         "lastCheckedAt": "2026-12-16"
       },
-      "steps": [
-        {
-          "title": "1 · Draft and consultation",
-          "body": "The five parts circulate as consultation drafts under placeholder numbers GB XXXXX–xxx. Comments come back to the drafting group; the text can still change in any part."
-        },
-        {
-          "title": "2 · Publication",
-          "body": "The placeholder falls away, the text is fixed, and a mandatory national standard is mandatory from publication unless a different date is set."
-        },
-        {
-          "title": "3 · Transition period, where one is set",
-          "body": "A part may define a window in which products already on the market may still be sold before conformance is enforced. Exporters read that window as their re-test and re-certification budget."
-        },
-        {
-          "title": "4 · Effective",
-          "body": "Conformance becomes compulsory for products sold in China, and interoperability certification rules attach to the published part. Before this point, no conformance claim rests on the draft."
-        }
-      ],
       "aside": {
         "title": "Where the chain stands today",
         "points": [
@@ -230,7 +212,47 @@
     {
       "id": "related-series",
       "title": "Related recommended series: OneConnect",
-      "body": "Alongside the mandatory series, industry groups maintain a recommended (voluntary) family known by the shorthand OneConnect — the unified smart home interconnection series. It covers similar ground in five parts plus an interconnection certificate, and vendors already ship devices built to it. Recommended is the key word: it carries no market-access force in China, and it is unrelated to the mandatory national standard drafts above. Useful as engineering context and as evidence of how the industry reads the same problems — not a substitute for the mandatory parts. The [unified series guide](/standards/unified-smart-home-interconnection-series-standards-oneconnect/) maps it part by part. Separate from both is the national-level recommended series, the 2019 GB/T 38052 family: the [GB/T 38052 guide](/standards/gb-t-38052/) reads it part by part in English and maps each part onto the mandatory drafts."
+      "body": "Alongside the mandatory series, industry groups maintain a recommended (voluntary) family known by the shorthand OneConnect — the unified smart home interconnection series — and a separate national-level recommended family, the 2019 GB/T 38052 series. Recommended is the key word for both: neither carries market-access force in China, and neither substitutes for the mandatory drafts above.",
+      "table": {
+        "caption": "The mandatory drafts beside the two recommended families",
+        "columns": [
+          "Series",
+          "Status",
+          "Market-access force in China",
+          "Read it here"
+        ],
+        "rows": [
+          [
+            "IISH mandatory drafts (GB XXXXX–xxx)",
+            "Five consultation draft parts, numbers not yet assigned",
+            "Will be compulsory once each part publishes and takes effect",
+            "[The five parts at a glance](#series-overview)"
+          ],
+          [
+            "OneConnect (unified smart home interconnection)",
+            "Industry-maintained recommended family: five parts plus an interconnection certificate; vendors already ship devices built to it",
+            "None — recommended is voluntary",
+            "[Unified series guide](/standards/unified-smart-home-interconnection-series-standards-oneconnect/)"
+          ],
+          [
+            "GB/T 38052 family (2019)",
+            "National-level recommended series",
+            "None — recommended is voluntary",
+            "[GB/T 38052 guide](/standards/gb-t-38052/)"
+          ]
+        ],
+        "lastCheckedAt": "2026-12-16"
+      },
+      "items": [
+        {
+          "title": "Engineering context, not obligation",
+          "body": "OneConnect is useful as engineering context and as evidence of how the industry reads the same interoperability problems — not a substitute for the mandatory parts."
+        },
+        {
+          "title": "Separate from both",
+          "body": "OneConnect is unrelated to the mandatory national standard drafts; the GB/T 38052 guide reads that older recommended series part by part in English and maps each part onto the mandatory drafts."
+        }
+      ]
     },
     {
       "id": "verify-status",
@@ -239,15 +261,15 @@
       "items": [
         {
           "title": "National standards announcements",
-          "body": "The national standards authority's announcement system lists every published mandatory national standard with its official GB number. A part is official only once it appears there."
+          "body": "The national standards authority's announcement system ([openstd.samr.gov.cn](https://openstd.samr.gov.cn)) lists every published mandatory national standard with its official GB number. A part is official only once it appears there."
         },
         {
           "title": "The drafting authority's notices",
-          "body": "Consultation notices and approval announcements for the series come from the ministry driving it; they carry the draft-stage dates this timeline tracks."
+          "body": "Consultation notices and approval announcements for the series come from the ministry driving it ([miit.gov.cn](https://www.miit.gov.cn)); they carry the draft-stage dates this timeline tracks."
         },
         {
           "title": "Technical committee news",
-          "body": "The technical committee working the series publishes drafting progress between formal announcements."
+          "body": "The technical committee working the series ([sac.gov.cn](https://www.sac.gov.cn)) publishes drafting progress between formal announcements."
         },
         {
           "title": "What you will not find yet",
@@ -291,7 +313,6 @@
     {
       "id": "clause-library-how-to",
       "title": "Clause-by-clause English interpretations: how to use the clause library",
-      "asideLead": true,
       "body": "The site's own reading tool is the [clause interpretation library](/clauses/). Type a clause number (IF-07 is the worked example), a product category such as lighting or gateway, or a keyword such as security or thing model, and it lists every matching interpretation in English with the part it comes from and its draft or published status.",
       "items": [
         {
