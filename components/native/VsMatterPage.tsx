@@ -1,5 +1,6 @@
 import { InlineText } from "@/components/InlineText";
 import { Section } from "@/components/Layout";
+import { leadParts } from "@/components/native/SectionLead";
 import { PageContent } from "@/lib/content";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { SiteConfig } from "@/lib/site-config";
@@ -48,7 +49,7 @@ export default function VsMatterPage({ content, config }: { content: PageContent
           ) : null}
         </Section>
         {tableSection ? (
-          <Section id={tableSection.id} title={tableSection.title} lead={tableSection.body} band>
+          <Section id={tableSection.id} title={tableSection.title} lead={leadParts(tableSection.body)} band>
             <div className="table-wrap">
               <table className="data-table">
                 <thead><tr>{headers.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
@@ -66,7 +67,7 @@ export default function VsMatterPage({ content, config }: { content: PageContent
           </Section>
         ) : null}
         {rest.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          <Section key={section.id} id={section.id} title={section.title} lead={leadParts(section.body)}>
             {section.table ? (
               <div className="table-wrap">
                 <table className="data-table">

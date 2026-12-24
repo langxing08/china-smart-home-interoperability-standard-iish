@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { Section } from "@/components/Layout";
+import { leadParts } from "@/components/native/SectionLead";
 import { InlineText } from "@/components/InlineText";
 import { UI_STRINGS } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
@@ -42,7 +43,7 @@ export default function SharedContentPage({ route, content, config }: NativeRout
   const clauseSearchBeforeFaq = (content as { clauseSearchBeforeFaq?: boolean })
     .clauseSearchBeforeFaq;
   const clauseSearchSection = clauseSearchEntry ? (
-    <Section id={clauseSearchEntry.id} title={clauseSearchEntry.title} lead={clauseSearchEntry.body}>
+    <Section id={clauseSearchEntry.id} title={clauseSearchEntry.title} lead={leadParts(clauseSearchEntry.body)}>
       <form className="tool__search" role="search" action="/clauses/" method="get">
         <div className="tool__field">
           <label htmlFor={`${clauseSearchEntry.id}-input`} className="visually-hidden" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
@@ -117,7 +118,7 @@ export default function SharedContentPage({ route, content, config }: NativeRout
           return (
           <Fragment key={section.id}>
           {(section.anchors ?? []).map((a) => <span key={a} id={a} className="anchor-target" aria-hidden="true" />)}
-          <Section id={section.id} title={section.title} lead={section.body} aside={index === 0 ? sidebar : asideLead ? undefined : sectionAside}>
+          <Section id={section.id} title={section.title} lead={leadParts(section.body)} aside={index === 0 ? sidebar : asideLead ? undefined : sectionAside}>
             {asideLead && sectionAside ? sectionAside : null}
             {table}
             {section.steps?.length ? (

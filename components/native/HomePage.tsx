@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { InlineText } from "@/components/InlineText";
 import { ClauseFinder, type ClauseRecord } from "./ClauseFinder";
 import { Cards, Closing, HeroTool, Section } from "@/components/Layout";
+import { leadParts } from "@/components/native/SectionLead";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { UI_STRINGS } from "@/lib/ui-strings";
 import clauseLibrary from "@/lib/datasets/clause-library.json";
@@ -15,7 +16,7 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
   switch (section.id) {
     case "answer":
       return (
-        <Section id={section.id} title={section.title} lead={section.body} aside={
+        <Section id={section.id} title={section.title} lead={leadParts(section.body)} aside={
           section.table ? (
             <figure className="figure">
               <figcaption>{section.table.caption}</figcaption>
@@ -57,7 +58,7 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
       );
     case "standards-map":
       return (
-        <Section id={section.id} title={section.title} lead={section.body} band>
+        <Section id={section.id} title={section.title} lead={leadParts(section.body)} band>
           {section.table ? (
             <div className="table-wrap">
               <table className="data-table">
@@ -75,7 +76,7 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
       );
     case "who-its-for":
       return (
-        <Section id={section.id} title={section.title} lead={section.body}>
+        <Section id={section.id} title={section.title} lead={leadParts(section.body)}>
           {section.table ? (
             <div className="table-wrap">
               <table className="data-table">
@@ -100,7 +101,7 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
       );
     case "sources":
       return (
-        <Section id={section.id} title={section.title} lead={section.body} band>
+        <Section id={section.id} title={section.title} lead={leadParts(section.body)} band>
           {section.items?.length ? (
             <div className="table-wrap">
               <table className="data-table">
@@ -120,7 +121,7 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
       );
     default:
       return (
-        <Section id={section.id} title={section.title} lead={section.body}>
+        <Section id={section.id} title={section.title} lead={leadParts(section.body)}>
           {section.table ? (
             <div className="table-wrap">
               <table className="data-table">

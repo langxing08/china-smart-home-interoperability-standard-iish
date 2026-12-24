@@ -1,5 +1,6 @@
 import { InlineText } from "@/components/InlineText";
 import { Section } from "@/components/Layout";
+import { leadParts } from "@/components/native/SectionLead";
 import { ClauseFinderParam } from "./ClauseFinderParam";
 import type { ClauseRecord } from "./ClauseFinder";
 import { PageContent } from "@/lib/content";
@@ -42,7 +43,7 @@ export default function ClausesPage({ content, config }: { content: PageContent;
           {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
         </Section>
         {content.sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          <Section key={section.id} id={section.id} title={section.title} lead={leadParts(section.body)}>
             {section.steps?.length ? (
               <ol className="ss-points">
                 {section.steps.map((step, i) => {

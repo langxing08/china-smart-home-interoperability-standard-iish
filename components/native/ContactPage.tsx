@@ -3,6 +3,7 @@ import { InlineText } from "@/components/InlineText";
 
 import { useState } from "react";
 import { Section } from "@/components/Layout";
+import { leadParts } from "@/components/native/SectionLead";
 import { PageContent } from "@/lib/content";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { SiteConfig } from "@/lib/site-config";
@@ -91,7 +92,7 @@ export default function ContactPage({ content, config }: { content: PageContent;
           {lastUpdated ? <p className="small">Last updated: <time dateTime={lastUpdated}>{lastUpdated}</time></p> : null}
         </Section>
         {first ? (
-          <Section id={first.id} title={first.title} lead={first.body}>
+          <Section id={first.id} title={first.title} lead={leadParts(first.body)}>
             <ul className="ss-points">
               {first.items?.map((item, i) => (
                 <li key={item.title ?? i}>
@@ -106,7 +107,7 @@ export default function ContactPage({ content, config }: { content: PageContent;
           </Section>
         ) : null}
         {rest.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          <Section key={section.id} id={section.id} title={section.title} lead={leadParts(section.body)}>
             {section.items?.length ? (
               <ul className="ss-points">
                 {section.items.map((item, i) => (
