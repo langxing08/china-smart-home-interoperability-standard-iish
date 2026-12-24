@@ -305,14 +305,14 @@ async function handleLogout(request) {
 // Product ids are created once by scripts/waffo-setup.mjs (each tagged with
 // this project's and the tier's id) and carried to the Worker as
 // WAFFO_PRODUCT_* vars in wrangler.toml.
-// Pricing (owner contract, pricing.md + owner decision 2026-12-14): tier ids
-	// follow the contract — pro $19/month (displayed as Basic), pro-annual
-	// $190/year, team $79/month 5 seats (displayed as Pro), team-annual
-	// $790/year. The four active SKUs carry metadata shipsite_tier_id pro /
-	// pro-annual / team / team-annual; WAFFO_PRODUCT_PRO / _TEAM point at the
-	// $19 / $79 products. migration 0016 renames the DB plans rows onto the
-	// contract ids (prices and entitlements unchanged); pre-rename plan ids
-	// still resolve in resolveTier().
+// Pricing (owner contract, pricing.md): tier ids follow the contract —
+	// pro $19/month (displayed as Pro), pro-annual $190/year, team $79/month
+	// 5 seats (displayed as Team), team-annual $790/year. The four active SKUs
+	// carry metadata shipsite_tier_id pro / pro-annual / team / team-annual;
+	// WAFFO_PRODUCT_PRO / _TEAM point at the $19 / $79 products. migration 0016
+	// renames the DB plans rows onto the contract ids and 0017 aligns their
+	// display names with the contract; pre-rename plan ids still resolve in
+	// resolveTier().
 const SUBSCRIPTION_TIERS = new Set(["pro", "pro-annual", "team", "team-annual"]);
 
 function paymentClient(env) {

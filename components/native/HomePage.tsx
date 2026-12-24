@@ -16,7 +16,21 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
     case "answer":
       return (
         <Section id={section.id} title={section.title} lead={section.body} aside={
-          section.image ? (
+          section.table ? (
+            <figure className="figure">
+              <figcaption>{section.table.caption}</figcaption>
+              <div className="ss-scroll">
+                <table className="data-table">
+                  <thead><tr>{section.table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                  <tbody>
+                    {section.table.rows.map((row, i) => (
+                      <tr key={i}>{rowCells(row).map((cell, j) => <td key={j}><InlineText text={cell} /></td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </figure>
+          ) : section.image ? (
             <figure className="figure">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={section.image.src} alt={section.image.alt} loading="lazy" />
@@ -27,19 +41,6 @@ function SectionBody({ section, records }: { section: NativeRouteProps["content"
             </figure>
           ) : undefined
         }>
-          {section.table ? (
-            <div className="table-wrap">
-              <table className="data-table">
-                {section.table.caption ? <caption className="table-caption">{section.table.caption}</caption> : null}
-                <thead><tr>{section.table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
-                <tbody>
-                  {section.table.rows.map((row, i) => (
-                    <tr key={i}>{rowCells(row).map((cell, j) => <td key={j}><InlineText text={cell} /></td>)}</tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : null}
           {section.items?.length ? (
             <ul className="ss-points">
               {section.items.map((item) => (
