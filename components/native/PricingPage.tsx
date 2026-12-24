@@ -1,5 +1,6 @@
 import { InlineText } from "@/components/InlineText";
 import { Section } from "@/components/Layout";
+import { leadParts } from "@/components/native/SectionLead";
 import { PageContent, type PlanBilling, type PlanTier } from "@/lib/content";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import PlanCards from "@/components/native/PlanCards";
@@ -26,7 +27,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
           {content.heroText ? <p className="lead"><InlineText text={content.heroText} /></p> : null}
         </Section>
         {plans ? (
-          <Section id={plans.id} title={plans.title} lead={plans.body}>
+          <Section id={plans.id} title={plans.title} lead={leadParts(plans.body)}>
             {plans.plans?.length ? (
               <PlanCards plans={plans.plans} billing={plans.billing} />
             ) : null}
@@ -36,7 +37,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
           </Section>
         ) : null}
         {comparison ? (
-          <Section id={comparison.id} title={comparison.title} lead={comparison.body}>
+          <Section id={comparison.id} title={comparison.title} lead={leadParts(comparison.body)}>
             <p className="small">
               {comparison.table?.caption}
               {lastChecked ? (
@@ -60,7 +61,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
           </Section>
         ) : null}
         {others.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          <Section key={section.id} id={section.id} title={section.title} lead={leadParts(section.body)}>
             {section.items?.length ? (
               <ul className="ss-points">
                 {section.items.map((item, i) => (

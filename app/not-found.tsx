@@ -2,6 +2,7 @@ import { siteConfig } from "@/lib/site-config";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
 import { Brand, Footer, Header, Section } from "@/components/Layout";
+import { leadParts } from "@/components/native/SectionLead";
 import "./frame.css";
 import "./globals.css";
 
@@ -95,7 +96,7 @@ export default function NotFound() {
           links={links.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
         />
         <main id="main">
-          <Section id="not-found" title={copy.heading} level={1} lead={copy.body}>
+          <Section id="not-found" title={copy.heading} level={1} lead={leadParts(copy.body)}>
             <p><a className="ss-primary" href="/">{copy.home}</a></p>
           </Section>
         </main>
