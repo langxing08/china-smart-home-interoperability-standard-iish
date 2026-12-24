@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { siteConfig, resolveRoute, normalizeRoutePath, localePublicPath, isPreviewDeployment } from "@/lib/site-config";
+import { siteConfig, resolveRoute, resolveLegacyAlias, LEGACY_PATH_ALIASES, normalizeRoutePath, localePublicPath, isPreviewDeployment } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
 import { PageRenderer } from "@/components/PageRenderer";
 
 type Params = { path: string[] };
+
+// A legacy indexed URL renders the canonical route it was replaced by:
+// resolveRoute first, then the LEGACY_PATH_ALIASES fallback in site-config.
+function resolveWithLegacyAlias(publicPath: string) {
+  const direct = resolveRoute(publicPath);
+  if (direct) return direct;
+  const alias = resolveLegacyAlias(publicPath);
+  return alias ? resolveRoute(alias) : null;
+}
 
 export async function generateStaticParams() {
   // Primary inner pages plus every locale page. The locale homepage is an
@@ -14,12 +23,18 @@ export async function generateStaticParams() {
     .map((r) => ({ path: r.path.split("/").filter(Boolean) }));
   const locales = (siteConfig.locales ?? []).flatMap((locale) =>
     locale.routes.map((r) => ({ path: localePublicPath(locale.code, r.path).split("/").filter(Boolean) })));
-  return [...primary, ...locales];
+  // Legacy indexed URLs (/standards（命令库条目） and the old clause-library
+  // slugs) prerender their target route's page so the old URL answers 200
+  // with the real content instead of the 404 shell.
+  const aliases = Object.keys(LEGACY_PATH_ALIASES).map((slug) => ({
+    path: slug.split("/").filter(Boolean),
+  }));
+  return [...primary, ...locales, ...aliases];
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { path } = await params;
-  const resolved = resolveRoute("/" + (path?.join("/") ?? ""));
+  const resolved = resolveWithLegacyAlias("/" + (path?.join("/") ?? ""));
   const route = resolved?.route;
   const content = route ? await loadPageContent(route.contentKey, route) : null;
   return {
@@ -37,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function CatchAllPage({ params }: { params: Promise<Params> }) {
   const { path } = await params;
-  const resolved = resolveRoute("/" + (path?.join("/") ?? ""));
+  const resolved = resolveWithLegacyAlias("/" + (path?.join("/") ?? ""));
   if (!resolved) return notFound();
   const content = await loadPageContent(resolved.route.contentKey, resolved.route);
   return <PageRenderer route={resolved.route} content={content} config={siteConfig} locale={resolved.locale ?? undefined} />;

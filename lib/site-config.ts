@@ -229,6 +229,65 @@ export function findRoute(path: string): Route | undefined {
   return siteConfig.routes.find((route) => normalizeRoutePath(route.path) === target);
 }
 
+// ---------------------------------------------------------------------------
+// Legacy path aliases. URLs an earlier structure let search engines index keep
+// answering with the real page instead of the 404 shell: each entry maps a
+// decoded legacy slug to the canonical route that now owns that content. The
+// catch-all route prerenders every alias listed here with its target's
+// component and content, and PageRenderer derives the canonical link from the
+// target route, so the old URL consolidates onto the canonical one in search
+// while robots indexing stays at its default.
+export const LEGACY_PATH_ALIASES: Record<string, string> = {
+  // The Chinese-named clause-library entry search engines still crawl
+  // (/standards（命令库条目）, percent-encoded in the index) became /clauses/.
+  "standards（命令库条目）": "/clauses/",
+  // Legacy clause-library paths under the old standards hub.
+  "standards/clause-library": "/clauses/",
+  "standards/clauses": "/clauses/",
+  "standards/clause": "/clauses/",
+};
+
+// Anything filed deeper under a legacy alias slug is the same page (a crawler
+// may index "/standards（命令库条目）/clause-if-07" and the like). Matched only
+// when no exact alias and no real route took the path.
+const LEGACY_PATH_PREFIXES: ReadonlyArray<readonly [string, string]> = [
+  ["standards（命令库条目）/", "/clauses/"],
+];
+
+/** The literal path, plus its percent-decoded forms (an encoded alias may be
+ *  encoded twice in old indexes). Decoding never throws: a stray "%" stays. */
+function decodedPathVariants(path: string): string[] {
+  const variants = [path];
+  let current = path;
+  for (let depth = 0; depth < 2; depth += 1) {
+    let next: string;
+    try {
+      next = decodeURIComponent(current);
+    } catch {
+      break;
+    }
+    if (next === current) break;
+    variants.push(next);
+    current = next;
+  }
+  return variants;
+}
+
+/** The canonical route a legacy path maps to, or null when it is no alias. */
+export function resolveLegacyAlias(path: string): string | null {
+  for (const candidate of decodedPathVariants(path)) {
+    // No leading slash (normalizeRoutePath keeps one), no trailing slash.
+    const normalized = normalizeRoutePath(candidate).slice(1);
+    if (!normalized) continue;
+    const exact = LEGACY_PATH_ALIASES[normalized];
+    if (exact) return exact;
+    for (const [prefix, target] of LEGACY_PATH_PREFIXES) {
+      if (normalized.startsWith(prefix)) return target;
+    }
+  }
+  return null;
+}
+
 export function siteOrigin(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (configured) {

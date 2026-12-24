@@ -52,6 +52,47 @@ export function cspRouteKey(pathname) {
   return path === "" ? "/" : path;
 }
 
+// Legacy indexed URLs the export does not prerender (deep variants under the
+// old Chinese-named clause-library slug, /standards（命令库条目）/…) still reach
+// the real page: when the asset layer misses, the decoded path is matched
+// against the same aliases lib/site-config.ts maps, and the prerendered
+// canonical asset (/clauses/ — canonical link already points there) is served
+// at the old URL. Literal same-site targets only (P51). Must stay in sync
+// with LEGACY_PATH_ALIASES / LEGACY_PATH_PREFIXES in lib/site-config.ts.
+const LEGACY_ALIAS_EXACT = {
+  "standards（命令库条目）": "/clauses/",
+  "standards/clause-library": "/clauses/",
+  "standards/clauses": "/clauses/",
+  "standards/clause": "/clauses/",
+};
+const LEGACY_ALIAS_PREFIX = [["standards（命令库条目）/", "/clauses/"]];
+
+export function legacyAliasAssetPath(pathname) {
+  let decoded = pathname;
+  for (let depth = 0; depth < 2; depth += 1) {
+    let next;
+    try {
+      next = decodeURIComponent(decoded);
+    } catch {
+      break;
+    }
+    if (next === decoded) break;
+    decoded = next;
+  }
+  let path = decoded;
+  if (path.endsWith("/index.html")) path = path.slice(0, -"/index.html".length);
+  else if (path.endsWith(".html")) path = path.slice(0, -".html".length);
+  while (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+  const slug = path.slice(1);
+  if (!slug) return null;
+  if (LEGACY_ALIAS_EXACT[slug]) return LEGACY_ALIAS_EXACT[slug];
+  for (const [prefix, target] of LEGACY_ALIAS_PREFIX) {
+    if (slug.startsWith(prefix)) return target;
+  }
+  return null;
+}
+
+
 // huggingface.co answers a model download whose Referer is a *.workers.dev
 // page with a 404 and no CORS header, while the same request with no Referer,
 // or with a custom-domain or pages.dev Referer, gets its CDN redirect and
@@ -215,6 +256,17 @@ export default {
       } });
     }
     let response = await env.ASSETS.fetch(request);
+    let aliasPath = null;
+    // A legacy indexed URL the export did not prerender (a deep variant under
+    // the old clause-library slug) serves the prerendered canonical page at
+    // the old address instead of the 404 shell — content, never a redirect.
+    if (response.status === 404) {
+      const alias = legacyAliasAssetPath(pathname);
+      if (alias) {
+        response = await env.ASSETS.fetch(new URL(alias, request.url).href);
+        aliasPath = alias;
+      }
+    }
     // Restores a cached hashed stylesheet on a production 404 (awaited, so a
     // restore and not the miss is what the headers below are applied to).
     response = await retainedStyle(request, response, env, ctx);
@@ -242,7 +294,9 @@ export default {
       const manifest = await loadCspManifest(env, request.url);
       // Unknown paths serve the exported 404 page, so its hashes are the
       // right ones for every 404 response regardless of the requested path.
-      const routeKey = response.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
+      // An alias-served page is the canonical route's HTML, so its script
+      // hashes are the canonical route's, keyed by the alias target.
+      const routeKey = response.status === 404 ? "/404" : cspRouteKey(aliasPath ?? new URL(request.url).pathname);
       const hashes = manifest?.routes?.[routeKey];
       if (Array.isArray(hashes)) {
         const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
