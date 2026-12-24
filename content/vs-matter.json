@@ -93,6 +93,11 @@
       }
     },
     {
+      "id": "only-english-source",
+      "title": "Where this site is the only English source",
+      "body": "The comparison above is easier to act on with the draft texts in hand, and that is where this site's own work sits. The [clause library](/clauses/) maintains the only English clause-by-clause record of the five draft parts (GB XXXXX–xxx): 65 clause records, free to search, each carrying a substantive English summary and a link to the draft basis it interprets. Standards retailers sell documents, and the Matter ecosystem publishes its own specification — neither keeps an English clause-level reading of these drafts, so until the parts publish with official English editions, that record exists only here. The [draft series page](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) tracks the five parts' status and structure in the same terms."
+    },
+    {
       "id": "matter-only-gaps",
       "title": "What the Matter route is publicly reported to cover less well",
       "body": "Matter is a mature, certified ecosystem, and choosing it is the default for many retail channels. Four friction areas recur in publicly reported practitioner experience; they are summarized here as reported gaps, not as a verdict on the specification.",
