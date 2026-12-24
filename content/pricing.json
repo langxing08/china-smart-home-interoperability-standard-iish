@@ -55,17 +55,17 @@
     "paid": true,
     "tier": { "monthly": "team", "yearly": "team-annual" },
           "price": {
-            "monthly": { "amount": "$19", "per": "month" },
+            "monthly": { "amount": "$79", "per": "month" },
             "yearly": {
-              "amount": "$190",
+              "amount": "$790",
               "per": "year",
-              "equivalent": "≈ $16 a month",
+              "equivalent": "≈ $66 a month",
               "note": "About two months free against paying monthly — roughly 17% off."
             }
           },
           "bodies": {
             "monthly": "Five seats, the same coverage as Basic — all five draft parts, diff tracking and the 48-hour update alert — for a compliance or firmware team.",
-            "yearly": "Five seats with the same coverage as Basic — all five draft parts, diff tracking and the 48-hour update alert — for one payment of $190 that covers the full year."
+            "yearly": "Five seats with the same coverage as Basic — all five draft parts, diff tracking and the 48-hour update alert — for one payment of $790 that covers the full year."
           }
         }
       ]
@@ -150,7 +150,7 @@
     },
     {
       "question": "How does the yearly discount work?",
-      "answer": "Yearly billing takes about two months free off the monthly price. Both paid plans bill once a year at $190 — about $16 a month instead of $19 — roughly 17% less than paying monthly; Pro's yearly price covers its five seats, Basic's covers one. Pick the cycle with the toggle above and the plan's button goes straight to checkout for that price; you can also switch the cycle at checkout. The cards above show the same three plans either way."
+      "answer": "Yearly billing takes about two months free off the monthly price. Basic bills once a year at $190 — about $16 a month instead of $19 — and Pro bills once a year at $790 — about $66 a month instead of $79 — each roughly 17% less than paying monthly; Pro's yearly price covers its five seats, Basic's covers one. Pick the cycle with the toggle above and the plan's button goes straight to checkout for that price; you can also switch the cycle at checkout. The cards above show the same three plans either way."
     },
     {
       "question": "How do subscriptions renew and how do I cancel?",
