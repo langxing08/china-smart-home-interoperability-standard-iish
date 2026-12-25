@@ -19,9 +19,10 @@ h1 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); line-height: 1.15; margin: 0 0 .4e
 .ss-hero-head h1 { cursor: default; user-select: text; }
 h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.2; margin: 0; text-wrap: balance; }
 h3 { font-size: 1.2rem; line-height: 1.3; margin: 0; text-wrap: balance; }
-/* The lead breaks between phrases (balance) and takes the kit's wide lead
-   measure, so no line ends as a short stub under a full one. */
-p.lead { font-size: 1.08rem; color: var(--text-muted); max-width: min(var(--ss-lead, 880px), 728px); text-wrap: balance; }
+/* The lead breaks between phrases (balance) and keeps a reading measure of
+   about 45-90 characters a line (32em ≈ 64 real, ~85 estimated), so the eye
+   does not lose the next line's start across a 728px run. */
+p.lead { font-size: 1.08rem; color: var(--text-muted); max-width: min(var(--ss-lead, 880px), 32em); text-wrap: balance; }
 main p, main li { max-width: 728px; text-wrap: pretty; }
 main h1, main h2 { max-inline-size: var(--ss-lead); }
 small, .small { font-size: .875rem; color: var(--text-muted); }
