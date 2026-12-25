@@ -284,6 +284,15 @@ export function resolveLegacyAlias(path: string): string | null {
     for (const [prefix, target] of LEGACY_PATH_PREFIXES) {
       if (normalized.startsWith(prefix)) return target;
     }
+    // Final fallback (Clarity chg_ux_ad551b16a926de46, 404s four days running):
+    // the old Chinese-named clause-library slug has indexed variants beyond
+    // the exact "standards（命令库条目）" covered above — e.g.
+    // "standards（命令库/学习页）" — and crawlers still file other legacy
+    // clause-library pages under plain "standards/…". All of that content
+    // lives on /clauses/ now. Safe: resolveRoute is tried before this in
+    // resolveWithLegacyAlias, so a real route (the standards hub) always wins.
+    if (normalized.startsWith("standards（")) return "/clauses/";
+    if (normalized.startsWith("standards/")) return "/clauses/";
   }
   return null;
 }

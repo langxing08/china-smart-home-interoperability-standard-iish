@@ -89,6 +89,13 @@ export function legacyAliasAssetPath(pathname) {
   for (const [prefix, target] of LEGACY_ALIAS_PREFIX) {
     if (slug.startsWith(prefix)) return target;
   }
+  // Final fallback, in sync with resolveLegacyAlias in lib/site-config.ts:
+  // any variant of the old Chinese-named clause-library slug (e.g.
+  // "standards（命令库/学习页）") and any other legacy "standards/…" page map
+  // to /clauses/ instead of 404ing. Literal target only (P51). Real routes
+  // never reach here: the asset layer serves prerendered route pages first.
+  if (slug.startsWith("standards（")) return "/clauses/";
+  if (slug.startsWith("standards/")) return "/clauses/";
   return null;
 }
 
