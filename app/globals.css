@@ -2,7 +2,13 @@
    writes the components: buttons, chips, tables, cards, forms, prose, chrome. */
 
 /* ---------- base ---------- */
-:root { --line-strong: color-mix(in srgb, var(--text) 55%, var(--background)); }
+/* One reading measure site-wide. The kit's --ss-measure is 80ch, which is a
+   per-element length: ch resolves against each element's own font-size, so
+   paragraphs at different sizes rendered different pixel widths (728/880/960)
+   and reading text showed three ragged right edges. Pinning it to the pixel
+   width the kit's own reading column renders at 1440px (588px) gives every
+   paragraph, list item and lead one measure; headings keep --ss-lead (880px). */
+:root { --ss-measure: 588px; --line-strong: color-mix(in srgb, var(--text) 55%, var(--background)); }
 main:focus-visible { outline: none; }
 
 .ss-skip {
@@ -22,8 +28,8 @@ h3 { font-size: 1.2rem; line-height: 1.3; margin: 0; text-wrap: balance; }
 /* The lead breaks between phrases (balance) and keeps a reading measure of
    about 45-90 characters a line (32em ≈ 64 real, ~85 estimated), so the eye
    does not lose the next line's start across a 728px run. */
-p.lead { font-size: 1.08rem; color: var(--text-muted); max-width: min(var(--ss-lead, 880px), 32em); text-wrap: balance; }
-main p, main li { max-width: 728px; text-wrap: pretty; }
+p.lead { font-size: 1.08rem; color: var(--text-muted); max-width: var(--ss-measure, 728px); text-wrap: balance; }
+main p, main li { max-width: var(--ss-measure, 728px); text-wrap: pretty; }
 main h1, main h2 { max-inline-size: var(--ss-lead); }
 small, .small { font-size: .875rem; color: var(--text-muted); }
 
@@ -183,7 +189,7 @@ body[data-shipsite-sheet-open] > :not([data-shipsite-sheet]) { pointer-events: n
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; color: var(--secondary); font-weight: 700; }
 .faq details[open] summary::after { content: "–"; }
-.faq details > div { padding: 0 0 14px; color: var(--text-muted); max-width: 728px; }
+.faq details > div { padding: 0 0 14px; color: var(--text-muted); max-width: var(--ss-measure, 728px); }
 
 /* ---------- plans ---------- */
 .plan { display: flex; flex-direction: column; gap: 14px; }
