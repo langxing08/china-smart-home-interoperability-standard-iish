@@ -100,7 +100,7 @@
     {
       "id": "matter-only-gaps",
       "title": "What the Matter route is publicly reported to cover less well",
-      "body": "Matter is a mature, certified ecosystem, and choosing it is the default for many retail channels. Four friction areas recur in publicly reported practitioner experience; they are summarized here as reported gaps, not as a verdict on the specification.",
+      "body": "Matter is a mature, certified ecosystem, and choosing it is the default for many retail channels. Five friction areas recur in publicly reported practitioner experience; they are summarized here as reported gaps, not as a verdict on the specification.",
       "items": [
         {
           "title": "A feature subset per device category",
@@ -117,6 +117,10 @@
         {
           "title": "Opaque troubleshooting across layers",
           "body": "Public reports describe difficulty tracing an interoperability failure to the layer responsible — chip, protocol stack, hub or ecosystem app."
+        },
+        {
+          "title": "Device attestation as a potential remote kill switch",
+          "body": "Publicly reported practitioner distrust holds that Matter's device attestation could, in principle, act as a remote control against local control — a device in the fabric potentially removable or disabled by a decision made far from the home. This page reports that concern as a concern, not a verdict on the specification or on any vendor's practice. The IISH draft series instead defines local-first interconnection outright, with a test method per part to certify the local behaviour itself: the clauses are searchable in the [clause library](/clauses/), and the five draft parts (GB XXXXX–xxx, numbers not yet assigned) are listed on the [drafts series page](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/)."
         }
       ]
     },
