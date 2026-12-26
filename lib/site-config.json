@@ -47,8 +47,8 @@
     {
       "path": "/standards/",
       "contentKey": "standards-hub",
-      "title": "the IISH draft series: China's Smart Home Interoperability Standard Series",
-      "description": "The the IISH draft series smart home interconnection series explained in English: which parts are published, which drafts are still in progress, and what each part covers.",
+      "title": "China's Mandatory Smart Home Interoperability Standard: 5 Drafts",
+      "description": "The five draft parts of China's mandatory smart home standard (IISH) explained in English: what each governs, its status, and how a draft becomes a GB standard.",
       "index": true,
       "canonical": "/standards/",
       "navLabel": "Standards",
