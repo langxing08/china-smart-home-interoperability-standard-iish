@@ -34,9 +34,15 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { path } = await params;
-  const resolved = resolveWithLegacyAlias("/" + (path?.join("/") ?? ""));
+  const publicPath = "/" + (path?.join("/") ?? "");
+  const resolved = resolveWithLegacyAlias(publicPath);
   const route = resolved?.route;
   const content = route ? await loadPageContent(route.contentKey, route) : null;
+  // QA contract sensitive_route_must_noindex: a page under a sensitive
+  // prefix (/account) never indexes, even when its route says index — the
+  // same rule PageRenderer applies when it emits its robots meta, so the
+  // two tags agree.
+  const sensitiveNoindex = /^\/account\b/.test(publicPath);
   return {
     // The same chain PageRenderer uses for pageTitle/pageDescription.
     title: content?.title || route?.title || content?.h1 || siteConfig.title,
@@ -46,7 +52,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     // tech-seo (QA reads the first tag) and can leak a preview into the index.
     robots: isPreviewDeployment()
       ? { index: false, follow: false }
-      : { index: route?.index ?? true, follow: true },
+      : sensitiveNoindex || !route?.index
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
   };
 }
 
