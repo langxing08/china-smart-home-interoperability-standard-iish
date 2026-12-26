@@ -283,6 +283,54 @@ async function handleAuthMe(request, env) {
   });
 }
 
+// The account page's order history: every `orders` row for the session's
+// own email — real rows only, never fabricated, never another visitor's.
+async function handleAccountOrders(request, env) {
+  const user = await readSession(request, env);
+  if (!user) return json({ signedIn: false, sign_in_ready: authReady(env) }, 401);
+  let orders = [];
+  try {
+    const rows = await env.DB.prepare(
+      "SELECT id, tier_id, status, amount_usd_cents, provider, created_at, updated_at FROM orders WHERE email = ? ORDER BY created_at DESC LIMIT 100"
+    ).bind(user.email).all();
+    orders = rows.results ?? [];
+  } catch (error) {
+    console.warn(`account-orders-lookup-failed: ${error?.message ?? error}`);
+    return json({ error: "lookup_failed", ok: false }, 500);
+  }
+  return json({ signedIn: true, email: user.email, orders });
+}
+
+// Guest recovery: checkout stores only the email for guests, so a visitor can
+// look up the orders a given address bought (to bind or recover entitlements
+// after signing in with that address). Only rows whose `email` column matches
+// the submitted address are ever returned — nothing else is exposed.
+async function handleAccountRestore(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const body = await readJson(request);
+  const email = String(body.email ?? "").trim();
+  if (!EMAIL_RE.test(email)) return json({ error: "invalid_input", ok: false }, 400);
+  let orders = [];
+  try {
+    const rows = await env.DB.prepare(
+      "SELECT id, tier_id, status, amount_usd_cents, provider, created_at, updated_at FROM orders WHERE email = ? ORDER BY created_at DESC LIMIT 100"
+    ).bind(email).all();
+    orders = rows.results ?? [];
+    if (!orders.length && email !== email.toLowerCase()) {
+      const lower = await env.DB.prepare(
+        "SELECT id, tier_id, status, amount_usd_cents, provider, created_at, updated_at FROM orders WHERE email = ? ORDER BY created_at DESC LIMIT 100"
+      ).bind(email.toLowerCase()).all();
+      orders = lower.results ?? [];
+    }
+  } catch (error) {
+    console.warn(`account-restore-lookup-failed: ${error?.message ?? error}`);
+    return json({ error: "lookup_failed", ok: false }, 500);
+  }
+  // Worker-only funnel event (no address in the props — only the match count).
+  await recordWorkerEvent(env, "account_restore_lookup", "/account", { matched: orders.length });
+  return json({ ok: true, email, orders });
+}
+
 // A fetch (the account menu's Sign out button sends X-Requested-With: fetch)
 // keeps the JSON answer; a browser navigation (form post or link) is sent
 // home with 303, never left on a raw JSON page.
@@ -532,16 +580,52 @@ async function handlePayReturn(request, env) {
   return json({ error: "payments_not_connected", ok: false }, 409);
 }
 
-// Billing management for a past purchase. There is no sign-in on this site
-// (free-first launch), so recovery and cancellation go through the contact
-// form with the order id on the receipt — a page that says how, never an
-// error.
+// Billing management for a subscriber: a session email with a paid order is
+// sent to the payment platform's hosted customer portal (change or cancel a
+// subscription, invoices). Everything short of that degrades honestly, never
+// with a raw error: a signed-out visitor is asked to sign in first, an
+// account without a paid order is pointed at the plans page, and a store
+// that is not connected yet says plainly that payment is being set up.
 async function handlePayPortal(request, env) {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage your purchase — China Smart Home Interoperability Standard IISH</title><style>body{font-family:system-ui,sans-serif;max-width:38rem;margin:4rem auto;padding:0 1rem;line-height:1.6;color:#1c2624}a{color:#0d6f64}</style></head><body><h1>Manage your purchase</h1><p>Use the order id printed on your receipt and write to us from the address the receipt was sent to, and we look the purchase up on the payment platform for you — to restore access, change or cancel a subscription, or refund it.</p><p><a href="/contact/">Open the contact form</a></p></body></html>`;
-  if ((request.headers.get("Accept") ?? "").includes("text/html")) {
+  const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html");
+  const notice = (title, body) => {
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} — China Smart Home Interoperability Standard IISH</title><style>body{font-family:system-ui,sans-serif;max-width:38rem;margin:4rem auto;padding:0 1rem;line-height:1.6;color:#1c2624}a{color:#0d6f64}</style></head><body><h1>${title}</h1><p>${body}</p></body></html>`;
     return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
+  };
+  const user = await readSession(request, env);
+  if (!user) {
+    if (wantsHtml) return redirect("/account/?sign-in=1");
+    return json({ ok: false, error: "sign_in_required" }, 401);
   }
-  return json({ ok: true, how: "contact", contact: "/contact/" });
+  const pay = paymentClient(env);
+  if (!pay || !env.WAFFO_STORE_ID) {
+    if (wantsHtml) return notice("Payment service is being set up", "Subscription management opens here once the store is connected. Your plan and order history stay on your <a href=\"/account/\">account page</a>, and the <a href=\"/pricing/\">plans page</a> shows what each tier includes.");
+    return json({ ok: false, error: "payments_setting_up" }, 503);
+  }
+  let paid = 0;
+  try {
+    const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM orders WHERE email = ? AND status = 'paid'").bind(user.email).first();
+    paid = row?.n ?? 0;
+  } catch (error) {
+    console.warn(`pay-portal-lookup-failed: ${error?.message ?? error}`);
+    if (wantsHtml) return notice("Something went wrong", "We could not look up your orders just now. Please try again in a moment, or write to us from the <a href=\"/contact/\">contact form</a>.");
+    return json({ ok: false, error: "lookup_failed" }, 500);
+  }
+  if (!paid) {
+    if (wantsHtml) return notice("No active subscription", "This account has no paid plan to manage. The <a href=\"/pricing/\">plans page</a> shows what each tier includes, and a purchase made with another address can be recovered from your <a href=\"/account/\">account page</a>.");
+    return json({ ok: false, error: "no_subscription" }, 404);
+  }
+  try {
+    const portal = await pay.auth.createCustomerPortalLink({ storeId: env.WAFFO_STORE_ID, buyerIdentity: user.email });
+    const url = portal?.portalUrl;
+    if (!url) throw new Error("portal_url_missing");
+    if (wantsHtml) return redirect(url);
+    return json({ ok: true, url });
+  } catch (error) {
+    console.warn(`pay-portal-link-failed: ${error?.message ?? error}`);
+    if (wantsHtml) return notice("Could not open the billing portal", "The payment platform did not return a billing session just now. Please try again in a moment, or write to us from the <a href=\"/contact/\">contact form</a> with the order id on your receipt.");
+    return json({ ok: false, error: "portal_unavailable" }, 502);
+  }
 }
 
 // Waffo signs each webhook delivery with its own RSA key pair; the SDK's
@@ -684,6 +768,13 @@ export async function handleApi(request, env) {
   }
   if (pathname === "/api/auth/logout" && request.method === "POST") {
     return await handleLogout(request, env);
+  }
+
+  if (pathname === "/api/account/orders") {
+    return await handleAccountOrders(request, env);
+  }
+  if (pathname === "/api/account/restore" && request.method === "POST") {
+    return await handleAccountRestore(request, env);
   }
 
   if (pathname === "/api/pay/checkout") return await handlePayCheckout(request, env);

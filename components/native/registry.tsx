@@ -10,6 +10,7 @@ import ClausesPage from "./ClausesPage";
 import ContactPage from "./ContactPage";
 import PricingPage from "./PricingPage";
 import VsMatterPage from "./VsMatterPage";
+import AccountPage from "./AccountPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -23,6 +24,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/account/": AccountPage,
   "/certification/": SharedContentPage,
   "/checkout/": SharedContentPage,
   "/clauses/": ClausesPage,

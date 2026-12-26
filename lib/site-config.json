@@ -494,6 +494,34 @@
       "lastModified": "2026-12-09"
     },
     {
+      "path": "/account/",
+      "contentKey": "account",
+      "title": "Account — China Smart Home Interoperability Standard IISH",
+      "description": "Sign in to your account to see your current plan, remaining free previews and your order history, or recover a purchase made with another address.",
+      "index": true,
+      "canonical": "/account/",
+      "navLabel": "Account",
+      "role": "feature",
+      "routeArchetype": "account",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/account/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-26"
+    },
+    {
       "path": "/checkout/",
       "contentKey": "checkout",
       "title": "Checkout — China Smart Home Interoperability Standard Iish",
@@ -579,6 +607,10 @@
     {
       "label": "Plans",
       "href": "/pricing/"
+    },
+    {
+      "label": "Account",
+      "href": "/account/"
     }
   ],
   "navGroups": [
