@@ -55,17 +55,23 @@ CREATE TABLE IF NOT EXISTS alert_subscribers (
   confirmed_at INTEGER
 );
 
--- Plan rows mirror the pricing catalog (prices in USD cents, monthly billing
--- only). Three tiers, per the owner's request: Free $0, Basic $19/month,
--- Pro $79/month (5 seats). The annual SKUs (basic-annual, pro-annual) and the
--- one-time draft-series-report were removed from the catalog (migration 0003);
+-- Plan rows mirror the pricing catalog (prices in USD cents). Three tiers,
+-- per the owner's contract: Free $0; Basic (1 seat) $19/month, $190/year;
+-- Pro (5 seats) $79/month, $790/year. Tier ids stay pro / pro-annual /
+-- team / team-annual (what checkout, product metadata and the webhook
+-- carry); only display names follow the contract (migration 0018). The
+-- one-time draft-series-report was removed from the catalog (migration 0003);
 -- the Worker reads these rows for /api/pay/plan.
 INSERT OR REPLACE INTO plans (id, name, price_cents, billing_period, entitlements, active) VALUES
   ('free', 'Free reading', 0, NULL,
    '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":false,"changeAlerts":"email"}', 1),
-  ('basic', 'Basic', 1900, 'month',
+  ('pro', 'Basic (1 seat)', 1900, 'month',
    '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of the five IISH mandatory draft parts","changeAlerts":"email","seats":1}', 1),
-  ('pro', 'Pro', 7900, 'month',
+  ('pro-annual', 'Basic (1 seat)', 19000, 'year',
+   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of the five IISH mandatory draft parts","changeAlerts":"email","seats":1}', 1),
+  ('team', 'Pro (5 seats)', 7900, 'month',
+   '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of the five IISH mandatory draft parts","changeAlerts":"email","seats":5}', 1),
+  ('team-annual', 'Pro (5 seats)', 79000, 'year',
    '{"fullClauseLibrary":true,"clauseLookup":true,"officialVsDraftNotes":true,"vsMatterComparison":true,"timeline":true,"gbTranslation":"full working translation of the five IISH mandatory draft parts","changeAlerts":"email","seats":5}', 1);
 
 -- shipsite_events: the site's first-party event record (see owner-accounts.md,

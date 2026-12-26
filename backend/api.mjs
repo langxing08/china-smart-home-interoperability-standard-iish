@@ -305,14 +305,10 @@ async function handleLogout(request) {
 // Product ids are created once by scripts/waffo-setup.mjs (each tagged with
 // this project's and the tier's id) and carried to the Worker as
 // WAFFO_PRODUCT_* vars in wrangler.toml.
-// Pricing (owner contract, pricing.md): tier ids follow the contract —
-	// pro $19/month (displayed as Pro), pro-annual $190/year, team $79/month
-	// 5 seats (displayed as Team), team-annual $790/year. The four active SKUs
-	// carry metadata shipsite_tier_id pro / pro-annual / team / team-annual;
-	// WAFFO_PRODUCT_PRO / _TEAM point at the $19 / $79 products. migration 0016
-	// renames the DB plans rows onto the contract ids and 0017 aligns their
-	// display names with the contract; pre-rename plan ids still resolve in
-	// resolveTier().
+// Pricing (owner contract, 12-10): tier ids stay pro/pro-annual/team/
+// team-annual; display names are Basic (1 seat) for pro/pro-annual and
+// Pro (5 seats) for team/team-annual. The WAFFO_PRODUCT_* products carry
+// metadata shipsite_tier_id pro / pro-annual / team / team-annual;
 const SUBSCRIPTION_TIERS = new Set(["pro", "pro-annual", "team", "team-annual"]);
 
 function paymentClient(env) {
@@ -544,6 +540,47 @@ async function handlePayPortal(request, env) {
   return json({ ok: true, how: "contact", contact: "/contact/" });
 }
 
+// Order lookup for the account page (orq_rc2ok4fr2v, owner P0 ③ "落库后
+// /account/ 查单才有效"). The buyer types the email they paid with; the
+// Worker returns the orders recorded for it. No session, no sign-in: the
+// ?payment=returned buyer may never have signed in, and the lookup secret is
+// the email itself (we answer only what a receipt already shows — tier,
+// status, amount, dates — never the raw provider order id). Empty list, not
+// an error, when nothing matches.
+const TIER_DISPLAY_NAMES = {
+  pro: "Basic (1 seat)",
+  "pro-annual": "Basic (1 seat)",
+  team: "Pro (5 seats)",
+  "team-annual": "Pro (5 seats)",
+};
+async function handleAccountRestore(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const body = await readJson(request);
+  const email = String(body.email ?? "").trim().toLowerCase();
+  if (!/^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/.test(email)) {
+    return json({ ok: false, error: "invalid_email" }, 400);
+  }
+  try {
+    const rows = await env.DB.prepare(
+      "SELECT tier_id, status, amount_usd_cents, provider_order_id, created_at, updated_at FROM orders WHERE email = ? ORDER BY created_at DESC LIMIT 50"
+    ).bind(email).all();
+    const orders = (rows.results ?? []).map((row) => ({
+      // The pricing contract's display name, not the internal tier id.
+      tier: TIER_DISPLAY_NAMES[row.tier_id] ?? row.tier_id,
+      status: row.status,
+      amount_usd_cents: row.amount_usd_cents,
+      billing_period: String(row.tier_id ?? "").endsWith("-annual") ? "yearly" : "monthly",
+      created_at: row.created_at ? new Date(row.created_at).toISOString() : null,
+      // Masked reference only — never the raw provider order id.
+      order_ref: row.provider_order_id ? `···${String(row.provider_order_id).slice(-8)}` : null,
+    }));
+    return json({ ok: true, orders });
+  } catch (error) {
+    console.warn(`account-restore-failed: ${error?.message ?? error}`);
+    return json({ ok: false, error: "lookup_failed" }, 503);
+  }
+}
+
 // Waffo signs each webhook delivery with its own RSA key pair; the SDK's
 // verifyWebhook checks the X-Waffo-Signature header against the built-in
 // public key, so no secret of ours is stored. A delivery whose signature
@@ -558,6 +595,15 @@ const PURCHASE_EVENT_TYPES = new Set([
 const RENEWAL_EVENT_TYPES = new Set(["subscription.renewed", "subscription.recovered"]);
 
 async function handleWebhook(request, env) {
+  // First-touch diagnosis (owner P0, 2026-12: a sandbox purchase that left
+  // zero records). The very first thing any delivery does is leave one row:
+  // if this event is absent after a purchase, the store's webhook is not
+  // delivering at all and the fix is the Waffo webhook configuration, not
+  // this code. No raw body, no buyer fields — only that a delivery arrived.
+  await recordWorkerEvent(env, "webhook_received", "/api/pay/webhook", {
+    sig_ok: null,
+    path: new URL(request.url).pathname,
+  });
   const pay = paymentClient(env);
   if (!pay) return json({ error: "payments_not_ready" }, 503);
   const raw = await request.text();
@@ -567,18 +613,33 @@ async function handleWebhook(request, env) {
     event = verifyWebhook(raw, signature);
   } catch (error) {
     console.warn(`webhook-signature-invalid: ${error?.message ?? error}`);
+    await recordWorkerEvent(env, "webhook_sig_invalid", "/api/pay/webhook", {
+      reason: String(error?.message ?? error).slice(0, 120),
+    });
     return json({ error: "invalid_signature" }, 400);
   }
   const type = String(event?.eventType ?? event?.type ?? "");
   const data = event?.data ?? {};
   const orderId = String(data.orderId ?? "");
   if (!type || !orderId) return json({ error: "invalid_signature" }, 400);
+  // A signed delivery proves the account, not the project. If the store's
+  // metadata names a shipsite_project_id that is not this site's, the order
+  // is another site's: acknowledge it with no side effects (no order row, no
+  // funnel event). Absent metadata is not a conflict — store metadata is not
+  // guaranteed to survive, so the grant never depends on it being there.
+  const eventProject = String(data.orderMetadata?.shipsite_project_id ?? "");
+  if (eventProject && env.SHIPSITE_PROJECT_ID && eventProject !== env.SHIPSITE_PROJECT_ID) {
+    return json({ ok: true, ignored: "foreign_project" });
+  }
   const now = Date.now();
   const tierId = String(data.orderMetadata?.shipsite_tier_id ?? data.orderMetadata?.planId ?? "unknown");
   const amount = Number(data.amount ?? 0);
   const amountCents = Math.round(amount * 100);
   const eventId = String(event?.eventId ?? "");
   const test = event?.mode === "test";
+  // The signature verified and the event parsed: record the outcome against
+  // the first-touch row (same delivery, its own named event).
+  await recordWorkerEvent(env, "webhook_verified", "/api/pay/webhook", { type, order_id: orderId, test, event_id: eventId });
   if (type === "refund.succeeded") {
     await env.DB.prepare("UPDATE orders SET status = 'refunded', updated_at = ? WHERE provider_order_id = ?").bind(now, orderId).run();
     await recordWorkerEvent(env, "refund", "/api/pay/webhook", { plan: tierId, order_id: orderId, event_id: eventId, test });
@@ -612,7 +673,12 @@ async function handleWebhook(request, env) {
 // send anything, and a payment the page reported is no payment. trial_task
 // is server-only too (backend/trial-task.mjs): a browser cannot settle a job,
 // so the browser route refuses it.
-const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed", TRIAL_TASK_EVENT]);
+const WORKER_ONLY_EVENTS = new Set([
+  "purchase", "refund", "checkout_started", "checkout_completed", TRIAL_TASK_EVENT,
+  // First-touch webhook diagnostics (owner P0): only the Worker's webhook
+  // handler writes them, so a page cannot forge a delivery that never came.
+  "webhook_received", "webhook_verified", "webhook_sig_invalid",
+]);
 const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 
 // Real proof for the pricing page (owner, 2026-12): how many clause searches
@@ -697,6 +763,9 @@ export async function handleApi(request, env) {
   }
   if (pathname === "/api/pay/webhook" && request.method === "POST") {
     return handleWebhook(request, env);
+  }
+  if (pathname === "/api/account/restore" && request.method === "POST") {
+    return corsSameOrigin(await handleAccountRestore(request, env));
   }
 
   if (pathname === "/api/_site/contact") {
