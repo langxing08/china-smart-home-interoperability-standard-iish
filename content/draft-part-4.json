@@ -69,7 +69,7 @@
       "id": "clause-by-clause-reading",
       "anchors": ["how-to-read-it"],
       "title": "Clause-by-clause reading",
-      "body": "The clause library reads the Part 4 thing model clause by clause in English. Every thing model interpretation carries the part, the clause number and the date it was last checked, so when the official text publishes, re-reading your clauses is a one-line diff, not a re-translation. The three passes below mirror the library's order.",
+      "body": "The clause library reads the Part 4 thing model clause by clause in English. Every [china smart home standard english interpretation](/clauses/) of a thing model clause carries the part, the clause number and the date it was last checked, so when the official text publishes, re-reading your clauses is a one-line diff, not a re-translation. The three passes below mirror the library's order.",
       "steps": [
         {
           "title": "Find your category",

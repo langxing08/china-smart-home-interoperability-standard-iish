@@ -257,7 +257,7 @@
     {
       "id": "verify-status",
       "title": "How to verify official status through official channels",
-      "body": "Publication rumours travel faster than announcements. When a part of the series publishes, these are the places that will show it first — and the only ones worth planning against:",
+      "body": "Publication rumours travel faster than announcements. When a part of the series publishes, these are the places that will show it first — and the only ones worth planning against. For what has already changed and what is still pending, the site keeps a running [china smart home interoperability standard update](/timeline/) timeline:",
       "items": [
         {
           "title": "National standards announcements",
@@ -313,7 +313,7 @@
     {
       "id": "clause-library-how-to",
       "title": "Clause-by-clause English interpretations: how to use the clause library",
-      "body": "The site's own reading tool is the [clause interpretation library](/clauses/). Type a clause number (IF-07 is the worked example), a product category such as lighting or gateway, or a keyword such as security or thing model, and it lists every matching interpretation in English with the part it comes from and its draft or published status.",
+      "body": "The site's own reading tool is the [clause interpretation library](/clauses/). Type a clause number (IF-07 is the worked example), a product category such as lighting or gateway, or a keyword such as security or thing model, and it lists every matching interpretation in English with the part it comes from and its draft or published status. Every entry is a [china smart home standard english interpretation](/clauses/) written against the clause's draft basis, not a loose summary.",
       "items": [
         {
           "title": "Search by clause number",
