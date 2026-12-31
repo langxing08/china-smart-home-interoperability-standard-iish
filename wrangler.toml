@@ -19,6 +19,8 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+# This site's one Waffo store (test and live payments alike), per owner-accounts.md.
+WAFFO_STORE_ID = "STO_1cE9kXsoh435EQfLR76IgE"
 NEXT_PUBLIC_SITE_URL = "https://prj-f7e29e40-a1c-site.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -39,6 +41,8 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+# This site's one Waffo store (test and live payments alike), per owner-accounts.md.
+WAFFO_STORE_ID = "STO_1cE9kXsoh435EQfLR76IgE"
 NEXT_PUBLIC_SITE_URL = "https://prj-f7e29e40-a1c-site.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_f7e29e40-a1c"
