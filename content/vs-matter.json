@@ -93,6 +93,11 @@
       }
     },
     {
+      "id": "gbt-46456",
+      "title": "The other Chinese standard people ask about: GB/T 46456-2024",
+      "body": "Exporters comparing China requirements also meet GB/T 46456-2024, \"Unified application and interconnection of smart home systems\" — a recommended national standard (GB/T) published by SAMR/SAC on 2024-07-24 and effective from 2025-02-01, per the official SAMR announcement. It is a different document from the five mandatory IISH draft parts (GB XXXXX–xxx, numbers not yet assigned) this site interprets: GB/T 46456 is a recommended standard covering unified application and interconnection requirements for smart home systems, drafted with the participation of major vendors, while the IISH draft series is the mandatory national-standard layer, still in consultation. For an exporter, the distinction decides what each one is good for today: GB/T 46456 can already be cited as a recommended standard, and its own English edition is available through official channels, while mandatory market access rides on the IISH parts once they publish. This site's [clause library](/clauses/) keeps the English clause-level record of those drafts, and the [standards hub](/standards/) tracks the five parts' status."
+    },
+    {
       "id": "only-english-source",
       "title": "Where this site is the only English source",
       "body": "The comparison above is easier to act on with the draft texts in hand, and that is where this site's own work sits. The [clause library](/clauses/) maintains the only English clause-by-clause record of the five draft parts (GB XXXXX–xxx): 65 clause records, free to search, each carrying a substantive English summary and a link to the draft basis it interprets. Standards retailers sell documents, and the Matter ecosystem publishes its own specification — neither keeps an English clause-level reading of these drafts, so until the parts publish with official English editions, that record exists only here. The [draft series page](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) tracks the five parts' status and structure in the same terms. Who maintains that record and how each entry is sourced and re-checked: the [about page](/about-iish-homes/)."
