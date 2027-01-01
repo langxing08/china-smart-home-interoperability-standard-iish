@@ -27,7 +27,7 @@
         "specifies": "general requirements, interface protocols, data formats, and security mechanisms for the full device lifecycle",
         "lifecycle-coverage": "discovery, network configuration, authentication, control, status reporting, maintenance upgrades",
         "framework": "open and compatible LAN communication framework",
-        "consistent-with": "T/CHEAA 0049—2025 and the GB/T 38052 series",
+        "consistent-with": "T/CHEAA 0049—2025",
         "scope": "covers a broader range of smart home products",
         "draft-release": "March 16, 2026",
         "consultation-period": "March 17 to March 23, 2026"
@@ -41,7 +41,6 @@
         "focus": "how to test",
         "defines": "test environments, test requirements, and corresponding test methods",
         "purpose": "verify product compliance and interoperability in key processes like discovery",
-        "aligns-with": "GB/T 38052.7-2023 Interoperability of smart household appliances system – Part 7: Specification for conformance test",
         "draft-release": "March 16, 2026",
         "consultation-period": "March 17 to March 23, 2026"
       },

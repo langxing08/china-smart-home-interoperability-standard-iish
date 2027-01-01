@@ -37,7 +37,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/standards/interconnection-and-intercommunication-of-smart-home-part-1-requirements-for-lan-access/": SharedContentPage,
   "/standards/interconnection-and-intercommunication-of-smart-home-part-4-thing-model/": SharedContentPage,
   "/standards/interconnection-and-intercommunication-of-smart-home-part-5-security-specifications/": SharedContentPage,
-  "/standards/gb-t-38052/": SharedContentPage,
   "/account/": SharedContentPage,
   "/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/": SharedContentPage,
   "/standards/smart-home-interconnection-standard/": SharedContentPage,
