@@ -213,9 +213,14 @@ export function ClauseFinder({ records, strings, initialQuery }: { records: Clau
           {searching ? strings.finder.searching : strings.finder.submit}
         </button>
       </form>
-      <div className="tool__hint">
-          <span>{strings.finder.tryExample}</span>
-          <div className="chip-row">
+      {/* Control economy (budget 7): the input and the start button stay in
+          sight; the five rarely used example chips fold into one collapsed
+          "More options" group (the layout kit's closed fold). The chips stay
+          present, enabled and clickable once the fold is open (P51). */}
+      <details className="ss-tool-more tool__hint">
+        <summary>{strings.finder.moreOptions}</summary>
+        <span>{strings.finder.tryExample}</span>
+        <div className="chip-row">
           {["IF-07", "gateway", "security", "thing model", "sensitive data"].map((q) => (
             <button
               key={q}
@@ -232,7 +237,7 @@ export function ClauseFinder({ records, strings, initialQuery }: { records: Clau
         <p className="small" data-shipsite-example-credit>
           {strings.finder.exampleCredit}
         </p>
-      </div>
+      </details>
       {hint && <p className="tool__hint" role="status">{strings.finder.needQuery}</p>}
       <p id="finder-status" className="tool__status" role="status" aria-live="polite" data-tool-output="status">
         {searching ? strings.finder.searching : submitted ? (rows.length === 1 ? strings.finder.resultsOne : strings.finder.resultsMany.replace("{n}", String(rows.length))) : strings.finder.idleCoverage.replace("{n}", String(records.length))}
