@@ -569,6 +569,17 @@
       "navLabel": "GB/T 38052 guide",
       "lastModified": "2026-12-23",
       "canonical": "/standards/gb-t-38052/"
+    },
+    {
+      "path": "/about-iish-homes/",
+      "contentKey": "about-iish-homes",
+      "role": "guide",
+      "title": "About iish.homes — Who We Are, Coverage & Data Sources",
+      "description": "Who runs iish.homes, what the five-draft clause library covers, where the data comes from, and how entries are checked — the page to verify before you cite us.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2027-01-01",
+      "canonical": "/about-iish-homes/"
     }
   ],
   "nav": [
@@ -604,6 +615,10 @@
         {
           "label": "vs Matter",
           "href": "/vs-matter/"
+        },
+        {
+          "label": "About",
+          "href": "/about-iish-homes/"
         }
       ]
     }
@@ -2372,6 +2387,10 @@
     {
       "title": "Site",
       "links": [
+        {
+          "label": "About",
+          "href": "/about-iish-homes/"
+        },
         {
           "label": "Contact",
           "href": "/contact/"

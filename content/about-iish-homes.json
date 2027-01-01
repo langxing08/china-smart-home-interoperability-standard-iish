@@ -1,0 +1,158 @@
+{
+  "title": "About iish.homes — Who We Are, Coverage & Data Sources",
+  "description": "Who runs iish.homes, what the five-draft clause library covers, where the data comes from, and how entries are checked — the page to verify before you cite us.",
+  "h1": "About iish.homes: Who We Are, What We Cover, Where the Data Comes From",
+  "heroText": "iish.homes is an independent, clause-level English reference for China's smart home interconnection standard series — five mandatory interconnection draft parts, cited as GB XXXXX until their official numbers are assigned — written for export-compliance engineers and product teams at device makers who need to know, clause by clause, what the standard asks of a product before it ships to China. If you landed here to verify a source, this page answers the questions about iish.homes that a citable reference should answer in the open: who runs it, what it covers, where every clause record comes from, how entries are checked and kept current, and where its limits sit. You can audit a real clause entry on this page, field for field, before you cite it or subscribe — no trust required up front.",
+  "ctas": [
+    {
+      "label": "Search the clause library",
+      "href": "/clauses/",
+      "primary": true
+    },
+    {
+      "label": "Track the standards timeline",
+      "href": "/standards/"
+    },
+    {
+      "label": "Report an error",
+      "href": "/contact/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-iish-homes-is",
+      "title": "What iish.homes is, and who runs it",
+      "body": "The first item of any diligence about iish.homes is the same as for any source you plan to cite: what is it, and who stands behind it.\n\niish.homes is an English-language, clause-level reference for China's smart home interconnection standard series. It exists because the raw material an export-compliance engineer needs — the official Chinese texts on openstd.samr.gov.cn — is free to read but rarely readable for a non-Chinese reader, while per-document English translations sell for roughly $195 to $360 each, cannot be previewed before purchase, and cannot be searched clause by clause. The site's answer is a library of hand-written English interpretations, filed by part, chapter and clause, each carrying its official source link and the date it was checked.\n\nWho runs it is stated plainly, because a source worth citing should say so: iish.homes is written and maintained by a small independent editorial team of bilingual standards and compliance engineers. It is not affiliated with SAMR, the China Household Electric Appliance Association, or any testing laboratory; it does not sell or resell standard texts; and it performs no certification or testing of any device. If anything about iish.homes needs confirming before you rely on it, the [contact page](/contact/) is a real, monitored channel, and corrections are acted on rather than archived.\n\nThe audience is narrow by design, and that focus decides what the site does — clause-level readings, dated check records, draft-diff tracking — and what it declines to do, which the boundaries section below spells out.",
+      "items": [
+        {
+          "title": "Who it serves",
+          "body": "Export-compliance engineers and product teams at device makers outside China that ship, or plan to ship, into the Chinese market — plus, secondarily, researchers at standards consultancies and testing organisations who need a traceable English reading of a specific clause."
+        },
+        {
+          "title": "Who it is not for",
+          "body": "Device makers and developers inside China, for whom the official Chinese originals are free and authoritative; end consumers; and readers after a general smart-home explainer. Serving those readers would dilute the clause-level precision the core job needs."
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "title": "What the library covers",
+      "body": "Most questions about iish.homes coverage start with the same one: which documents does it actually read? The working core is the series of mandatory national standards for smart home interconnection and interoperability — five draft parts that together define how a device joins a home network, describes itself, takes commands and meets a security floor. Because the drafts are consultation texts, every clause-level English interpretation of them carries the same fixed line:\n\n**Based on draft texts; the officially published text prevails.**\n\nOfficial part numbers for the five drafts are not yet assigned, so coverage pages and entries cite them as GB XXXXX until publication; the library covers these five drafts and nothing else, and no citation carries a final GB number until the published text assigns one. The [/standards overview](/standards/) tells you which part a clause belongs to before you search for it, and tracks each part's status as it moves from draft to publication.",
+      "items": [
+        {
+          "title": "Draft Part 1 — Access and local interconnection",
+          "body": "How a device is discovered on the local network, pairs with apps or gateways, shares permissions, and handles sessions and firmware upgrades — the clauses that decide whether your product can join the network at all."
+        },
+        {
+          "title": "Draft Part 2 — Test methods",
+          "body": "The test cases each requirement is measured against, so a team can pre-run the checks a laboratory will run later."
+        },
+        {
+          "title": "Draft Part 3 — Public instruction set",
+          "body": "The shared command verbs per product category — on, off, set brightness, report an event — that any compliant app can send to any compliant device."
+        },
+        {
+          "title": "Draft Part 4 — Thing model",
+          "body": "The machine-readable description of a device: its identifier, properties and formats, which an app reads instead of your documentation."
+        },
+        {
+          "title": "Draft Part 5 — Security requirements",
+          "body": "The access, credential, transport and privacy requirements, each paired with a matching test method — the floor every device must meet."
+        }
+      ]
+    },
+    {
+      "id": "data-source",
+      "title": "Where the data comes from: how a clause record is built",
+      "body": "A citation about iish.homes is only as good as its provenance, so each clause record is built through the same four steps, in the same order, every time. This pipeline is the direct answer to a question about iish.homes data sources, and it is worth reading before you quote an entry anywhere."
+    },
+    {
+      "id": "sample-entry-if-07",
+      "title": "A real entry, shown in full: IF-07",
+      "body": "You should not have to trust a claim about iish.homes quality before judging it, so this page reproduces one actual library entry exactly as a search returns it. IF-07 is a discovery clause from Draft Part 1, shown field for field — the same part and clause fields, interpretation, source and check date you would see on its entry page. It is a sample document example, offered so you can audit the work before you cite it or subscribe; it is not a billing change and not reproduced standard text. Once you have read it, you can take anything else about iish.homes on the same evidence: search a clause of your own and compare.",
+      "items": [
+        {
+          "title": "Record header",
+          "body": "Library reference: IF-07 · Part 1 (Access) · Discovery chapter. Series: mandatory national standards for smart home interconnection and interoperability (draft). Official part number: pending publication — cited as GB XXXXX until assigned. Requirement type: normative."
+        },
+        {
+          "title": "Clause reading (plain-language basis)",
+          "body": "Draft Part 1 requires a directly connected device to announce itself on the local area network using the standard discovery protocol, and to answer a discovery query within the response window the draft fixes. The announcement must carry the descriptor fields the thing model defines for the device's category."
+        },
+        {
+          "title": "Interpretation (iish.homes)",
+          "body": "A device fails this clause if it answers outside the response window, or omits a required descriptor field from its announcement. In practice the clause is checked together with the Part 4 thing-model rows for the category: an announcement that describes the device differently from its thing model may pass local discovery but still fails the descriptor requirement. Design impact: generate the discovery announcement from the same model data the app reads, not from a separate firmware table."
+        },
+        {
+          "title": "Source and check date",
+          "body": "Source: draft text of Part 1, openstd.samr.gov.cn — the official national standards open platform. Checked: 2026-12-09. The entry page carries the same draft-basis line quoted in the coverage section above."
+        }
+      ]
+    },
+    {
+      "id": "keeping-current",
+      "title": "How entries stay current",
+      "body": "Questions about iish.homes freshness reduce to three mechanisms, all of which leave a trail you can follow: a timeline, diff tracking, and re-check dates. Together they answer the practical citation question — how fresh was this reading when I relied on it?\n\nIf you cite an entry, record the pair that matters: the source link and the check date. That is how a reader of your document can tell how current your statement about iish.homes was on the day you wrote it, and whether a re-check is due before a design decision.",
+      "items": [
+        {
+          "title": "Timeline: dated official milestones",
+          "body": "The [/standards overview](/standards/) tracks each dated official milestone — consultation windows, publication, implementation dates — as it is announced, so a dated milestone is a checkable fact about iish.homes coverage rather than a rumour."
+        },
+        {
+          "title": "Diff tracking between draft versions",
+          "body": "When a revised draft of a part lands, the changes between versions are recorded clause by clause. An entry can therefore say whether its clause moved, and how — which is what stops an old reading from quietly outliving its text."
+        },
+        {
+          "title": "Re-check dates on every entry",
+          "body": "Each interpretation carries the date it was last checked. Entries affected by a draft change are re-checked against the source and re-dated, so a fresh date always means a fresh check, not a fresh coat of paint."
+        }
+      ]
+    },
+    {
+      "id": "boundaries",
+      "title": "Boundaries: what this site is not",
+      "body": "The honest limits about iish.homes belong on the page itself rather than being discovered later, so they are stated here in full.\n\nThe site publishes its own written interpretations. It is not an official source, and it does not reproduce standard text — you will find readings of clauses here, never the standard's own wording. For the official texts, the source of record remains openstd.samr.gov.cn.\n\nNothing here is legal advice, and nothing here is a certification or testing service. An entry can tell you what a clause requires and what fails it; it cannot clear a product for market. For how the market-access step the mandatory series implies is expected to work, the [certification guide](/certification/) covers testing and certification separately.\n\nDraft-based entries yield to the officially published text when it replaces them — the fixed line on every draft page exists so no reader can mistake a draft reading for a final requirement.\n\nAnd comparisons here compare the standards themselves, not vendors: the [Matter comparison](/vs-matter/) sets the Chinese series against Matter's route because the two answer different questions, and it says so where it does."
+    },
+    {
+      "id": "next-step",
+      "title": "Verify a clause of your own",
+      "body": "The honest close to a page about iish.homes is: do not take the page's word. Take a clause number from your own product — a discovery, instruction-set, thing-model or security clause — and search it in the [clause library](/clauses/). The IF-07 entry above came from that same working library. Check the interpretation against the official source yourself, note the check date, and you will know the site's quality the way this page has claimed it: from your own verification, on a clause that matters to your design."
+    },
+    {
+      "id": "worked-verification",
+      "title": "Worked example: auditing an entry before you cite it",
+      "body": "If a diligence memo about iish.homes needs a quality check you can point to, run this four-step audit once on any entry you plan to cite — IF-07 above is a convenient first test.\n\n1. Follow the source link rather than searching. Every entry links to its record on openstd.samr.gov.cn, so following it lands you on the exact document version the interpretation was written against; searching the official site by standard name may not.\n\n2. Match the clause fields. Confirm that the part and clause number in the entry point to the same clause in the official Chinese text.\n\n3. Compare requirements, not sentences. An interpretation explains a clause in plain English, so it will not mirror the original line by line. Check that the scope, thresholds and obligations match, and ignore word order.\n\n4. Read the check date against the timeline. If a dated milestone on the [standards timeline](/standards/) postdates the entry's check date, re-verify that clause against the source before relying on it.\n\nAn entry that survives those four steps is one you can cite with its source and check date attached — which is the point of the format."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "If something doesn't line up",
+      "body": "Four situations account for most questions that reach the contact page about iish.homes entries, and each has a straight answer.\n\n**The clause you need isn't indexed yet.** The five drafts are archived section by section, so a specific clause can sit outside the library while its neighbours are already in. Send the clause number through [/contact/](/contact/) so the gap is known and can be filled.\n\n**openstd.samr.gov.cn responds slowly or not at all.** The official text source is hosted in China and can be slow from other regions. Retry later rather than switching to a mirror — the official record is the thing to cite, so the link inside the entry is the one to keep.\n\n**The draft text changed after you cited it.** Diff tracking records what moved between draft versions, and dated official milestones appear on the timeline. If a milestone postdates the citation you drafted, re-check the clause before it goes into a deliverable.\n\n**The number reads GB XXXXX.** Mandatory drafts carry that placeholder until they receive an official standard number. A placeholder in an entry is expected, not an error, and it disappears once the published text assigns the final number."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Who is behind iish.homes?",
+      "answer": "A small independent editorial team of bilingual standards and compliance engineers writes and maintains the site. It is not affiliated with SAMR, the China Household Electric Appliance Association or any testing laboratory, and it does not sell standard texts or perform certification. The working contact channel is the [contact page](/contact/)."
+    },
+    {
+      "question": "Is the text on iish.homes official?",
+      "answer": "No. Entries are the site's own written interpretations of draft texts — not official documents and not reproduced standard wording. Nothing on the site is legal advice or a certification service, and the officially published text prevails over any draft-based entry."
+    },
+    {
+      "question": "What is the iish.homes data source?",
+      "answer": "The five draft originals, archived at version level and structured clause by clause, with openstd.samr.gov.cn — the official national standards open platform — as the source of record. Every entry links its source and shows the date it was last checked."
+    },
+    {
+      "question": "Is the clause library free?",
+      "answer": "Searching and reading is free, with no account, including sample entries such as the IF-07 example on this page. A subscription funds the full five-draft library, draft-diff tracking and 48-hour update alerts."
+    },
+    {
+      "question": "How do I report an error in an entry?",
+      "answer": "Use the [contact page](/contact/): give the clause ID (for example, IF-07), quote the line you question, and include the source passage if you can. Corrections are checked against the archived source and, if accepted, the entry is fixed and re-dated."
+    },
+    {
+      "question": "Can I cite iish.homes in internal compliance documents?",
+      "answer": "Yes. Cite the entry's clause reference together with its source link and check date, and treat the interpretation as a reading of a draft: where a decision depends on the controlling requirement, verify it against the official text as well."
+    }
+  ]
+}
