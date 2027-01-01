@@ -227,6 +227,17 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const { pathname } = new URL(request.url);
+    // Legacy /commands paths (the clause library's former address family)
+    // answer 301 to their clause-library equivalents under /clauses/ — one
+    // literal same-site target, never derived from user or remote data.
+    if (pathname === "/commands" || pathname.startsWith("/commands/")) {
+      return new Response(null, { status: 301, headers: {
+        Location: "/clauses/",
+        "Cache-Control": "public, max-age=3600",
+        "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+        "X-Content-Type-Options": "nosniff",
+      } });
+    }
     // API routes answer as themselves: never slash-redirected, never the
     // 404 page (backend/api.mjs, per the backend contract).
     if (pathname.startsWith("/api/")) {
