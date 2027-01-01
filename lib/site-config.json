@@ -580,6 +580,16 @@
       "navLabel": "About",
       "lastModified": "2027-01-01",
       "canonical": "/about-iish-homes/"
+    },
+    {
+      "path": "/account/",
+      "contentKey": "account",
+      "role": "guide",
+      "title": "Account — China Smart Home Interoperability Standard Iish",
+      "description": "Sign in to your iish.homes account, see your current plan, seats and remaining access, and manage your subscription from one page.",
+      "index": false,
+      "lastModified": "2026-12-28",
+      "canonical": "/account/"
     }
   ],
   "nav": [
