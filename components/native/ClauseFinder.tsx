@@ -214,12 +214,13 @@ export function ClauseFinder({ records, strings, initialQuery }: { records: Clau
         </button>
       </form>
       <div className="tool__hint">
-          <span>{strings.finder.tryExample}</span>{" "}
+          <span>{strings.finder.tryExample}</span>
+          <div className="chip-row">
           {["IF-07", "gateway", "security", "thing model", "sensitive data"].map((q) => (
             <button
               key={q}
               type="button"
-              className="chip chip--link"
+              className="chip chip--link chip--quiet"
               data-shipsite-example
               aria-label={`${strings.finder.tryExample} ${q}`}
               onClick={() => tryExample(q)}
@@ -227,6 +228,7 @@ export function ClauseFinder({ records, strings, initialQuery }: { records: Clau
               {q}
             </button>
           ))}
+          </div>
         <p className="small" data-shipsite-example-credit>
           {strings.finder.exampleCredit}
         </p>
