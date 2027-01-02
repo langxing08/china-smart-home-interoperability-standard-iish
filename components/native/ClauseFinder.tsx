@@ -88,6 +88,17 @@ export function ClauseFinder({ records, strings, initialQuery }: { records: Clau
 
   const rows: Row[] = useMemo(() => {
     if (!submitted) return [];
+    // A browse-by-part query ("Part 1" … "Part 5", from the quiet part links
+    // under the search) filters exactly on the record's part, so a researcher
+    // reading one part in English gets only that part's clauses — the free-text
+    // word match would scatter "1" or "5" across clause numbers of other parts.
+    const partBrowse = submitted.trim().match(/^Part ([1-5])$/i);
+    if (partBrowse) {
+      return records
+        .filter((record) => partLabel(record.fields.part ?? record.fields.standard ?? "").startsWith(`Part ${partBrowse[1]}`))
+        .slice(0, 30)
+        .map((record) => ({ record, part: partLabel(record.fields.part ?? record.fields.standard ?? ""), paid: isPaid(record) }));
+    }
     const q = submitted.toLowerCase().trim();
     return records
       .filter((record) => matches(record, q))
@@ -213,6 +224,22 @@ export function ClauseFinder({ records, strings, initialQuery }: { records: Clau
           {searching ? strings.finder.searching : strings.finder.submit}
         </button>
       </form>
+      {/* Owner brief (overseas buyers and researchers): read the five
+          mandatory parts and their specific clauses in English. One quiet
+          link per part pulls that part's clause records without knowing what
+          to type; each runs the same search the form runs. */}
+      <div className="tool__parts">
+        <p className="small">{strings.finder.partsLabel}</p>
+        <ul className="chip-row" data-tool-output="parts">
+          {["Part 1", "Part 2", "Part 3", "Part 4", "Part 5"].map((part) => (
+            <li key={part}>
+              <button type="button" className="chip chip--link chip--quiet" onClick={() => tryExample(part)}>
+                {part}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
       {/* Control economy (budget 7): the input and the start button stay in
           sight; the five rarely used example chips fold into one collapsed
           "More options" group (the layout kit's closed fold). The chips stay
