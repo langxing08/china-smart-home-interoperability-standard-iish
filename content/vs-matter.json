@@ -19,7 +19,7 @@
     {
       "id": "compare-table",
       "title": "Side by side",
-      "body": "The rows below are the differences that change an exporter's roadmap.",
+      "body": "The rows below are the differences that change an exporter's roadmap. Matter's side follows the [CSA's Matter overview](https://csa-iot.org/all-solutions/matter/) and the published specification; the IISH side follows the five draft parts in the [clause library](/clauses/).",
       "table": {
         "caption": "the IISH draft series vs Matter, the differences that decide it",
         "columns": [
@@ -32,7 +32,7 @@
             "cells": [
               "Governing body",
               "Chinese national standardisation process, mandatory national standards",
-              "Connectivity Standards Alliance, industry consortium"
+              "Connectivity Standards Alliance (CSA), industry consortium"
             ],
             "status": "unconfirmed",
             "recordKey": "vs-body",
@@ -95,7 +95,7 @@
     {
       "id": "gbt-46456",
       "title": "The other Chinese standard people ask about: GB/T 46456-2024",
-      "body": "Exporters comparing China requirements also meet GB/T 46456-2024, \"Unified application and interconnection of smart home systems\" — a recommended national standard (GB/T) published by SAMR/SAC on 2024-07-24 and effective from 2025-02-01, per the official SAMR announcement. It is a different document from the five mandatory IISH draft parts (GB XXXXX–xxx, numbers not yet assigned) this site interprets: GB/T 46456 is a recommended standard covering unified application and interconnection requirements for smart home systems, drafted with the participation of major vendors, while the IISH draft series is the mandatory national-standard layer, still in consultation. For an exporter, the distinction decides what each one is good for today: GB/T 46456 can already be cited as a recommended standard, and its own English edition is available through official channels, while mandatory market access rides on the IISH parts once they publish. This site's [clause library](/clauses/) keeps the English clause-level record of those drafts, and the [standards hub](/standards/) tracks the five parts' status."
+      "body": "Exporters comparing China requirements also meet GB/T 46456-2024, \"Unified application and interconnection of smart home systems\" — a recommended national standard (GB/T) published by SAMR/SAC on 2024-07-24 and effective from 2025-02-01, with its public record searchable under 46456 in [the official National Standards Full-text Disclosure System](https://openstd.samr.gov.cn/bzgk/gb/). It is a different document from the five mandatory IISH draft parts (GB XXXXX–xxx, numbers not yet assigned) this site interprets: GB/T 46456 is a recommended standard covering unified application and interconnection requirements for smart home systems, drafted with the participation of major vendors, while the IISH draft series is the mandatory national-standard layer, still in consultation. For an exporter, the distinction decides what each one is good for today: GB/T 46456 can already be cited as a recommended standard, and its own English edition is available through official channels, while mandatory market access rides on the IISH parts once they publish. This site's [clause library](/clauses/) keeps the English clause-level record of those drafts, and the [standards hub](/standards/) tracks the five parts' status."
     },
     {
       "id": "only-english-source",
@@ -132,7 +132,7 @@
     {
       "id": "smart-lock-example",
       "title": "One category up close: the smart lock",
-      "body": "A lock is the category where the difference shows most plainly, because it touches identity, permissions and safety at once. What each system covers and exposes for a lock, summarized from the draft texts and the published Matter specification:",
+      "body": "A lock is the category where the difference shows most plainly, because it touches identity, permissions and safety at once. What each system covers and exposes for a lock, summarized from the draft texts and [the published Matter specification](https://github.com/project-chip/connectedhomeip):",
       "table": {
         "caption": "Smart lock coverage under the IISH drafts vs Matter",
         "columns": [
