@@ -224,11 +224,14 @@ export function ClauseFinder({ records, strings, initialQuery }: { records: Clau
           {searching ? strings.finder.searching : strings.finder.submit}
         </button>
       </form>
-      {/* Owner brief (overseas buyers and researchers): read the five
-          mandatory parts and their specific clauses in English. One quiet
-          link per part pulls that part's clause records without knowing what
-          to type; each runs the same search the form runs. */}
-      <div className="tool__parts">
+      {/* Control economy (budget 7): the input and the start button stay in
+          sight; the rarely used part links and example chips fold into one
+          collapsed "More options" group (the layout kit's closed fold). The
+          chips stay present, enabled and clickable once the fold is open
+          (P51), and folding the parts row keeps the tool loop inside one
+          screen at 1440x900. */}
+      <details className="ss-tool-more tool__hint">
+        <summary>{strings.finder.moreOptions}</summary>
         <p className="small">{strings.finder.partsLabel}</p>
         <ul className="chip-row" data-tool-output="parts">
           {["Part 1", "Part 2", "Part 3", "Part 4", "Part 5"].map((part) => (
@@ -239,13 +242,6 @@ export function ClauseFinder({ records, strings, initialQuery }: { records: Clau
             </li>
           ))}
         </ul>
-      </div>
-      {/* Control economy (budget 7): the input and the start button stay in
-          sight; the five rarely used example chips fold into one collapsed
-          "More options" group (the layout kit's closed fold). The chips stay
-          present, enabled and clickable once the fold is open (P51). */}
-      <details className="ss-tool-more tool__hint">
-        <summary>{strings.finder.moreOptions}</summary>
         <span>{strings.finder.tryExample}</span>
         <div className="chip-row">
           {["IF-07", "gateway", "security", "thing model", "sensitive data"].map((q) => (
@@ -260,7 +256,7 @@ export function ClauseFinder({ records, strings, initialQuery }: { records: Clau
               {q}
             </button>
           ))}
-          </div>
+        </div>
         <p className="small" data-shipsite-example-credit>
           {strings.finder.exampleCredit}
         </p>
