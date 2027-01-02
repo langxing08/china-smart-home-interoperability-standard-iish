@@ -98,6 +98,33 @@
       "body": "Exporters comparing China requirements also meet GB/T 46456-2024, \"Unified application and interconnection of smart home systems\" — a recommended national standard (GB/T) published by SAMR/SAC on 2024-07-24 and effective from 2025-02-01, with its public record searchable under 46456 in [the official National Standards Full-text Disclosure System](https://openstd.samr.gov.cn/bzgk/gb/). It is a different document from the five mandatory IISH draft parts (GB XXXXX–xxx, numbers not yet assigned) this site interprets: GB/T 46456 is a recommended standard covering unified application and interconnection requirements for smart home systems, drafted with the participation of major vendors, while the IISH draft series is the mandatory national-standard layer, still in consultation. For an exporter, the distinction decides what each one is good for today: GB/T 46456 can already be cited as a recommended standard, and its own English edition is available through official channels, while mandatory market access rides on the IISH parts once they publish. This site's [clause library](/clauses/) keeps the English clause-level record of those drafts, and the [standards hub](/standards/) tracks the five parts' status."
     },
     {
+      "id": "gbt-46456-vs-matter",
+      "title": "GB/T 46456-2024 vs Matter",
+      "body": "The two documents exporters most often line up against each other are GB/T 46456-2024 and Matter, and the honest comparison is shorter than it looks: GB/T 46456-2024 is China's published recommended national standard for unified application and interconnection of smart home systems, while Matter is the Connectivity Standards Alliance's global application-layer interoperability standard. Both pursue devices from different vendors working together; they differ in what each one governs, how each is implemented, and what a credential for each one is worth.",
+      "items": [
+        {
+          "title": "Scope: a national requirements text vs a global application layer",
+          "body": "GB/T 46456-2024 addresses smart home systems as a whole — unified application and interconnection requirements stated as a national recommended standard, applying to the devices and platforms in China's market that adopt it. Matter defines a global application layer: device types, a data model and the control behaviour needed for cross-vendor operation, wherever Matter-certified products are sold."
+        },
+        {
+          "title": "Local control and the IP ecosystem",
+          "body": "Matter builds the ecosystem around IP: a device joins a fabric, and local control over the home network is part of the certified behaviour. GB/T 46456-2024 sets requirements at the application and interconnection level and leaves transport choices to the implementer — as a recommended standard it steers adoption without binding a product to one radio or one cloud shape. China's own draft series takes the local-first route further, with LAN access as the mandatory core of Draft Part 1 — clause by clause in the [clause library](/clauses/)."
+        },
+        {
+          "title": "Instruction set vs clusters",
+          "body": "Matter's wire contract is its cluster-based data model: typed attributes and commands per device type, versioned in the published specification and tested against it by authorised labs. GB/T 46456-2024 works as a requirements text — a vendor implements its unified application and interconnection requirements as written, and no certification program currently proves that implementation. The five IISH draft parts take the public-instruction-set route instead: a fixed instruction set per product category (Draft Part 3), which becomes testable once the parts publish."
+        },
+        {
+          "title": "What each credential is worth to an exporter",
+          "body": "A Matter certificate comes from an authorised test lab under the CSA program and is the credential retail channels ask to see. GB/T 46456-2024 carries no mark of its own: it is recommended (GB/T), not mandatory (GB), so adopting or citing it strengthens Chinese documentation, tenders and platform discussions but substitutes for no market-access test. China's mandatory market access still rides on the IISH parts once they publish — the [standards hub](/standards/) tracks each part's status."
+        },
+        {
+          "title": "When a device needs one, the other, or both",
+          "body": "Selling into Matter-first retail markets: Matter certification, whatever the China plan says. Quoting a published national requirements text in Chinese procurement, tenders or platform partnerships today: GB/T 46456-2024, because it is in force and citable now. Selling hardware in China once the IISH parts become mandatory: the draft series, whatever else the product carries. Many exporters will touch all three layers — one internal data layer underneath, the Matter stack for global channels, and the Chinese texts in the China file."
+        }
+      ]
+    },
+    {
       "id": "only-english-source",
       "title": "Where this site is the only English source",
       "body": "The comparison above is easier to act on with the draft texts in hand, and that is where this site's own work sits. The [clause library](/clauses/) maintains the only English clause-by-clause record of the five draft parts (GB XXXXX–xxx): 65 clause records, free to search, each carrying a substantive English summary and a link to the draft basis it interprets. Standards retailers sell documents, and the Matter ecosystem publishes its own specification — neither keeps an English clause-level reading of these drafts, so until the parts publish with official English editions, that record exists only here. The [draft series page](/standards/series-of-mandatory-national-standards-for-smart-home-interconnection-and-interoperability/) tracks the five parts' status and structure in the same terms. Who maintains that record and how each entry is sourced and re-checked: the [about page](/about-iish-homes/)."
@@ -236,6 +263,10 @@
       "answer": "If you sell in China and in Matter-first retail markets, yes in practice: one is market access, the other a retail expectation. They do not substitute for each other and each carries its own conformance work."
     },
     {
+      "question": "GB/T 46456 vs Matter: what is the difference?",
+      "answer": "GB/T 46456-2024 is China's published recommended national standard for unified application and interconnection of smart home systems, in force since 2025-02-01; Matter is the CSA's global application-layer interoperability standard with its own certification program. Scope differs: GB/T 46456-2024 states unified requirements a vendor adopts voluntarily, while Matter defines typed clusters and device types tested by authorised labs, with local control over IP as part of the certified behaviour. A device built for Matter-first retail markets needs Matter certification; citing GB/T 46456-2024 strengthens Chinese documentation and tenders but replaces no market-access test, which rides on the five mandatory draft parts once they publish. The full [GB/T 46456-2024 vs Matter](/vs-matter/#gbt-46456-vs-matter) comparison is above, China's draft clause record is in the [clause library](/clauses/), and the [standards hub](/standards/) tracks each part's status."
+    },
+    {
       "question": "Can one firmware build cover both standards?",
       "answer": "Partly. Both use structured device descriptions over IP with local control, so a shared data layer saves work. Pairing, permission sharing, gateway bridging and security tests differ, so budget separate conformance passes."
     },
@@ -277,6 +308,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Loosely, in goal: both make devices from different vendors interoperate. In detail they differ in governing body, instruction model, pairing and certification."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "GB/T 46456 vs Matter: what is the difference?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GB/T 46456-2024 is China's published recommended national standard for unified application and interconnection of smart home systems, in force since 2025-02-01; Matter is the CSA's global application-layer interoperability standard with its own certification program. Scope differs: GB/T 46456-2024 states unified requirements a vendor adopts voluntarily, while Matter defines typed clusters and device types tested by authorised labs. A device built for Matter-first retail markets needs Matter certification; citing GB/T 46456-2024 strengthens Chinese documentation and tenders but replaces no market-access test, which rides on the five mandatory draft parts once they publish."
             }
           }
         ]
