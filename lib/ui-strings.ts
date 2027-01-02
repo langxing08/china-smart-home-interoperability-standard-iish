@@ -27,6 +27,7 @@ export const UI_STRINGS = {
     limitCta: "See plan options",
     comingSoonNote: "Paid plans are coming soon — checkout is not open yet. Free reading stays free.",
     idleCoverage: "The library indexes {n} clause records across the five draft parts. Every search is free; the first 3 interpretations per browser are the free preview.",
+    partsLabel: "Read one of the five parts, clause by clause:",
     idleListTitle: "Start with a real clause — one click runs the search:",
   },
 } as const;
